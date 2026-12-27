@@ -2,81 +2,174 @@ import { useState } from 'preact/hooks';
 import { duelSetup, type Preparation } from '../battle.ts';
 import { greece, type LoadedEpisode, ui } from '../content.ts';
 import { EXAMPLES, type ExamplePlayer } from '../examples.ts';
-import { answer, currentStep, duelEffects, type Run, startRun, winDuel } from '../run.ts';
+import type { Difficulty } from '../rules/constants.ts';
+import {
+  answer,
+  backToLastChoice,
+  currentStep,
+  duelEffects,
+  type Run,
+  startRun,
+  winDuel,
+} from '../run.ts';
+import { DefeatScreen } from './DefeatScreen.tsx';
 import { DuelScreen } from './duel/DuelScreen.tsx';
 import type { Lesson } from './duel/lessons.ts';
 import { Laurels } from './Laurels.tsx';
+import { PauseButton, PauseSheet } from './PauseSheet.tsx';
 import { Poster } from './Poster.tsx';
 import { SceneScreen } from './SceneScreen.tsx';
 import { SetupScreen } from './setup/SetupScreen.tsx';
+import { useTitleFocus } from './use.ts';
 
 export function App() {
   const [preparation, prepare] = useState<Preparation>();
   const [run, setRun] = useState<Run>();
   const [known, setKnown] = useState<Lesson[]>([]);
+  /** Over the run: a sheet, a defeat, the setup changed after it, or the poster */
+  const [over, show] = useState<'pause' | 'defeat' | 'setup' | 'poster'>();
+  /** Each try at a duel is a new one */
+  const [tries, setTries] = useState(0);
   const episode = greece.episodes[0];
   if (!episode) return null;
 
-  if (!preparation) {
-    const borrow = ({ level, difficulty, items }: ExamplePlayer) =>
+  const goTo = (next: Run | undefined) => {
+    setRun(next);
+    show(undefined);
+  };
+  const retry = () => {
+    setTries(tries + 1);
+    show(undefined);
+  };
+
+  if (!preparation || over === 'poster') {
+    const borrow = ({ level, difficulty, items }: ExamplePlayer) => {
       prepare({ level, difficulty, items, points: {}, consumables: [] });
-    return <StartScreen episode={episode} onPick={borrow} />;
+      goTo(undefined);
+    };
+    const resume = run && (() => show(undefined));
+    return <StartScreen episode={episode} onPick={borrow} onResume={resume} />;
   }
-  if (!run) {
+  if (!run || over === 'setup') {
+    const resuming = over === 'setup';
     return (
       <SetupScreen
         episode={episode}
         preparation={preparation}
         onChange={prepare}
-        onBack={() => prepare(undefined)}
-        onBegin={() => setRun(startRun(episode))}
+        resuming={resuming}
+        onBack={() => show(resuming ? 'defeat' : 'poster')}
+        onBegin={() => (resuming ? retry() : goTo(startRun(episode)))}
       />
     );
   }
 
   const step = currentStep(episode, run);
+  const tools = <PauseButton onPause={() => show('pause')} />;
+  const pause = step.type !== 'end' && over === 'pause' && (
+    <PauseSheet
+      within={step.type}
+      onResume={() => show(undefined)}
+      onQuit={() => {
+        // Coming back starts the duel again
+        setTries(tries + 1);
+        show('poster');
+      }}
+    />
+  );
+
   if (step.type === 'scene') {
     const { scene } = step;
     return (
-      <SceneScreen
-        key={scene.id}
-        episode={episode}
-        scene={scene}
-        onAnswer={(choice) => setRun(answer(run, choice))}
-        onContinue={() => scene.next && setRun({ ...run, step: scene.next })}
-      />
+      <>
+        <SceneScreen
+          key={scene.id}
+          episode={episode}
+          scene={scene}
+          tools={tools}
+          onAnswer={(choice) => goTo(answer(run, choice))}
+          onContinue={() => scene.next && goTo({ ...run, step: scene.next })}
+        />
+        {pause}
+      </>
     );
   }
   if (step.type === 'duel') {
     const { duel } = step;
-    const extra = { seed: Date.now(), effects: duelEffects(run) };
+    const { difficulty } = preparation;
+    if (over === 'defeat')
+      return (
+        <DefeatScreen
+          episode={episode}
+          difficulty={difficulty}
+          lastChoice={run.answers.at(-1)?.scene}
+          onRetry={retry}
+          onChangeSetup={() => show('setup')}
+          onLastChoice={() => goTo(backToLastChoice(run))}
+          onRestart={() => goTo(undefined)}
+          onQuit={() => {
+            // In Hard, one defeat ends the run
+            if (difficulty === 'hard') setRun(undefined);
+            setTries(tries + 1);
+            show('poster');
+          }}
+        />
+      );
+    const extra = { seed: Date.now(), effects: duelEffects(run), defeats: run.defeats };
     return (
-      <DuelScreen
-        key={duel.id}
-        episode={episode}
-        duel={duel}
-        setup={duelSetup(greece, episode, duel, preparation, extra)}
-        known={known}
-        onLearn={(lesson) => setKnown((before) => [...before, lesson])}
-        onEnd={(winner) => setRun(winner === 'hero' ? winDuel(duel) : undefined)}
-      />
+      <>
+        <DuelScreen
+          key={`${duel.id}-${tries}`}
+          episode={episode}
+          duel={duel}
+          setup={duelSetup(greece, episode, duel, preparation, extra)}
+          paused={over === 'pause'}
+          tools={tools}
+          known={known}
+          onLearn={(lesson) => setKnown((before) => [...before, lesson])}
+          onEnd={(winner) => {
+            if (winner === 'hero') goTo(winDuel(duel));
+            else {
+              setRun({ ...run, defeats: run.defeats + 1 });
+              show('defeat');
+            }
+          }}
+        />
+        {pause}
+      </>
     );
   }
   return (
-    <Poster top={<Laurels difficulty={preparation.difficulty} />}>
-      <h1>{ui('end.title')}</h1>
+    <EndScreen
+      difficulty={preparation.difficulty}
+      onAgain={() => goTo(undefined)}
+      onQuit={() => {
+        setRun(undefined);
+        show('poster');
+      }}
+    />
+  );
+}
+
+interface EndProps {
+  difficulty: Difficulty;
+  onAgain: () => void;
+  onQuit: () => void;
+}
+
+/** After the victory, until the next scenes exist (lot 1b) */
+function EndScreen({ difficulty, onAgain, onQuit }: EndProps) {
+  const title = useTitleFocus();
+  return (
+    <Poster top={<Laurels difficulty={difficulty} />}>
+      <h1 ref={title} tabIndex={-1}>
+        {ui('end.title')}
+      </h1>
       <p>{ui('end.soon')}</p>
-      <button type="button" class="button main" onClick={() => setRun(undefined)}>
+      <button type="button" class="button main" onClick={onAgain}>
         {ui('end.again')}
       </button>
-      <button
-        type="button"
-        class="button"
-        onClick={() => {
-          setRun(undefined);
-          prepare(undefined);
-        }}
-      >
+      <button type="button" class="button" onClick={onQuit}>
         {ui('end.quit')}
       </button>
     </Poster>
@@ -84,14 +177,24 @@ export function App() {
 }
 
 /** Stands for the mythology and cycle screens until lot 1b */
-function StartScreen(props: { episode: LoadedEpisode; onPick: (player: ExamplePlayer) => void }) {
-  const { episode, onPick } = props;
+function StartScreen(props: {
+  episode: LoadedEpisode;
+  onPick: (player: ExamplePlayer) => void;
+  /** When a run was left */
+  onResume: (() => void) | undefined;
+}) {
+  const { episode, onPick, onResume } = props;
   return (
     <Poster top={<span>{ui('name')}</span>}>
       <h1>{greece.text(`heroes.${episode.hero}.name`)}</h1>
       <p>
         {episode.text('title')}. {ui('start.example')}
       </p>
+      {onResume && (
+        <button type="button" class="button main" onClick={onResume}>
+          {ui('start.resume')}
+        </button>
+      )}
       <div class="examples">
         {EXAMPLES.map((player) => (
           <button key={player.level} type="button" class="button" onClick={() => onPick(player)}>

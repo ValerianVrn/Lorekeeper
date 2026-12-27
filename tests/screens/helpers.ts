@@ -26,7 +26,7 @@ export async function begin(page: Page, level = 1) {
 }
 
 /** Plays movements and waits faster, to reach the end of a duel in a few seconds */
-export const speedUp = (page: Page, rate = 20) =>
+export const speedUp = (page: Page, rate = 40) =>
   page.addInitScript((faster) => {
     const { animate } = Element.prototype;
     Element.prototype.animate = function (...values) {
@@ -42,7 +42,12 @@ export async function expectGoodScreen(page: Page) {
     Promise.all(
       document
         .getAnimations()
-        .filter((animation) => animation.effect?.getComputedTiming().iterations !== Infinity)
+        // Neither the endless ones nor those a pause has stopped
+        .filter(
+          (animation) =>
+            animation.playState === 'running' &&
+            animation.effect?.getComputedTiming().iterations !== Infinity,
+        )
         .map((animation) => animation.finished.catch(() => undefined)),
     ),
   );

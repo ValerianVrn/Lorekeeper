@@ -6,6 +6,7 @@ export default defineConfig({
   testDir: 'tests/screens',
   forbidOnly: Boolean(process.env.CI),
   fullyParallel: true,
+  workers: '75%',
   reporter: 'list',
   use: { baseURL: 'http://localhost:4173', trace: 'off', locale: 'fr-FR' },
   webServer: {
@@ -18,6 +19,8 @@ export default defineConfig({
     { name: 'phone', use: { ...phone, viewport: { width: 390, height: 844 } } },
     { name: 'computer', use: { viewport: { width: 1280, height: 720 } } },
     // Safari's engine is only installed by the GitHub check
-    ...(process.env.CI ? [{ name: 'iphone', use: devices['iPhone 13'] }] : []),
+    ...(process.env.CI
+      ? [{ name: 'iphone', use: { ...devices['iPhone 13'], deviceScaleFactor: 1 } }]
+      : []),
   ],
 });

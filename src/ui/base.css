@@ -279,6 +279,9 @@ h1:focus {
   .poster {
     animation: appear 0.35s ease-out;
   }
+  .sheet {
+    animation: rise 0.25s ease-out;
+  }
   .talk > * {
     animation: rise 0.45s ease-out backwards;
   }
@@ -335,6 +338,68 @@ h1:focus {
   .poster h1 {
     font-size: clamp(3rem, 6vw, 5rem);
   }
+  .poster.dim h1 {
+    font-size: 3.2rem;
+    white-space: nowrap;
+  }
+}
+
+/* Pause */
+.pause-button {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.pause-button span {
+  display: grid;
+  place-items: center;
+  width: 2.15rem;
+  height: 2.15rem;
+  border-radius: 50%;
+  background: #0b0705bb;
+}
+.pause-button .icon {
+  color: var(--text);
+}
+.bar .pause-button {
+  margin: -0.4rem -0.7rem -0.4rem -0.4rem;
+}
+.sheet {
+  width: min(100%, 30rem);
+  max-width: none;
+  max-height: 100dvh;
+  margin: auto auto 0;
+  padding: 1rem 1.1rem max(1.1rem, env(safe-area-inset-bottom));
+  border: 0;
+  border-top: 2px solid #d98453;
+  border-radius: 18px 18px 0 0;
+  background: #170e0a;
+  color: var(--text);
+}
+.sheet::backdrop {
+  background: #0b0705b3;
+}
+.sheet h2 {
+  font-size: 1.35rem;
+  color: var(--accent);
+}
+.sheet .button {
+  margin-top: 0.6rem;
+}
+.sheet .icon {
+  vertical-align: -0.25rem;
+  color: inherit;
+}
+.plain {
+  min-height: 2.75rem;
+  margin: -0.4rem -0.6rem -0.4rem 0;
+  padding: 0 0.6rem;
+  border: 0;
+  background: none;
 }
 
 /* Difficulty */
@@ -372,4 +437,10 @@ h1:focus {
 }
 .examples .button small {
   line-height: 1.15;
+}
+.poster.dim .poster-low {
+  text-align: center;
+}
+.poster.dim .laurels {
+  color: var(--laurel);
 }

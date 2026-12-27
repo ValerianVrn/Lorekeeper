@@ -3,6 +3,7 @@ name: Lorekeeper
 soon: Bientôt
 start:
   # Until progress is saved, in lot 1b, the player borrows a level and its items
+  resume: Reprendre le conte
   example: Choisis un exemple de joueur
   level: Niveau {level}
   no-item: Sans objet
@@ -71,3 +72,24 @@ end:
   soon: "La suite du conte arrive bientôt."
   again: Rejouer ce conte
   quit: Quitter
+pause:
+  open: Pause
+  title: Pause
+  resume: Reprendre
+  settings: Réglages
+  report: Signaler un problème
+  quit: Quitter le conte
+  back-to-scene: Tu reviendras à cette scène
+  back-to-duel: Tu reviendras au début de ce duel
+defeat:
+  title: Tu tombes
+  text: "Ce n’est pas ainsi que finit l’histoire de {hero}."
+  quit: Quitter
+  retry: Reprendre le duel
+  more-health: Avec un peu plus de vie
+  same-setup: Même préparation
+  change-setup: Changer la préparation
+  points: Placer les points autrement
+  last-choice: Revenir au dernier choix
+  restart: Recommencer le conte
+  new-setup: Nouvelle préparation

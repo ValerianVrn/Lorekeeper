@@ -7,11 +7,17 @@ export interface Run {
   step: string;
   /** Answers given since the last duel, which change the next one */
   answers: { scene: string; effects: readonly DuelEffect[] }[];
+  /** Defeats in the current duel, which give a little health in Easy */
+  defeats: number;
 }
 
 export type Step = { type: 'scene'; scene: Scene } | { type: 'duel'; duel: Duel } | { type: 'end' };
 
-export const startRun = (episode: Episode): Run => ({ step: episode.start, answers: [] });
+export const startRun = (episode: Episode): Run => ({
+  step: episode.start,
+  answers: [],
+  defeats: 0,
+});
 
 export function currentStep(episode: Episode, run: Run): Step {
   if (run.step === 'end') return { type: 'end' };
@@ -27,6 +33,7 @@ export const contradicts = (choice: Choice): choice is Extract<Choice, { against
 
 export function answer(run: Run, choice: Exclude<Choice, { against: true }>): Run {
   return {
+    ...run,
     step: choice.next,
     answers: [...run.answers, { scene: run.step, effects: choice.effects ?? [] }],
   };
@@ -35,10 +42,10 @@ export function answer(run: Run, choice: Exclude<Choice, { against: true }>): Ru
 /** Back to the last scene with a choice, as if it had not been answered */
 export function backToLastChoice(run: Run): Run {
   const last = run.answers.at(-1);
-  return last ? { step: last.scene, answers: run.answers.slice(0, -1) } : run;
+  return last ? { ...run, step: last.scene, answers: run.answers.slice(0, -1) } : run;
 }
 
 export const duelEffects = (run: Run) => run.answers.flatMap(({ effects }) => effects);
 
 /** After a victory, the earlier answers have done their work */
-export const winDuel = (duel: Duel): Run => ({ step: duel.next, answers: [] });
+export const winDuel = (duel: Duel): Run => ({ step: duel.next, answers: [], defeats: 0 });
