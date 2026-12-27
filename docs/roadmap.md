@@ -22,7 +22,11 @@ Then, in order:
 5. ~~The technical choices~~: ADR 0007 to 0010
 6. ~~`spec.md`~~
 7. ~~The update of the outdated documents and skills~~: the first design is in `docs/archive/first-design/`
-8. The setup of the repository, Azure and cloud sessions, with the author: **next**
+8. The setup, with the author:
+   1. ~~GitHub repository, licences~~
+   2. ~~Required check, branch protection, automatic merging~~
+   3. Azure hosting: **next**
+   4. A trial pull request from a cloud session
 
 ## During every lot
 
