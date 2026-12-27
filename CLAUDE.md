@@ -42,7 +42,15 @@ This replaces the author's global rule "never merge a PR unless I approve it", f
 
 - `node scripts/check-docs.mjs`: every link and path in the documents exists. The rest comes with lot 1a.
 
+## Hosting
+
+- Azure Static Web App `lorekeeper`, free plan, in the resource group `rg-lorekeeper`, with a budget alert. `main` is the public address, `develop` has its own: https://brave-tree-00dbbaf03-develop.westeurope.5.azurestaticapps.net
+- `.github/workflows/deploy.yml` publishes. `site/` is a waiting page: lot 1a replaces it with the built game, and keeps the headers of `staticwebapp.config.json`.
+- `noindex` stays until the public release.
+
 ## Gotchas
+
+- The free plan's traffic is shared with the author's other sites, and it has no more than three preview environments: use only `develop`.
 
 - A pull request that is behind `develop` does not merge by itself: update its branch (`git merge origin/develop`, then push).
 - Open unfinished work as a draft: a ready pull request merges as soon as `build` passes.

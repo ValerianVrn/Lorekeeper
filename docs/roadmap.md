@@ -25,8 +25,8 @@ Then, in order:
 8. The setup, with the author:
    1. ~~GitHub repository, licences~~
    2. ~~Required check, branch protection, automatic merging~~
-   3. Azure hosting: **next**
-   4. A trial pull request from a cloud session
+   3. ~~Azure hosting~~
+   4. A trial pull request from a cloud session: **next**
 
 ## During every lot
 
