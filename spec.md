@@ -69,7 +69,7 @@ An opponent has Défense = Ref, Vie = Ref × *v* and Force = Ref × *f*. Their s
 
 | Style | Vitesse | Attack / prepare / protect | Big blow | Added in Hard | *v*, *f* Easy | Medium | Hard |
 |---|---|---|---|---|---|---|---|
-| Swift (Taurus) | 150 | 62 / 38 / 0 % | × 2.5 | 30% of attacks followed by a second, × 0.7 | 1.2, 0.85 | 1.2, 1 | 2.2, 0.6 |
+| Swift (Taurus) | 150 | 62 / 38 / 0 % | × 2.5 | 30% of attacks followed by a second, × 0.7 | 1.2, 0.85 | 1.3, 0.75 | 1.05, 0.95 |
 | Heavy (Minotaur) | 115 | 55 / 45 / 0 % | × 2.8 | Half of the charges prepare another, never three | 1.4, 0.8 | 1.4, 1.1 | 1.4, 1.4 |
 | Guarded (Deucalion) | 140 | 38 / 24 / 38 % | × 2.4 | While protected, answers a normal attack with a blow × 0.6 | 1.2, 1 | 1.8, 0.85 | 1.8, 1.15 |
 
@@ -110,7 +110,14 @@ A careful duel lasts 6 to 16 player turns.
 
 **What was checked** with a throwaway simulation: with the table in 3.4, results stay about the same from level 1 to 40, and their average is within the limits. A single level can fall outside, mostly against swift opponents (Taurus in Medium at level 4: careful 72%), which is why each duel is tuned. Tuning only *v* and *f* for the three other profiles, against the opponents that suited them least, reached the careful and attack-only limits in 11 cases out of 12; the last was one point over. Over all 49 Greek episodes, a player who finishes everything stays 2 to 3 levels above Hard, and one who only plays Easy reaches level 17.
 
-**Known weak spots**, to look at in lot 1a: Ruse and Divin builds rarely win in Hard against swift opponents. Choices, consumables, other abilities and special effects were not simulated; the automated duels must cover them.
+**What lot 1a found**, with the real rules, one-stat builds and a balanced hero:
+
+- Ruse and Divin builds failed in Hard against swift opponents because of the starting values, not the formulas. A long duel against weak blows leaves nothing worth sending back, and swift blows spoil most tricks. With less health and more Force (*v* 1.05, *f* 0.95), the careful player wins 64% with Ruse, 60% with Divin, and 63 to 81% with the other stats; the old values gave 20%, 4% and 23 to 26%. The table in 3.4 now starts from there.
+- The two answers of a choice can be 20 points apart in Hard, so a duel is tuned on both.
+- An opponent may prepare more or less often than their style, by 10 points at most, when no *v* and *f* fit.
+- **Open:** in Hard, Ambroisie takes the careful player to 100% after the better choice in the corridor, over the 95% allowed. No *v* and *f* bring it down without breaking another limit. To settle before consumables arrive in lot 1b.
+
+Other abilities and special effects are not simulated yet.
 
 ## 4. Making an episode
 

@@ -54,10 +54,10 @@ duels:
     opponent: minotaur
     place: palace
     aids: [ariadne-thread]
-    # v and f of spec.md, section 3.4
+    # v and f of spec.md, section 3.4, and in Hard a share of charges a little under the style's 45%
     tuning:
-      easy: { health: 1.6, strength: 0.7 }
-      medium: { health: 1.4, strength: 1.1 }
-      hard: { health: 1.4, strength: 1.4 }
+      easy: { health: 1.95, strength: 0.58 }
+      medium: { health: 1.6, strength: 0.9 }
+      hard: { health: 1.65, strength: 1.38, prepare: 0.42 }
     # The next scenes come with lot 1b
     next: end

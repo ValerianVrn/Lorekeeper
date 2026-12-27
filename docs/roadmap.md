@@ -38,4 +38,18 @@ Then, in order:
 
 - **1a** one duel · **1b** the whole Minotaur episode · **2** three more episodes, made with the recipe · **3** the rest of Greece, cycle by cycle · **4** Norse, Egyptian and Celtic, one after another
 
+### Lot 1a: built, waiting for the author
+
+A choice of example player, the hero setup, the gate scene, the corridor, the Minotaur duel at three difficulties, defeat and pause. To judge: are duels fun?
+
+Share of duels won by the automated players, over 1,000 duels, with the thread, at the recommended level. The first number is after putting out the torch, the second after walking towards the noise.
+
+| Player | Easy | Medium | Hard |
+|---|---|---|---|
+| Careful | 100 · 99% | 94 · 92% | 83 · 65% |
+| Distracted | 90 · 66% | 64 · 33% | 22 · 7% |
+| Only attacks | 67 · 19% | 23 · 0% | 0 · 0% |
+
+**Open question for the author, before lot 1b:** in Hard, Ambroisie takes the careful player to 100% after the better choice. The limit is 95%. Either it heals less than 40%, or it is not allowed in Hard, or the limit is accepted as it is.
+
 There is no lot spent writing everything on paper first: each episode is researched and designed when it is made, from the approved list.
