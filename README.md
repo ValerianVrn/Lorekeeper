@@ -4,6 +4,8 @@ A free web RPG to learn the world's mythologies by playing them: illustrated sce
 
 **Status:** designed, not built yet. There is nothing to install or run for now. The commands to build, run and test will be here with lot 1a. Until then, `node scripts/check-docs.mjs` (Node 24) checks the links between documents.
 
+The latest version of `develop`: https://brave-tree-00dbbaf03-develop.westeurope.5.azurestaticapps.net
+
 ## Where to look
 
 - [intent.md](intent.md): what the game is
