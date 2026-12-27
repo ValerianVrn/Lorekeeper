@@ -9,15 +9,20 @@ async function toDuel(page: Page) {
   await expect(page.getByText('À toi, Thésée')).toBeVisible();
 }
 
-/** Never attacks */
+// Several duels in a row: Safari's engine draws slowly on the machines of the check
+test.slow();
+
+/** Attacks without a guard, but stops before winning */
 async function lose(page: Page) {
   const fallen = page.getByRole('heading', { name: 'Tu tombes' });
   const trick = page.getByRole('button', { name: 'Ruser' });
   for (let turn = 0; turn < 80; turn++) {
     await fallen.or(page.getByText('À toi, Thésée')).waitFor();
     if (await fallen.isVisible()) break;
+    const health = await page.locator('.life.opponent').innerText();
+    const [left = 0] = (health.match(/\d+(?=\/)/) ?? []).map(Number);
     const ready = (await trick.getAttribute('aria-disabled')) === 'false';
-    await press(page, ready ? 'Ruser' : 'Se protéger');
+    await press(page, left > 150 ? 'Attaquer' : ready ? 'Ruser' : 'Se protéger');
     await page.locator('.duel:not(.choosing)').or(fallen).waitFor();
   }
   await expect(fallen).toBeFocused();
