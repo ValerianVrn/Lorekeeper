@@ -1,0 +1,259 @@
+/* A duel always fits the screen: the picture takes what the rest leaves */
+.duel {
+  height: 100dvh;
+  min-height: 35rem;
+}
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.arena {
+  position: relative;
+  flex: 1000 1 0;
+  /* The whole height of the drawing, at this width */
+  max-height: 86vw;
+  overflow: hidden;
+  background: #0a0605;
+}
+.arena-tools {
+  position: absolute;
+  z-index: 1;
+  top: 0.35rem;
+  right: 0.35rem;
+  display: flex;
+}
+.shake,
+.arena-picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.fighter {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+.effect {
+  /* Unseen until its movement starts */
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+/* What lasts: a trick still to be used, a guard still up, a charge being prepared */
+.trick-1 {
+  filter: drop-shadow(0 0 9px #ffc65c99);
+}
+.trick-2 {
+  filter: drop-shadow(0 0 14px #ffc65c);
+}
+.shield {
+  opacity: 0;
+}
+.shield.up {
+  opacity: 1;
+}
+.preparing .minotaur-rage {
+  opacity: 1;
+}
+
+.duel-panel {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  padding: 0.6rem 1.1rem max(1rem, env(safe-area-inset-bottom));
+}
+.lives {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.9rem;
+  font-size: 1rem;
+  line-height: 1.2;
+}
+.life {
+  --side: #d0503a;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  row-gap: 0.3rem;
+}
+.life.hero {
+  --side: #e9c46a;
+}
+.life-bar,
+.energy {
+  grid-column: 1 / 3;
+  overflow: hidden;
+  border-radius: 5px;
+}
+.life-bar {
+  height: 10px;
+  background: #3e2519;
+}
+.energy {
+  height: 6px;
+  margin-top: 2px;
+  background: #2b1a12;
+}
+.life i {
+  display: block;
+  height: 100%;
+  transform-origin: 0 50%;
+}
+.life-bar i {
+  background: var(--side);
+  transition: transform 0.42s ease-out;
+}
+.energy i {
+  background: #7fa7c9;
+}
+.energy.full {
+  box-shadow: 0 0 0 2px #cfe6fa;
+}
+.energy.full i {
+  background: #cfe6fa;
+}
+
+.duel-line {
+  display: flex;
+  align-items: center;
+  min-height: 3.4rem;
+  margin: auto 0;
+  font-size: 1.2rem;
+  font-style: italic;
+  line-height: 1.3;
+}
+/* Keeps its place between turns, so that the buttons never move under the thumb */
+.turn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.9rem;
+  text-align: center;
+}
+.turn-name {
+  font: 600 1.1rem / 1.3 var(--display);
+  color: #cfe6fa;
+}
+.lesson {
+  font-size: 1rem;
+  line-height: 1.2;
+  color: #f0c9a4;
+}
+.aids {
+  display: flex;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 3rem;
+  margin: 0.3rem 0 0.6rem;
+}
+.aid {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  border: 2px solid #a87a2c;
+  border-radius: 50%;
+  background: #21140d;
+}
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.55rem;
+}
+.action {
+  display: grid;
+  grid-template-columns: 1.75rem 1fr;
+  align-content: center;
+  align-items: center;
+  column-gap: 0.4rem;
+  /* Room for two lines of effect, so that a button never changes size */
+  min-height: 4.25rem;
+  padding: 0.4rem 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: #d9845314;
+  line-height: 1.2;
+  text-align: left;
+}
+.action .icon {
+  grid-row: span 2;
+  width: 1.5rem;
+  height: 1.5rem;
+}
+.action b {
+  font-weight: 600;
+}
+.action small {
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+.aid[aria-disabled="true"],
+.action[data-off] {
+  opacity: 0.5;
+}
+.duel:not(.choosing) .action,
+.duel:not(.choosing) .aid {
+  cursor: default;
+}
+.duel.choosing .action:not([data-off]) {
+  border-color: #a8623a;
+}
+.duel .taught {
+  border-color: #ffd9a0;
+  box-shadow: 0 0 0 2px #ffd9a0;
+}
+@media (hover: hover) {
+  .choosing .action:not([data-off]):hover {
+    background: #d984532e;
+  }
+}
+@media (hover: none) {
+  .choosing .action:not([data-off]):active {
+    background: var(--accent);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .shield {
+    translate: -26px 0;
+    transition:
+      opacity 0.18s,
+      translate 0.18s ease-out;
+  }
+  .shield.up {
+    translate: 0 0;
+  }
+  .minotaur-rage {
+    transition: opacity 0.4s;
+  }
+  .preparing > g {
+    animation: tremble 0.9s ease-in-out infinite;
+  }
+}
+@keyframes tremble {
+  25% {
+    translate: 3px 2px;
+  }
+  75% {
+    translate: -3px 0;
+  }
+}
+
+@media (min-width: 900px) {
+  .arena {
+    grid-area: 1 / 1 / 3 / 2;
+    max-height: none;
+  }
+  .duel-panel {
+    grid-area: 1 / 2 / 3 / 3;
+    overflow-y: auto;
+    padding: 1.6rem;
+  }
+  .duel .duel-line {
+    font-size: 1.4rem;
+  }
+}

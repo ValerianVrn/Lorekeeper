@@ -9,3 +9,22 @@ scene:
   continue: Continuer
   against: Ce n’est pas ce que fit {hero}
   back: Revenir au choix
+duel:
+  turn: À toi, {hero}
+  lives: "{hero} : {health} sur {most}. {opponent} : {opponent-health} sur {opponent-most}."
+  attack: { name: Attaquer, effect: "{damage} dégâts", done: Tu frappes. }
+  trick:
+    name: Ruser
+    effect: Attaque suivante × {multiplier}
+    ready: Ruse prête
+    done: Tu feintes. Il perd ta trace.
+  protect: { name: Se protéger, effect: "Dégâts − {share} %", done: Tu te mets en garde. }
+  ability: { effect: "{damage} dégâts", recharge: "Recharge {turns}", nothing: Aucun coup reçu }
+  fallen: Tu tombes.
+  # The first duel introduces each action once, when it becomes useful
+  first:
+    attack: "Attaquer enlève de la vie tout de suite."
+    trick: "Ruser rend ton attaque suivante bien plus forte. Un coup reçu avant l’affaiblit."
+    protect: "Un grand coup se prépare. Se protéger en arrête presque tout."
+    ability: "Nouvelle action : {ability}. {effect}."
+    aid: "{name} : sert une seule fois et prend ton tour. {effect}."

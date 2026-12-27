@@ -26,7 +26,8 @@ describe.each(MYTHOLOGIES)('%s', (name, mythology) => {
     textsSchema.parse(file(`${name}/texts.fr.yaml`));
     const { text } = mythology;
     for (const id in mythology.heroes)
-      for (const key of ['name', 'ability', 'ability-effect']) text(`heroes.${id}.${key}`);
+      for (const key of ['name', 'ability', 'ability-effect', 'ability-used'])
+        text(`heroes.${id}.${key}`);
     for (const id in mythology.opponents) text(`opponents.${id}.name`);
     for (const id in mythology.items)
       for (const key of ['name', 'short']) text(`items.${id}.${key}`);
@@ -110,6 +111,9 @@ describe.each(MYTHOLOGIES)('%s', (name, mythology) => {
             for (const line of lines) expect(words(line)).toBeLessThan(8);
           }
           const keys = ['title', 'picture', 'victory', 'attack', 'big'];
+          const { style } = mythology.opponents[duel.opponent] ?? {};
+          if (style === 'swift') keys.push('second', 'second-softened');
+          if (style === 'guarded') keys.push('protect', 'answer');
           for (const key of [...keys, 'attack-softened', 'big-softened']) text(`${duel.id}.${key}`);
         }
       });

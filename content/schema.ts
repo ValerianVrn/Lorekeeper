@@ -87,7 +87,14 @@ export const heroesSchema = z.record(
   id,
   z.strictObject({ profile: keysOf<Profile>(PROFILES), ability: keysOf<AbilityId>(ABILITIES) }),
 );
-export const opponentsSchema = z.record(id, z.strictObject({ style: keysOf<Style>(STYLES) }));
+export const opponentsSchema = z.record(
+  id,
+  z.strictObject({
+    style: keysOf<Style>(STYLES),
+    /** Where and how large the opponent stands in a duel, in a place drawn in 690 by 600 */
+    stand: z.strictObject({ x: z.number(), y: z.number(), scale: z.number().positive() }),
+  }),
+);
 export const itemsSchema = z.record(
   id,
   z.strictObject({

@@ -1,3 +1,4 @@
 # Opponents of Greece, with their style (spec.md, section 3.4). v and f belong to each duel
 minotaur:
   style: heavy
+  stand: { x: 330, y: 118, scale: 1.14 }

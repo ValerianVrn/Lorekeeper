@@ -52,7 +52,7 @@ There is no luck in damage. Only the opponent's choice of move varies.
 | Action | Effect |
 |---|---|
 | Attack | A blow, × 1 |
-| Trick | The next attack is × (1 + Ruse / Base(opponent's level)). A hit taken before it halves this bonus, once, unless the player was protected |
+| Trick | The next attack is × (1 + Ruse / Base(opponent's level)). A hit taken before it halves this bonus, once, unless the player was protected. Not possible while a whole trick is waiting |
 | Protect | Damage taken × 0.22 until the player's next turn |
 | Juste retour | Last blow received × 1.5 × Divin / Base(opponent's level), at most × 2.5, ignoring protection. That blow is then used up. Recharges in 4 turns |
 | Ambroisie | Uses the turn. +40% of Vie |

@@ -68,6 +68,13 @@ test('a trick makes the next attack stronger, once', () => {
   expect(attackDamage(act(tricked, 'attack'))).toBe(53);
 });
 
+test('a trick waits until the last one is spent or spoiled', () => {
+  const tricked = act(createDuel(setup()), 'trick');
+  expect(canAct(tricked, 'trick')).toBe(false);
+  expect(canAct(opponentDoes(tricked, 'blow')[0], 'trick')).toBe(true);
+  expect(canAct(act(tricked, 'attack'), 'trick')).toBe(true);
+});
+
 test('a hit halves the bonus of a trick, once, unless the hero was protected', () => {
   const tricked = act(createDuel(setup()), 'trick');
   const [hit] = opponentDoes(tricked, 'blow');

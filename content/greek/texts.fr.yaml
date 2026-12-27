@@ -4,6 +4,7 @@ heroes:
     name: Thésée
     ability: Juste retour
     ability-effect: Renvoie une partie du dernier coup reçu
+    ability-used: "Juste retour : son coup lui revient."
 opponents:
   minotaur:
     name: Le Minotaure

@@ -1,0 +1,457 @@
+// The movements of a duel, ported from docs/art/mockups/full-path.html, « The duel, in motion ».
+// Everything runs on Web Animations, including the waits: pausing them all stops time.
+import type { AidEffect, BlowKind, Side } from '../../rules/duel.ts';
+
+export interface StageElements {
+  /** Everything that shakes */
+  shake: HTMLElement;
+  hero: SVGGElement;
+  opponent: SVGGElement;
+  /** Where the effects are drawn, over the fighters */
+  effects: SVGGElement;
+  flash: SVGRectElement;
+}
+
+/** Middle of a fighter's chest, where blows land */
+export type Anchor = readonly [x: number, y: number];
+
+interface Timing {
+  /** When the blow lands: health changes then */
+  impact: number;
+  /** When the next move may start. Numbers may still be fading */
+  end: number;
+}
+
+const SVG = 'http://www.w3.org/2000/svg';
+const GOLD = '#ffd35c';
+const PALE = '#fff0d6';
+const RED = '#ff8a70';
+const FIRE = '#ff7a4a';
+const SKY = '#bfe6ff';
+
+const move = (x: number, y = 0, scale = 1, turn = 0): Keyframe => ({
+  transform: `translate(${x}px, ${y}px) rotate(${turn}deg) scale(${scale})`,
+});
+
+export class Stage {
+  private readonly running = new Set<Animation>();
+  private paused = false;
+
+  constructor(
+    private readonly on: StageElements,
+    private readonly anchors: Record<Side, Anchor>,
+    /** Reduced motion: only numbers and bars */
+    private readonly calm: boolean,
+  ) {}
+
+  pause() {
+    this.paused = true;
+    for (const animation of this.running) animation.pause();
+  }
+
+  resume() {
+    this.paused = false;
+    for (const animation of this.running) animation.play();
+  }
+
+  clear() {
+    for (const animation of this.running) animation.cancel();
+    this.running.clear();
+    this.on.effects.replaceChildren();
+  }
+
+  /** A wait that stops with the rest. It never ends once the stage is cleared */
+  wait(milliseconds: number): Promise<void> {
+    return new Promise((resolve) => {
+      const clock = this.track(this.on.shake.animate([], { duration: milliseconds }));
+      clock.addEventListener('finish', () => resolve());
+    });
+  }
+
+  /** Fills an energy bar at a steady pace. A bar that starts late begins under 0 and stays empty */
+  fill(bar: HTMLElement, from: number, to: number, milliseconds: number) {
+    const width = (share: number) => ({ transform: `scaleX(${Math.max(0, share)})` });
+    bar.style.transform = width(to).transform;
+    const late = from < 0 && to > 0 ? [{ ...width(0), offset: -from / (to - from) }] : [];
+    this.track(bar.animate([width(from), ...late, width(to)], { duration: milliseconds }));
+  }
+
+  blow(from: Side, kind: BlowKind, damage: number, softened: boolean): Timing {
+    if (this.calm) return this.still(from === 'hero' ? 'opponent' : 'hero', damage);
+    if (from === 'hero')
+      return kind === 'ability' ? this.giveBack(damage) : this.strike(kind, damage);
+    return kind === 'big' ? this.charge(damage, softened) : this.hit(damage, softened);
+  }
+
+  trick(): Timing {
+    if (this.calm) return { impact: 0, end: 500 };
+    const [x, y] = this.anchors.hero;
+    this.go(this.on.hero, [move(0), move(-46, 0, 0.97, -3), move(0)], 0, 900, {
+      easing: 'ease-in-out',
+    });
+    for (let index = 0; index < 3; index++)
+      this.draw(
+        `<path d="M${x - 96} ${y - 10}a96 96 0 0 1 160 -70" fill="none" stroke="${GOLD}" stroke-width="${8 - index * 2}" stroke-linecap="round"/>`,
+        index * 90,
+        [
+          { transform: 'rotate(0deg) scale(1.25)', opacity: 0 },
+          { transform: 'rotate(200deg) scale(1.05)', opacity: 1, offset: 0.5 },
+          { transform: 'rotate(420deg) scale(.6)', opacity: 0 },
+        ],
+        900,
+      );
+    return { impact: 400, end: 950 };
+  }
+
+  protect(who: Side): Timing {
+    if (this.calm) return { impact: 0, end: 500 };
+    const [x, y] = this.anchors[who];
+    this.ring(who === 'hero' ? x + 140 : x - 140, y, 60, SKY, 7);
+    return { impact: 0, end: 500 };
+  }
+
+  prepare(): Timing {
+    if (this.calm) return { impact: 0, end: 700 };
+    const { opponent } = this.on;
+    const [x] = this.anchors.opponent;
+    const steps = [move(0), move(10, 6, 1.02), move(-6), move(12, 8, 1.03), move(-4), move(0)];
+    this.go(opponent, steps, 0, 1300, { easing: 'linear' });
+    for (let index = 0; index < 9; index++)
+      this.draw(
+        `<circle cx="${x + 40 + index * 17}" cy="${545 - (index % 3) * 12}" r="${15 + (index % 4) * 6}" fill="#b98a66"/>`,
+        150 + index * 110,
+        [
+          { transform: 'translate(0, 0)', opacity: 0.55 },
+          { transform: `translate(${50 + index * 7}px, -${40 + index * 6}px)`, opacity: 0 },
+        ],
+        700,
+      );
+    return { impact: 0, end: 1300 };
+  }
+
+  aid(effect: AidEffect, healed: number): Timing {
+    const [x, y] = this.anchors.hero;
+    if (healed > 0) this.number('hero', `+${healed}`, '#b9e59a', 58, 200);
+    if (!this.calm) {
+      const target = effect === 'cancel' ? this.anchors.opponent : this.anchors.hero;
+      const color = {
+        heal: '#b9e59a',
+        recover: '#efe3c8',
+        strengthen: '#e06a86',
+        cancel: '#f0f4ff',
+      };
+      this.ring(target[0], target[1], 100, color[effect], 9);
+      if (effect === 'recover')
+        this.draw(
+          `<path d="M-60 560C40 470 90 610 ${x} ${y + 60}" fill="none" stroke="#ffe3b0" stroke-width="6" stroke-linecap="round"/>`,
+          0,
+          [
+            { clipPath: 'inset(-20% 100% -20% 0)', opacity: 1 },
+            { clipPath: 'inset(-20% 0 -20% 0)', opacity: 1, offset: 0.6 },
+            { clipPath: 'inset(-20% 0 -20% 0)', opacity: 0 },
+          ],
+          800,
+        );
+      else this.sparks(target[0], target[1], 100, color[effect], 16, 1.1);
+    }
+    return { impact: 250, end: 900 };
+  }
+
+  /** The loser falls, and stays down */
+  end(winner: Side): Timing {
+    const loser = winner === 'hero' ? this.on.opponent : this.on.hero;
+    if (this.calm) {
+      this.go(loser, [{ opacity: 1 }, { opacity: 0.25 }], 0, 1, { fill: 'forwards' });
+      return { impact: 0, end: 1400 };
+    }
+    const side = winner === 'hero' ? 1 : -1;
+    const fall = [
+      { ...move(0), filter: 'none', opacity: 1 },
+      {
+        ...move(16 * side, 30, 1, 5 * side),
+        filter: 'brightness(.45) saturate(.3)',
+        opacity: 1,
+        offset: 0.55,
+      },
+      { ...move(26 * side, 250, 1, 8 * side), filter: 'brightness(.1)', opacity: 0 },
+    ];
+    this.go(loser, fall, 0, 1900, { easing: 'ease-in', fill: 'forwards' });
+    if (winner === 'hero')
+      for (let index = 0; index < 22; index++)
+        this.draw(
+          `<circle cx="${380 + ((index * 37) % 290)}" cy="${520 - ((index * 53) % 200)}" r="${3 + (index % 4)}" fill="#ffc06a"/>`,
+          600 + index * 50,
+          [
+            { transform: 'translate(0, 40px)', opacity: 0 },
+            { opacity: 1, offset: 0.3 },
+            { transform: 'translate(20px, -220px)', opacity: 0 },
+          ],
+          1700,
+        );
+    return { impact: 0, end: winner === 'hero' ? 3200 : 2100 };
+  }
+
+  /** The hero's blow: larger after a trick */
+  private strike(kind: BlowKind, damage: number): Timing {
+    const [x, y] = this.anchors.opponent;
+    const strong = kind === 'tricked';
+    this.lunge(this.on.hero, 195);
+    const hit = 395;
+    this.slash(x - 40, y, hit, strong ? '#ffe39a' : '#fff6dc', strong ? 1.35 : 1);
+    if (strong) {
+      this.slash(x - 20, y + 20, hit + 80, '#fff', 1.1);
+      this.ring(x - 20, y, hit + 30, '#ffc65c', 9);
+    }
+    this.struck('opponent', hit + 30, strong ? 44 : 26, strong ? 0.7 : 0.35);
+    this.sparks(x - 20, y, hit + 30, GOLD, strong ? 22 : 14, strong ? 1.5 : 1);
+    this.shake(hit + 30, strong ? 12 : 6);
+    this.number('opponent', `−${damage}`, strong ? GOLD : PALE, strong ? 78 : 58, hit + 60);
+    return { impact: hit + 60, end: hit + 700 };
+  }
+
+  /** A normal blow of the opponent */
+  private hit(damage: number, softened: boolean): Timing {
+    const [x, y] = this.anchors.hero;
+    this.lunge(this.on.opponent, softened ? -110 : -190);
+    const hit = 395;
+    if (softened) this.blocked(hit, damage);
+    else {
+      this.slash(x + 20, y - 20, hit, RED);
+      this.struck('hero', hit + 30, 26, 0.35);
+      this.shake(hit + 30, 8);
+      this.number('hero', `−${damage}`, RED, 58, hit + 60);
+    }
+    return { impact: hit + 60, end: hit + 700 };
+  }
+
+  /** The big blow, announced a turn before */
+  private charge(damage: number, softened: boolean): Timing {
+    const [x, y] = this.anchors.hero;
+    const there = move(softened ? -150 : -250, 16, 1.24, -5);
+    this.go(
+      this.on.opponent,
+      [
+        { ...move(34, 10, 1.05, 3), easing: 'cubic-bezier(.7, 0, 1, .5)' },
+        { ...there, offset: 0.4, easing: 'ease-out' },
+        { ...there, offset: 0.55 },
+        move(0),
+      ],
+      0,
+      1100,
+      { easing: 'linear' },
+    );
+    const hit = 440;
+    if (softened) {
+      this.blocked(hit, damage);
+      return { impact: hit + 60, end: 1150 };
+    }
+    this.flash(hit, 0.9);
+    this.whiten(this.on.hero, hit);
+    this.go(
+      this.on.hero,
+      [
+        move(0),
+        { ...move(-120, 10, 0.96, -13), offset: 0.18 },
+        { ...move(-90, 6, 0.97, -9), offset: 0.6 },
+        move(0),
+      ],
+      hit,
+      1100,
+    );
+    this.sparks(x + 30, y, hit, FIRE, 26, 1.8);
+    this.ring(x + 20, y, hit, '#ff9d57', 16);
+    this.ring(x + 20, y, hit + 90, '#ffe0b0', 7);
+    this.shake(hit, 20, 640);
+    this.number('hero', `−${damage}`, FIRE, 84, hit + 60);
+    return { impact: hit + 60, end: hit + 1150 };
+  }
+
+  /** Juste retour: the light goes back along an arc */
+  private giveBack(damage: number): Timing {
+    const [fromX, fromY] = this.anchors.hero;
+    const [x, y] = this.anchors.opponent;
+    this.go(
+      this.on.hero,
+      [
+        { filter: 'none' },
+        { filter: 'drop-shadow(0 0 18px #ffd35c) brightness(1.25)' },
+        { filter: 'none' },
+      ],
+      0,
+      900,
+    );
+    const arc = `M${fromX + 40} ${fromY - 20}C${fromX + 130} ${fromY - 150} ${x - 130} ${y - 130} ${x - 10} ${y}`;
+    this.draw(
+      `<path d="${arc}" fill="none" stroke="${GOLD}" stroke-width="20" stroke-linecap="round" opacity=".35"/><path d="${arc}" fill="none" stroke="#fff6dc" stroke-width="8" stroke-linecap="round"/>`,
+      250,
+      [
+        { clipPath: 'inset(-20% 100% -20% 0)', opacity: 1 },
+        { clipPath: 'inset(-20% 0 -20% 0)', opacity: 1, offset: 0.45 },
+        { clipPath: 'inset(-20% 0 -20% 100%)', opacity: 1 },
+      ],
+      520,
+      { easing: 'linear' },
+    );
+    const hit = 490;
+    this.struck('opponent', hit, 36, 0.5);
+    this.sparks(x - 10, y, hit, GOLD, 20, 1.3);
+    this.ring(x - 10, y, hit, GOLD);
+    this.shake(hit, 9);
+    this.number('opponent', `−${damage}`, GOLD, 66, hit + 40);
+    return { impact: hit + 40, end: hit + 750 };
+  }
+
+  private blocked(at: number, damage: number) {
+    const [x, y] = this.anchors.hero;
+    this.ring(x + 140, y, at, SKY, 12);
+    this.sparks(x + 140, y, at, '#cfe9ff', 14);
+    this.shake(at, 5);
+    this.go(this.on.hero, [move(0), move(-16), move(0)], at, 320);
+    this.number('hero', `−${damage}`, SKY, 48, at + 60);
+  }
+
+  private still(target: Side, damage: number): Timing {
+    this.number(target, `−${damage}`, target === 'hero' ? RED : PALE, 58, 0);
+    return { impact: 100, end: 800 };
+  }
+
+  private struck(who: Side, at: number, push: number, light: number) {
+    const side = who === 'hero' ? -1 : 1;
+    this.flash(at, light);
+    this.whiten(this.on[who], at);
+    const back = { ...move(push * side, 0, 1, 3 * side), offset: 0.2 };
+    this.go(this.on[who], [move(0), back, move(0)], at, 420);
+  }
+
+  private lunge(who: Element, distance: number) {
+    this.go(
+      who,
+      [
+        move(0),
+        { ...move(-distance * 0.16), offset: 0.26, easing: 'cubic-bezier(.7, 0, 1, .5)' },
+        { ...move(distance), offset: 0.5 },
+        { ...move(distance), offset: 0.64 },
+        move(0),
+      ],
+      0,
+      780,
+      { easing: 'ease-in-out' },
+    );
+  }
+
+  private slash(x: number, y: number, at: number, color: string, scale = 1) {
+    this.draw(
+      `<g transform="translate(${x} ${y}) scale(${scale})"><path d="M-118 62C-40 40 60 -30 112 -104C82 -8 -20 74 -118 62Z" fill="${color}"/><path d="M-96 58C-30 34 50 -24 98 -84" fill="none" stroke="#ffb648" stroke-width="5"/></g>`,
+      at,
+      [
+        { clipPath: 'inset(0 100% 0 0)', opacity: 1 },
+        { clipPath: 'inset(0 0 0 0)', opacity: 1, offset: 0.35 },
+        { clipPath: 'inset(0 0 0 0)', opacity: 0 },
+      ],
+      380,
+    );
+  }
+
+  private sparks(x: number, y: number, at: number, color: string, count: number, power = 1) {
+    for (let index = 0; index < count; index++) {
+      const angle = (index / count) * 2 * Math.PI + (index % 3) * 0.3;
+      const far = (60 + ((index * 37) % 70)) * power;
+      const [toX, toY] = [Math.cos(angle) * far, Math.sin(angle) * far + 30];
+      this.draw(
+        `<path d="M-9 0L0 -3.5L9 0L0 3.5Z" fill="${color}" transform="translate(${x} ${y}) rotate(${(angle * 180) / Math.PI})"/>`,
+        at,
+        [
+          { transform: 'translate(0, 0)', opacity: 1 },
+          { transform: `translate(${toX}px, ${toY}px)`, opacity: 0 },
+        ],
+        520,
+      );
+    }
+  }
+
+  private ring(x: number, y: number, at: number, color: string, width = 9) {
+    this.draw(
+      `<circle cx="${x}" cy="${y}" r="70" fill="none" stroke="${color}" stroke-width="${width}"/>`,
+      at,
+      [
+        { transform: 'scale(.15)', opacity: 1 },
+        { transform: 'scale(1.7)', opacity: 0 },
+      ],
+      460,
+    );
+  }
+
+  private number(who: Side, text: string, color: string, size: number, at: number) {
+    const [x] = this.anchors[who];
+    const y = who === 'hero' ? 170 : 150;
+    const steps: Keyframe[] = this.calm
+      ? [{ opacity: 1 }, { opacity: 1, offset: 0.8 }, { opacity: 0 }]
+      : [
+          { transform: 'translate(0, 26px) scale(.5)', opacity: 0 },
+          { transform: 'translate(0, -6px) scale(1.18)', opacity: 1, offset: 0.18 },
+          { transform: 'translate(0, -14px) scale(1)', opacity: 1, offset: 0.7 },
+          { transform: 'translate(0, -46px) scale(1)', opacity: 0 },
+        ];
+    this.draw(
+      `<text x="${x}" y="${y}" text-anchor="middle" font-family="Cinzel, serif" font-weight="600" font-size="${size}" fill="${color}" stroke="#120504" stroke-width="9" paint-order="stroke">${text}</text>`,
+      at,
+      steps,
+      1150,
+    );
+  }
+
+  private shake(at: number, power: number, duration = 360) {
+    const steps = [0, 1, -1, 0.7, -0.6, 0.3, 0].map((share, index) => {
+      const down = (index % 2 ? -0.5 : 0.5) * share * power;
+      return { transform: `scale(1.03) translate(${share * power}px, ${down}px)` };
+    });
+    this.go(this.on.shake, steps, at, duration, { easing: 'linear' });
+  }
+
+  private flash(at: number, light: number) {
+    const steps = [{ opacity: Math.min(light * 0.5, 0.3) }, { opacity: 0 }];
+    this.go(this.on.flash, steps, at, 170);
+  }
+
+  private whiten(who: Element, at: number) {
+    this.go(who, [{ filter: 'brightness(3.2) saturate(.2)' }, { filter: 'none' }], at, 220);
+  }
+
+  /** Adds a drawing for the time of its movement. Only called with the game's own numbers and colours */
+  private draw(
+    svg: string,
+    at: number,
+    steps: Keyframe[],
+    duration: number,
+    options: KeyframeAnimationOptions = {},
+  ) {
+    const group = document.createElementNS(SVG, 'g');
+    group.innerHTML = svg;
+    group.setAttribute('class', 'effect');
+    this.on.effects.append(group);
+    const animation = this.go(group, steps, at, duration, options);
+    animation.addEventListener('finish', () => group.remove());
+  }
+
+  private go(
+    element: Element,
+    steps: Keyframe[],
+    at: number,
+    duration: number,
+    options: KeyframeAnimationOptions = {},
+  ) {
+    return this.track(
+      element.animate(steps, { delay: at, duration, easing: 'ease-out', ...options }),
+    );
+  }
+
+  private track(animation: Animation) {
+    this.running.add(animation);
+    // A fallen fighter stays in the set, so that clearing the stage lifts them again
+    animation.addEventListener('finish', () => {
+      if (animation.effect?.getTiming().fill !== 'forwards') this.running.delete(animation);
+    });
+    if (this.paused) animation.pause();
+    return animation;
+  }
+}

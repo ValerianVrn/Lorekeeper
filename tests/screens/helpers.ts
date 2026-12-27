@@ -18,6 +18,17 @@ export const test = base.extend<{ quiet: undefined }>({
   ],
 });
 
+/** Plays movements and waits faster, to reach the end of a duel in a few seconds */
+export const speedUp = (page: Page, rate = 20) =>
+  page.addInitScript((faster) => {
+    const { animate } = Element.prototype;
+    Element.prototype.animate = function (...values) {
+      const animation = animate.apply(this, values);
+      animation.playbackRate = faster;
+      return animation;
+    };
+  }, rate);
+
 /** Accessible, nothing wider than the screen, every button at least 44 px high */
 export async function expectGoodScreen(page: Page) {
   await page.evaluate(() =>
