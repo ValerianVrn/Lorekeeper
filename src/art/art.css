@@ -1,0 +1,94 @@
+/* Movements built into the drawings. Without `no-preference`, every drawing is a still picture. */
+.blink {
+  transform: scaleY(0);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.minotaur-rage {
+  opacity: 0;
+}
+.spark {
+  fill: #ffc06a;
+  opacity: 0.6;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .breathe {
+    animation: breathe 3.8s ease-in-out infinite;
+  }
+  .blink {
+    animation: blink 4.3s infinite;
+  }
+  .talk {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: talk 0.62s infinite;
+  }
+  .flame {
+    animation: flame 0.9s ease-in-out infinite;
+  }
+  .torchlight {
+    animation: torchlight 3.1s ease-in-out infinite;
+  }
+  .spark {
+    animation: spark 9s linear infinite;
+  }
+  .glow {
+    animation: torchlight 4.5s ease-in-out infinite;
+  }
+}
+
+@keyframes breathe {
+  50% {
+    transform: translateY(-3px);
+  }
+}
+@keyframes blink {
+  0%,
+  93%,
+  100% {
+    transform: scaleY(0);
+  }
+  96.5% {
+    transform: scaleY(1);
+  }
+}
+@keyframes talk {
+  0%,
+  100% {
+    transform: scaleY(0.3);
+  }
+  25%,
+  75% {
+    transform: scaleY(1.1);
+  }
+  50% {
+    transform: scaleY(0.4);
+  }
+}
+@keyframes flame {
+  33% {
+    transform: scale(1.08, 0.92);
+  }
+  66% {
+    transform: scale(0.94, 1.07);
+  }
+}
+@keyframes torchlight {
+  50% {
+    opacity: 0.6;
+  }
+}
+@keyframes spark {
+  0% {
+    transform: translate(0, 60px);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(26px, -240px);
+    opacity: 0;
+  }
+}

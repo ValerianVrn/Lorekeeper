@@ -10,6 +10,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Document check, required `build` check, automatic merging into `develop`, Dependabot for GitHub Actions
 - Game project: TypeScript, Vite, Preact, with types, format, weight, screens and accessibility checked before each merge
 - Duel rules, and automated duels that keep the Minotaur within the balance limits
+- Drawings of the Minotaur duel: Thésée, Ariane, the Minotaur, Cnossos at night, a corridor of the Labyrinth, the poster, the icons
 - Waiting page, published after each merge into `develop`
 
 ### Fixed
