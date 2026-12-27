@@ -1,10 +1,10 @@
-import { expect, expectGoodScreen, test } from './helpers.ts';
+import { begin, expect, expectGoodScreen, test } from './helpers.ts';
 
 test('from the poster to the end of the gate scene', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { name: 'Thésée' })).toBeVisible();
   await expectGoodScreen(page);
-  await page.getByRole('button', { name: 'Jouer' }).click();
+  await begin(page);
 
   await expect(page.getByRole('heading', { name: 'Le seuil' })).toBeFocused();
   await expectGoodScreen(page);

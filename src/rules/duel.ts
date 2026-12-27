@@ -185,12 +185,15 @@ export function attackDamage(state: DuelState): number {
   return blow(state, setup.stats.strength, opponent.defense, multiplier);
 }
 
-/** What the ability would take from the opponent now, 0 when there is nothing to send back */
-export function abilityDamage(state: DuelState): number {
+/** Share of the last blow that the ability sends back */
+export function abilityShare(state: DuelState): number {
   const { returned, most } = ABILITIES[state.setup.ability];
-  const share = Math.min(most, (returned * state.setup.stats.divine) / scale(state));
-  return Math.round(state.hero.lastBlow * share);
+  return Math.min(most, (returned * state.setup.stats.divine) / scale(state));
 }
+
+/** What the ability would take from the opponent now, 0 when there is nothing to send back */
+export const abilityDamage = (state: DuelState) =>
+  Math.round(state.hero.lastBlow * abilityShare(state));
 
 /** What a blow of the opponent takes from the hero now */
 export function blowTaken(state: DuelState, multiplier: number): number {

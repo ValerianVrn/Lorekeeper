@@ -1,9 +1,9 @@
 import type { Page } from '@playwright/test';
-import { expect, expectGoodScreen, speedUp, test } from './helpers.ts';
+import { begin, expect, expectGoodScreen, speedUp, test } from './helpers.ts';
 
 async function openDuel(page: Page) {
-  await page.goto('/');
-  for (const name of ['Jouer', 'Attacher le fil à la porte', 'Éteindre la torche et écouter'])
+  await begin(page);
+  for (const name of ['Attacher le fil à la porte', 'Éteindre la torche et écouter'])
     await page.getByRole('button', { name }).click();
 }
 const button = (page: Page, name: string) => page.getByRole('button', { name });
@@ -31,7 +31,7 @@ test('a duel goes on until one side falls', async ({ page }) => {
   await openDuel(page);
   const over = page
     .getByRole('button', { name: 'Continuer' })
-    .or(page.getByRole('heading', { name: 'Thésée', exact: true }));
+    .or(page.getByRole('heading', { name: 'Thésée' }));
   const names = ['Ruser', 'Attaquer', 'Se protéger'];
   for (let turn = 0; turn < 60; turn++) {
     await expect(over.or(page.getByText('À toi, Thésée'))).toBeVisible();
