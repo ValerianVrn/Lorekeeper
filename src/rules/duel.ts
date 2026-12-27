@@ -209,6 +209,8 @@ const healing = (state: DuelState, effect: AidEffect) => {
 export function canAct(state: DuelState, action: HeroAction): boolean {
   if (state.winner) return false;
   if (action === 'ability') return state.hero.recharge === 0 && abilityDamage(state) > 0;
+  // A trick that is still whole gains nothing from another
+  if (action === 'trick') return state.hero.trick < 1;
   if (!isAid(action)) return true;
   const aid = state.hero.aids.find(({ id }) => id === action.use);
   if (!aid) return false;
