@@ -12,9 +12,15 @@ content/
       research.md                step 1: sources and facts
       episode.md                 step 2: design
       factcheck.md               step 6
-      episode data and French texts, in the format set in lot 1a
-    heroes, opponents, items, consumables of the mythology
+      episode.yaml               scenes, choices, duels, numbers
+      texts.fr.yaml              French texts, called by key
+    heroes.yaml, opponents.yaml, items.yaml
+    aids.yaml                    objects used in a duel: consumables, and what a duel gives
+    texts.fr.yaml                names and descriptions shared by the episodes
+  schema.ts                      the format of these files, checked by the tests
+  interface.fr.yaml              texts of the interface
 src/art/<mythology>/             themes, posters, places, characters, cards, items
+src/art/registry.tsx             gives each drawing the id used in the content files
 ```
 
 ## Ids

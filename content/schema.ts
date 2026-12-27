@@ -1,0 +1,123 @@
+// The format of the content files. Checked by tests/content; the game itself only uses the types.
+import { z } from 'zod';
+import {
+  ABILITIES,
+  type AbilityId,
+  PROFILES,
+  type Profile,
+  RARITIES,
+  STATS,
+  STYLES,
+  type Style,
+} from '../src/rules/constants.ts';
+
+const id = z.string().regex(/^[a-z][a-z0-9]*(-[a-z0-9]+)*$/);
+const keysOf = <Key extends string>(table: Record<Key, unknown>) =>
+  z.enum(Object.keys(table) as [Key, ...Key[]]);
+
+const side = z.enum(['hero', 'opponent']);
+const effect = z.union([
+  z.strictObject({
+    kind: z.enum(['full-bar', 'less-energy', 'more-health', 'less-health']),
+    who: side,
+  }),
+  z.strictObject({ kind: z.literal('enraged') }),
+]);
+
+const picture = z.strictObject({
+  place: id,
+  figures: z.array(
+    z.strictObject({
+      id,
+      expression: z.enum(['neutral', 'worried', 'determined', 'surprised']),
+      x: z.number(),
+      y: z.number(),
+    }),
+  ),
+});
+
+const choice = z.union([
+  z.strictObject({
+    id,
+    /** The text that hints at the better answer */
+    clue: z.string(),
+    effects: z.array(effect).optional(),
+    next: id,
+  }),
+  /** A choice that contradicts the myth: a short message, then back to the choice */
+  z.strictObject({ id, clue: z.string(), against: z.literal(true), picture }),
+]);
+
+const scene = z
+  .strictObject({
+    id,
+    part: z.number().int().positive(),
+    picture,
+    choices: z.array(choice).min(2).optional(),
+    next: id.optional(),
+  })
+  .refine((value) => Boolean(value.choices) !== Boolean(value.next), {
+    message: 'A scene has either choices or a next step',
+  });
+
+const tuning = z.strictObject({ health: z.number(), strength: z.number() });
+
+const duel = z.strictObject({
+  id,
+  part: z.number().int().positive(),
+  opponent: id,
+  place: id,
+  /** Objects given for this duel only */
+  aids: z.array(id).default([]),
+  tuning: z.strictObject({ easy: tuning, medium: tuning, hard: tuning }),
+  next: id,
+});
+
+export const episodeSchema = z.strictObject({
+  id,
+  hero: id,
+  episodesBefore: z.number().int().nonnegative(),
+  parts: z.number().int().positive(),
+  start: id,
+  scenes: z.array(scene).min(1),
+  duels: z.array(duel),
+});
+
+export const heroesSchema = z.record(
+  id,
+  z.strictObject({ profile: keysOf<Profile>(PROFILES), ability: keysOf<AbilityId>(ABILITIES) }),
+);
+export const opponentsSchema = z.record(id, z.strictObject({ style: keysOf<Style>(STYLES) }));
+export const itemsSchema = z.record(
+  id,
+  z.strictObject({
+    stat: z.enum(STATS),
+    rarity: z.enum(RARITIES),
+    heroes: z.array(id).optional(),
+  }),
+);
+export const aidsSchema = z.record(
+  id,
+  z.strictObject({
+    effect: z.enum(['heal', 'strengthen', 'cancel', 'recover']),
+    consumable: z.boolean(),
+  }),
+);
+
+/** A tree of texts: a leaf is one text, or a list of paragraphs or variants */
+export interface Texts {
+  [key: string]: string | string[] | Texts;
+}
+export const textsSchema: z.ZodType<Texts> = z.lazy(() =>
+  z.record(z.string(), z.union([z.string(), z.array(z.string()), textsSchema])),
+);
+
+export type Episode = z.infer<typeof episodeSchema>;
+export type Scene = z.infer<typeof scene>;
+export type Choice = z.infer<typeof choice>;
+export type Duel = z.infer<typeof duel>;
+export type Picture = z.infer<typeof picture>;
+export type Heroes = z.infer<typeof heroesSchema>;
+export type Opponents = z.infer<typeof opponentsSchema>;
+export type Items = z.infer<typeof itemsSchema>;
+export type Aids = z.infer<typeof aidsSchema>;

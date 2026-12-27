@@ -1,0 +1,23 @@
+# French names and descriptions shared by every Greek episode
+heroes:
+  theseus:
+    name: Thésée
+    ability: Juste retour
+    ability-effect: Renvoie une partie du dernier coup reçu
+opponents:
+  minotaur:
+    name: Le Minotaure
+items:
+  aegeus-sandals: { name: Sandales d’Égée, short: Sandales }
+  ariadne-crown: { name: Couronne d’Ariane, short: Couronne }
+aids:
+  ambrosia: { name: Ambroisie, effect: Rend de la vie, used: "L’ambroisie te rend des forces." }
+  maron-wine:
+    name: Vin de Maron
+    effect: "Coup plus fort, moins de protection"
+    used: "Le vin de Maron te brûle la gorge."
+  moly: { name: Moly, effect: Annule le grand coup préparé, used: "Le moly brise son élan." }
+  ariadne-thread:
+    name: Fil d’Ariane
+    effect: Rend la vie perdue au dernier coup
+    used: "Le fil te ramène à un couloir sûr."

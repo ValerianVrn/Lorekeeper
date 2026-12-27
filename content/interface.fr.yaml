@@ -1,0 +1,11 @@
+# French texts of the interface, shared by every mythology
+name: Lorekeeper
+soon: Bientôt
+play: Jouer
+start:
+  play: Jouer
+scene:
+  part: Scène {part} sur {parts}
+  continue: Continuer
+  against: Ce n’est pas ce que fit {hero}
+  back: Revenir au choix

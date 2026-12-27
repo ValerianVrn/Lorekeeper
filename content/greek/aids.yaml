@@ -1,0 +1,5 @@
+# Objects used once in a duel. Consumables are won and carried; the thread is always given in its duel
+ambrosia: { effect: heal, consumable: true }
+maron-wine: { effect: strengthen, consumable: true }
+moly: { effect: cancel, consumable: true }
+ariadne-thread: { effect: recover, consumable: false }

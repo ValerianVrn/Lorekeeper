@@ -1,0 +1,63 @@
+# The Minotaur episode. Its design is in episode.md, its texts in texts.fr.yaml.
+# Lot 1a holds the gate, the corridor and the duel; the other scenes come with lot 1b.
+id: theseus-minotaur
+hero: theseus
+# Built first, it has the numbers of a first tale (spec.md, section 3.5)
+episodesBefore: 0
+parts: 7
+start: gate
+
+scenes:
+  - id: gate
+    part: 4
+    picture:
+      place: palace
+      figures:
+        - { id: theseus, expression: neutral, x: 20, y: 172 }
+        - { id: ariadne, expression: worried, x: 320, y: 168 }
+    choices:
+      - id: without-thread
+        clue: gate.text
+        against: true
+        picture:
+          place: palace
+          figures:
+            - { id: theseus, expression: surprised, x: 20, y: 172 }
+            - { id: ariadne, expression: worried, x: 320, y: 168 }
+      - id: tie-thread
+        clue: gate.text
+        next: labyrinth
+
+  - id: labyrinth
+    part: 4
+    picture:
+      place: labyrinth
+      figures:
+        - { id: theseus, expression: worried, x: 70, y: 172 }
+        - { id: torch, expression: neutral, x: 320, y: 318 }
+    choices:
+      - id: put-out-torch
+        clue: labyrinth.text
+        effects:
+          - { kind: full-bar, who: hero }
+        next: duel-minotaur
+      - id: walk-to-noise
+        clue: labyrinth.text
+        effects:
+          - { kind: full-bar, who: opponent }
+          - { kind: less-health, who: opponent }
+        next: duel-minotaur
+
+duels:
+  - id: duel-minotaur
+    part: 4
+    opponent: minotaur
+    place: palace
+    aids: [ariadne-thread]
+    # v and f of spec.md, section 3.4
+    tuning:
+      easy: { health: 1.6, strength: 0.7 }
+      medium: { health: 1.4, strength: 1.1 }
+      hard: { health: 1.4, strength: 1.4 }
+    # The next scenes come with lot 1b
+    next: end

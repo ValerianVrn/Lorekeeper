@@ -1,0 +1,79 @@
+import type { ComponentChildren } from 'preact';
+import { useState } from 'preact/hooks';
+import type { Choice, Scene } from '../../content/schema.ts';
+import { greece, type LoadedEpisode, ui } from '../content.ts';
+import { contradicts } from '../run.ts';
+import { ScenePicture } from './ScenePicture.tsx';
+import { useTitleFocus } from './use.ts';
+
+interface Props {
+  episode: LoadedEpisode;
+  scene: Scene;
+  /** Buttons at the end of the top bar */
+  tools?: ComponentChildren;
+  onAnswer: (choice: Exclude<Choice, { against: true }>) => void;
+  onContinue: () => void;
+}
+
+export function SceneScreen({ episode, scene, tools, onAnswer, onContinue }: Props) {
+  const { text } = episode;
+  const title = useTitleFocus();
+  const [refused, refuse] = useState<Extract<Choice, { against: true }>>();
+  const paragraphs = text.all(`${scene.id}.text`);
+
+  return (
+    <main class="split scene">
+      <header class="bar">
+        <h1 ref={title} tabIndex={-1}>
+          {text(`${scene.id}.title`)}
+        </h1>
+        <span class="bar-end">
+          {ui('scene.part', { part: scene.part, parts: episode.parts })}
+          {tools}
+        </span>
+      </header>
+      <ScenePicture
+        picture={refused?.picture ?? scene.picture}
+        description={text(`${scene.id}.picture`)}
+      />
+      {refused ? (
+        <div class="talk" key="refused">
+          <p class="muted">{text(`${scene.id}.${refused.id}.chosen`)}</p>
+          <section class="against" role="status">
+            <h2>{ui('scene.against', { hero: greece.text(`heroes.${episode.hero}.name`) })}</h2>
+            <p>{text(`${scene.id}.${refused.id}.against`)}</p>
+          </section>
+          <div class="choices">
+            <button type="button" class="choice main" onClick={() => refuse(undefined)}>
+              {ui('scene.back')}
+            </button>
+          </div>
+        </div>
+      ) : (
+        <div class="talk" key="text">
+          {paragraphs.map((paragraph) => (
+            <p key={paragraph} class={paragraph.startsWith('«') ? 'speech' : undefined}>
+              {paragraph}
+            </p>
+          ))}
+          <div class="choices">
+            {scene.choices?.map((choice) => (
+              <button
+                type="button"
+                class="choice"
+                key={choice.id}
+                onClick={() => (contradicts(choice) ? refuse(choice) : onAnswer(choice))}
+              >
+                {text(`${scene.id}.${choice.id}.choice`)}
+              </button>
+            )) ?? (
+              <button type="button" class="choice main" onClick={onContinue}>
+                {ui('scene.continue')}
+              </button>
+            )}
+          </div>
+        </div>
+      )}
+    </main>
+  );
+}
