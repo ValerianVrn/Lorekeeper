@@ -343,14 +343,14 @@ export function opponentAct(before: DuelState): Step {
         : [next, []],
     );
   }
-  if (move < style.attack) {
+  if (move < setup.opponent.attack) {
     const second =
       setup.hard && setup.opponent.style === 'swift' && extra < HARD_SECOND_BLOW.chance;
     return then(hitHero(state, 'attack', 1), (next) =>
       second ? hitHero(next, 'second', HARD_SECOND_BLOW.multiplier) : [next, []],
     );
   }
-  if (move < style.attack + style.prepare)
+  if (move < setup.opponent.attack + setup.opponent.prepare)
     return [{ ...state, opponent: { ...state.opponent, preparing: true } }, [{ type: 'prepare' }]];
   return [
     { ...state, opponent: { ...state.opponent, protected: true } },

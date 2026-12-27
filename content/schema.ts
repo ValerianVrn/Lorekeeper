@@ -60,7 +60,12 @@ const scene = z
     message: 'A scene has either choices or a next step',
   });
 
-const tuning = z.strictObject({ health: z.number(), strength: z.number() });
+const tuning = z.strictObject({
+  health: z.number(),
+  strength: z.number(),
+  /** Share of turns spent preparing a big blow, when the style's own does not suit the duel */
+  prepare: z.number().optional(),
+});
 
 const duel = z.strictObject({
   id,

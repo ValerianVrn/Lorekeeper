@@ -103,6 +103,8 @@ export const opponentLevel = (recommended: number, playerLevel: number) =>
 export interface Tuning {
   health: number;
   strength: number;
+  /** Replaces the style's share of turns spent preparing; normal attacks take the difference */
+  prepare?: number | undefined;
 }
 
 export interface OpponentStats {
@@ -112,16 +114,23 @@ export interface OpponentStats {
   strength: number;
   defense: number;
   speed: number;
+  /** Shares of the turns; the rest is spent protecting */
+  attack: number;
+  prepare: number;
 }
 
 export function opponentStats(style: Style, level: number, tuning: Tuning): OpponentStats {
   const ref = reference(level);
+  const { speed, attack, prepare } = STYLES[style];
+  const preparing = tuning.prepare ?? prepare;
   return {
     level,
     style,
     health: Math.round(ref * tuning.health),
     strength: ref * tuning.strength,
     defense: ref,
-    speed: STYLES[style].speed,
+    speed,
+    attack: attack + prepare - preparing,
+    prepare: preparing,
   };
 }

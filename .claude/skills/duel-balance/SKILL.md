@@ -11,7 +11,7 @@ Formulas, starting values and limits: `spec.md` section 3. An episode only sets 
 
 1. **Enter the starting values**: the hero's profile, the opponents' style table, the tale level from 3.5.
 2. **New ability:** write its rule and tests first, then find its strength. It is right when the careful player wins clearly more often in Hard with it than without it, and using it every time it is ready is not always the best move.
-3. **Run the automated duels** at the three difficulties, and read all three players: careful, distracted, only attacks.
+3. **Run the automated duels** (`npx vitest run tests/duels`, which covers every duel in `content/`) at the three difficulties, and read all three players: careful, distracted, only attacks.
 4. **Tune** *v* and *f* until all are within 3.7:
 
 | What you see | Change |
@@ -22,7 +22,7 @@ Formulas, starting values and limits: `spec.md` section 3. An episode only sets 
 | More than 16 turns | lower *v*, raise *f* |
 | Under 6 turns | raise *v*, lower *f* |
 
-   If no pair fits, change the style's move shares by 10 points at most, then try another style.
+   If no pair fits, change the style's move shares by 10 points at most (`prepare` beside *v* and *f* in `episode.yaml`), then try another style.
 5. **Check around it:** two levels under and five above the recommended one; each choice; each consumable; each item that can be owned; points all in one stat.
 
 ## Done
