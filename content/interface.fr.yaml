@@ -1,9 +1,46 @@
 # French texts of the interface, shared by every mythology
 name: Lorekeeper
 soon: Bientôt
-play: Jouer
 start:
-  play: Jouer
+  # Until progress is saved, in lot 1b, the player borrows a level and its items
+  example: Choisis un exemple de joueur
+  level: Niveau {level}
+  no-item: Sans objet
+stats:
+  health: Vie
+  strength: Force
+  defense: Défense
+  cunning: Ruse
+  divine: Divin
+  speed: Vitesse
+difficulty:
+  easy: Facile
+  medium: Moyen
+  hard: Difficile
+setup:
+  back: Retour
+  points: Points
+  points-left: "Points à placer : {points}"
+  undo: Retirer tous les points
+  add: "Ajouter un point en {stat}"
+  remove: "Retirer un point en {stat}"
+  explain: "{stat} : à quoi ça sert ?"
+  slot-empty: Libre
+  slot-locked: Au niveau {level}
+  bonus: "{stat} +{value}"
+  recommended: Puissance conseillée
+  begin: Commencer, puissance {power}
+  resume: Reprendre le duel
+  # What each stat does, with the player's own numbers
+  help:
+    health: "Tu tombes après avoir perdu {value} de vie."
+    strength: "Ton attaque enlève {value} de vie."
+    defense: "Un coup simple t’enlève {value} de vie."
+    cunning: "Après une ruse, ton attaque frappe × {value}."
+    divine: "{ability} renvoie le dernier coup × {value}."
+    speed: "Ton tour revient après {value} secondes."
+    more: "Avec 1 point de plus : {value}."
+    more-times: "Avec 1 point de plus : × {value}."
 scene:
   part: Scène {part} sur {parts}
   continue: Continuer
@@ -28,3 +65,9 @@ duel:
     protect: "Un grand coup se prépare. Se protéger en arrête presque tout."
     ability: "Nouvelle action : {ability}. {effect}."
     aid: "{name} : sert une seule fois et prend ton tour. {effect}."
+# After the victory, until the next scenes exist (lot 1b)
+end:
+  title: Victoire
+  soon: "La suite du conte arrive bientôt."
+  again: Rejouer ce conte
+  quit: Quitter
