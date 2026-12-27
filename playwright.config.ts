@@ -6,6 +6,7 @@ export default defineConfig({
   testDir: 'tests/screens',
   forbidOnly: Boolean(process.env.CI),
   fullyParallel: true,
+  workers: '75%',
   reporter: 'list',
   use: { baseURL: 'http://localhost:4173', trace: 'off', locale: 'fr-FR' },
   webServer: {

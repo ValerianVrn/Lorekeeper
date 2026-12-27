@@ -1,0 +1,46 @@
+import { useEffect, useRef } from 'preact/hooks';
+import { Icon, PauseIcon } from '../art/icons.tsx';
+import { ui } from '../content.ts';
+
+export function PauseButton({ onPause }: { onPause: () => void }) {
+  return (
+    <button type="button" class="pause-button" aria-label={ui('pause.open')} onClick={onPause}>
+      <span>
+        <PauseIcon />
+      </span>
+    </button>
+  );
+}
+
+interface Props {
+  /** Where the player will come back after leaving */
+  within: 'scene' | 'duel';
+  onResume: () => void;
+  onQuit: () => void;
+}
+
+/** A sheet over the scene or the duel, which stays visible behind it */
+export function PauseSheet({ within, onResume, onQuit }: Props) {
+  const sheet = useRef<HTMLDialogElement>(null);
+  useEffect(() => sheet.current?.showModal(), []);
+  return (
+    <dialog ref={sheet} class="sheet" aria-labelledby="pause-title" onClose={onResume}>
+      <h2 id="pause-title">{ui('pause.title')}</h2>
+      <button type="button" class="button main" onClick={() => sheet.current?.close()}>
+        {ui('pause.resume')}
+      </button>
+      <button type="button" class="button" disabled>
+        {ui('pause.settings')}
+        <small>{ui('soon')}</small>
+      </button>
+      <button type="button" class="button" disabled>
+        <Icon name="flag" /> {ui('pause.report')}
+        <small>{ui('soon')}</small>
+      </button>
+      <button type="button" class="button" onClick={onQuit}>
+        {ui('pause.quit')}
+        <small>{ui(`pause.back-to-${within}`)}</small>
+      </button>
+    </dialog>
+  );
+}

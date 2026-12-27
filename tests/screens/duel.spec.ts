@@ -31,15 +31,15 @@ test('a duel goes on until one side falls', async ({ page }) => {
   await openDuel(page);
   const over = page
     .getByRole('button', { name: 'Continuer' })
-    .or(page.getByRole('heading', { name: 'Thésée' }));
+    .or(page.getByRole('heading', { name: 'Tu tombes' }));
   const names = ['Ruser', 'Attaquer', 'Se protéger'];
   for (let turn = 0; turn < 60; turn++) {
-    await expect(over.or(page.getByText('À toi, Thésée'))).toBeVisible();
+    await over.or(page.getByText('À toi, Thésée')).waitFor();
     if (await over.isVisible()) break;
     const name = names.find((_, index) => index >= turn % names.length) ?? 'Attaquer';
     const chosen = (await button(page, name).getAttribute('aria-disabled')) === 'true';
     await button(page, chosen ? 'Attaquer' : name).click();
-    await expect(page.locator('.choosing')).toHaveCount(0);
+    await page.locator('.duel:not(.choosing)').or(over).waitFor();
   }
   await expect(over).toBeVisible();
 });
@@ -65,8 +65,8 @@ test('a duel can be played with the keyboard', async ({ page, isMobile }) => {
   await speedUp(page);
   await openDuel(page);
   await myTurn(page);
-  await page.keyboard.press('Tab');
-  await page.keyboard.press('Tab');
+  // Pause, the thread, then the actions
+  for (let press = 0; press < 3; press++) await page.keyboard.press('Tab');
   await expect(button(page, 'Attaquer')).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(page.locator('.choosing')).toHaveCount(0);
