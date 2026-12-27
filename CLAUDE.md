@@ -2,7 +2,7 @@
 
 A free web RPG to learn the world's mythologies by playing them: illustrated scenes, choices, duels, items and a card collection.
 
-**Current stage: end of lot 0.** The design is approved. Repository, Azure and cloud sessions are being set up with the author; game code starts with lot 1a, when the author says so.
+**Current stage: lot 0 finished**, setup included. Game code starts with lot 1a, when the author says so.
 
 ## Key documents
 
@@ -35,7 +35,11 @@ This replaces the author's global rule "never merge a PR unless I approve it", f
 - One branch and one small pull request per feature or fix, into `develop`.
 - Agents do not merge. GitHub merges a pull request into `develop` by itself once every required check passes. If it does not, leave the pull request open and say why; never work around it. Never bypass, skip or loosen a check.
 - If `develop` is broken, fixing it comes before any other work.
-- `main`, releases and tags: only when the author asks.
+- `main`, releases and tags: only when the author asks. Never force push, rewrite shared history or delete a branch without asking.
+- Start from an up-to-date `develop`: `feature/<topic>` or `fix/<topic>`. Never reuse a merged branch.
+- Commits: `feat:`, `fix:`, `refactor:`, `test:`, `doc:`, `build:`, `ci:`, `perf:` or `chore:`, lower case, one topic each, each one passing the checks.
+- Pull requests follow the template: what changed, how to verify, what remains. Documents and `CHANGELOG.md` change in the same pull request as the behaviour.
+- Never delete, skip or loosen a test to make it pass. If a task is much bigger than expected, stop and tell the author.
 - At the end of a lot, stop, say what to play and what to judge, and wait for the author.
 
 ## Commands
@@ -51,10 +55,11 @@ This replaces the author's global rule "never merge a PR unless I approve it", f
 ## Gotchas
 
 - The free plan's traffic is shared with the author's other sites, and it has no more than three preview environments: use only `develop`.
-
 - A pull request that is behind `develop` does not merge by itself: update its branch (`git merge origin/develop`, then push).
 - Open unfinished work as a draft: a ready pull request merges as soon as `build` passes.
 - Auto-merge only applies to pull requests opened from the owner's account. The author merges Dependabot's.
+- In cloud sessions, `gh pr` does not work: use `gh api` (REST). Chrome is at `/usr/bin/google-chrome`. Node may be 22 there while `.nvmrc` says 24: the `build` check decides.
+- Commits and pull requests are public: no personal information in them.
 
 ## Stack
 
