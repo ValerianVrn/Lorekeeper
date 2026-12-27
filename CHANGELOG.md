@@ -7,3 +7,4 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Added
 
 - Design of the game: rules, screens, formulas, Greek tales, the Minotaur episode, and the skills to make episodes
+- Document check, required `build` check, automatic merging into `develop`, Dependabot for GitHub Actions

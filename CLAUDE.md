@@ -38,6 +38,16 @@ This replaces the author's global rule "never merge a PR unless I approve it", f
 - `main`, releases and tags: only when the author asks.
 - At the end of a lot, stop, say what to play and what to judge, and wait for the author.
 
+## Commands
+
+- `node scripts/check-docs.mjs`: every link and path in the documents exists. The rest comes with lot 1a.
+
+## Gotchas
+
+- A pull request that is behind `develop` does not merge by itself: update its branch (`git merge origin/develop`, then push).
+- Open unfinished work as a draft: a ready pull request merges as soon as `build` passes.
+- Auto-merge only applies to pull requests opened from the owner's account. The author merges Dependabot's.
+
 ## Stack
 
 TypeScript, Vite, Preact, Vitest, Playwright; SVG, CSS and the Web Animations API; Azure Static Web Apps. No game engine, no ink (ADR 0008 to 0010).
