@@ -1,0 +1,133 @@
+import { existsSync, readFileSync } from 'node:fs';
+import { describe, expect, test } from 'vitest';
+import { parse } from 'yaml';
+import {
+  aidsSchema,
+  type Episode,
+  episodeSchema,
+  heroesSchema,
+  itemsSchema,
+  opponentsSchema,
+  textsSchema,
+} from '../../content/schema.ts';
+import { FIGURES, PLACES } from '../../src/art/registry.tsx';
+import { greece, type Mythology } from '../../src/content.ts';
+
+const file = (path: string) => parse(readFileSync(`content/${path}`, 'utf8'));
+const MYTHOLOGIES: [string, Mythology][] = [['greek', greece]];
+const words = (text: string) => text.split(/\s+/).filter((word) => /\p{L}/u.test(word)).length;
+
+describe.each(MYTHOLOGIES)('%s', (name, mythology) => {
+  test('shared files follow the format, and everything has a name', () => {
+    heroesSchema.parse(file(`${name}/heroes.yaml`));
+    opponentsSchema.parse(file(`${name}/opponents.yaml`));
+    itemsSchema.parse(file(`${name}/items.yaml`));
+    aidsSchema.parse(file(`${name}/aids.yaml`));
+    textsSchema.parse(file(`${name}/texts.fr.yaml`));
+    const { text } = mythology;
+    for (const id in mythology.heroes)
+      for (const key of ['name', 'ability', 'ability-effect']) text(`heroes.${id}.${key}`);
+    for (const id in mythology.opponents) text(`opponents.${id}.name`);
+    for (const id in mythology.items)
+      for (const key of ['name', 'short']) text(`items.${id}.${key}`);
+    for (const id in mythology.aids)
+      for (const key of ['name', 'effect', 'used']) text(`aids.${id}.${key}`);
+  });
+
+  describe.each(mythology.episodes.map((episode) => [episode.id, episode] as const))(
+    '%s',
+    (id, episode) => {
+      const { text } = episode;
+
+      test('the files follow the format', () => {
+        episodeSchema.parse(file(`${episode.folder}/episode.yaml`));
+        textsSchema.parse(file(`${episode.folder}/texts.fr.yaml`));
+        expect(episode.folder.endsWith(id)).toBe(true);
+        expect(mythology.heroes).toHaveProperty(episode.hero);
+      });
+
+      test('every path reaches the end, and every step can be reached', () => {
+        const reached = new Set<string>();
+        const follow = (step: string, path: string[]) => {
+          if (step === 'end') return;
+          expect(path, 'a path that turns in circles').not.toContain(step);
+          reached.add(step);
+          for (const next of nextSteps(episode, step)) follow(next, [...path, step]);
+        };
+        follow(episode.start, []);
+        expect([...reached].sort()).toEqual(
+          [...episode.scenes, ...episode.duels].map((step) => step.id).sort(),
+        );
+      });
+
+      test('every drawing exists', () => {
+        for (const { picture, choices } of episode.scenes) {
+          const others = (choices ?? []).flatMap((c) => ('against' in c ? [c.picture] : []));
+          for (const { place, figures } of [picture, ...others]) {
+            expect(PLACES).toHaveProperty(place);
+            for (const figure of figures) expect(FIGURES).toHaveProperty(figure.id);
+          }
+        }
+        for (const duel of episode.duels) {
+          expect(PLACES).toHaveProperty(duel.place);
+          expect(FIGURES).toHaveProperty(duel.opponent);
+        }
+      });
+
+      test('scenes have 60 to 80 words, and every choice a text and a clue', () => {
+        for (const { id: scene, choices = [] } of episode.scenes) {
+          text(`${scene}.title`);
+          text(`${scene}.picture`);
+          const length = text.all(`${scene}.text`).reduce((sum, line) => sum + words(line), 0);
+          expect(length, scene).toBeGreaterThanOrEqual(60);
+          expect(length, scene).toBeLessThanOrEqual(80);
+          for (const choice of choices) {
+            expect(words(text(`${scene}.${choice.id}.choice`))).toBeLessThan(10);
+            text.all(choice.clue);
+            if ('against' in choice)
+              for (const key of ['chosen', 'against']) text(`${scene}.${choice.id}.${key}`);
+          }
+        }
+      });
+
+      test('at most two choices contradict the myth, and never both answers of one scene', () => {
+        const against = episode.scenes.map(
+          ({ choices = [] }) => choices.filter((choice) => 'against' in choice).length,
+        );
+        expect(against.reduce((sum, count) => sum + count, 0)).toBeLessThanOrEqual(2);
+        episode.scenes.forEach(({ choices }, index) => {
+          if (choices) expect(against[index]).toBeLessThan(choices.length);
+        });
+      });
+
+      test('duels have an opponent, their objects and enough short hints', () => {
+        for (const duel of episode.duels) {
+          expect(mythology.opponents).toHaveProperty(duel.opponent);
+          for (const aid of duel.aids) expect(mythology.aids).toHaveProperty(aid);
+          for (const kind of ['hints', 'again', 'calm']) {
+            const lines = text.all(`${duel.id}.${kind}`);
+            expect(lines.length).toBeGreaterThanOrEqual(3);
+            for (const line of lines) expect(words(line)).toBeLessThan(8);
+          }
+          const keys = ['title', 'picture', 'victory', 'attack', 'big'];
+          for (const key of [...keys, 'attack-softened', 'big-softened']) text(`${duel.id}.${key}`);
+        }
+      });
+    },
+  );
+});
+
+test('a content folder without its files is noticed', () => {
+  for (const { folder } of greece.episodes) {
+    expect(existsSync(`content/${folder}/research.md`)).toBe(true);
+    expect(existsSync(`content/${folder}/episode.md`)).toBe(true);
+  }
+});
+
+function nextSteps(episode: Episode, id: string): string[] {
+  const scene = episode.scenes.find((candidate) => candidate.id === id);
+  if (scene?.choices) return scene.choices.flatMap((c) => ('next' in c ? [c.next] : []));
+  const step = scene ?? episode.duels.find((duel) => duel.id === id);
+  if (!step?.next) throw new Error(`${id} does not exist, or leads nowhere`);
+  return [step.next];
+}

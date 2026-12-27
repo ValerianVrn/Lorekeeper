@@ -167,7 +167,7 @@ export function Theseus({ expression, talking = false }: FigureProps) {
         />
         <path d="M162 146 L160 166 Q164 168 167 166 Z" fill="#b07648" opacity=".6" />
         {talking ? (
-          <ellipse class="talk" cx="160" cy="189" rx="9" ry="5" fill="#5a2e1e" />
+          <ellipse class="mouth" cx="160" cy="189" rx="9" ry="5" fill="#5a2e1e" />
         ) : (
           <path
             d={look.mouth}

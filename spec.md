@@ -162,21 +162,21 @@ tests/          rules, automated duels, content, screens
 
 ### Episode format
 
-Texts are referenced by key, so that a language can be added without touching the structure. Field names are an example; the schema is written in lot 1a.
+Texts are referenced by key, so that a language can be added without touching the structure: the texts of the scene `labyrinth` are under `labyrinth` in `texts.fr.yaml`. The schema is `content/schema.ts`.
 
 ```yaml
 id: theseus-minotaur
 scenes:
   - id: labyrinth
-    picture: labyrinth-dark
-    text: labyrinth.intro
+    picture: { place: labyrinth, figures: [{ id: theseus, expression: worried, x: 70, y: 172 }] }
     choices:
-      - text: labyrinth.listen
-        clue: labyrinth.intro      # where the text hints at it
-        effects: [{ energy: { who: player, start: 1 } }]
+      - id: put-out-torch
+        clue: labyrinth.text       # where the text hints at it
+        effects: [{ kind: full-bar, who: hero }]
         next: duel-minotaur
-      - text: labyrinth.walk
-        effects: [{ energy: { who: opponent, start: 1 } }, { health: { who: opponent, change: -0.15 } }]
+      - id: walk-to-noise
+        clue: labyrinth.text
+        effects: [{ kind: full-bar, who: opponent }, { kind: less-health, who: opponent }]
         next: duel-minotaur
 ```
 

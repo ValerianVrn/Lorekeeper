@@ -197,7 +197,7 @@ export function Ariadne({ expression, talking = false }: FigureProps) {
           stroke-linejoin="round"
         />
         {talking ? (
-          <ellipse class="talk" cx="160" cy="194" rx="8" ry="5" fill="#7a2e28" />
+          <ellipse class="mouth" cx="160" cy="194" rx="8" ry="5" fill="#7a2e28" />
         ) : (
           <path
             d={look.mouth}

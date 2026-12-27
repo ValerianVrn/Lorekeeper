@@ -1,0 +1,54 @@
+# French texts of the Minotaur episode, called by key from episode.yaml
+title: Le Minotaure
+
+gate:
+  title: Le seuil
+  picture: "Thésée et Ariane, de nuit, devant la porte du Labyrinthe. Ariane tient une pelote de fil."
+  text:
+    - "Cnossos dort encore. Au fond du palais s’ouvre une porte noire. Derrière elle commencent les couloirs de Dédale, si emmêlés que nul n’a jamais retrouvé la sortie."
+    - "Tes compagnons attendent, serrés les uns contre les autres. Ariane te tend encore la pelote. Ses doigts tremblent, mais sa voix est ferme. Dédale lui-même lui a soufflé cette ruse."
+    - "« Il n’y a qu’une sortie. Ce fil est le seul à s’en souvenir. »"
+  without-thread:
+    choice: Partir sans le fil
+    chosen: "Tu as choisi : partir sans le fil."
+    against: "Il attacha le fil à la porte et le déroula derrière lui. Sans lui, nul ne retrouve la sortie."
+  tie-thread:
+    choice: Attacher le fil à la porte
+
+labyrinth:
+  title: Dans le Labyrinthe
+  picture: "Thésée avance dans un couloir du Labyrinthe, une torche à la main. Le fil court derrière lui sur les dalles."
+  text:
+    - "Le fil se déroule derrière toi. Un couloir, un tournant, un autre couloir : tous se ressemblent. Ta torche n’éclaire que quelques pas."
+    - "Au fond, quelque chose respire. C’est le fils de Pasiphaé, un corps d’homme, une tête de taureau. Il s’appelle Astérion. La Crète dit : le Minotaure."
+    - "La torche crépite. Aussitôt, le souffle s’arrête. Il ne reprend que lorsque la flamme se calme."
+  put-out-torch:
+    choice: Éteindre la torche et écouter
+  walk-to-noise:
+    choice: Marcher vers le bruit
+
+duel-minotaur:
+  title: Le Minotaure
+  picture: Thésée face au Minotaure, deux fois plus large que lui.
+  # What his body does while he prepares a big blow
+  hints:
+    - Il gratte le sol.
+    - Son souffle s’accélère.
+    - Il baisse les cornes.
+    - La poussière vole sous ses pieds.
+  # The same, when another charge follows the first
+  again:
+    - Il se retourne déjà.
+    - Ses pieds frappent encore le sol.
+    - Il recule pour prendre son élan.
+  # Nothing is being prepared
+  calm:
+    - Il tourne lentement autour de toi.
+    - Il te cherche dans l’ombre.
+    - Il lève la tête et flaire l’air.
+    - Son regard ne te quitte pas.
+  attack: Il frappe.
+  attack-softened: Il frappe. Tu tiens bon.
+  big: Il charge !
+  big-softened: Il charge ! Tu tiens bon.
+  victory: Le silence revient dans le Labyrinthe.

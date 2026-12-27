@@ -1,0 +1,8 @@
+# Items won in Greece. `heroes` is left out when every Greek episode accepts the item
+aegeus-sandals:
+  stat: speed
+  rarity: common
+  heroes: [theseus]
+ariadne-crown:
+  stat: divine
+  rarity: rare
