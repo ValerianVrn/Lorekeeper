@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Character sheet: Theseus and Ariadne</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+body{margin:0}
+a{color:#D98453}a:hover{color:#E9A577}
+</style>
+</helmet>
+<div style="width: 1280px; height: 1160px; box-sizing: border-box; padding: 56px 80px; background: radial-gradient(ellipse 80% 70% at 50% 40%, #24170F 0%, #140C08 70%, #0C0705 100%); color: #F0DDC8; font-family: 'EB Garamond', Georgia, serif; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; align-items: baseline; justify-content: space-between">
+<h1 style="margin: 0; font-family: Cinzel, serif; font-size: 34px; font-weight: 600; letter-spacing: 2px; color: #E08E5B">Theseus &amp; Ariadne</h1>
+<p style="margin: 0; font-size: 19px; font-style: italic; color: #B99A80">One drawing per character, three expressions. Blinking and breathing built in.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; font-family: Cinzel, serif; font-size: 14px; letter-spacing: 4px; color: #A88B74">THESEUS · PRINCE OF ATHENS</p>
+<div style="display: flex; gap: 48px">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 8px; width: 320px"><div style="width: 320px; height: 440px; border-radius: 8px; overflow: hidden; background: #1E130D"><dc-import name="Theseus" expression="neutral" hint-size="320px,440px"></dc-import></div><p style="margin: 0; font-size: 18px; color: #D9BFA6">Neutral</p></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 8px; width: 320px"><div style="width: 320px; height: 440px; border-radius: 8px; overflow: hidden; background: #1E130D"><dc-import name="Theseus" expression="worried" hint-size="320px,440px"></dc-import></div><p style="margin: 0; font-size: 18px; color: #D9BFA6">Worried</p></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 8px; width: 320px"><div style="width: 320px; height: 440px; border-radius: 8px; overflow: hidden; background: #1E130D"><dc-import name="Theseus" expression="determined" hint-size="320px,440px"></dc-import></div><p style="margin: 0; font-size: 18px; color: #D9BFA6">Determined</p></div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; font-family: Cinzel, serif; font-size: 14px; letter-spacing: 4px; color: #A88B74">ARIADNE · DAUGHTER OF MINOS</p>
+<div style="display: flex; gap: 48px">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 8px; width: 320px"><div style="width: 320px; height: 440px; border-radius: 8px; overflow: hidden; background: #1E130D"><dc-import name="Ariadne" expression="neutral" hint-size="320px,440px"></dc-import></div><p style="margin: 0; font-size: 18px; color: #D9BFA6">Neutral</p></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 8px; width: 320px"><div style="width: 320px; height: 440px; border-radius: 8px; overflow: hidden; background: #1E130D"><dc-import name="Ariadne" expression="worried" hint-size="320px,440px"></dc-import></div><p style="margin: 0; font-size: 18px; color: #D9BFA6">Worried</p></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 8px; width: 320px"><div style="width: 320px; height: 440px; border-radius: 8px; overflow: hidden; background: #1E130D"><dc-import name="Ariadne" expression="determined" hint-size="320px,440px"></dc-import></div><p style="margin: 0; font-size: 18px; color: #D9BFA6">Determined</p></div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1160}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

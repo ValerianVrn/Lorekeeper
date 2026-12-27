@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Greek tale screen</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+body{margin:0}
+a{color:#C9653A}a:hover{color:#E0915F}
+@keyframes flicker{0%{opacity:.55}40%{opacity:.75}70%{opacity:.6}100%{opacity:.7}}
+.glow{animation:flicker 2.6s ease-in-out infinite alternate}
+@media (prefers-reduced-motion: reduce){.glow{animation:none}}
+</style>
+</helmet>
+<div style="width: 1280px; height: 720px; box-sizing: border-box; background: #17110D; color: #EED9C4; font-family: 'EB Garamond', Georgia, serif; position: relative; overflow: hidden">
+<header style="height: 64px; box-sizing: border-box; padding: 0 32px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1.5px solid #5A3322">
+<div style="display: flex; align-items: center; gap: 14px">
+<svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="none" stroke="#C9653A" stroke-width="2"/><path d="M9 20 V10 H21 V18 H13 V14 H17" fill="none" stroke="#C9653A" stroke-width="2"/></svg>
+<p style="margin: 0; font-family: Cinzel, serif; font-size: 18px; font-weight: 600; letter-spacing: 2px; color: #C9653A">The Rhapsode</p>
+<p style="margin: 0; font-size: 18px; color: #B89A82">Theseus and the Minotaur</p>
+</div>
+<div style="display: flex; align-items: center; gap: 22px; font-size: 17px; color: #EED9C4">
+<span style="display: flex; align-items: center; gap: 6px"><svg width="20" height="20" viewBox="0 0 24 24" role="img" aria-label="Courage"><path d="M12 3 L20 6 V12 C20 16.5 16.5 19.5 12 21 C7.5 19.5 4 16.5 4 12 V6 Z" fill="none" stroke="#C9653A" stroke-width="2"/></svg>3</span>
+<span style="display: flex; align-items: center; gap: 6px"><svg width="20" height="20" viewBox="0 0 24 24" role="img" aria-label="Cunning"><path d="M13.5 12 A1.5 1.5 0 1 1 12 10.5 A3 3 0 0 1 15 13.5 A4.5 4.5 0 0 1 10.5 18 A6 6 0 0 1 4.5 12 A7.5 7.5 0 0 1 12 4.5" fill="none" stroke="#C9653A" stroke-width="2"/></svg>2</span>
+<span style="display: flex; align-items: center; gap: 6px"><svg width="20" height="20" viewBox="0 0 24 24" role="img" aria-label="Wisdom"><path d="M2 12 C5 6.5 19 6.5 22 12 C19 17.5 5 17.5 2 12 Z" fill="none" stroke="#C9653A" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="#C9653A"/></svg>4</span>
+<span style="font-family: Cinzel, serif; font-size: 15px; letter-spacing: 1.5px; color: #C9653A; border: 1.5px solid #5A3322; padding: 4px 12px">LORE 45</span>
+</div>
+</header>
+<div style="position: absolute; left: 32px; top: 88px; width: 760px; height: 600px">
+<svg width="760" height="600" viewBox="0 0 760 600" role="img" aria-label="Red-figure vase painting: Ariadne hands Theseus a ball of thread before the door of the Labyrinth">
+<defs>
+<pattern id="key" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M0 34 H40 M4 34 V6 H34 V26 H14 V16 H24" fill="none" stroke="#C9653A" stroke-width="4"/></pattern>
+<radialGradient id="torch"><stop offset="0" stop-color="#E0915F" stop-opacity=".28"/><stop offset="1" stop-color="#E0915F" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="760" height="600" fill="#17110D"/>
+<rect x="0" y="0" width="760" height="40" fill="url(#key)"/>
+<rect x="0" y="560" width="760" height="40" fill="url(#key)"/>
+<circle class="glow" cx="340" cy="320" r="260" fill="url(#torch)"/>
+<rect x="0" y="520" width="760" height="8" fill="#C9653A"/>
+<g fill="#C9653A"><circle cx="30" cy="544" r="5"/><circle cx="70" cy="544" r="5"/><circle cx="110" cy="544" r="5"/><circle cx="150" cy="544" r="5"/><circle cx="190" cy="544" r="5"/><circle cx="230" cy="544" r="5"/><circle cx="270" cy="544" r="5"/><circle cx="310" cy="544" r="5"/><circle cx="350" cy="544" r="5"/><circle cx="390" cy="544" r="5"/><circle cx="430" cy="544" r="5"/><circle cx="470" cy="544" r="5"/><circle cx="510" cy="544" r="5"/><circle cx="550" cy="544" r="5"/><circle cx="590" cy="544" r="5"/><circle cx="630" cy="544" r="5"/><circle cx="670" cy="544" r="5"/><circle cx="710" cy="544" r="5"/><circle cx="750" cy="544" r="5"/></g>
+<rect x="548" y="180" width="176" height="24" fill="#C9653A"/>
+<rect x="548" y="182" width="176" height="20" fill="url(#key)" opacity=".0"/>
+<path d="M556 192 H716" stroke="#17110D" stroke-width="3"/>
+<rect x="560" y="204" width="152" height="316" fill="#C9653A"/>
+<rect x="584" y="236" width="104" height="284" fill="#0E0A08"/>
+<g fill="none" stroke="#4A2A1C" stroke-width="3"><rect x="596" y="250" width="80" height="270"/><rect x="610" y="266" width="52" height="254"/><rect x="624" y="284" width="24" height="236"/></g>
+<path d="M352 344 Q346 430 372 512 Q470 526 600 516" fill="none" stroke="#E0915F" stroke-width="2.5"/>
+<path d="M250 284 Q220 300 214 360 Q222 372 236 360 Q240 320 256 300 Z" fill="#C9653A" stroke="#17110D" stroke-width="2"/>
+<path d="M252 292 Q240 330 246 372 L254 372 Q252 330 262 300 Z" fill="#C9653A"/>
+<path d="M248 398 L264 398 Q258 455 256 512 L268 520 L240 520 Q244 455 248 398 Z" fill="#C9653A"/>
+<path d="M284 398 L300 398 Q306 450 322 510 L336 520 L308 520 Q296 460 284 398 Z" fill="#C9653A"/>
+<path d="M250 282 L300 282 L312 400 L238 400 Z" fill="#C9653A"/>
+<g stroke="#17110D" stroke-width="2" fill="none"><path d="M244 330 H306" stroke-width="3"/><path d="M258 336 L252 398 M275 336 V398 M292 336 L298 398"/></g>
+<rect x="268" y="262" width="14" height="22" fill="#C9653A"/>
+<path d="M258 232 Q262 214 282 216 Q298 220 298 238 L304 246 L298 249 Q299 258 292 262 Q284 270 272 268 Q258 264 256 250 Z" fill="#C9653A"/>
+<path d="M256 250 Q252 226 270 216 Q290 210 298 230 Q284 222 272 226 Q262 232 264 252 Z" fill="#17110D"/>
+<path d="M286 238 Q290 235 294 238" stroke="#17110D" stroke-width="2" fill="none"/>
+<path d="M290 290 Q312 300 332 318 L336 326 L328 330 Q308 314 286 306 Z" fill="#C9653A"/>
+<path d="M412 284 L460 284 L478 516 L398 516 Z" fill="#C9653A"/>
+<g stroke="#17110D" stroke-width="2" fill="none"><path d="M410 340 H466" stroke-width="3"/><path d="M418 346 L406 512 M432 346 L428 512 M446 346 L452 512 M458 346 L470 512"/></g>
+<path d="M456 292 Q468 330 462 372 L454 372 Q458 330 448 300 Z" fill="#C9653A"/>
+<rect x="428" y="264" width="14" height="22" fill="#C9653A"/>
+<path d="M452 234 Q448 216 428 218 Q412 222 412 240 L406 248 L412 251 Q411 260 418 264 Q426 272 438 270 Q452 266 454 252 Z" fill="#C9653A"/>
+<path d="M440 218 Q462 214 466 236 Q468 252 458 258 Q454 244 448 236 Q440 226 428 224 Z" fill="#17110D"/>
+<circle cx="468" cy="246" r="12" fill="#17110D"/>
+<path d="M430 222 Q448 214 462 226" stroke="#C9653A" stroke-width="3" fill="none"/>
+<path d="M414 240 Q418 237 422 240" stroke="#17110D" stroke-width="2" fill="none"/>
+<path d="M420 292 Q398 304 362 322 L358 330 L366 334 Q400 318 426 306 Z" fill="#C9653A"/>
+<circle cx="350" cy="332" r="15" fill="#C9653A"/>
+<g fill="none" stroke="#17110D" stroke-width="1.8"><circle cx="350" cy="332" r="10"/><circle cx="350" cy="332" r="5"/><path d="M337 326 L363 338"/></g>
+</svg>
+</div>
+<div style="position: absolute; left: 824px; top: 88px; width: 424px; height: 600px; display: flex; flex-direction: column; gap: 14px">
+<p style="margin: 0; font-family: Cinzel, serif; font-size: 14px; letter-spacing: 3px; color: #B89A82">SCENE 6 · ARIADNE</p>
+<p style="margin: 0; font-size: 19px; line-height: 1.45; font-style: italic; color: #B89A82">That night, the king’s daughter came to him in secret, holding something in her hand.</p>
+<p style="margin: 10px 0 0; font-family: Cinzel, serif; font-size: 26px; font-weight: 700; color: #C9653A">Ariadne</p>
+<p style="margin: 0; font-size: 23px; line-height: 1.45; color: #EED9C4">“Tie this thread at the door, and unwind it as you go. It will lead you back to me.”</p>
+<div style="margin-top: auto; display: flex; flex-direction: column; gap: 12px">
+<button style="display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; padding: 12px 16px; background: #221812; border: 1.5px solid #C9653A; border-radius: 2px; color: #EED9C4; font-family: 'EB Garamond', serif; font-size: 19px; line-height: 1.3; cursor: pointer"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12 C5 6.5 19 6.5 22 12 C19 17.5 5 17.5 2 12 Z" fill="none" stroke="#C9653A" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="#C9653A"/></svg><span style="flex: 1">Swear to take her to Athens as your wife</span><span style="font-family: Cinzel, serif; font-size: 13px; letter-spacing: 1.5px; color: #C9653A">WISDOM</span></button>
+<button style="display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; padding: 12px 16px; background: #221812; border: 1.5px solid #C9653A; border-radius: 2px; color: #EED9C4; font-family: 'EB Garamond', serif; font-size: 19px; line-height: 1.3; cursor: pointer"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 12 A1.5 1.5 0 1 1 12 10.5 A3 3 0 0 1 15 13.5 A4.5 4.5 0 0 1 10.5 18 A6 6 0 0 1 4.5 12 A7.5 7.5 0 0 1 12 4.5" fill="none" stroke="#C9653A" stroke-width="2"/></svg><span style="flex: 1">Ask how she learned the secret of the maze</span><span style="font-family: Cinzel, serif; font-size: 13px; letter-spacing: 1.5px; color: #C9653A">CUNNING</span></button>
+<button style="display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; padding: 12px 16px; background: #221812; border: 1.5px solid #C9653A; border-radius: 2px; color: #EED9C4; font-family: 'EB Garamond', serif; font-size: 19px; line-height: 1.3; cursor: pointer"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 L20 6 V12 C20 16.5 16.5 19.5 12 21 C7.5 19.5 4 16.5 4 12 V6 Z" fill="none" stroke="#C9653A" stroke-width="2"/></svg><span style="flex: 1">Take the thread and go at once, alone</span><span style="font-family: Cinzel, serif; font-size: 13px; letter-spacing: 1.5px; color: #C9653A">COURAGE</span></button>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":720}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

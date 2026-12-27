@@ -1,0 +1,34 @@
+---
+name: episode-writer
+description: Write an episode's French texts - scenes, dialogue, choices, duel hints, endings, cards - and its data file. Use at step 4 of an episode, or when asked to write or rewrite any text the player reads.
+---
+
+# Episode writer
+
+Turns `episode.md` into French texts and the episode data file (format: `spec.md` section 5). Names and tu / vous: `content/glossary.md`.
+
+## Voice
+
+Present tense, « tu » to the player. Concrete and visual: what is seen, heard, touched. Short sentences with some rhythm, simple words, no modern slang and no archaic French. The emotion comes from what people do. A teenager who knows nothing of the myth understands every sentence.
+
+> Athènes se tait. Tous les neuf ans, un navire à la voile noire emporte vers la Crète sept garçons et sept filles. Aucun n'est revenu.
+
+## Rules
+
+- **Scene:** 60 to 80 words, choices not counted. One scene teaches one or two things about the myth, told through the action.
+- **Dialogue:** one to three lines, each under 20 words. Invented lines agree with what the sources say of the person.
+- **Clue:** a detail in the scene, just before the choice, that a careful reader connects to the better answer. Written as part of the story.
+- **Choice:** starts with a verb, under 10 words, says what the hero does. No stat, no hint of the reward.
+- **Against the myth:** two sentences on what the hero did instead.
+- **Duel hint:** under 8 words, what the body or the place does (« Il gratte le sol »). Each opponent has at least three per kind of move.
+- **Ending:** 60 to 100 words, closes the story, mentions no reward.
+- **Sensitive moment** in an episode everyone sees: one sentence, on the consequence rather than the act.
+- **Card:** two to four sentences, facts only, each found in `research.md`; the author and work at the end. When versions disagree, the card says « selon ».
+
+## Typography
+
+« guillemets », apostrophe ’, non-breaking space before : ; ! ? and inside « », capitals keep their accents.
+
+## Done
+
+Read every path aloud in your head, from first to last scene: no repetition between scenes, no missing link when a scene is reached by its other answer, no word a newcomer would not know. Word counts hold, every text key exists, the content check passes.

@@ -1,0 +1,118 @@
+# Lorekeeper
+
+The language of the game and its production. For the names of mythological figures, places and objects, see `content/glossary.md`.
+
+## Stories
+
+**Myth**:
+A traditional story, which usually exists in several versions.
+_Avoid_: Legend
+
+**Episode**:
+A playable retelling of one myth, or of one part of a long myth. Players see the word "conte".
+_Avoid_: Tale, level, quest
+
+**Battle episode**:
+An episode with at least one duel, playable in three difficulties.
+_Avoid_: Hero tale
+
+**Story episode**:
+An episode without duels, and therefore without difficulty.
+_Avoid_: Quiet tale, story tale
+
+**Cycle**:
+A group of episodes of one mythology sharing a hero, a god or a theme.
+_Avoid_: Series, chapter, saga
+
+**Protagonist**:
+The hero or god the player embodies in an episode.
+_Avoid_: Character, avatar
+
+**Run**:
+One playthrough of an episode from start to end.
+_Avoid_: Session
+
+**Rewind**:
+The return to a choice after picking something that contradicts the myth.
+
+## Duels
+
+**Duel**:
+A confrontation between the protagonist and one opponent.
+_Avoid_: Battle, fight, combat
+
+**Opponent**:
+The figure faced in a duel.
+_Avoid_: Enemy, boss, monster
+
+**Energy**:
+What a fighter must fill up before acting.
+_Avoid_: Turn, action points
+
+**Ability**:
+The one power unique to a protagonist, taken from their myth, which must recharge after use.
+_Avoid_: Special, skill
+
+**Hint**:
+A line of text suggesting that the opponent is preparing a big blow.
+
+## Progression
+
+**Level**:
+The player's rank, shared by all protagonists and raised with XP.
+
+**XP**:
+What the player earns from episodes to raise their level.
+_Avoid_: Lore
+
+**Stat**:
+One of Vie, Force, Défense, Ruse, Divin and Vitesse.
+_Avoid_: Attribute, characteristic
+
+**Point**:
+A stat increase given by a level, which the player can move before each run.
+
+**Power**:
+The total of a protagonist's stats, points and items, compared with what a difficulty recommends.
+
+**Item**:
+An object from a myth carried into duels for its effect.
+_Avoid_: Relic, equipment
+
+**Rarity**:
+Common, rare or unique: how demanding an item was to win.
+
+**Consumable**:
+An object used up in a duel, such as Ambroisie. Won in story episodes and by replaying battles.
+_Avoid_: Potion
+
+**Slot**:
+A place to carry one item.
+
+## Collection
+
+**Card**:
+A collectible about a figure, place or object of a myth. It has no effect in play.
+_Avoid_: Relic
+
+**Story card**, **Scenario card**, **Difficulty card**, **Cycle card**, **Mythology card**:
+The kinds of card, named after what wins them: a finished episode, a particular choice, a difficulty beaten, a finished cycle, a finished mythology.
+
+## Saving
+
+**Save**:
+The player's progress, kept on the device.
+
+**Save code**:
+The key to an online copy of a save, used to continue on another device.
+_Avoid_: Account, password
+
+## Production
+
+**Sensitive episode**:
+An episode the player can hide because of its themes.
+_Avoid_: Adult episode
+
+**Lot**:
+A stage of the project that ends with the author playing and validating the result.
+_Avoid_: Milestone, phase

@@ -1,0 +1,20 @@
+# Lorekeeper
+
+A free web RPG to learn the world's mythologies by playing them: illustrated scenes, choices, duels, items and a card collection. The game is in French first. *Lorekeeper* is a working name.
+
+**Status:** designed, not built yet. There is nothing to install or run for now. The commands to build, run and test will be here with lot 1a.
+
+## Where to look
+
+- [intent.md](intent.md): what the game is
+- [spec.md](spec.md): what gets built, and how
+- [docs/roadmap.md](docs/roadmap.md): where the project stands
+- [docs/screens.md](docs/screens.md): every screen. To see them drawn, download [full-path.html](docs/art/mockups/full-path.html) and open it in a browser
+- [docs/greek-cycles.md](docs/greek-cycles.md): the Greek tales
+
+The game is developed largely by AI agents, from the author's design. Everything visual is drawn in code, without image generation. Facts on the cards are checked against ancient sources.
+
+## Licences
+
+- Code: [MIT](LICENSE)
+- Texts, drawings and other content (`content/`, `docs/`, the drawings in the code and the documents at the root): [CC BY-NC-SA 4.0](LICENSE-CONTENT.md)

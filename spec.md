@@ -1,0 +1,236 @@
+# Spec
+
+What to build, how, and how to know it is done, for the whole game: the rules and formulas hold for every hero, opponent, level and difficulty. Section 2 says what each lot adds.
+
+Read with it: `intent.md` (rules of the game), `docs/screens.md` (screens, with drawings), `docs/greek-cycles.md` (episodes), `GLOSSARY.md` (terms). If they disagree, `intent.md` wins, and the disagreement is reported in the pull request.
+
+## 1. Goal
+
+A game where adding an episode, a cycle or a mythology is **content work only**: research, texts, numbers and drawings, following section 4, with no change to the engine or the screens.
+
+## 2. Lots
+
+| Lot | Adds | The author judges |
+|---|---|---|
+| 1a | The Minotaur duel, three difficulties, with the gate scene and the hero setup. Example players at levels 1, 4 and 6 | Are duels fun? |
+| 1b | The whole Minotaur episode, all screens except My save and Report, XP, items, consumables, cards, save on the device, offline, sound effects | Does it work for someone who knows nothing about the game? |
+| 2 | La route d'Athènes, Méduse, Orphée aux Enfers, made with section 4 exactly as written. Save codes, reports, music | Progression, story episodes, and the quality of the recipe |
+| 3 | The rest of Greece, one cycle after another | Each cycle, by playing it |
+| 4 | Norse, Egyptian, Celtic: for each, the list of cycles first, then one episode, then its cycles | The list, the look, then each cycle |
+
+What does not exist yet shows « Bientôt ». From lot 3, work on the next cycle may start while the author plays the last one; feedback on a finished cycle comes first.
+
+## 3. Rules and formulas
+
+There is no standard formula for role-playing games. These are built around the number of blows a fighter can take, so that a duel lasts as long at level 40 as at level 1. All constants live in one data file.
+
+### 3.1 Heroes
+
+**Base(L) = 135 + 15 × L**, where L is the player's level. Stats are rounded to 5.
+
+| Profile | Vie | Force | Défense | Ruse | Divin | For example |
+|---|---|---|---|---|---|---|
+| Balanced | 1 | 1 | 1 | 1.35 | 0.65 | Thésée, Persée, Jason |
+| Strong | 1.15 | 1.1 | 1.05 | 0.95 | 0.75 | Héraclès, Achille, Pollux |
+| Clever | 0.95 | 0.95 | 0.9 | 1.5 | 0.7 | Ulysse, Atalante |
+| Divine | 1 | 0.95 | 0.95 | 1 | 1.1 | Athéna, Apollon, Zeus |
+
+- A stat is its multiplier × Base. Vitesse is always 150. A new profile is allowed if its five multipliers add up to 5.
+- One **point** per level: Vie, Force, Défense +25; Ruse +50; Divin +40; Vitesse +10. At most 2 + L / 3 points in one stat (rounded down), and never more than 5 in Vitesse.
+- **Power** is the sum of the six stats with items. Each placed point counts for 25, whatever its stat, so that moving points never changes the power.
+
+### 3.2 Time
+
+A bar fills in 3 seconds × 150 / Vitesse. When the player's bar is full, **everything** stops until they choose, without a time limit. When the opponent's bar is full, they act. If both are full together, the player goes first. Pausing, opening the guide or leaving the page stops time.
+
+### 3.3 Actions
+
+**Blow = Base(opponent's level) / 4 × attacker's Force / target's Défense × multiplier**
+
+There is no luck in damage. Only the opponent's choice of move varies.
+
+| Action | Effect |
+|---|---|
+| Attack | A blow, × 1 |
+| Trick | The next attack is × (1 + Ruse / Base(opponent's level)). A hit taken before it halves this bonus, once, unless the player was protected |
+| Protect | Damage taken × 0.22 until the player's next turn |
+| Juste retour | Last blow received × 1.5 × Divin / Base(opponent's level), at most × 2.5, ignoring protection. That blow is then used up. Recharges in 4 turns |
+| Ambroisie | Uses the turn. +40% of Vie |
+| Vin de Maron | Uses the turn. Next attack × 1.8, damage taken × 1.3 until then |
+| Moly | Uses the turn. Cancels the big blow being prepared |
+
+**Other abilities** depend on Divin in the same way, recharge in 3 to 5 turns, and must change *when* the player acts, not only add damage. They are balanced when the hero wins as often as the limits in 3.7 ask.
+
+### 3.4 Opponents
+
+**Ref(L) = 135 + 23 × L**: what a balanced player has at that level with their points spread out.
+
+An opponent has Défense = Ref, Vie = Ref × *v* and Force = Ref × *f*. Their style gives the rest:
+
+| Style | Vitesse | Attack / prepare / protect | Big blow | Added in Hard | *v*, *f* Easy | Medium | Hard |
+|---|---|---|---|---|---|---|---|
+| Swift (Taurus) | 150 | 62 / 38 / 0 % | × 2.5 | 30% of attacks followed by a second, × 0.7 | 1.2, 0.85 | 1.2, 1 | 2.2, 0.6 |
+| Heavy (Minotaur) | 115 | 55 / 45 / 0 % | × 2.8 | Half of the charges prepare another, never three | 1.4, 0.8 | 1.4, 1.1 | 1.4, 1.4 |
+| Guarded (Deucalion) | 140 | 38 / 24 / 38 % | × 2.4 | While protected, answers a normal attack with a blow × 0.6 | 1.2, 1 | 1.8, 0.85 | 1.8, 1.15 |
+
+- A protected opponent takes 35% from normal attacks until their next turn. A tricked attack or an ability ignores it.
+- A hint is always shown while a big blow is being prepared.
+- These *v* and *f* suit a balanced hero. **They are a starting point**: each duel is then tuned for its own hero (section 4, step 3).
+- A new style may be added when the myth asks for it, with one clear thing to learn.
+
+### 3.5 Levels and difficulty
+
+- **Tale level**, from the number *N* of episodes needed to reach this one: the whole part of 0.5 + √(0.25 + 8.4 × N). It gives 1, 3, 4, 5, 6 for N = 0 to 4, then 9 for 9 and 14 for 24.
+- **Recommended level**: the tale level in Easy, + 3 in Medium, + 5 in Hard. Recommended power is 825 + 100 × that level: 925, 1,225 and 1,425 for a first tale.
+- **Opponent's level** = recommended level + 0.75 × the levels the player has above it. Coming back stronger always helps, but an old tale never becomes empty.
+
+### 3.6 Progress and items
+
+- Going from level L to the next costs 100 × L XP.
+- First win: Easy 600, Medium 900, Hard 1,200. Then 50%, 25% and 10% at the same difficulty. 20% less per level above the recommended one, never under 10%.
+- Story episode: 200 XP, and up to 100 more for the clues noticed.
+- **Items** give a share of Base(L), rounded to 5: common 10%, rare 20%, unique 30%, so +20, +40, +60 at level 4. On Vitesse: +10, +15, +20. A second item on the same stat counts half.
+- An item may have a special effect instead, worth about the same in automated duels.
+- Item slots: one at level 1, two at level 3, three at level 10. Two consumables per run, at most five of each owned.
+- The first win at a difficulty gives its item; later wins give one consumable, chosen among three.
+- In Easy, each retry has +10% health, up to +50%.
+- Effects of choices: *full bar*, energy at 100% at the start; *less energy*, the opponent's bar starts 50% late; *more* or *less health*, 15%; *enraged*, Force × 1.2 and Défense × 0.85.
+
+### 3.7 Balance limits
+
+Automated players play each duel 1,000 times, with a fixed random seed, at the recommended level, with points spread out and the items expected at that point: none in Easy, one common in Medium, a common and a rare in Hard. The build fails outside these limits:
+
+| Automated player | Easy | Medium | Hard |
+|---|---|---|---|
+| Careful: reads hints, uses every action | at least 95% | 80 to 97% | 55 to 85% |
+| Distracted: misses some hints, rarely tricks | 60 to 95% | 25 to 65% | 5 to 50% |
+| Only attacks | at most 80% | at most 35% | at most 10% |
+
+A careful duel lasts 6 to 16 player turns.
+
+**What was checked** with a throwaway simulation: with the table in 3.4, results stay about the same from level 1 to 40, and their average is within the limits. A single level can fall outside, mostly against swift opponents (Taurus in Medium at level 4: careful 72%), which is why each duel is tuned. Tuning only *v* and *f* for the three other profiles, against the opponents that suited them least, reached the careful and attack-only limits in 11 cases out of 12; the last was one point over. Over all 49 Greek episodes, a player who finishes everything stays 2 to 3 levels above Hard, and one who only plays Easy reaches level 17.
+
+**Known weak spots**, to look at in lot 1a: Ruse and Divin builds rarely win in Hard against swift opponents. Choices, consumables, other abilities and special effects were not simulated; the automated duels must cover them.
+
+## 4. Making an episode
+
+The same steps for every episode, done by agents without the author. The list of episodes, heroes and opponents comes from the mythology's list (`docs/greek-cycles.md`), already approved. Each step has a skill in `.claude/skills/`, and leaves a file in the episode's folder.
+
+| # | Step | Result | Finished when |
+|---|---|---|---|
+| 1 | **Research** | `research.md`: versions of the myth, sources read, figures, places, objects, what is disputed | Every fact has a source that was opened and read, with its reference |
+| 2 | **Design** | `episode.md`, on the model of the Minotaur: scenes, choices with their clue and effect, duels, rewards, cards, drawings needed | Characters, main events and ending follow the sources; both answers to a choice can win; every item and card comes from the myth |
+| 3 | **Numbers** | Hero profile and ability, opponents' styles, *v* and *f* | Automated duels within 3.7, with each choice and each item. Change *v* and *f* first, then the style; never the general formulas |
+| 4 | **French texts** | Scenes, dialogues, hints, cards | 60 to 80 words a scene, short dialogue, a clue before each choice, names from `content/glossary.md`, sensitive themes told gently |
+| 5 | **Drawings** | Poster, places, characters, cards, items, in the mythology's style | Checked on screenshots, at phone and computer sizes, next to approved drawings |
+| 6 | **Fact check** | `factcheck.md` | Done in a fresh session that did not write the texts: every card and every claim against its source; nothing left in doubt |
+| 7 | **Play** | Automated playthrough of every path, screenshots of every screen | All checks of section 7 pass |
+
+- **Order:** 1 and 2 first; then 3, 4 and 5 can run together; then 6 and 7.
+- **Pull requests:** one for steps 1 and 2, then one per step, or several for drawings.
+- **When stuck:** a doubtful fact is left out of cards. If the myth does not fit the rules, or needs a new rule or screen, that episode stops and the question goes to the author; the others continue.
+- **New hero:** the ability in the list is a direction. It becomes final at step 3, and is then the same in all of that hero's episodes.
+- **End of a cycle:** the author receives the address, what is new, what to judge, and the doubts that were settled.
+- **Recipe:** when the author corrects something that could happen again, the skill is corrected in the same pull request.
+
+**A new mythology** starts with three things for the author to approve: its list of cycles and episodes with opening numbers, its look (poster, difficulty symbols, card style), and its three consumables with the same three effects.
+
+## 5. Technical choices
+
+| Subject | Choice | Record |
+|---|---|---|
+| Game | TypeScript, Vite, Preact. SVG and CSS drawings, Web Animations API. No game engine | ADR 0008 |
+| Episodes | Structured data files checked against a schema. No ink | ADR 0008 |
+| Platform | A website that can be installed and works offline once loaded | ADR 0009 |
+| Saves | On the device; save codes in lot 2 | ADR 0009 |
+| Hosting | Azure Static Web Apps, free plan. Lot 1 needs hosting only: no function, no storage | ADR 0010 |
+| Merging | GitHub merges into `develop` when every check passes | ADR 0007 |
+
+### Layout
+
+```
+src/rules/      duel, progression, rewards: pure functions, no display, no clock, seeded randomness
+src/ui/         screens and components
+src/art/        SVG drawings and animations
+src/save/       save format and versions
+content/        episodes, heroes, opponents, items, cards, consumables; French texts in separate files
+api/            functions: save codes and reports (lot 2)
+tests/          rules, automated duels, content, screens
+```
+
+`src/rules` never imports from the others. Adding an episode, an opponent, an item or a card must not need a change in `src/ui`.
+
+### Episode format
+
+Texts are referenced by key, so that a language can be added without touching the structure. Field names are an example; the schema is written in lot 1a.
+
+```yaml
+id: theseus-minotaur
+scenes:
+  - id: labyrinth
+    picture: labyrinth-dark
+    text: labyrinth.intro
+    choices:
+      - text: labyrinth.listen
+        clue: labyrinth.intro      # where the text hints at it
+        effects: [{ energy: { who: player, start: 1 } }]
+        next: duel-minotaur
+      - text: labyrinth.walk
+        effects: [{ energy: { who: opponent, start: 1 } }, { health: { who: opponent, change: -0.15 } }]
+        next: duel-minotaur
+```
+
+### Saves
+
+One versioned document: level, XP, points, items, consumables, cards, finished episodes by difficulty, scenes read, settings, unfinished runs. A newer game must read every older version; each change of format comes with a test on a saved example. The game asks the browser to keep the data and suggests installing after the first finished episode. An unreadable save is never erased silently: it is kept aside and the player is told.
+
+### Online part, lot 2
+
+Save codes and reports share the same small function and storage. A report holds a reason, a place (episode, scene or card), the game version and an optional detail of 500 characters at most: no name, email or stored network address. Sending is limited per minute; without a connection, it is sent later. If reports turn out to need more than this, they are postponed.
+
+### Explaining the game
+
+- Tapping a stat's name or icon opens one line with the player's own numbers. These numbers come from the rules, never from a written text.
+- Duel buttons show their effect now: damage, multiplier, protection.
+- « Comment jouer » opens from the hero setup, a duel and the settings. A test checks that every icon of the interface is in it.
+- The first duel introduces the actions one at a time.
+
+## 6. Quality
+
+- **Phone first:** from 360 × 640 up; computer layout from 900 px wide. Current Chrome, Edge, Firefox and Safari, and the two versions before.
+- **Accessible:** all of it usable with a keyboard and a screen reader; text contrast of at least 4.5 to 1; buttons of at least 44 px; nothing told by colour alone; the three text sizes work on every screen.
+- **Motion:** with reduced motion, no movement and no shaking, only numbers and bars. Flashes stay soft, and never more than three per second.
+- **Fast:** first load under 500 KB compressed, fonts included; duel animations stay smooth on a mid-range phone.
+- **Private:** no cookies, no tracking, no request to another site. Fonts are bundled.
+
+## 7. Checks before a merge
+
+All of them run in one required GitHub check named `build`:
+
+1. Types, lint, format, build
+2. Rules, and saves from older versions
+3. Automated duels, within the limits of 3.7
+4. Content: files match the schema; every path reaches the end; no text missing; every choice has a clue; every card and item can be won; every card has a source; every episode has a passed `factcheck.md` for its current texts
+5. Main screens in a real browser, at phone and computer sizes, including one full episode, offline use and reduced motion
+6. Accessibility, automated part
+
+## 8. Done
+
+Every lot, and every cycle, is done when the checks pass and the author can play it at the `develop` address. Agents then list what to play and what to judge. At the end of a lot they stop and wait.
+
+- **1a:** on a phone, choose a difficulty, place points, play the gate scene, win and lose against the Minotaur at each difficulty, pause.
+- **1b:** play from first launch to rewards in each difficulty, win every card except the cycle card, understand every stat and icon without outside help, close and resume, play offline.
+- **2:** make three episodes with section 4 without changing the engine for them; continue a game on another device with a code; send a report.
+- **3 and 4:** a cycle is playable from its first to its last episode, and its cycle card can be won.
+
+## 9. Order of work in lot 1
+
+**1a:** project and checks · duel rules and automated duels · episode format and gate scene · duel screen and animations · hero setup, defeat, pause · balance.
+
+**1b:** saves · progression, items, consumables · the other scenes and duels · endings and rewards · mythology, cycle and first screens · collection · settings, guide, offline · sound effects · fact check · full playthroughs.
+
+Each step is one or more small pull requests.
+
+## 10. Before starting
+
+Done with the author, one confirmation at a time: GitHub repository, branch protection and automatic merge; Azure hosting after a look at prices, with a budget alert; a trial pull request from a cloud session, to prove the whole chain works.

@@ -1,0 +1,43 @@
+# Lorekeeper
+
+A free web RPG to learn the world's mythologies by playing them: illustrated scenes, choices, duels, items and a card collection.
+
+**Current stage: end of lot 0.** The design is approved. Repository, Azure and cloud sessions are being set up with the author; game code starts with lot 1a, when the author says so.
+
+## Key documents
+
+- `intent.md`: what the game is, and its rules
+- `spec.md`: lots, formulas, how to make an episode, technical choices, checks, what done means
+- `docs/screens.md`: every screen and where each action leads, drawn in `docs/art/mockups/full-path.html`
+- `docs/greek-cycles.md`: approved Greek cycles, episodes and abilities
+- `docs/art-direction.md`: visual rules, one style per mythology
+- `docs/conventions.md`: files and ids
+- `GLOSSARY.md`: the project's terms, use them exactly; `content/glossary.md`: names of figures and places
+- `docs/roadmap.md`: where the project stands
+- `docs/adr/`: decisions and their reasons
+
+To make an episode, use the `make-episode` skill; for a new mythology, `new-mythology`. `docs/archive/` is history: never build from it.
+
+## Rules
+
+- Main events, characters and endings follow the myth. Dialogue and small scenes may be invented; cards may not.
+- Player-facing text is written directly in French, kept separate from the code so other languages can be added. Docs, code and commits are in English.
+- Mobile first.
+- All art is drawn in code (SVG and CSS): no image generation, bitmaps, paid assets or tools.
+- Every animation stops under `prefers-reduced-motion` and the in-game setting.
+- No AI calls or API keys in the game.
+- Creating, changing or deleting an Azure resource always needs the author's confirmation.
+
+## Git flow for this project
+
+This replaces the author's global rule "never merge a PR unless I approve it", for `develop` only (ADR 0007):
+
+- One branch and one small pull request per feature or fix, into `develop`.
+- Agents do not merge. GitHub merges a pull request into `develop` by itself once every required check passes. If it does not, leave the pull request open and say why; never work around it. Never bypass, skip or loosen a check.
+- If `develop` is broken, fixing it comes before any other work.
+- `main`, releases and tags: only when the author asks.
+- At the end of a lot, stop, say what to play and what to judge, and wait for the author.
+
+## Stack
+
+TypeScript, Vite, Preact, Vitest, Playwright; SVG, CSS and the Web Animations API; Azure Static Web Apps. No game engine, no ink (ADR 0008 to 0010).

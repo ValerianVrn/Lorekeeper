@@ -1,0 +1,36 @@
+# Screens
+
+Every screen of the game and where each action leads. The drawings, with the same numbers, are in `docs/art/mockups/full-path.html`: open it in a browser. If the two disagree, this file is right. Rules are in `intent.md`.
+
+The game's icon, a circle of mythologies around a book, is `docs/art/icon.svg`.
+
+Texts and numbers in the drawings are examples. Mythologies, cycles, episodes, cards and items must come from content files, so that adding one needs no change to a screen.
+
+| # | Screen | Shows | Actions |
+|---|---|---|---|
+| 1 | First launch | Title, a ring with one symbol per mythology (any number), the sensitive content question | Either answer → 2. Seen once; after that the game opens on 2 |
+| 2 | Mythologies | One poster per mythology, level, card counter, counter of finished episodes (open book). A mythology that is not playable shows « Bientôt » and no counters | Swipe; Entrer → 3; card counter → 15; settings icon → 18 |
+| 3 | Cycle and episodes | One poster per cycle, card and finished episode counters, episodes with their best difficulty. A locked cycle is darkened, with a lock inside the open book and the number of episodes finished out of the number needed; a locked episode shows a lock | Swipe; pick an episode; Jouer → 4 (battle) or 6 (story); Reprendre, if a run was left → same scene, or start of the duel; card counter → 15; back → 2; settings icon → 18 |
+| 4 | Hero setup | Ability, points left, one line per stat with its value and a bar (gold for points, blue for items), item slots, two consumables, three difficulties with their recommended power | − and + on each line, undo all; a stat's name or icon → one line explaining it, with the player's own numbers; ? → 22; empty slot → 5; Commencer → first scene; Retour → 3 |
+| 5 | Choosing an item | Items that work in this episode, with effect and rarity, and the resulting stat | Take an item → 4 |
+| 6 | Scene with a choice | Picture, 60 to 80 words, choices without any stat | A choice → next scene or duel; a choice against the myth → 8; pause → 10 |
+| 7 | Scene already read | The scene, and a way to skip it, at every difficulty | Continuer → next scene; Passer → next choice or duel |
+| 8 | Choice against the myth | What the hero did instead | Back to the choice (6) |
+| 9 | Duel | Health and energy bars, one line of text, four actions with their effect in numbers, the consumables carried, the thread in the Minotaur duel | Victory → next scene, or 12 after the last one; defeat → 11; pause → 10; ? → 22 |
+| 10 | Pause | A sheet over the scene or duel: the same buttons, and a note saying where the player will come back | Reprendre; Réglages → 18; Signaler → 20; Quitter → 3 |
+| 11 | Defeat | The opponent, greyed, and the difficulty | Easy: retry → 9, setup → 4, last choice → 6. Medium: retry → 9, restart → 4. Hard: restart → 4. Quitter → 3 |
+| 12 | End of the story | Full-screen picture and closing text, no reward | Continuer → 13 (battle) or 14 (story) |
+| 13 | Rewards, battle episode | Difficulty finished, XP on the level bar, new cards, new item, difficulty opened, point gained | Continuer → 3; a card → 17 |
+| 14 | Rewards, story episode | XP on the level bar, clue bar with what it earns, consumables, new item, new cards | Continuer → 3; a card → 17 |
+| 15 | Collection: cards | One page per cycle, cards grouped by kind; a missing card shows its silhouette | Arrows change cycle; owned card → 17; missing card shows its kind below; Objets → 16 |
+| 16 | Collection: items | Consumables with their number, items for the whole mythology, then for one hero | Cartes → 15 |
+| 17 | Card in detail | Drawing, how it was won, facts, source | Back to 15, or to the rewards; flag → 20 |
+| 18 | Settings | Music, sound, sensitive content, reduced motion, text size, language | Comment jouer → 22; Signaler → 20; Ma sauvegarde → 21; Effacer → 19; Fermer → previous screen |
+| 19 | Erase progress | What will be lost | Keep → 18; erase → 1 |
+| 20 | Report a problem (lot 2) | Where the player was, filled in automatically; a reason: wrong information, missing information, sensitive content, text mistake, game problem; an optional detail | Envoyer → a short thank you, then where they were; Fermer → where they were |
+| 21 | My save (lot 2) | Create a save code or enter one. Without a code, nothing is sent online | Enter a code → choose which save to keep; Fermer → 18 |
+| 22 | How to play | Three tabs: stats, duel, symbols. Every icon of the game | Tabs; Fermer → where they were, with time still frozen in a duel |
+
+## On a computer
+
+Same path and content. Posters fill the window, with arrows and keyboard keys to move between them. Scenes and duels put the picture on the left and the text on the right. Other screens stay in a centred column.

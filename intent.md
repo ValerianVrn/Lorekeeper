@@ -1,0 +1,141 @@
+# Intent: Lorekeeper
+
+*Working name. Check for existing games of that name before any public announcement. Terms are defined in `GLOSSARY.md`, the order of work in `docs/roadmap.md`. The first design, now replaced, is in `docs/archive/first-design/`.*
+
+## Vision
+
+A free web RPG in which you **learn the world's mythologies by playing them**. Each episode tells one myth through illustrated scenes, choices and, when the myth has opponents, duels. You grow stronger, collect cards and items, and complete one mythology after another.
+
+## Principles
+
+1. **True to the myth, free in the telling.** Main events, characters and endings follow the myth. Dialogue, small scenes and minor characters may be invented. Cards are always factual.
+2. **A real game.** Duels, preparation and collection must be fun on their own.
+3. **Reading well makes you stronger.** What you notice in a scene helps you in the duel or improves your reward.
+4. **One gameplay, many mythologies.** The rules are shared; the look, the protagonists and the items change.
+5. **Free.** No paid tools, assets or services, no image generation, no payments in the game.
+
+**Audience:** teenagers and adults. Episodes with sensitive content can be hidden.
+
+## Structure
+
+Mythology → **cycle** → **episode**.
+
+- A cycle groups episodes around a hero (Theseus), a god (Zeus) or a theme (the birth of the gods).
+- Four mythologies are planned: Greek, Norse, Egyptian, Celtic.
+
+### Two kinds of episodes
+
+| | Battle episode | Story episode |
+|---|---|---|
+| Gameplay | Scenes, choices, 1 to 3 duels | Scenes and choices |
+| Difficulty | Easy, Medium, Hard; finishing one opens the next | None |
+| Rewards | XP, cards, items | XP, cards, items |
+| Replaying | Less XP each time at the same difficulty | Each XP reward counts once |
+
+## Scenes
+
+- Narration is long enough to teach the myth, about 60 to 80 words per screen. Dialogue is short. There is no storyteller character and no voice.
+- Choices have no visible stat or label. In a battle episode they change the next duel: health, who starts, a weakened or enraged opponent, a hint, an item. In a story episode they change the reward.
+- The text always contains a clue to the better choice.
+- A choice that contradicts the myth gives a short message and returns to the choice, at most twice per episode.
+- Scenes already read can be skipped, at every difficulty.
+
+## Duels
+
+- Each fighter has a health bar and an energy bar. Energy fills in real time, faster with more Vitesse. When the player's bar is full, the action freezes until they choose.
+- Four actions: **Attack** (Force), **Trick** (Ruse: a stronger next attack; being hurt first halves the bonus), **Protect** (Défense) and the protagonist's **ability** (Divin), which must recharge.
+- The opponent's moves are hidden. They spend a turn preparing a big blow, which the text hints at without naming it.
+- What a defeat costs depends on the difficulty:
+
+| Easy | Medium | Hard |
+|---|---|---|
+| Retry the duel, change the setup, or return to the choice before it; a little extra health after each defeat | Retry the duel with the same setup, or restart the episode with a new one | Restart the episode |
+
+- In Medium and Hard, points and items are locked once the episode starts.
+
+- Each button shows its effect in numbers.
+
+## Explaining the game
+
+In the hero setup, tapping a stat's name or icon says what it does, with the player's own numbers. A guide, « Comment jouer », lists every stat, action and icon; it opens from the hero setup, a duel and the settings. The first duel introduces the actions one at a time.
+
+## Endings and rewards
+
+The end of the story has its own full-screen picture and text. Rewards come on the next screen, as pictures with short labels, never as sentences: XP on the level bar, cards, item, difficulty opened, point gained. In a story episode, a bar shows what the noticed clues earn.
+
+## Progression
+
+- The **player** has a level, shared by all protagonists. **Protagonists** have their own stats and one ability taken from their myth, the same in all their episodes.
+- Six stats, in the hundreds: Vie, Force, Défense, Ruse, Divin, Vitesse. All except Vitesse grow with the level.
+- Each level gives one point, placed freely and changeable before every run (and after a defeat in Easy). Values are in `spec.md`.
+- Items are carried in slots; more slots unlock with the level. An item works in one episode, or for a whole mythology.
+- Items are chosen in the protagonist setup: tapping a slot lists the items that work in this episode, with picture, name and effect. All owned items are shown in the collection.
+- Rarity is shown by a coloured frame and by its name, never by colour alone.
+- Items are common, rare or unique. They are won by playing well, never by luck:
+
+| | Common | Rare | Unique |
+|---|---|---|---|
+| Battle episode | Easy | Medium | Hard |
+| Story episode | | | Noticing every clue, in some episodes |
+
+## Consumables
+
+- A **story episode** gives one, two or three consumables, depending on the clues noticed. Some also hold one famous unique item, such as the Lyre d'Orphée, won by noticing every clue.
+- A **battle episode** gives its item at the first win of each difficulty, then one consumable per replay. Easy never gives a unique item, and luck plays no part.
+- The player carries two consumables in an episode and owns at most five of each. Using one takes the turn.
+- Greece: **Ambroisie** (health), **Vin de Maron** (a much stronger next attack, but less protection), **Moly** (cancels the big blow being prepared). Each mythology has its own.
+
+## Locked content
+
+- **Episodes** of a cycle open in order: finishing one, at any difficulty, opens the next. Hidden sensitive episodes are skipped and never block anything.
+- **Cycles** open when enough episodes of the mythology are finished, whichever they are. A locked cycle shows its poster darkened, a lock inside an open book and a counter such as « 3/5 ». The first cycles are open from the start. The numbers must stay reachable with sensitive content off.
+- **Mythologies**: the first Greek episode teaches the game. Once it is finished, every available mythology is open.
+- **Difficulties**: finishing Easy opens Medium, finishing Medium opens Hard.
+
+## Collection
+
+Cards are never used in play. Completing the collection is the 100% goal.
+
+| Card | How it is won |
+|---|---|
+| Story | Finishing an episode for the first time: its main opponent or object |
+| Scenario | A particular choice, at any difficulty |
+| Medium, Hard | Finishing a battle episode at that difficulty |
+| Cycle | Finishing every episode of a cycle: its hero, god or theme |
+| Mythology | Finishing a whole mythology in Easy, in Medium and in Hard (three cards; only battle episodes count for Medium and Hard) |
+
+The number of cards depends on the episode, with at least one Medium and one Hard card in every battle episode.
+
+A missing card shows its silhouette and its kind, not how to find it. A card that has been won also says how, for example « Gagnée en Difficile ». Each card has its own drawing, simpler than a poster and never reused from one, and a few factual sentences with their source.
+
+## Sensitive content
+
+Sensitive themes are suicide, sexual violence, incest, the killing or sacrifice of children, and graphic mutilation. Ordinary fights and deaths are not.
+
+On the very first screen, before any mythology, a ring shows one symbol per mythology, whatever their number, and the game asks whether to show episodes with sensitive content. The answer can be changed in the settings. When the answer is no, episodes centred on a sensitive theme are hidden and do not count towards completion. In the others, brief sensitive moments are told more gently. Theseus and the Minotaur is one of these: it always stays visible.
+
+## Settings
+
+Music and sound on or off, language (French only at first), sensitive content, text size (three sizes), reduced motion, reset progress. Progress is saved automatically on the device; from lot 2, a save code brings it to another device (ADR 0009). Each episode keeps its own unfinished run; starting the same episode again replaces it, after a warning. A run that was left resumes at the same scene; a duel restarts from its beginning with the same setup, at every difficulty. Sound effects come with lot 1 and music from lot 2, from free-licence sources.
+
+## Reporting a problem
+
+From lot 2, players can report wrong or missing information, sensitive content, a text mistake or a game problem from the pause sheet, any card and the settings. No account is needed, and no name or email is asked.
+
+## Look
+
+- Each mythology keeps its own style (`docs/art-direction.md`), including its difficulty symbols: laurel wreaths, shields, scarabs, triskeles.
+- Choosing a mythology, a cycle and an episode should feel **epic**: large illustrated scenes to swipe through, not lists with icons. Each mythology shows two counters out of the total: cards, and finished episodes. The open book always means finished episodes, so a locked cycle shows a lock inside that book.
+- Everything is drawn in code.
+
+## Out of scope
+
+- Changing how a myth ends
+- Open world
+- Card packs, payments
+- AI running inside the game, image generation, paid assets
+- Accounts, multiplayer
+
+## Open questions
+
+Tracked in `docs/roadmap.md`, lot 0.
