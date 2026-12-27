@@ -1,0 +1,204 @@
+import { expect, test } from 'vitest';
+import {
+  abilityDamage,
+  advance,
+  attackDamage,
+  canAct,
+  createDuel,
+  type DuelSetup,
+  type DuelState,
+  type HeroAction,
+  heroAct,
+  nextTurn,
+  opponentAct,
+} from '../../src/rules/duel.ts';
+import { heroStats, opponentStats } from '../../src/rules/stats.ts';
+
+const setup = (more: Partial<DuelSetup> = {}): DuelSetup => ({
+  stats: heroStats('balanced', 4, { strength: 2, defense: 1 }),
+  ability: 'juste-retour',
+  opponent: opponentStats('heavy', 4, { health: 1.4, strength: 1.1 }),
+  hard: false,
+  seed: 1,
+  ...more,
+});
+
+const act = (state: DuelState, ...actions: HeroAction[]) =>
+  actions.reduce((current, action) => heroAct(current, action)[0], state);
+
+/** Plays the opponent's turn with the first seed that leads to the wanted event */
+function opponentDoes(state: DuelState, wanted: 'blow' | 'prepare' | 'protect') {
+  for (let seed = 1; seed < 500; seed++) {
+    const step = opponentAct({ ...state, seed });
+    if (step[1][0]?.type === wanted) return step;
+  }
+  throw new Error(`The opponent never does this: ${wanted}`);
+}
+
+test('an attack does what the button of the approved drawing says', () => {
+  const duel = createDuel(setup());
+  expect(attackDamage(duel)).toBe(53);
+  const [after, events] = heroAct(duel, 'attack');
+  expect(after.opponent.health).toBe(318 - 53);
+  expect(events).toEqual([
+    { type: 'blow', from: 'hero', kind: 'attack', damage: 53, softened: false },
+  ]);
+});
+
+test('bars fill in 3 seconds at 150 of speed, and the hero goes first when both are full', () => {
+  const duel = createDuel(setup());
+  expect(nextTurn(duel)).toEqual({ who: 'hero', seconds: 3 });
+  const ready = advance(duel, 3);
+  expect(ready.hero.energy).toBe(1);
+  expect(ready.opponent.energy).toBeCloseTo(115 / 150);
+  const both = createDuel(
+    setup({
+      effects: [
+        { kind: 'full-bar', who: 'hero' },
+        { kind: 'full-bar', who: 'opponent' },
+      ],
+    }),
+  );
+  expect(nextTurn(both)).toEqual({ who: 'hero', seconds: 0 });
+});
+
+test('a trick makes the next attack stronger, once', () => {
+  const tricked = act(createDuel(setup()), 'trick');
+  expect(attackDamage(tricked)).toBe(Math.round(((195 / 4) * 245 * (1 + 265 / 195)) / 227));
+  expect(attackDamage(act(tricked, 'attack'))).toBe(53);
+});
+
+test('a hit halves the bonus of a trick, once, unless the hero was protected', () => {
+  const tricked = act(createDuel(setup()), 'trick');
+  const [hit] = opponentDoes(tricked, 'blow');
+  expect(hit.hero.trick).toBe(0.5);
+  expect(opponentDoes(hit, 'blow')[0].hero.trick).toBe(0.5);
+  expect(opponentDoes(act(tricked, 'protect'), 'blow')[0].hero.trick).toBe(1);
+});
+
+test('protection lasts until the next turn of the hero', () => {
+  const duel = createDuel(setup());
+  const taken = (state: DuelState) => state.hero.lastBlow;
+  const bare = taken(opponentDoes(duel, 'blow')[0]);
+  const guarded = act(duel, 'protect');
+  expect(taken(opponentDoes(guarded, 'blow')[0])).toBeCloseTo(bare * 0.22, -0.5);
+  expect(guarded.hero.protected).toBe(true);
+  expect(act(guarded, 'attack').hero.protected).toBe(false);
+});
+
+test('a big blow is always prepared a turn before', () => {
+  const [preparing] = opponentDoes(createDuel(setup()), 'prepare');
+  expect(preparing.opponent.preparing).toBe(true);
+  const [after, events] = opponentAct(preparing);
+  expect(events[0]).toMatchObject({ type: 'blow', kind: 'big' });
+  expect(after.opponent.preparing).toBe(false);
+});
+
+test('Juste retour sends back the last blow, uses it up, and is ready four turns later', () => {
+  const duel = createDuel(setup());
+  expect(canAct(duel, 'ability')).toBe(false);
+  const [hit] = opponentDoes(duel, 'blow');
+  const damage = abilityDamage(hit);
+  expect(damage).toBe(Math.round((hit.hero.lastBlow * 1.5 * 125) / 195));
+  let state = act(hit, 'ability');
+  expect(state.opponent.health).toBe(318 - damage);
+  expect(state.hero.lastBlow).toBe(0);
+  for (const left of [3, 2, 1]) {
+    expect(state.hero.recharge).toBe(left);
+    [state] = opponentDoes(act(state, 'protect'), 'blow');
+  }
+  expect(canAct(state, 'ability')).toBe(true);
+});
+
+test('the consumables and the thread take the turn, and work once', () => {
+  const aids = [
+    { id: 'ambrosia', effect: 'heal' },
+    { id: 'wine', effect: 'strengthen' },
+    { id: 'moly', effect: 'cancel' },
+    { id: 'thread', effect: 'recover' },
+  ] as const;
+  const duel = createDuel(setup({ aids }));
+  const use = (id: string) => ({ use: id });
+  expect(aids.map(({ id }) => canAct(duel, use(id)))).toEqual([false, true, false, false]);
+
+  const wine = act(duel, use('wine'));
+  expect(attackDamage(wine)).toBe(Math.round(((195 / 4) * 245 * 1.8) / 227));
+  expect(opponentDoes(wine, 'blow')[0].hero.lastBlow).toBeGreaterThan(
+    opponentDoes(duel, 'blow')[0].hero.lastBlow,
+  );
+
+  const [preparing] = opponentDoes(duel, 'prepare');
+  expect(act(preparing, use('moly')).opponent.preparing).toBe(false);
+
+  const [charged] = opponentAct(preparing);
+  expect(act(charged, use('thread')).hero.health).toBe(195);
+  expect(act(charged, use('ambrosia')).hero.health).toBe(charged.hero.health + 78);
+  expect(canAct(act(charged, use('ambrosia')), use('ambrosia'))).toBe(false);
+});
+
+test('choices change the start of the duel', () => {
+  const start = (...effects: NonNullable<DuelSetup['effects']>) => createDuel(setup({ effects }));
+  expect(start({ kind: 'full-bar', who: 'hero' }).hero.energy).toBe(1);
+  expect(nextTurn(start({ kind: 'full-bar', who: 'opponent' })).who).toBe('opponent');
+  expect(start({ kind: 'less-energy', who: 'opponent' }).opponent.energy).toBe(-0.5);
+  expect(start({ kind: 'less-health', who: 'opponent' }).opponent.health).toBe(270);
+  expect(start({ kind: 'more-health', who: 'hero' }).hero.health).toBe(224);
+  const enraged = start({ kind: 'enraged' });
+  expect(attackDamage(enraged)).toBe(Math.round(((195 / 4) * 245) / (227 * 0.85)));
+  expect(createDuel(setup({ bonusHealth: 0.1 })).hero.most).toBe(215);
+});
+
+test('a guard softens normal attacks only, and answers them in Hard', () => {
+  const opponent = opponentStats('guarded', 6, { health: 1.8, strength: 1.15 });
+  const [guarded] = opponentDoes(createDuel(setup({ opponent, hard: true })), 'protect');
+  const [, events] = heroAct(guarded, 'attack');
+  expect(events.map((event) => event.type === 'blow' && event.kind)).toEqual(['attack', 'answer']);
+  expect(events[0]).toMatchObject({ softened: true });
+  const [, tricked] = heroAct(act(guarded, 'trick'), 'attack');
+  expect(tricked).toHaveLength(1);
+  expect(tricked[0]).toMatchObject({ kind: 'tricked', softened: false });
+});
+
+test('in Hard, the Minotaur charges twice at most, always announced', () => {
+  let longest = 0;
+  for (let seed = 1; seed < 400; seed++) {
+    let state: DuelState = createDuel(
+      setup({ hard: true, seed, stats: { ...heroStats('balanced', 4), health: 1e6 } }),
+    );
+    let charges = 0;
+    for (let turn = 0; turn < 20; turn++) {
+      const announced = state.opponent.preparing;
+      const [next, events] = opponentAct(state);
+      const big = events.some((event) => event.type === 'blow' && event.kind === 'big');
+      expect(big).toBe(announced);
+      charges = big ? charges + 1 : 0;
+      longest = Math.max(longest, charges);
+      state = next;
+    }
+  }
+  expect(longest).toBe(2);
+});
+
+test('a duel ends at zero health, and nothing more can happen', () => {
+  const opponent = { ...opponentStats('heavy', 4, { health: 1, strength: 1 }), health: 10 };
+  const [over, events] = heroAct(createDuel(setup({ opponent })), 'attack');
+  expect(over.winner).toBe('hero');
+  expect(events.at(-1)).toEqual({ type: 'end', winner: 'hero' });
+  expect(canAct(over, 'attack')).toBe(false);
+});
+
+test('the same seed plays the same duel', () => {
+  const run = () => {
+    let state = createDuel(setup({ seed: 42 }));
+    const log: string[] = [];
+    while (!state.winner) {
+      const { who, seconds } = nextTurn(state);
+      state = advance(state, seconds);
+      const [next, events] = who === 'hero' ? heroAct(state, 'attack') : opponentAct(state);
+      state = next;
+      log.push(JSON.stringify(events));
+    }
+    return log;
+  };
+  expect(run()).toEqual(run());
+});

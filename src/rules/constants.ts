@@ -1,0 +1,74 @@
+// Every number of the rules, from spec.md, section 3. An episode never changes them.
+
+export const STATS = ['health', 'strength', 'defense', 'cunning', 'divine', 'speed'] as const;
+export type Stat = (typeof STATS)[number];
+export type Stats = Record<Stat, number>;
+
+export const DIFFICULTIES = ['easy', 'medium', 'hard'] as const;
+export type Difficulty = (typeof DIFFICULTIES)[number];
+
+/** 3.1: a hero's stat is its multiplier times base(level) */
+export const PROFILES = {
+  balanced: { health: 1, strength: 1, defense: 1, cunning: 1.35, divine: 0.65 },
+  strong: { health: 1.15, strength: 1.1, defense: 1.05, cunning: 0.95, divine: 0.75 },
+  clever: { health: 0.95, strength: 0.95, defense: 0.9, cunning: 1.5, divine: 0.7 },
+  divine: { health: 1, strength: 0.95, defense: 0.95, cunning: 1, divine: 1.1 },
+} satisfies Record<string, Omit<Stats, 'speed'>>;
+export type Profile = keyof typeof PROFILES;
+
+export const HERO_SPEED = 150;
+export const POINT_VALUE: Stats = {
+  health: 25,
+  strength: 25,
+  defense: 25,
+  cunning: 50,
+  divine: 40,
+  speed: 10,
+};
+/** What a placed point adds to the power, whatever its stat */
+export const POINT_POWER = 25;
+export const MAX_SPEED_POINTS = 5;
+
+/** 3.6 */
+export const RARITIES = ['common', 'rare', 'unique'] as const;
+export type Rarity = (typeof RARITIES)[number];
+export const ITEM_SHARE: Record<Rarity, number> = { common: 0.1, rare: 0.2, unique: 0.3 };
+export const ITEM_SPEED: Record<Rarity, number> = { common: 10, rare: 15, unique: 20 };
+export const SLOT_LEVELS = [1, 3, 10];
+export const CONSUMABLES_PER_RUN = 2;
+export const RETRY_HEALTH = { perDefeat: 0.1, most: 0.5 };
+
+/** 3.2 */
+export const FILL_SECONDS = 3;
+export const FILL_SPEED = 150;
+
+/** 3.3 */
+export const PROTECTED_DAMAGE = 0.22;
+export const HURT_TRICK_SHARE = 0.5;
+export const ABILITIES = {
+  'juste-retour': { returned: 1.5, most: 2.5, recharge: 4 },
+};
+export type AbilityId = keyof typeof ABILITIES;
+export const HEAL_SHARE = 0.4;
+export const WINE = { attack: 1.8, damageTaken: 1.3 };
+
+/** 3.4 */
+export const STYLES = {
+  swift: { speed: 150, attack: 0.62, prepare: 0.38, bigBlow: 2.5 },
+  heavy: { speed: 115, attack: 0.55, prepare: 0.45, bigBlow: 2.8 },
+  guarded: { speed: 140, attack: 0.38, prepare: 0.24, bigBlow: 2.4 },
+};
+export type Style = keyof typeof STYLES;
+export const GUARDED_DAMAGE = 0.35;
+/** What each style adds in Hard */
+export const HARD_SECOND_BLOW = { chance: 0.3, multiplier: 0.7 };
+export const HARD_SECOND_CHARGE = { chance: 0.5 };
+export const HARD_ANSWER = { multiplier: 0.6 };
+
+/** 3.5 */
+export const RECOMMENDED_ABOVE_TALE: Record<Difficulty, number> = { easy: 0, medium: 3, hard: 5 };
+export const OPPONENT_FOLLOWS = 0.75;
+
+/** 3.6, effects of choices */
+export const CHOICE_HEALTH = 0.15;
+export const ENRAGED = { strength: 1.2, defense: 0.85 };
