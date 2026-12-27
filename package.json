@@ -1,0 +1,40 @@
+{
+  "name": "lorekeeper",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --port 4173 --strictPort",
+    "types": "tsc --noEmit",
+    "lint": "biome ci .",
+    "format": "biome check --write .",
+    "docs": "node scripts/check-docs.mjs",
+    "weight": "node scripts/check-weight.mjs",
+    "test": "vitest run --passWithNoTests",
+    "screens": "playwright test",
+    "check": "npm run docs && npm run lint && npm run types && npm test && npm run build && npm run weight && npm run screens"
+  },
+  "dependencies": {
+    "@fontsource/cinzel": "^6.0.0",
+    "@fontsource/eb-garamond": "^6.0.1",
+    "preact": "^11.3.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@biomejs/biome": "^2.6.12",
+    "@playwright/test": "1.63.0",
+    "@types/node": "24.19.5",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2",
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7"
+  },
+  "overrides": {
+    "playwright-core": "1.63.0"
+  }
+}

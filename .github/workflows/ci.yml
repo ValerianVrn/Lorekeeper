@@ -25,5 +25,17 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
       - name: Check documents
-        run: node scripts/check-docs.mjs
+        run: npm run docs
+      - name: Check code
+        run: npm run lint && npm run types
+      - name: Rules, automated duels and content
+        run: npm test
+      - name: Build and weigh
+        run: npm run build && npm run weight
+      - name: Install browsers
+        run: npx playwright install --with-deps chromium webkit
+      - name: Screens
+        run: npm run screens

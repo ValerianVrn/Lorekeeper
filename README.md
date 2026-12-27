@@ -2,9 +2,20 @@
 
 A free web RPG to learn the world's mythologies by playing them: illustrated scenes, choices, duels, items and a card collection. The game is in French first. *Lorekeeper* is a working name.
 
-**Status:** designed, not built yet. There is nothing to install or run for now. The commands to build, run and test will be here with lot 1a. Until then, `node scripts/check-docs.mjs` (Node version in `.nvmrc`) checks the links between documents.
+**Status:** lot 1a, a first duel to try. The rest of the game is designed, not built yet.
 
 The latest version of `develop`: https://brave-tree-00dbbaf03-develop.westeurope.5.azurestaticapps.net
+
+## Run it
+
+With the Node version of `.nvmrc`:
+
+```bash
+npm ci
+npm run dev
+```
+
+`npm run check` runs everything that is checked before a merge. The screen tests need a browser once: `npx playwright install chromium`.
 
 ## Where to look
 
@@ -20,3 +31,4 @@ The game is developed largely by AI agents, from the author's design. Everything
 
 - Code: [MIT](LICENSE)
 - Texts, drawings and other content (`content/`, `docs/`, the drawings in the code and the documents at the root): [CC BY-NC-SA 4.0](LICENSE-CONTENT.md)
+- Fonts: EB Garamond and Cinzel, [SIL Open Font License](public/fonts-licence.txt)

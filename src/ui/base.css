@@ -1,0 +1,84 @@
+@font-face {
+  font-family: "EB Garamond";
+  font-weight: 400;
+  font-display: swap;
+  src: url("@fontsource/eb-garamond/files/eb-garamond-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "EB Garamond";
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+  src: url("@fontsource/eb-garamond/files/eb-garamond-latin-400-italic.woff2") format("woff2");
+}
+@font-face {
+  font-family: "EB Garamond";
+  font-weight: 600;
+  font-display: swap;
+  src: url("@fontsource/eb-garamond/files/eb-garamond-latin-600-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: Cinzel;
+  font-weight: 600;
+  font-display: swap;
+  src: url("@fontsource/cinzel/files/cinzel-latin-600-normal.woff2") format("woff2");
+}
+
+/* Sizes are in rem, so that the text size setting of lot 1b changes every screen */
+:root {
+  color-scheme: dark;
+  --ground: #0b0705;
+  --panel: #2c1c13;
+  --accent: #dd8d57;
+  --text: #f0ddc8;
+  --muted: #c3a58d;
+  --line: #6a3b24;
+  --display: Cinzel, Georgia, serif;
+}
+
+*,
+::before,
+::after {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--text);
+  font:
+    1.125rem / 1.4 "EB Garamond",
+    Georgia,
+    serif;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--display);
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.waiting {
+  min-height: 100dvh;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1.25rem;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.waiting img {
+  width: min(44vw, 200px);
+  border-radius: 22%;
+}

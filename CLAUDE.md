@@ -2,7 +2,7 @@
 
 A free web RPG to learn the world's mythologies by playing them: illustrated scenes, choices, duels, items and a card collection.
 
-**Current stage: lot 0 finished**, setup included. Game code starts with lot 1a, when the author says so.
+**Current stage: lot 1a**, the Minotaur duel. Order of work: `spec.md`, section 9.
 
 ## Key documents
 
@@ -44,12 +44,15 @@ This replaces the author's global rule "never merge a PR unless I approve it", f
 
 ## Commands
 
-- `node scripts/check-docs.mjs`: every link and path in the documents exists. The rest comes with lot 1a.
+- `npm run check`: everything the `build` check runs, in the same order. Run it before each pull request.
+- `npm run dev`: the game on this machine. `npm run format`: fixes the layout of the code.
+- `npm test`: rules, automated duels, content. `npm run screens`: the built game in a real browser (`npm run build` first).
+- `npm run docs`: every link and path in the documents exists.
 
 ## Hosting
 
 - Azure Static Web App `lorekeeper`, free plan, in the resource group `rg-lorekeeper`, with a budget alert. `main` is the public address, `develop` has its own: https://brave-tree-00dbbaf03-develop.westeurope.5.azurestaticapps.net
-- `.github/workflows/deploy.yml` publishes. `site/` is a waiting page: lot 1a replaces it with the built game, and keeps the headers of `staticwebapp.config.json`.
+- `.github/workflows/deploy.yml` builds and publishes `dist/`. The site's headers are in `public/staticwebapp.config.json`.
 - `noindex` stays until the public release.
 
 ## Gotchas
@@ -58,7 +61,7 @@ This replaces the author's global rule "never merge a PR unless I approve it", f
 - A pull request that is behind `develop` does not merge by itself: update its branch (`git merge origin/develop`, then push).
 - Open unfinished work as a draft: a ready pull request merges as soon as `build` passes.
 - Auto-merge only applies to pull requests opened from the owner's account. The author merges Dependabot's.
-- In cloud sessions, `gh pr` does not work: use `gh api` (REST). Chrome is at `/usr/bin/google-chrome`. Node may be 22 there while `.nvmrc` says 24: the `build` check decides.
+- In cloud sessions, `gh pr` does not work: use `gh api` (REST). Playwright stays at the version whose browser is already installed there; Safari's engine only runs in the `build` check. Node may be 22 there while `.nvmrc` says 24: the `build` check decides.
 - Commits and pull requests are public: no personal information in them.
 
 ## Stack

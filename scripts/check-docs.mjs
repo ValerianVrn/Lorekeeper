@@ -9,21 +9,25 @@ const documents = globSync(['*.md', 'docs/**/*.md', 'content/**/*.md', '.claude/
 const problems = [];
 
 for (const file of documents) {
-  readFileSync(file, 'utf8').split('\n').forEach((line, index) => {
-    const report = (target) => problems.push(`${file}:${index + 1} -> ${target}`);
+  readFileSync(file, 'utf8')
+    .split('\n')
+    .forEach((line, index) => {
+      const report = (target) => problems.push(`${file}:${index + 1} -> ${target}`);
 
-    // Links, relative to the document
-    for (const [, target] of line.matchAll(/\]\(([^)\s]+)\)/g)) {
-      if (/^(https?:|mailto:|#)/.test(target)) continue;
-      const path = normalize(join(dirname(file), decodeURI(target.split('#')[0])));
-      if (!existsSync(path)) report(target);
-    }
+      // Links, relative to the document
+      for (const [, target] of line.matchAll(/\]\(([^)\s]+)\)/g)) {
+        if (/^(https?:|mailto:|#)/.test(target)) continue;
+        const path = normalize(join(dirname(file), decodeURI(target.split('#')[0])));
+        if (!existsSync(path)) report(target);
+      }
 
-    // Paths between backquotes, relative to the repository
-    for (const [, target] of line.matchAll(/`((?:docs|content|scripts|\.claude|\.github)\/[\w./-]+)`/g)) {
-      if (!existsSync(target)) report(target);
-    }
-  });
+      // Paths between backquotes, relative to the repository
+      for (const [, target] of line.matchAll(
+        /`((?:docs|content|scripts|\.claude|\.github)\/[\w./-]+)`/g,
+      )) {
+        if (!existsSync(target)) report(target);
+      }
+    });
 }
 
 if (problems.length > 0) {
