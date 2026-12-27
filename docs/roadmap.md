@@ -26,7 +26,7 @@ Then, in order:
    1. ~~GitHub repository, licences~~
    2. ~~Required check, branch protection, automatic merging~~
    3. ~~Azure hosting~~
-   4. A trial pull request from a cloud session: **next**
+   4. ~~A trial pull request from a cloud session~~
 
 ## During every lot
 
