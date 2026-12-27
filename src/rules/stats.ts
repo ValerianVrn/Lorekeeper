@@ -1,0 +1,127 @@
+import {
+  type Difficulty,
+  HERO_SPEED,
+  ITEM_SHARE,
+  ITEM_SPEED,
+  MAX_SPEED_POINTS,
+  OPPONENT_FOLLOWS,
+  POINT_POWER,
+  POINT_VALUE,
+  PROFILES,
+  type Profile,
+  type Rarity,
+  RECOMMENDED_ABOVE_TALE,
+  SLOT_LEVELS,
+  STATS,
+  STYLES,
+  type Stat,
+  type Stats,
+  type Style,
+} from './constants.ts';
+
+export type Points = Partial<Record<Stat, number>>;
+export interface StatItem {
+  stat: Stat;
+  rarity: Rarity;
+}
+
+const round5 = (value: number) => Math.round(value / 5) * 5;
+
+export const base = (level: number) => 135 + 15 * level;
+/** What a balanced player has at that level, with their points spread out */
+export const reference = (level: number) => 135 + 23 * level;
+
+export function profileStat(profile: Profile, level: number, stat: Stat): number {
+  return stat === 'speed' ? HERO_SPEED : round5(PROFILES[profile][stat] * base(level));
+}
+
+/** What the items add to a stat: the best one counts fully, the others half */
+export function itemBonus(level: number, stat: Stat, items: readonly StatItem[]): number {
+  return items
+    .filter((item) => item.stat === stat)
+    .map(({ rarity }) =>
+      stat === 'speed' ? ITEM_SPEED[rarity] : round5(ITEM_SHARE[rarity] * base(level)),
+    )
+    .sort((a, b) => b - a)
+    .reduce((sum, value, index) => sum + (index === 0 ? value : value / 2), 0);
+}
+
+export function heroStats(
+  profile: Profile,
+  level: number,
+  points: Points = {},
+  items: readonly StatItem[] = [],
+): Stats {
+  const entries = STATS.map((stat) => [
+    stat,
+    profileStat(profile, level, stat) +
+      (points[stat] ?? 0) * POINT_VALUE[stat] +
+      itemBonus(level, stat, items),
+  ]);
+  return Object.fromEntries(entries) as Stats;
+}
+
+/** Placed points all count the same, so that moving one never changes the power */
+export function power(
+  profile: Profile,
+  level: number,
+  points: Points = {},
+  items: readonly StatItem[] = [],
+): number {
+  const stats = heroStats(profile, level, {}, items);
+  const placed = placedPoints(points);
+  return STATS.reduce((sum, stat) => sum + stats[stat], 0) + placed * POINT_POWER;
+}
+
+export const placedPoints = (points: Points) =>
+  STATS.reduce((sum, stat) => sum + (points[stat] ?? 0), 0);
+
+export function mostPoints(level: number, stat: Stat): number {
+  const most = 2 + Math.floor(level / 3);
+  return stat === 'speed' ? Math.min(most, MAX_SPEED_POINTS) : most;
+}
+
+export function canAddPoint(level: number, points: Points, stat: Stat): boolean {
+  return placedPoints(points) < level && (points[stat] ?? 0) < mostPoints(level, stat);
+}
+
+export const itemSlots = (level: number) => SLOT_LEVELS.filter((from) => level >= from).length;
+
+/** The level of an episode, from the number of episodes needed to reach it */
+export const taleLevel = (episodesBefore: number) =>
+  Math.floor(0.5 + Math.sqrt(0.25 + 8.4 * episodesBefore));
+
+export const recommendedLevel = (tale: number, difficulty: Difficulty) =>
+  tale + RECOMMENDED_ABOVE_TALE[difficulty];
+
+export const recommendedPower = (level: number) => 825 + 100 * level;
+
+export const opponentLevel = (recommended: number, playerLevel: number) =>
+  recommended + OPPONENT_FOLLOWS * Math.max(0, playerLevel - recommended);
+
+/** v and f of one opponent at one difficulty */
+export interface Tuning {
+  health: number;
+  strength: number;
+}
+
+export interface OpponentStats {
+  level: number;
+  style: Style;
+  health: number;
+  strength: number;
+  defense: number;
+  speed: number;
+}
+
+export function opponentStats(style: Style, level: number, tuning: Tuning): OpponentStats {
+  const ref = reference(level);
+  return {
+    level,
+    style,
+    health: Math.round(ref * tuning.health),
+    strength: ref * tuning.strength,
+    defense: ref,
+    speed: STYLES[style].speed,
+  };
+}

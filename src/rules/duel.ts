@@ -1,0 +1,354 @@
+// A duel as pure functions: a state in, a state and what happened out. No clock, no display.
+import {
+  ABILITIES,
+  type AbilityId,
+  CHOICE_HEALTH,
+  ENRAGED,
+  FILL_SECONDS,
+  FILL_SPEED,
+  GUARDED_DAMAGE,
+  HARD_ANSWER,
+  HARD_SECOND_BLOW,
+  HARD_SECOND_CHARGE,
+  HEAL_SHARE,
+  HURT_TRICK_SHARE,
+  PROTECTED_DAMAGE,
+  STYLES,
+  type Stats,
+  WINE,
+} from './constants.ts';
+import { draw } from './random.ts';
+import { base, type OpponentStats } from './stats.ts';
+
+export type Side = 'hero' | 'opponent';
+
+/** What an earlier choice changes in the duel */
+export type DuelEffect =
+  | { kind: 'full-bar'; who: Side }
+  | { kind: 'less-energy'; who: Side }
+  | { kind: 'more-health'; who: Side }
+  | { kind: 'less-health'; who: Side }
+  | { kind: 'enraged' };
+
+/** What a carried object does. Each one is used once and takes the turn */
+export type AidEffect = 'heal' | 'strengthen' | 'cancel' | 'recover';
+export interface Aid {
+  id: string;
+  effect: AidEffect;
+}
+
+export type HeroAction = 'attack' | 'trick' | 'protect' | 'ability' | { use: string };
+
+export interface DuelSetup {
+  stats: Stats;
+  ability: AbilityId;
+  opponent: OpponentStats;
+  /** Adds what the opponent's style only does in Hard */
+  hard: boolean;
+  seed: number;
+  effects?: readonly DuelEffect[];
+  aids?: readonly Aid[];
+  /** Extra health after defeats, in Easy: 0.1 for +10% */
+  bonusHealth?: number;
+}
+
+export interface DuelState {
+  setup: DuelSetup;
+  seed: number;
+  /** Turns the hero has taken */
+  turns: number;
+  hero: {
+    health: number;
+    most: number;
+    energy: number;
+    protected: boolean;
+    /** Share of the trick's bonus still there: 0, a half or 1 */
+    trick: number;
+    wine: boolean;
+    /** Last blow received, until the ability sends it back */
+    lastBlow: number;
+    /** Health the last blow cost, until it is recovered */
+    lastLoss: number;
+    recharge: number;
+    aids: readonly Aid[];
+  };
+  opponent: {
+    health: number;
+    most: number;
+    strength: number;
+    defense: number;
+    energy: number;
+    protected: boolean;
+    /** A big blow comes at their next turn */
+    preparing: boolean;
+    /** The blow being prepared follows another one */
+    secondCharge: boolean;
+  };
+  winner?: Side;
+}
+
+export type BlowKind = 'attack' | 'tricked' | 'ability' | 'big' | 'second' | 'answer';
+export type DuelEvent =
+  | { type: 'blow'; from: Side; kind: BlowKind; damage: number; softened: boolean }
+  | { type: 'trick' }
+  | { type: 'protect'; who: Side }
+  | { type: 'prepare' }
+  | { type: 'aid'; id: string; effect: AidEffect; healed: number }
+  | { type: 'end'; winner: Side };
+
+type Step = [state: DuelState, events: DuelEvent[]];
+
+const fillSeconds = (speed: number) => (FILL_SECONDS * FILL_SPEED) / speed;
+const isAid = (action: HeroAction): action is { use: string } => typeof action === 'object';
+
+export function createDuel(setup: DuelSetup): DuelState {
+  const effects = setup.effects ?? [];
+  const has = (kind: DuelEffect['kind'], who: Side) =>
+    effects.some((effect) => effect.kind === kind && (!('who' in effect) || effect.who === who));
+  const enraged = effects.some((effect) => effect.kind === 'enraged');
+
+  const side = (who: Side, health: number) => {
+    const most = Math.round(health * (has('more-health', who) ? 1 + CHOICE_HEALTH : 1));
+    return {
+      most,
+      health: Math.round(most * (has('less-health', who) ? 1 - CHOICE_HEALTH : 1)),
+      energy: has('full-bar', who) ? 1 : has('less-energy', who) ? -0.5 : 0,
+      protected: false,
+    };
+  };
+
+  return {
+    setup,
+    seed: setup.seed,
+    turns: 0,
+    hero: {
+      ...side('hero', setup.stats.health * (1 + (setup.bonusHealth ?? 0))),
+      trick: 0,
+      wine: false,
+      lastBlow: 0,
+      lastLoss: 0,
+      recharge: 0,
+      aids: setup.aids ?? [],
+    },
+    opponent: {
+      ...side('opponent', setup.opponent.health),
+      strength: setup.opponent.strength * (enraged ? ENRAGED.strength : 1),
+      defense: setup.opponent.defense * (enraged ? ENRAGED.defense : 1),
+      preparing: false,
+      secondCharge: false,
+    },
+  };
+}
+
+/** Seconds before each side's bar is full */
+export function secondsLeft(state: DuelState): Record<Side, number> {
+  return {
+    hero: (1 - state.hero.energy) * fillSeconds(state.setup.stats.speed),
+    opponent: (1 - state.opponent.energy) * fillSeconds(state.setup.opponent.speed),
+  };
+}
+
+/** Who acts next, and in how long. The hero goes first when both bars are full together */
+export function nextTurn(state: DuelState): { who: Side; seconds: number } {
+  const { hero, opponent } = secondsLeft(state);
+  return hero <= opponent + 1e-9
+    ? { who: 'hero', seconds: Math.max(0, hero) }
+    : { who: 'opponent', seconds: Math.max(0, opponent) };
+}
+
+export function advance(state: DuelState, seconds: number): DuelState {
+  const fill = (energy: number, speed: number) =>
+    Math.min(1, energy + seconds / fillSeconds(speed));
+  return {
+    ...state,
+    hero: { ...state.hero, energy: fill(state.hero.energy, state.setup.stats.speed) },
+    opponent: {
+      ...state.opponent,
+      energy: fill(state.opponent.energy, state.setup.opponent.speed),
+    },
+  };
+}
+
+const scale = (state: DuelState) => base(state.setup.opponent.level);
+const blow = (state: DuelState, strength: number, defense: number, multiplier: number) =>
+  Math.max(1, Math.round((scale(state) / 4) * (strength / defense) * multiplier));
+
+export const trickMultiplier = (state: DuelState, share = 1) =>
+  1 + (share * state.setup.stats.cunning) / scale(state);
+
+/** What the hero's next attack takes from the opponent */
+export function attackDamage(state: DuelState): number {
+  const { hero, opponent, setup } = state;
+  const guard = opponent.protected && hero.trick === 0 ? GUARDED_DAMAGE : 1;
+  const wine = hero.wine ? WINE.attack : 1;
+  const multiplier = trickMultiplier(state, hero.trick) * wine * guard;
+  return blow(state, setup.stats.strength, opponent.defense, multiplier);
+}
+
+/** What the ability would take from the opponent now, 0 when there is nothing to send back */
+export function abilityDamage(state: DuelState): number {
+  const { returned, most } = ABILITIES[state.setup.ability];
+  const share = Math.min(most, (returned * state.setup.stats.divine) / scale(state));
+  return Math.round(state.hero.lastBlow * share);
+}
+
+/** What a blow of the opponent takes from the hero now */
+export function blowTaken(state: DuelState, multiplier: number): number {
+  const { hero, opponent, setup } = state;
+  const shield = hero.protected ? PROTECTED_DAMAGE : 1;
+  const wine = hero.wine ? WINE.damageTaken : 1;
+  return blow(state, opponent.strength, setup.stats.defense, multiplier * shield * wine);
+}
+
+const healing = (state: DuelState, effect: AidEffect) => {
+  const { health, most, lastLoss } = state.hero;
+  const wanted = effect === 'heal' ? Math.round(most * HEAL_SHARE) : lastLoss;
+  return effect === 'heal' || effect === 'recover' ? Math.min(most - health, wanted) : 0;
+};
+
+export function canAct(state: DuelState, action: HeroAction): boolean {
+  if (state.winner) return false;
+  if (action === 'ability') return state.hero.recharge === 0 && abilityDamage(state) > 0;
+  if (!isAid(action)) return true;
+  const aid = state.hero.aids.find(({ id }) => id === action.use);
+  if (!aid) return false;
+  if (aid.effect === 'cancel') return state.opponent.preparing;
+  if (aid.effect === 'strengthen') return !state.hero.wine;
+  return healing(state, aid.effect) > 0;
+}
+
+function hitOpponent(state: DuelState, kind: BlowKind, damage: number, softened = false): Step {
+  const health = Math.max(0, state.opponent.health - damage);
+  const events: DuelEvent[] = [{ type: 'blow', from: 'hero', kind, damage, softened }];
+  const next: DuelState = { ...state, opponent: { ...state.opponent, health } };
+  if (health > 0) return [next, events];
+  return [{ ...next, winner: 'hero' }, [...events, { type: 'end', winner: 'hero' }]];
+}
+
+function hitHero(state: DuelState, kind: BlowKind, multiplier: number): Step {
+  const damage = blowTaken(state, multiplier);
+  const { hero } = state;
+  const health = Math.max(0, hero.health - damage);
+  const events: DuelEvent[] = [
+    { type: 'blow', from: 'opponent', kind, damage, softened: hero.protected },
+  ];
+  const next: DuelState = {
+    ...state,
+    hero: {
+      ...hero,
+      health,
+      trick: hero.trick === 1 && !hero.protected ? HURT_TRICK_SHARE : hero.trick,
+      lastBlow: damage,
+      lastLoss: hero.health - health,
+    },
+  };
+  if (health > 0) return [next, events];
+  return [{ ...next, winner: 'opponent' }, [...events, { type: 'end', winner: 'opponent' }]];
+}
+
+function then([state, events]: Step, step: (state: DuelState) => Step): Step {
+  if (state.winner) return [state, events];
+  const [next, more] = step(state);
+  return [next, [...events, ...more]];
+}
+
+export function heroAct(before: DuelState, action: HeroAction): Step {
+  if (!canAct(before, action)) throw new Error(`Not possible now: ${JSON.stringify(action)}`);
+  const hero = {
+    ...before.hero,
+    energy: 0,
+    protected: false,
+    recharge: Math.max(0, before.hero.recharge - 1),
+  };
+  const state: DuelState = { ...before, turns: before.turns + 1, hero };
+
+  if (action === 'attack') {
+    const { trick } = hero;
+    const guarded = state.opponent.protected && trick === 0;
+    const after: DuelState = { ...state, hero: { ...hero, trick: 0, wine: false } };
+    const kind = trick > 0 ? 'tricked' : 'attack';
+    return then(hitOpponent(after, kind, attackDamage(before), guarded), (next) =>
+      guarded && state.setup.hard && state.setup.opponent.style === 'guarded'
+        ? hitHero(next, 'answer', HARD_ANSWER.multiplier)
+        : [next, []],
+    );
+  }
+  if (action === 'trick') return [{ ...state, hero: { ...hero, trick: 1 } }, [{ type: 'trick' }]];
+  if (action === 'protect')
+    return [{ ...state, hero: { ...hero, protected: true } }, [{ type: 'protect', who: 'hero' }]];
+  if (action === 'ability') {
+    // Ready again on the hero's 4th turn after this one
+    const { recharge } = ABILITIES[state.setup.ability];
+    const after: DuelState = { ...state, hero: { ...hero, lastBlow: 0, recharge: recharge - 1 } };
+    return hitOpponent(after, 'ability', abilityDamage(before));
+  }
+
+  const aid = hero.aids.find(({ id }) => id === action.use) as Aid;
+  const healed = healing(before, aid.effect);
+  const used = hero.aids.indexOf(aid);
+  return [
+    {
+      ...state,
+      hero: {
+        ...hero,
+        health: hero.health + healed,
+        lastLoss: aid.effect === 'recover' ? 0 : hero.lastLoss,
+        wine: hero.wine || aid.effect === 'strengthen',
+        aids: hero.aids.filter((_, index) => index !== used),
+      },
+      opponent:
+        aid.effect === 'cancel'
+          ? { ...state.opponent, preparing: false, secondCharge: false }
+          : state.opponent,
+    },
+    [{ type: 'aid', id: aid.id, effect: aid.effect, healed }],
+  ];
+}
+
+export function opponentAct(before: DuelState): Step {
+  const { setup } = before;
+  const style = STYLES[setup.opponent.style];
+  const [move, afterMove] = draw(before.seed);
+  const [extra, seed] = draw(afterMove);
+  const { preparing, secondCharge } = before.opponent;
+  const state: DuelState = {
+    ...before,
+    seed,
+    opponent: {
+      ...before.opponent,
+      energy: 0,
+      protected: false,
+      preparing: false,
+      secondCharge: false,
+    },
+  };
+
+  if (preparing) {
+    const again =
+      setup.hard &&
+      setup.opponent.style === 'heavy' &&
+      !secondCharge &&
+      extra < HARD_SECOND_CHARGE.chance;
+    return then(hitHero(state, 'big', style.bigBlow), (next) =>
+      again
+        ? [
+            { ...next, opponent: { ...next.opponent, preparing: true, secondCharge: true } },
+            [{ type: 'prepare' }],
+          ]
+        : [next, []],
+    );
+  }
+  if (move < style.attack) {
+    const second =
+      setup.hard && setup.opponent.style === 'swift' && extra < HARD_SECOND_BLOW.chance;
+    return then(hitHero(state, 'attack', 1), (next) =>
+      second ? hitHero(next, 'second', HARD_SECOND_BLOW.multiplier) : [next, []],
+    );
+  }
+  if (move < style.attack + style.prepare)
+    return [{ ...state, opponent: { ...state.opponent, preparing: true } }, [{ type: 'prepare' }]];
+  return [
+    { ...state, opponent: { ...state.opponent, protected: true } },
+    [{ type: 'protect', who: 'opponent' }],
+  ];
+}
