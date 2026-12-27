@@ -2,7 +2,7 @@
 
 The author validates each **lot** by playing it. Nothing from the next lot starts before that. Inside lots 3 and 4, the next cycle may start while the author plays the last one. Cloud agents work without supervision inside a lot.
 
-## Lot 0: design everything (current, no development)
+## Lot 0: design everything (finished on 2026-12-27)
 
 Drawings and decisions only. The lot ends when every screen below is approved, and the spec is written and approved.
 

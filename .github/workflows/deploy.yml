@@ -2,12 +2,12 @@ name: Deploy
 
 # develop -> its own address; main -> the public game.
 # A merge made by GitHub's auto-merge starts no "push" workflow, so this one also
-# runs after CI and Auto-merge, and waits for the merge they lead to (ADR 0007).
+# runs after CI, and waits for the merge it leads to (ADR 0007).
 on:
   push:
     branches: [develop, main]
   workflow_run:
-    workflows: [CI, Auto-merge]
+    workflows: [CI]
     types: [completed]
   workflow_dispatch:
 

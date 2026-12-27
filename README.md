@@ -2,7 +2,7 @@
 
 A free web RPG to learn the world's mythologies by playing them: illustrated scenes, choices, duels, items and a card collection. The game is in French first. *Lorekeeper* is a working name.
 
-**Status:** designed, not built yet. There is nothing to install or run for now. The commands to build, run and test will be here with lot 1a. Until then, `node scripts/check-docs.mjs` (Node 24) checks the links between documents.
+**Status:** designed, not built yet. There is nothing to install or run for now. The commands to build, run and test will be here with lot 1a. Until then, `node scripts/check-docs.mjs` (Node version in `.nvmrc`) checks the links between documents.
 
 The latest version of `develop`: https://brave-tree-00dbbaf03-develop.westeurope.5.azurestaticapps.net
 
