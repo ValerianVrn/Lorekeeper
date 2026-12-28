@@ -1,6 +1,122 @@
 # French texts of the Minotaur episode, called by key from episode.yaml
 title: Le Minotaure
 
+tribute:
+  title: Le tribut
+  picture: "Le port d’Athènes au couchant. Thésée s’avance, son père Égée le regarde avec inquiétude. Un navire à la voile noire attend."
+  text:
+    - "Athènes se tait. Tous les neuf ans, un navire à la voile noire emporte vers la Crète sept garçons et sept filles, pour le Minotaure. Le roi Minos l’exige depuis la mort de son fils. Aucun n’est revenu."
+    - "C’est la troisième fois. On va tirer les noms au sort. Tu es Thésée, le fils du roi Égée. Rien ne t’oblige. Pourtant, tu sors de la foule."
+    - "« Je pars avec eux. »"
+
+promise:
+  title: La promesse
+  picture: "Sur le quai, le roi Égée confie une voile blanche au pilote du navire."
+  text:
+    - "Égée te serre contre lui. Puis il tend au pilote une seconde voile, toute blanche."
+    - "« Si mon fils revient vivant, hisse-la. Je guetterai du haut de l’Acropole. »"
+    - "Le navire s’éloigne. Le pilote, lui, connaît la Crète. Là-bas, personne n’a jamais renversé Taurus, le général qui gagne tous les jeux. Il l’a vu lutter dix fois. Il en parle volontiers, quand on lui parle aussi."
+  repeat-promise:
+    choice: Répéter la promesse devant le pilote
+    # What the duel recalls, one label for each effect in episode.yaml
+    labels: [Grands coups annoncés]
+  train:
+    choice: T’entraîner à la lutte sur le pont
+    labels: [Tu agis en premier]
+
+pilot-talks:
+  title: Ce que sait le pilote
+  picture: "Sur le pont, le pilote raconte ses voyages à Thésée."
+  text:
+    - "« Voile blanche si tu vis. Je n’oublierai pas. »"
+    - "Le pilote sourit, et parle jusqu’à l’aube. « Taurus ? Avant son grand coup, il baisse les épaules. Toujours. » Il te montre le geste, une main sur la barre."
+
+deck-training:
+  title: Sur le pont
+  picture: "Sur le pont du navire, Thésée s’entraîne à la lutte avec un jeune Athénien."
+  text:
+    - "Un compagnon te saisit par la taille. Le pont roule, vous tombez, vous recommencez. Quand les montagnes de la Crète sortent de la mer, tes bras sont chauds et tes appuis sûrs. Tu sauras frapper le premier."
+
+knossos:
+  title: Les jeux de Cnossos
+  picture: "La cour du palais de Cnossos, aux colonnes rouges. Le roi Minos préside les jeux. Une jeune captive attend."
+  text:
+    - "Cnossos, le palais de Minos. Des colonnes rouges, une cour immense, une foule qui crie. Le roi donne des jeux en mémoire de son fils Androgée, mort sur la terre d’Athènes."
+    - "Les gardes vous poussent contre un mur. Un vieux Crétois hausse les épaules. Pour lui, il n’y a pas de monstre : le Labyrinthe est une prison, et les captifs sont le prix du vainqueur. À côté de toi, une fille serre les poings."
+
+taurus:
+  title: Taurus
+  picture: "Taurus, le général de Minos, s’avance pour lutter. Derrière lui, le roi regarde ailleurs."
+  text:
+    - "Taurus a encore gagné. La foule hurle son nom, et chaque cri le rend plus vif. Tu t’avances sur le sable. Tu demandes à combattre."
+    - "« Un enfant d’Athènes ! Je vais te casser en deux. »"
+    - "Il rit en montrant les captifs. Minos, lui, ne rit pas. Il n’a pas regardé la lutte. Il tient un vase, et son doigt suit un nom peint : Androgée. S’il levait la main, tous se tairaient."
+  ask-androgeus:
+    choice: Demander à Minos qui était Androgée
+    labels: [Il démarre en retard]
+  answer-taurus:
+    choice: Répondre à Taurus
+    labels: ["Furieux, il se garde mal"]
+
+crowd-quiet:
+  title: Le silence du roi
+  picture: "Minos, le visage grave, parle de son fils. Derrière lui, Taurus hésite."
+  text:
+    - "« Mon fils a battu tous les vôtres. On me l’a rendu mort. »"
+    - "Minos lève la main. La foule se tait. Sans ses cris, Taurus hésite et cherche un regard, les bras ballants. La lutte commence dans le silence."
+
+taurus-enraged:
+  title: La colère de Taurus
+  picture: "Taurus, furieux, se jette sur Thésée."
+  text:
+    - "« Tu ne gagnes qu’ici, devant ton roi. »"
+    - "La cour retient son souffle. Taurus rugit. Il ne songe plus à se garder, il ne songe qu’à t’écraser. Ses poings sont lourds, ses flancs sont ouverts. Le voilà sur toi."
+
+duel-taurus:
+  title: Taurus
+  picture: "Thésée face à Taurus, le général de Minos, dans la cour du palais."
+  # What his body does while he prepares a big blow
+  hints:
+    - Il baisse les épaules.
+    - Ses pieds s’ancrent dans le sable.
+    - Ses bras s’ouvrent lentement.
+    - Il prend une longue inspiration.
+  attack: Il frappe.
+  attack-softened: Il frappe. Tu tiens bon.
+  second: Il frappe encore.
+  second-softened: Il frappe encore. Tu tiens bon.
+  big: Il te soulève de terre !
+  big-softened: Il t’empoigne ! Tu tiens bon.
+  victory: "Taurus roule dans le sable, devant toute la Crète."
+
+ariadne:
+  title: Ariane
+  picture: "La nuit, dans le palais, Ariane vient trouver Thésée. Elle tient une pelote de fil."
+  text:
+    - "La nuit est tombée sur Cnossos. Demain, le Labyrinthe. Une lampe approche. C’est Ariane, la fille du roi. Elle t’a vu renverser Taurus."
+    - "Sa main tremble un peu. Dédale, qui a bâti le Labyrinthe, vient de lui en livrer les secrets. Dans son voile, elle cache une pelote de fil."
+    - "« Jurez de m’emmener à Athènes et de m’épouser. Alors, vous vivrez. »"
+  ask-daedalus:
+    choice: Jurer, et demander ce qui t’attend
+    labels: [Grands coups annoncés]
+  hide-fear:
+    choice: Jurer, sans rien montrer de ta peur
+    labels: ["Vie + {health} %"]
+
+daedalus-secret:
+  title: Le secret de Dédale
+  picture: "Ariane répète à Thésée, tout bas, ce que Dédale lui a dit."
+  text:
+    - "Tu jures. Ariane souffle la lampe et répète les mots de Dédale."
+    - "« Avant de charger, il gratte le sol. Écoute bien : tu l’entendras avant de le voir. »"
+    - "Du bout du pied, elle imite le bruit. Une fois, deux fois. Tu le retiens."
+
+dawn-together:
+  title: Jusqu’à l’aube
+  picture: "Thésée et Ariane, côte à côte, attendent le jour."
+  text:
+    - "Tu jures, d’une voix calme. Ariane respire enfin. Elle apporte du pain, du miel, de l’eau fraîche, et veille avec toi. Tu dors un peu. Au matin, tu te sens plus fort qu’en arrivant."
+
 gate:
   title: Le seuil
   picture: "Thésée et Ariane, de nuit, devant la porte du Labyrinthe. Ariane tient une pelote de fil."
@@ -24,7 +140,6 @@ labyrinth:
     - "La torche crépite. Aussitôt, le souffle s’arrête. Il ne reprend que lorsque la flamme se calme."
   put-out-torch:
     choice: Éteindre la torche et écouter
-    # What the duel recalls, one label for each effect in episode.yaml
     labels: [Tu agis en premier]
   walk-to-noise:
     choice: Marcher vers le bruit
@@ -47,7 +162,6 @@ heard:
 duel-minotaur:
   title: Le Minotaure
   picture: Thésée face au Minotaure, deux fois plus large que lui.
-  # What his body does while he prepares a big blow
   hints:
     - Il gratte le sol.
     - Son souffle s’accélère.
@@ -63,3 +177,129 @@ duel-minotaur:
   big: Il charge !
   big-softened: Il charge ! Tu tiens bon.
   victory: Le silence revient dans le Labyrinthe.
+
+way-out:
+  title: Le fil
+  picture: "Thésée ressort du Labyrinthe en suivant le fil. De jeunes Athéniens marchent derrière lui."
+  text:
+    - "Tu as tué le Minotaure de tes mains nues. Tu ne cries pas victoire. À tâtons, tu cherches le fil, et tu le suis, tournant après tournant."
+    - "Les jeunes Athéniens marchent derrière toi, en file, la main sur l’épaule de celui qui précède. Personne ne parle. Enfin, un peu d’air frais."
+    - "Dehors, la nuit est revenue. Ariane t’attend, les doigts sur le nœud que tu as serré à la porte."
+
+flight:
+  title: La fuite
+  picture: "Devant la porte du Labyrinthe, la nuit. En bas, les navires crétois. Ariane presse Thésée de partir."
+  text:
+    - "Sous les murs, les navires crétois dorment au mouillage. Presque personne ne les garde."
+    - "« Sur la mer, personne ne leur échappe », souffle Ariane."
+    - "Des torches descendent vers vous. C’est Deucalion, un fils de Minos, avec des gardes aux hauts boucliers. À la porte, tes compagnons sortent un à un. L’un d’eux trébuche, un autre le relève. Même épuisés, ils s’entraident."
+  pierce-hulls:
+    choice: Percer la coque des navires
+    labels: [Moins de boucliers]
+  captives-first:
+    choice: Faire sortir les captifs d’abord
+    labels: ["Vie + {health} %"]
+
+hulls:
+  title: Les navires percés
+  picture: "Deucalion se retourne vers le port, surpris. Thésée lui fait face."
+  text:
+    - "Tu dévales le chemin avec deux compagnons. Les haches mordent le bois, l’eau entre en grondant. Des cris montent du port. La moitié des gardes y courent."
+    - "Devant toi, il reste Deucalion, et bien peu de boucliers."
+
+captives:
+  title: Tous dehors
+  picture: "Thésée, entouré de deux jeunes Athéniens qui le soutiennent."
+  text:
+    - "Tu tends la main à chacun, jusqu’au dernier. Alors, ils se tournent vers toi : une épaule pour t’appuyer, une gorgée d’eau, un manteau. Ton souffle revient."
+    - "Les torches sont là. Deucalion aussi."
+
+duel-deucalion:
+  title: Deucalion
+  picture: "Thésée face à Deucalion, le fils de Minos, casqué et abrité derrière un haut bouclier."
+  hints:
+    - Il recule d’un pas.
+    - Son bras se tend derrière le bouclier.
+    - Les gardes s’écartent devant lui.
+    - Il cherche ton regard.
+  attack: Il frappe.
+  attack-softened: Il frappe. Tu tiens bon.
+  big: Il jette tout son poids sur toi !
+  big-softened: Il se jette sur toi ! Tu tiens bon.
+  protect: Les boucliers se resserrent.
+  answer: Ton coup glisse, et il te le rend.
+  answer-softened: Ton coup glisse. Tu pares le sien.
+  victory: Deucalion tombe devant la porte. La mer est à vous.
+
+naxos:
+  title: Naxos
+  picture: "Sur le navire couvert de vigne, Dionysos, couronné de lierre, se tient près d’Ariane."
+  text:
+    - "Vous fuyez dans la nuit, jusqu’à l’île de Naxos. Un parfum de raisin te réveille. En une seule nuit, la vigne a couvert le pont, le mât, les cordages. Aucune main humaine ne fait cela."
+    - "Un inconnu couronné de lierre se tient près d’Ariane. C’est Dionysos, le dieu du vin. Tes compagnons baissent les yeux."
+    - "« Elle reste ici. Toi, reprends la mer. »"
+  defy-dionysus:
+    choice: Défier Dionysos
+    chosen: "Tu as choisi : défier Dionysos."
+    against: "Il ne combattit pas le dieu. Il reprit la mer sans Ariane, et la pleura longtemps."
+  sail-on:
+    choice: Reprendre la mer sans elle
+
+delos:
+  title: Délos
+  picture: "Au couchant, de jeunes Athéniens dansent en file autour d’un autel fait de cornes."
+  text:
+    - "À Délos, l’île d’Apollon, tu remercies le dieu. Son autel est fait de cornes, toutes prises du côté gauche de la tête. On l’appelle le Kératon."
+    - "Tes compagnons se mettent en file, comme dans les couloirs. Un pas, un détour, un retour. Leurs pieds dessinent le Labyrinthe. Ils dansent tout ce qu’ils n’ont pas pu dire."
+    - "En tête de la file, une place est restée vide."
+  lead-dance:
+    choice: Mener la danse
+  watch-dance:
+    choice: Les regarder danser
+
+ending:
+  title: La voile noire
+  picture: "Le navire rentre au couchant, sous sa voile noire. Du haut du rocher, Égée le regarde venir."
+  text:
+    - "Athènes est en vue. Tu penses encore à Ariane, et personne ne pense à la voile. Elle est restée noire."
+    - "Du haut de l’Acropole, Égée la voit. Il croit son fils mort, et ne survit pas à son chagrin."
+    - "Te voilà roi. On raconte que la mer Égée porte depuis le nom de ton père. Quant au navire, les Athéniens le gardent pendant des siècles. Dès qu’une planche s’use, ils la remplacent."
+
+# Facts only, each with its source
+cards:
+  minotaur:
+    name: Le Minotaure
+    text: "Fils de Pasiphaé, l’épouse de Minos, il avait une tête de taureau et un corps d’homme. Minos l’enferma dans le Labyrinthe, que Dédale avait construit. Ses détours empêchaient d’en trouver la sortie."
+    source: "Apollodore, Bibliothèque, 3.1.4"
+  white-sail:
+    name: La voile blanche
+    text: "Le navire du tribut partait avec une voile noire. Égée remit au pilote une voile blanche, à hisser si son fils revenait vivant. Selon le poète Simonide, elle n’était pas blanche, mais écarlate."
+    source: "Plutarque, Vie de Thésée, 17"
+  androgeus:
+    name: Androgée
+    text: "Fils de Minos, il battit tous ses rivaux aux jeux d’Athènes. Selon une version, le taureau de Marathon le tua. Selon une autre, des concurrents jaloux l’assassinèrent. Après sa mort, Minos fit la guerre à Athènes, puis exigea le tribut."
+    source: "Apollodore, Bibliothèque, 3.15.7 et 3.15.8"
+  daedalus:
+    name: Dédale
+    text: "C’est lui qui construisit le Labyrinthe. À la demande d’Ariane, il révéla aussi le moyen d’en sortir : attacher un fil à la porte, et le dérouler en marchant."
+    source: "Apollodore, Bibliothèque, 3.1.4 ; Épitomé, 1.8 et 1.9"
+  ariadne:
+    name: Ariane
+    text: "Fille de Minos, elle tomba amoureuse de Thésée. Elle l’aida, contre la promesse de l’emmener à Athènes et de l’épouser. À Naxos, Dionysos l’enleva. Selon Plutarque, on racontait sa fin de bien d’autres façons."
+    source: "Apollodore, Épitomé, 1.8 et 1.9 ; Plutarque, Vie de Thésée, 20"
+  crane-dance:
+    name: La danse de la Grue
+    text: "À Délos, Thésée et ses compagnons dansèrent autour de l’autel de cornes, en imitant les détours du Labyrinthe. Selon Plutarque, les gens de l’île dansaient encore cette danse à son époque. Ils l’appelaient la Grue."
+    source: "Plutarque, Vie de Thésée, 21"
+  taurus:
+    name: Taurus
+    text: "Général de Minos, il gagnait tous les jeux, et on ne l’aimait pas. Selon l’historien Philochore, Thésée le vainquit à la lutte, et Minos rendit les captifs. Selon un autre auteur, Démon, Taurus mourut en combattant Thésée dans le port."
+    source: "Plutarque, Vie de Thésée, 19"
+  dionysus:
+    name: Dionysos
+    text: "Ce dieu enleva Ariane à Naxos. Selon Hygin, il lui avait offert une couronne d’or et de pierres précieuses. On la voit encore dans le ciel : c’est une constellation, la Couronne."
+    source: "Apollodore, Épitomé, 1.9 ; Hygin, Astronomie, 2.5"
+  asterion:
+    name: Astérion
+    text: "Astérion, ou Astérios, est le vrai nom du Minotaure. Certains Crétois disaient qu’il n’y avait jamais eu de monstre. Pour eux, le Labyrinthe était une prison, et les captifs, le prix offert aux vainqueurs des jeux."
+    source: "Apollodore, Bibliothèque, 3.1.4 ; Plutarque, Vie de Thésée, 16"

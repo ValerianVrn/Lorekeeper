@@ -1,13 +1,152 @@
 # The Minotaur episode. Its design is in episode.md, its texts in texts.fr.yaml.
-# Lot 1a holds the gate, the corridor and the duel; the other scenes come with lot 1b.
+# Part 7, the return under the black sail, is the picture that ends the story.
 id: theseus-minotaur
 hero: theseus
 # Built first, it has the numbers of a first tale (spec.md, section 3.5)
 episodesBefore: 0
 parts: 7
-start: gate
+start: tribute
 
 scenes:
+  - id: tribute
+    part: 1
+    picture:
+      place: harbour
+      figures:
+        - { id: aegeus, expression: worried, x: 330, y: 170 }
+        - { id: theseus, expression: determined, x: 20, y: 172 }
+    next: promise
+
+  - id: promise
+    part: 1
+    picture:
+      place: harbour
+      figures:
+        - { id: aegeus, expression: neutral, x: 10, y: 170 }
+        - { id: pilot, expression: neutral, x: 330, y: 172 }
+    choices:
+      - id: repeat-promise
+        clue: promise.text
+        effects:
+          - { kind: plain-hints }
+        card: white-sail
+        next: pilot-talks
+      - id: train
+        clue: promise.text
+        effects:
+          - { kind: full-bar, who: hero }
+        next: deck-training
+
+  - id: pilot-talks
+    part: 1
+    outcome: true
+    picture:
+      place: deck
+      figures:
+        - { id: pilot, expression: neutral, x: 330, y: 172 }
+        - { id: theseus, expression: neutral, x: 10, y: 172 }
+    next: knossos
+
+  - id: deck-training
+    part: 1
+    outcome: true
+    picture:
+      place: deck
+      figures:
+        - { id: athenian-boy, expression: determined, x: 330, y: 176 }
+        - { id: theseus, expression: determined, x: 10, y: 172 }
+    next: knossos
+
+  - id: knossos
+    part: 2
+    picture:
+      place: games
+      figures:
+        - { id: athenian-girl, expression: worried, x: 10, y: 176 }
+        - { id: minos, expression: neutral, x: 330, y: 166 }
+    next: taurus
+
+  - id: taurus
+    part: 2
+    picture:
+      place: games
+      figures:
+        - { id: minos, expression: worried, x: -10, y: 172, scale: 0.92 }
+        - { id: taurus, expression: determined, x: 310, y: 150, scale: 1.06 }
+    choices:
+      - id: ask-androgeus
+        clue: taurus.text
+        effects:
+          - { kind: less-energy, who: opponent }
+        card: androgeus
+        next: crowd-quiet
+      - id: answer-taurus
+        clue: taurus.text
+        effects:
+          - { kind: enraged }
+        next: taurus-enraged
+
+  - id: crowd-quiet
+    part: 2
+    outcome: true
+    picture:
+      place: games
+      figures:
+        - { id: taurus, expression: surprised, x: 340, y: 190, scale: 0.92, dark: 0.3 }
+        - { id: minos, expression: worried, x: 60, y: 160 }
+    next: duel-taurus
+
+  - id: taurus-enraged
+    part: 2
+    outcome: true
+    picture:
+      place: games
+      figures:
+        - { id: taurus, expression: determined, x: 72, y: 60, scale: 1.6, rush: true }
+    next: duel-taurus
+
+  - id: ariadne
+    part: 3
+    picture:
+      place: palace
+      figures:
+        - { id: theseus, expression: neutral, x: 20, y: 172 }
+        - { id: ariadne, expression: worried, x: 320, y: 168 }
+    choices:
+      - id: ask-daedalus
+        clue: ariadne.text
+        effects:
+          - { kind: plain-hints }
+        card: daedalus
+        next: daedalus-secret
+      - id: hide-fear
+        clue: ariadne.text
+        effects:
+          - { kind: more-health, who: hero }
+        card: ariadne
+        next: dawn-together
+
+  - id: daedalus-secret
+    part: 3
+    outcome: true
+    picture:
+      place: palace
+      dark: 0.2
+      figures:
+        - { id: theseus, expression: surprised, x: 20, y: 172 }
+        - { id: ariadne, expression: determined, x: 320, y: 168 }
+    next: gate
+
+  - id: dawn-together
+    part: 3
+    outcome: true
+    picture:
+      place: palace
+      figures:
+        - { id: ariadne, expression: neutral, x: 300, y: 168 }
+        - { id: theseus, expression: neutral, x: 40, y: 172 }
+    next: gate
+
   - id: gate
     part: 4
     picture:
@@ -68,16 +207,134 @@ scenes:
         - { id: minotaur, expression: determined, x: 42, y: 66, scale: 1.8, rush: true }
     next: duel-minotaur
 
+  - id: way-out
+    part: 5
+    picture:
+      place: labyrinth
+      figures:
+        - { id: athenian-boy, expression: worried, x: 400, y: 200, scale: 0.8, dark: 0.3 }
+        - { id: athenian-girl, expression: surprised, x: 250, y: 186, scale: 0.9, dark: 0.15 }
+        - { id: theseus, expression: neutral, x: 10, y: 172 }
+    next: flight
+
+  - id: flight
+    part: 5
+    picture:
+      place: gate
+      figures:
+        - { id: theseus, expression: worried, x: -30, y: 176 }
+        - { id: ariadne, expression: worried, x: 330, y: 168 }
+    choices:
+      - id: pierce-hulls
+        clue: flight.text
+        effects:
+          - { kind: less-defense, who: opponent }
+        next: hulls
+      - id: captives-first
+        clue: flight.text
+        effects:
+          - { kind: more-health, who: hero }
+        next: captives
+
+  - id: hulls
+    part: 5
+    outcome: true
+    picture:
+      place: gate
+      figures:
+        - { id: deucalion, expression: surprised, x: 330, y: 176, scale: 0.96 }
+        - { id: theseus, expression: determined, x: -20, y: 172 }
+    next: duel-deucalion
+
+  - id: captives
+    part: 5
+    outcome: true
+    picture:
+      place: gate
+      figures:
+        - { id: athenian-boy, expression: neutral, x: 360, y: 186, scale: 0.92 }
+        - { id: athenian-girl, expression: neutral, x: -60, y: 186, scale: 0.92 }
+        - { id: theseus, expression: determined, x: 150, y: 168 }
+    next: duel-deucalion
+
+  - id: naxos
+    part: 6
+    picture:
+      place: naxos
+      figures:
+        - { id: ariadne, expression: surprised, x: 0, y: 176 }
+        - { id: dionysus, expression: neutral, x: 320, y: 150, scale: 1.05 }
+    choices:
+      - id: defy-dionysus
+        clue: naxos.text
+        against: true
+        picture:
+          place: naxos
+          figures:
+            - { id: theseus, expression: surprised, x: 10, y: 172 }
+            - { id: dionysus, expression: determined, x: 310, y: 130, scale: 1.1 }
+      - id: sail-on
+        clue: naxos.text
+        next: delos
+
+  - id: delos
+    part: 6
+    picture:
+      place: delos
+      figures:
+        - { id: theseus, expression: neutral, x: -60, y: 182, scale: 0.95 }
+    choices:
+      - id: lead-dance
+        clue: delos.text
+        card: crane-dance
+        next: end
+      - id: watch-dance
+        clue: delos.text
+        noticed: true
+        next: end
+
+# v and f start from spec.md, section 3.4, and are tuned with every path to the duel
 duels:
+  - id: duel-taurus
+    part: 2
+    opponent: taurus
+    place: games
+    aids: []
+    tuning:
+      easy: { health: 2.4, strength: 0.4, prepare: 0.48 }
+      medium: { health: 2.28, strength: 0.485, prepare: 0.46 }
+      hard: { health: 1.8, strength: 0.6 }
+    next: ariadne
   - id: duel-minotaur
     part: 4
     opponent: minotaur
-    place: palace
+    place: labyrinth
     aids: [ariadne-thread]
-    # v and f of spec.md, section 3.4. The style prepares a charge 45% of the time: less in Medium, more in Hard
     tuning:
-      easy: { health: 1.95, strength: 0.56 }
-      medium: { health: 1.94, strength: 0.72, prepare: 0.37 }
-      hard: { health: 1.86, strength: 1.36, prepare: 0.54 }
-    # The next scenes come with lot 1b
-    next: end
+      easy: { health: 2.3, strength: 0.55 }
+      medium: { health: 1.98, strength: 0.9, prepare: 0.5 }
+      hard: { health: 2.1, strength: 1.2 }
+    next: way-out
+  - id: duel-deucalion
+    part: 5
+    opponent: deucalion
+    place: gate
+    aids: []
+    tuning:
+      easy: { health: 1.7, strength: 0.7 }
+      medium: { health: 1.8, strength: 0.95 }
+      hard: { health: 1.85, strength: 1.5, prepare: 0.16 }
+    next: naxos
+
+items: { easy: aegeus-sandals, medium: ariadne-crown, hard: keraton-horn }
+
+cards:
+  - { id: minotaur, kind: story }
+  - { id: white-sail, kind: scenario }
+  - { id: androgeus, kind: scenario }
+  - { id: daedalus, kind: scenario }
+  - { id: ariadne, kind: scenario }
+  - { id: crane-dance, kind: scenario }
+  - { id: taurus, kind: medium }
+  - { id: dionysus, kind: medium }
+  - { id: asterion, kind: hard }

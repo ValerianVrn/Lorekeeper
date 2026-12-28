@@ -2,7 +2,6 @@
 import {
   ABILITIES,
   type AbilityId,
-  CHOICE_HEALTH,
   ENRAGED,
   FILL_SECONDS,
   FILL_SPEED,
@@ -14,7 +13,9 @@ import {
   HURT_TRICK_SHARE,
   type ItemEffect,
   LESS_DEFENSE,
+  LESS_HEALTH,
   LUCK,
+  MORE_HEALTH,
   PROTECTED_DAMAGE,
   STYLES,
   type Stats,
@@ -125,10 +126,10 @@ export function createDuel(setup: DuelSetup): DuelState {
   const enraged = effects.some((effect) => effect.kind === 'enraged');
 
   const side = (who: Side, health: number) => {
-    const most = Math.round(health * (has('more-health', who) ? 1 + CHOICE_HEALTH : 1));
+    const most = Math.round(health * (has('more-health', who) ? 1 + MORE_HEALTH : 1));
     return {
       most,
-      health: Math.round(most * (has('less-health', who) ? 1 - CHOICE_HEALTH : 1)),
+      health: Math.round(most * (has('less-health', who) ? 1 - LESS_HEALTH : 1)),
       energy: has('full-bar', who) ? 1 : has('less-energy', who) ? -0.5 : 0,
       protected: false,
     };

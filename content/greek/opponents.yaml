@@ -2,3 +2,9 @@
 minotaur:
   style: heavy
   stand: { x: 330, y: 118, scale: 1.14 }
+taurus:
+  style: swift
+  stand: { x: 322, y: 136, scale: 1.08 }
+deucalion:
+  style: guarded
+  stand: { x: 356, y: 164, scale: 1.02 }

@@ -97,11 +97,11 @@ An opponent has Défense = Ref, Vie = Ref × *v* and Force = Ref × *f*. Their s
 | Couronne d'Ariane, rare | The first trick is not weakened by a blow | Divin 20%, unchanged | 69 · 37%, against 69 · 36% with the stat alone |
 | Corne du Kératon, unique | The first guard takes no time, and lasts one action longer | Force 10% instead of 30% | 87 · 64%, against 82 · 40% for a plain 30% |
 
-  Measured on the Minotaur at level 9, wearing that item only (51 · 25% with nothing). With the full 30%, the horn wins 95 · 77%: too much for one item.
+  Measured on the Minotaur of lot 1a at level 9, wearing that item only (51 · 25% with nothing). With the full 30%, the horn wins 95 · 77%: too much for one item.
 - Item slots: one at level 1, two at level 3, three at level 10. Two consumables per run, at most five of each owned.
 - The first win at a difficulty gives its item; later wins give one consumable, chosen among three.
 - In Easy, each retry has +10% health, up to +50%.
-- **Effects of choices**, always told by an outcome scene (section 4): *full bar*, energy at 100% at the start; *less energy*, the opponent's bar starts 50% late; *more* or *less health*, 15%; *enraged*, Force × 1.2 and Défense × 0.85; *less defense*, Défense × 0.85; *plain hints*, each big blow is announced plainly with its icon, instead of being hinted at.
+- **Effects of choices**, always told by an outcome scene (section 4): *full bar*, energy at 100% at the start; *less energy*, the opponent's bar starts 50% late; *more health*, 10%; *less health*, 20%, because it always comes with an opponent who strikes first; *enraged*, Force × 1.2 and Défense × 0.85; *less defense*, Défense × 0.85; *plain hints*, each big blow is announced plainly with its icon, instead of being hinted at.
 
 ### 3.7 Balance limits
 
@@ -127,7 +127,13 @@ A careful duel lasts 6 to 16 player turns.
 - With the Minotaur tuned for Hard as a level 9 duel, the careful player wins 0 to 3% at level 6, 16 to 43% at level 8 and 56 to 84% at level 9, depending on the answer given before (table in `docs/roadmap.md`).
 - With both answers of a choice to satisfy, few values fit: the Minotaur prepares a charge 37% of the time in Medium and 54% in Hard, instead of 45%.
 
-Other abilities and special effects are not simulated yet.
+**What lot 1b found**, with the three duels of the whole tale:
+
+- Answers add up: with *more health* at 15% on top of a full bar, no *v* and *f* kept the careful player within the limits on the four paths to the Minotaur, 35 points apart. At 10%, and with *less health* at 20%, they are 22 apart in Hard and every limit holds.
+- With *plain hints*, the distracted player misses about one big blow in ten instead of four, and answers most of the others as the careful one does.
+- Against a swift opponent, striking first is worth a lot. Taurus is the narrowest duel to tune: more health, less Force, and big blows more often than his style in Easy and Medium (table in `docs/roadmap.md`).
+
+Other abilities are not simulated yet.
 
 ## 4. Making an episode
 

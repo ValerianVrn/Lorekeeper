@@ -115,19 +115,51 @@ describe.each(MYTHOLOGIES)('%s', (name, mythology) => {
         });
       });
 
+      test('the story ends with 60 to 100 words', () => {
+        for (const key of ['title', 'picture']) text(`ending.${key}`);
+        const length = text.all('ending.text').reduce((sum, line) => sum + words(line), 0);
+        expect(length).toBeGreaterThanOrEqual(60);
+        expect(length).toBeLessThanOrEqual(100);
+      });
+
+      test('every card and every item can be won, and every card has facts and a source', () => {
+        const cards = episode.cards.map((card) => card.id);
+        expect(new Set(cards).size).toBe(cards.length);
+        const kinds = episode.cards.map(({ kind }) => kind);
+        for (const kind of ['story', 'medium', 'hard']) expect(kinds).toContain(kind);
+        const chosen = episode.scenes.flatMap(({ choices = [] }) =>
+          choices.flatMap((choice) => ('card' in choice && choice.card ? [choice.card] : [])),
+        );
+        const scenario = episode.cards.flatMap(({ id: card, kind }) =>
+          kind === 'scenario' ? [card] : [],
+        );
+        expect(chosen.sort()).toEqual(scenario.sort());
+        for (const card of cards) {
+          text(`cards.${card}.name`);
+          text(`cards.${card}.source`);
+          const sentences = text(`cards.${card}.text`).split(/[.!?](?:\s|$)/).length - 1;
+          expect(sentences, card).toBeGreaterThanOrEqual(2);
+          expect(sentences, card).toBeLessThanOrEqual(4);
+        }
+        const { easy, medium, hard } = episode.items;
+        const rarities = [easy, medium, hard].map((item) => mythology.items[item]?.rarity);
+        expect(rarities).toEqual(['common', 'rare', 'unique']);
+      });
+
       test('duels have an opponent, their objects and enough short hints', () => {
         for (const duel of episode.duels) {
           expect(mythology.opponents).toHaveProperty(duel.opponent);
           for (const aid of duel.aids) expect(mythology.aids).toHaveProperty(aid);
-          for (const kind of ['hints', 'again']) {
+          const { style } = mythology.opponents[duel.opponent] ?? {};
+          // Only a heavy opponent can prepare twice in a row
+          for (const kind of style === 'heavy' ? ['hints', 'again'] : ['hints']) {
             const lines = text.all(`${duel.id}.${kind}`);
             expect(lines.length).toBeGreaterThanOrEqual(3);
             for (const line of lines) expect(words(line)).toBeLessThan(8);
           }
           const keys = ['title', 'picture', 'victory', 'attack', 'big'];
-          const { style } = mythology.opponents[duel.opponent] ?? {};
           if (style === 'swift') keys.push('second', 'second-softened');
-          if (style === 'guarded') keys.push('protect', 'answer');
+          if (style === 'guarded') keys.push('protect', 'answer', 'answer-softened');
           for (const key of [...keys, 'attack-softened', 'big-softened']) text(`${duel.id}.${key}`);
         }
       });

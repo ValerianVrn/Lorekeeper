@@ -172,8 +172,8 @@ test('choices change the start of the duel', () => {
   expect(start({ kind: 'full-bar', who: 'hero' }).hero.energy).toBe(1);
   expect(nextTurn(start({ kind: 'full-bar', who: 'opponent' })).who).toBe('opponent');
   expect(start({ kind: 'less-energy', who: 'opponent' }).opponent.energy).toBe(-0.5);
-  expect(start({ kind: 'less-health', who: 'opponent' }).opponent.health).toBe(270);
-  expect(start({ kind: 'more-health', who: 'hero' }).hero.health).toBe(224);
+  expect(start({ kind: 'less-health', who: 'opponent' }).opponent.health).toBe(254);
+  expect(start({ kind: 'more-health', who: 'hero' }).hero.health).toBe(215);
   const enraged = start({ kind: 'enraged' });
   expect(attackDamage(enraged)).toBeCloseTo(((195 / 4) * 245) / (227 * 0.85));
   expect(createDuel(setup({ bonusHealth: 0.1 })).hero.most).toBe(215);

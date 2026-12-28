@@ -13,10 +13,11 @@ import {
   startRun,
   winDuel,
 } from '../run.ts';
+import type { Save, SavedRun } from '../save/save.ts';
+import { loadSave, storeSave } from '../save/storage.ts';
 import { DefeatScreen } from './DefeatScreen.tsx';
 import { DuelScreen } from './duel/DuelScreen.tsx';
 import { duelLabels } from './duel/labels.ts';
-import type { Lesson } from './duel/lessons.ts';
 import { FullScreenButton } from './FullScreen.tsx';
 import { Laurels } from './Laurels.tsx';
 import { PauseButton, PauseSheet } from './PauseSheet.tsx';
@@ -26,11 +27,11 @@ import { SetupScreen } from './setup/SetupScreen.tsx';
 import { useTitleFocus, useWide } from './use.ts';
 
 export function App() {
-  const [preparation, prepare] = useState<Preparation>();
-  const [run, setRun] = useState<Run>();
-  const [known, setKnown] = useState<Lesson[]>([]);
+  const [save, setSave] = useState(() => loadSave(localStorage).save);
+  /** Before the run begins. Once it has, the save holds it */
+  const [draft, prepare] = useState<Preparation>();
   /** Over the run: a sheet, a defeat, the setup changed after it, or the poster */
-  const [over, show] = useState<'pause' | 'defeat' | 'setup' | 'poster'>();
+  const [over, show] = useState<'pause' | 'defeat' | 'setup' | 'poster' | undefined>('poster');
   /** Each try at a duel is a new one */
   const [tries, setTries] = useState(0);
   /** On a phone, the button is in the pause sheet: the bars need the room */
@@ -38,8 +39,22 @@ export function App() {
   const episode = greece.episodes[0];
   if (!episode) return null;
 
+  const saved = save.runs[episode.id];
+  const run = saved?.run;
+  const preparation = saved?.preparation ?? draft;
+  const update = (change: Partial<Save>) => {
+    const next = { ...save, ...change };
+    storeSave(localStorage, next);
+    setSave(next);
+  };
+  /** Leaving and coming back finds the run where it was: every step is saved */
+  const keep = (next: SavedRun | undefined) => {
+    const { [episode.id]: _, ...others } = save.runs;
+    update({ runs: next ? { ...others, [episode.id]: next } : others });
+  };
   const goTo = (next: Run | undefined) => {
-    setRun(next);
+    if (preparation) keep(next && { run: next, preparation });
+    if (!next) prepare(preparation);
     show(undefined);
   };
   const retry = () => {
@@ -49,8 +64,9 @@ export function App() {
 
   if (!preparation || over === 'poster') {
     const borrow = ({ level, difficulty, items }: ExamplePlayer) => {
+      keep(undefined);
       prepare({ level, difficulty, items, points: {}, consumables: [] });
-      goTo(undefined);
+      show(undefined);
     };
     const resume = run && (() => show(undefined));
     return <StartScreen episode={episode} onPick={borrow} onResume={resume} />;
@@ -61,7 +77,7 @@ export function App() {
       <SetupScreen
         episode={episode}
         preparation={preparation}
-        onChange={prepare}
+        onChange={(next) => (run ? keep({ run, preparation: next }) : prepare(next))}
         resuming={resuming}
         onBack={() => show(resuming ? 'defeat' : 'poster')}
         onBegin={() => (resuming ? retry() : goTo(startRun(episode)))}
@@ -119,7 +135,7 @@ export function App() {
           onRestart={() => goTo(undefined)}
           onQuit={() => {
             // In Hard, one defeat ends the run
-            if (difficulty === 'hard') setRun(undefined);
+            if (difficulty === 'hard') keep(undefined);
             setTries(tries + 1);
             show('poster');
           }}
@@ -136,12 +152,12 @@ export function App() {
           labels={duelLabels(episode, run)}
           paused={over === 'pause'}
           tools={tools}
-          known={known}
-          onLearn={(lesson) => setKnown((before) => [...before, lesson])}
+          known={save.lessons}
+          onLearn={(lesson) => update({ lessons: [...save.lessons, lesson] })}
           onEnd={(winner) => {
             if (winner === 'hero') goTo(winDuel(run, duel));
             else {
-              setRun({ ...run, defeats: run.defeats + 1 });
+              keep({ run: { ...run, defeats: run.defeats + 1 }, preparation });
               show('defeat');
             }
           }}
@@ -155,7 +171,7 @@ export function App() {
       difficulty={preparation.difficulty}
       onAgain={() => goTo(undefined)}
       onQuit={() => {
-        setRun(undefined);
+        keep(undefined);
         show('poster');
       }}
     />

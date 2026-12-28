@@ -1,6 +1,6 @@
 # Le Minotaure: episode design
 
-What happens, what the player chooses and what they win. The French texts below are samples of tone; the final script is written in lot 1. Rules are in `intent.md`.
+What happens, what the player chooses and what they win. The French texts below are samples of tone; the script is `texts.fr.yaml`. Rules are in `intent.md`.
 
 - Cycle: Thésée, second episode, after *La route d'Athènes*. It is built first, so in lots 1a and 1b it also has to teach the game.
 - Kind: battle, three duels, about 25 to 30 minutes the first time (to check in lot 1b)
@@ -27,22 +27,24 @@ Each choice has a clue in the text just before it. Both answers can win; one sui
 
 | Scene | Clue | Choice | Effect |
 |---|---|---|---|
-| 1 | The pilot says that no one has ever thrown Taurus, the general who wins every game | « Répéter la promesse de la voile devant le pilote » | He goes on talking: Taurus's first big blow is announced clearly. Card: La voile blanche |
+| 1 | The pilot says that no one has ever thrown Taurus, the general who wins every game | « Répéter la promesse devant le pilote » | He goes on talking: Taurus's big blows are announced clearly. Card: La voile blanche |
 | | | « T'entraîner à la lutte sur le pont » | Thésée starts the duel with a full energy bar |
 | 2 | Minos looks at a vase painted with his son's name. Taurus laughs at the captives | « Demander à Minos qui était Androgée » | Minos quiets the crowd: Taurus starts with less energy. Card: Androgée |
 | | | « Répondre à Taurus » | Taurus is enraged: he hits harder and protects himself less |
-| 3 | Ariane's hands shake. She says Dédale is the only one who knows the way | « Jurer, et demander ce qui t'attend là-dessous » | She tells what Dédale knows: the Minotaur always scrapes the ground before charging. Card: Dédale |
+| 3 | Ariane's hands shake. She says Dédale is the only one who knows the way | « Jurer, et demander ce qui t'attend » | She tells what Dédale knows: the Minotaur always scrapes the ground before charging. His big blows are announced clearly. Card: Dédale |
 | | | « Jurer, sans rien montrer de ta peur » | She trusts him: Thésée enters the duel with more health. Card: Ariane |
 | 4, the gate | Ariane holds out the thread again | « Partir sans le fil » | **Against the myth**: short message, back to the choice |
 | | | « Attacher le fil à la porte » | The story goes on |
 | 4, inside | The breathing stops each time the torch crackles | « Éteindre la torche et écouter » | Outcome scene: the Minotaur passes in the dark without seeing him. Thésée acts first |
 | | | « Marcher vers le bruit » | Outcome scene: he hears the steps, runs and comes out of the corridor, out of breath. The Minotaur acts first, but he is tired: less health |
 | 5 | The captives are free. The Cretan ships are close, and badly guarded | « Percer la coque des navires » (Pherecydes, in Plutarch 19) | Some guards run to the ships: Deucalion has less protection |
-| | | « Faire sortir les captifs d'abord » | They help him up: Thésée gets some health back |
+| | | « Faire sortir les captifs d'abord » | They help him up: Thésée enters the duel with more health |
 | 6, Naxos | The vines grow over the deck in a single night | « Défier Dionysos » | **Against the myth**: short message, back to the choice |
 | | | « Reprendre la mer sans elle » | The story goes on |
 | 6, Délos | The young people walk in single file, like in the corridors | « Mener la danse » | Card: La danse de la Grue |
 | | | « Les regarder danser » | Extra XP |
+
+Some of these scenes are split on screen, so that no text goes over 80 words: a place first, then the choice. Each answer that changes a duel has its own outcome scene.
 
 Scene 7 has no choice: the player cannot save Égée, and the text never suggests they could have.
 

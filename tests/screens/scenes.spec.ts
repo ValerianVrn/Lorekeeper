@@ -1,6 +1,6 @@
-import { begin, expect, expectGoodScreen, test } from './helpers.ts';
+import { begin, expect, expectGoodScreen, jump, test } from './helpers.ts';
 
-test('from the poster to the end of the gate scene', async ({ page }) => {
+test('from the poster to the door, and into the Labyrinth', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { name: 'Thésée' })).toBeVisible();
   await expectGoodScreen(page);
@@ -30,7 +30,7 @@ const answers = [
   {
     choice: 'Marcher vers le bruit',
     title: 'Le bruit de tes pas',
-    labels: { hero: [], opponent: ['Il agit en premier', 'Fatigué − 15 %'] },
+    labels: { hero: [], opponent: ['Il agit en premier', 'Fatigué − 20 %'] },
   },
 ];
 for (const { choice, title, labels } of answers)
@@ -46,3 +46,34 @@ for (const { choice, title, labels } of answers)
     await expect(page.locator('.life.hero .label')).toHaveText(labels.hero);
     await expect(page.locator('.life.opponent .label')).toHaveText(labels.opponent);
   });
+
+/** The other scenes, in groups that run at the same time */
+const scenes = [
+  ['tribute', 'promise', 'pilot-talks', 'deck-training'],
+  ['knossos', 'taurus', 'crowd-quiet', 'taurus-enraged'],
+  ['ariadne', 'daedalus-secret', 'dawn-together', 'way-out'],
+  ['flight', 'hulls', 'captives', 'naxos', 'delos'],
+];
+for (const group of scenes)
+  test(`these scenes fit, with their answers: ${group.join(', ')}`, async ({ page }) => {
+    await begin(page);
+    for (const scene of group) {
+      await jump(page, scene);
+      await expect(page.locator('.scene h1')).toBeFocused();
+      await expectGoodScreen(page);
+      await expect(page.locator('.choice').last()).toBeInViewport({ ratio: 1 });
+    }
+  });
+
+test('the tale can be played up to the first duel, and Taurus strikes', async ({ page }) => {
+  await begin(page, 1, 'promise');
+  for (const name of ['Répéter la promesse', 'Continuer', 'Continuer', 'Répondre à Taurus'])
+    await page.getByRole('button', { name }).click();
+  await page.getByRole('button', { name: 'Combattre' }).click();
+  await expect(page.locator('.life.opponent .label')).toHaveText([
+    'Grands coups annoncés',
+    'Furieux, il se garde mal',
+  ]);
+  await expect(page.getByText('À toi, Thésée')).toBeVisible();
+  await expectGoodScreen(page);
+});

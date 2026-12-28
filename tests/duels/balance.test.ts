@@ -72,7 +72,8 @@ function pathsTo(episode: Episode, duel: Duel): { name: string; effects: DuelEff
     if (other) follow(other.next, [], []);
   };
   follow(episode.start, [], []);
-  return paths;
+  // Answers given before an earlier duel lead to the same path several times
+  return [...new Map(paths.map((path) => [path.name, path])).values()];
 }
 
 const duels = greece.episodes.flatMap((episode) =>
