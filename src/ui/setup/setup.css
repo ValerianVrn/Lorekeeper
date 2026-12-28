@@ -6,20 +6,29 @@
 }
 .banner {
   position: relative;
-  height: 7.6rem;
-  flex: none;
+  /* Takes the room that is left on tall phones */
+  flex: 1 0 7.6rem;
+  max-height: 17rem;
   overflow: hidden;
 }
 .banner > svg {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
+}
+.banner > .banner-hero {
+  inset: 14% 8% 0 auto;
+  width: 52%;
+  height: 86%;
+  background: radial-gradient(closest-side, #ffb27066, #ffb27000);
 }
 .banner-text {
   position: absolute;
   inset: 0 auto 0 0;
-  width: 58%;
+  width: 52%;
   padding: 0.7rem 0 0 1.1rem;
-  background: linear-gradient(90deg, #0b0705e6 55%, #0b070500);
+  background: linear-gradient(90deg, #0b0705e6 40%, #0b070500);
   line-height: 1.2;
 }
 .banner h1 {
@@ -54,6 +63,7 @@
   gap: 0.4rem;
 }
 .points h2 {
+  flex: none;
   margin-right: 0.3rem;
   font-size: 1.2rem;
   color: var(--accent);
@@ -88,6 +98,11 @@
 }
 .round .icon {
   color: #c9ab92;
+}
+.points-tip {
+  font-size: 0.95rem;
+  line-height: 1.1;
+  color: var(--muted);
 }
 .round.undo {
   margin: 0 -0.6rem 0 auto;
@@ -196,10 +211,10 @@
   font-weight: 600;
 }
 .tile-bar {
+  position: relative;
   height: 6px;
-  margin-top: 0.4rem;
+  margin: 0.45rem 6px 0.1rem;
   border-radius: 4px;
-  overflow: hidden;
   background: #47301f;
 }
 .tile-bar i {
@@ -207,6 +222,20 @@
   height: 100%;
   border-radius: 4px;
   background: #ffc65c;
+}
+/* The knob says that the bar can be slid */
+.tile-bar b {
+  position: absolute;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  margin: -7px;
+  border: 2px solid #1b0f09;
+  border-radius: 50%;
+  background: #a5835c;
+}
+.from-points .tile-bar b {
+  background: #ffe2a3;
 }
 .tile-add,
 .tile-remove {
@@ -220,6 +249,8 @@
   -webkit-touch-callout: none;
 }
 .tile-add {
+  /* Sideways slides place points, up and down still scrolls */
+  touch-action: pan-y;
   inset: 0;
   border-radius: 10px;
 }
@@ -328,7 +359,13 @@
 /* The smallest phones keep everything in one screen */
 @media (max-height: 700px) and (max-width: 899px) {
   .banner {
-    height: 6.3rem;
+    flex-basis: 6.3rem;
+  }
+  /* Between the text and the way back */
+  .banner > .banner-hero {
+    inset: 6% 19% 0 auto;
+    width: 30%;
+    height: 94%;
   }
   .banner-text {
     padding-top: 0.4rem;
@@ -352,11 +389,12 @@
   }
   .banner {
     grid-area: hero;
-    height: auto;
+    max-height: none;
   }
-  .banner > svg {
-    position: absolute;
-    inset: 0;
+  .banner > .banner-hero {
+    inset: 3rem 0 auto;
+    width: 100%;
+    height: calc(100% - 7.5rem);
   }
   .banner-text {
     inset: auto 0 0;
@@ -414,7 +452,7 @@
   }
   .tile-bar {
     height: 8px;
-    margin-top: 0.6rem;
+    margin-block: 0.6rem 0.1rem;
   }
   .setup-begin {
     grid-area: begin;

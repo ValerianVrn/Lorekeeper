@@ -48,6 +48,41 @@ test('holding a tile adds many points, and stops at the limit', async ({ page })
   await pointsLeft(page, 5);
 });
 
+test('sliding on a tile fills it in one gesture, and empties it', async ({ page }) => {
+  await openSetup(page, 9);
+  await expect(page.getByText('Glisse sur une case')).toBeVisible();
+  const add = button(page, 'Ajouter un point en Force');
+  const box = await add.boundingBox();
+  if (!box) throw new Error('No tile');
+  const y = box.y + box.height / 2;
+  const slide = async (from: number, to: number) => {
+    await page.mouse.move(box.x + box.width * from, y);
+    await page.mouse.down();
+    await page.mouse.move(box.x + box.width * to, y, { steps: 8 });
+    // Staying there does not add more
+    await page.waitForTimeout(500);
+    await page.mouse.up();
+  };
+  // Half the width is half of the 25 points a stat can take at level 9
+  await slide(0.1, 0.6);
+  await expect(tile(page, 'Force').locator('.tile-placed')).toHaveText(/^1[23]$/);
+  await expect(page.getByText('Glisse sur une case')).toHaveCount(0);
+  await slide(0.1, 0.95);
+  await expect(tile(page, 'Force').locator('.tile-placed')).toHaveText('25');
+  await pointsLeft(page, 20);
+  await expectGoodScreen(page);
+  // A tap after a slide still adds one point, and the keyboard too
+  await slide(0.5, 0.42);
+  const placed = Number(await tile(page, 'Force').locator('.tile-placed').innerText());
+  expect(placed).toBeLessThan(25);
+  await add.click();
+  await pointsLeft(page, 45 - placed - 1);
+  await add.press('Enter');
+  await pointsLeft(page, 45 - placed - 2);
+  await slide(0.95, -0.1);
+  await expect(tile(page, 'Force').locator('.tile-placed')).toHaveCount(0);
+});
+
 test('the « i » describes every stat, without numbers', async ({ page }) => {
   await openSetup(page, 4);
   const info = button(page, 'Les caractéristiques');

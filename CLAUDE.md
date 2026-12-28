@@ -2,7 +2,7 @@
 
 A free web RPG to learn the world's mythologies by playing them: illustrated scenes, choices, duels, items and a card collection.
 
-**Current stage: lot 1a**, the Minotaur duel. Order of work: `spec.md`, section 9.
+**Current stage: lot 1b**, the whole Minotaur episode. Order of work: `spec.md`, section 9.
 
 ## Key documents
 

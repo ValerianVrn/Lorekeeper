@@ -55,7 +55,7 @@ Mythology → **cycle** → **episode**.
 - In Medium and Hard, points and items are locked once the episode starts.
 
 - Each blow varies a little, on both sides, so that no fixed sequence wins.
-- Buttons show an icon and a name, without numbers: the damage depends on the opponent, and appears when the blow lands.
+- Buttons show an icon and a name, without numbers (an object says what it does before it is used): the damage depends on the opponent, and appears when the blow lands.
 - Hard asks the player to train first, with other tales or by playing again.
 
 ## Explaining the game

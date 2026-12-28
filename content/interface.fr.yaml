@@ -28,6 +28,8 @@ setup:
   undo: Retirer tous les points
   add: "Ajouter un point en {stat}"
   remove: "Retirer un point en {stat}"
+  # Shown until a first point is placed
+  slide: Glisse sur une case pour la remplir
   explain: "Les caractéristiques, à quoi ça sert ?"
   slot-empty: Libre
   slot-locked: Au niveau {level}
@@ -69,6 +71,10 @@ duel:
   trick: { name: Ruser, done: Tu feintes. Il perd ta trace. }
   protect: { name: Se protéger, done: Tu te mets en garde. }
   recharging: se recharge
+  # The sheet of an object, opened by a tap
+  use: Utiliser
+  keep: Garder
+  once: Sert une seule fois et prend ton tour.
   fallen: Tu tombes.
   # The first duel introduces each action once, when it becomes useful
   first:

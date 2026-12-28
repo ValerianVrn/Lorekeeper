@@ -14,18 +14,21 @@ interface Props {
   gains: Gains;
   /** What the stat changes for this hero, in a word or two */
   effect: string;
-  onAdd: () => void;
-  onRemove: () => void;
+  onPlace: (points: number) => void;
 }
 
 const signed = (percent: number) => `${percent < 0 ? '−' : '+'}${Math.abs(percent)}\u00a0%`;
 
-/** One stat. The whole tile adds a point; the buttons lie over the text, which stays readable */
+/** One stat. A tap on the tile adds a point, a slide fills it; the buttons lie over the text, which stays readable */
 export function StatTile(props: Props) {
-  const { stat, value, placed, most, canAdd, gains, effect, onAdd, onRemove } = props;
+  const { stat, value, placed, most, canAdd, gains, effect, onPlace } = props;
   const name = ui(`stats.${stat}`);
-  const add = useHold(() => canAdd && onAdd());
-  const remove = useHold(() => placed > 0 && onRemove());
+  const add = useHold(() => canAdd && onPlace(placed + 1), {
+    from: placed,
+    most,
+    onSlide: onPlace,
+  });
+  const remove = useHold(() => placed > 0 && onPlace(placed - 1));
   const kind = placed ? ' from-points' : gains.items ? ' from-items' : '';
   return (
     <li class={`tile${kind}`}>
@@ -44,6 +47,7 @@ export function StatTile(props: Props) {
       </p>
       <span class="tile-bar" aria-hidden="true">
         <i style={{ width: `${(100 * placed) / most}%` }} />
+        <b style={{ left: `${(100 * placed) / most}%` }} />
       </span>
       <button
         type="button"

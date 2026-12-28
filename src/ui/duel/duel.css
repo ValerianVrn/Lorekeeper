@@ -215,18 +215,39 @@
 .aids {
   display: flex;
   justify-content: center;
-  gap: 0.75rem;
+  gap: 0.5rem;
   min-height: 3rem;
 }
 .aid {
-  display: grid;
-  place-items: center;
-  width: 3rem;
-  height: 3rem;
-  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 3rem;
+  padding: 0.2rem 0.8rem 0.2rem 0.6rem;
   border: 2px solid #a87a2c;
-  border-radius: 50%;
+  border-radius: 1.5rem;
   background: #21140d;
+  font-size: 1rem;
+  line-height: 1.1;
+  text-align: left;
+}
+.aid .object {
+  flex: none;
+}
+.aid-sheet h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+.aid-sheet .object {
+  width: 2.6rem;
+  height: 2.6rem;
+}
+.aid-sheet p {
+  margin-top: 0.5rem;
+}
+.aid-sheet .button[aria-disabled="true"] {
+  opacity: 0.5;
 }
 .actions {
   display: grid;
@@ -265,12 +286,16 @@
   height: 100%;
   background: var(--accent);
 }
-.aid[aria-disabled="true"],
+.aid[data-off] .object,
 .action[data-off] {
   opacity: 0.5;
 }
-.duel:not(.choosing) .action,
-.duel:not(.choosing) .aid {
+/* Can still be opened, so its name stays readable */
+.aid[data-off] {
+  border-color: #6a4a2a;
+  color: var(--muted);
+}
+.duel:not(.choosing) .action {
   cursor: default;
 }
 .duel.choosing .action:not([data-off]) {
@@ -401,8 +426,11 @@
     height: 1.8rem;
   }
   .aid {
-    width: 4rem;
-    height: 4rem;
+    max-width: 11rem;
+    min-height: 4rem;
+    border-radius: 2rem;
+    padding-inline: 0.9rem 1.2rem;
+    font-size: 1.2rem;
   }
   .aid .object {
     width: 2.3rem;

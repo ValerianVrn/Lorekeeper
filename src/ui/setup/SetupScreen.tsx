@@ -12,6 +12,7 @@ import {
   placedPoints,
   pointsAt,
   power,
+  reachablePoints,
   recommendedLevel,
   recommendedPower,
   type StatItem,
@@ -19,7 +20,7 @@ import {
 } from '../../rules/stats.ts';
 import { thousands } from '../../texts.ts';
 import { Laurels } from '../Laurels.tsx';
-import { useTitleFocus, useWide } from '../use.ts';
+import { useTitleFocus } from '../use.ts';
 import { statGains } from './gains.ts';
 import { StatTile } from './StatTile.tsx';
 import { UnusedSheet } from './UnusedSheet.tsx';
@@ -53,8 +54,11 @@ export function SetupScreen(props: Props) {
   const left = pointsAt(level) - placedPoints(points);
   const tale = taleLevel(episode.episodesBefore);
   const [duel] = episode.duels;
-  const place = (stat: Stat, change: number) =>
-    onChange({ ...preparation, points: { ...points, [stat]: (points[stat] ?? 0) + change } });
+  const place = (stat: Stat, wanted: number) => {
+    const placed = Math.max(0, Math.min(wanted, reachablePoints(level, points, stat)));
+    if (placed !== (points[stat] ?? 0))
+      onChange({ ...preparation, points: { ...points, [stat]: placed } });
+  };
 
   return (
     <main class="setup">
@@ -91,6 +95,7 @@ export function SetupScreen(props: Props) {
           >
             <span class="info">i</span>
           </button>
+          {left === pointsAt(level) && <span class="points-tip">{ui('setup.slide')}</span>}
           <button
             type="button"
             class="round undo"
@@ -126,8 +131,7 @@ export function SetupScreen(props: Props) {
               canAdd={canAddPoint(level, points, stat)}
               gains={duel ? statGains(episode, duel, preparation, stat) : { points: 0, items: 0 }}
               effect={ui(`setup.effect.${stat}`, { ability })}
-              onAdd={() => place(stat, 1)}
-              onRemove={() => place(stat, -1)}
+              onPlace={(wanted) => place(stat, wanted)}
             />
           ))}
         </ul>
@@ -168,21 +172,24 @@ export function SetupScreen(props: Props) {
   );
 }
 
+/** The hero stands in front of the place, whole head and shoulders, whatever the size of the screen */
 function Banner({ hero }: { hero: string }) {
   const Place = PLACES.palace;
   const Hero = FIGURES[hero];
-  const wide = useWide();
   return (
-    <svg
-      viewBox={wide ? '60 40 640 560' : '-40 150 640 262'}
-      preserveAspectRatio={wide ? 'xMidYMax slice' : 'xMidYMid slice'}
-      aria-hidden="true"
-    >
-      {Place && <Place />}
-      <g transform={`translate(${wide ? 250 : 226} 160)`}>
+    <>
+      <svg viewBox="60 40 640 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        {Place && <Place />}
+      </svg>
+      <svg
+        class="banner-hero"
+        viewBox="30 56 260 274"
+        preserveAspectRatio="xMidYMax meet"
+        aria-hidden="true"
+      >
         {Hero && <Hero expression="determined" />}
-      </g>
-    </svg>
+      </svg>
+    </>
   );
 }
 

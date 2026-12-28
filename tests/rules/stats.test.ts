@@ -9,6 +9,7 @@ import {
   opponentStats,
   pointsAt,
   power,
+  reachablePoints,
   recommendedLevel,
   recommendedPower,
   taleLevel,
@@ -44,6 +45,8 @@ test('points are limited by the level, by stat and in speed', () => {
   expect([1, 4, 9].map(pointsAt)).toEqual([5, 20, 45]);
   expect([1, 4, 6].map((level) => mostPoints(level, 'health'))).toEqual([10, 15, 20]);
   expect(mostPoints(40, 'speed')).toBe(25);
+  expect(reachablePoints(4, {}, 'health')).toBe(15);
+  expect(reachablePoints(4, { health: 15, defense: 2 }, 'defense')).toBe(5);
   expect(canAddPoint(4, { health: 15 }, 'health')).toBe(false);
   expect(canAddPoint(4, { health: 15 }, 'defense')).toBe(true);
   expect(canAddPoint(4, { health: 15, defense: 5 }, 'defense')).toBe(false);

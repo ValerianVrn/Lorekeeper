@@ -84,9 +84,14 @@ export function mostPoints(level: number, stat: Stat): number {
   return stat === 'speed' ? Math.min(most, MAX_SPEED_POINTS) : most;
 }
 
-export function canAddPoint(level: number, points: Points, stat: Stat): boolean {
-  return placedPoints(points) < pointsAt(level) && (points[stat] ?? 0) < mostPoints(level, stat);
+/** The most this stat can hold with the points that are left */
+export function reachablePoints(level: number, points: Points, stat: Stat): number {
+  const left = pointsAt(level) - placedPoints(points);
+  return Math.min(mostPoints(level, stat), (points[stat] ?? 0) + left);
 }
+
+export const canAddPoint = (level: number, points: Points, stat: Stat) =>
+  (points[stat] ?? 0) < reachablePoints(level, points, stat);
 
 export const itemSlots = (level: number) => SLOT_LEVELS.filter((from) => level >= from).length;
 

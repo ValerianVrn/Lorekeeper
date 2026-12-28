@@ -1,5 +1,5 @@
 import type { ComponentChildren } from 'preact';
-import { useEffect, useRef } from 'preact/hooks';
+import { useEffect, useRef, useState } from 'preact/hooks';
 import type { Duel } from '../../../content/schema.ts';
 import { Icon, type IconName, OBJECTS, type ObjectId } from '../../art/icons.tsx';
 import { FIGURES, PLACES } from '../../art/registry.tsx';
@@ -13,6 +13,7 @@ import {
   type Side,
 } from '../../rules/duel.ts';
 import { useTitleFocus, useWide } from '../use.ts';
+import { AidSheet } from './AidSheet.tsx';
 import './duel.css';
 import type { Label } from './labels.ts';
 import { type Lesson, nextLesson, sameLesson } from './lessons.ts';
@@ -86,7 +87,9 @@ export function DuelScreen(props: Props) {
       energy: { hero: there(energy.hero.current), opponent: there(energy.opponent.current) },
     };
   };
-  const { view, act } = useDuel(setup, connect, paused);
+  /** The object whose sheet is open. Time stops while it is read */
+  const [reading, read] = useState<string>();
+  const { view, act } = useDuel(setup, connect, paused || reading !== undefined);
   const { state, choosing, over } = view;
 
   const Place = PLACES[duel.place];
@@ -242,24 +245,30 @@ export function DuelScreen(props: Props) {
           <div class="aids">
             {state.hero.aids.map(({ id }, index) => {
               const Shape = OBJECTS[id as ObjectId];
-              const name = greece.text(`aids.${id}.name`);
-              const effect = greece.text(`aids.${id}.effect`);
               return (
                 <button
                   key={`${id}-${index}`}
                   type="button"
                   class={`aid${taught(lesson, { use: id })}`}
-                  aria-label={`${name}. ${effect}`}
-                  title={`${name}. ${effect}`}
-                  aria-disabled={!choosing || !canAct(state, { use: id })}
-                  onClick={() => choose({ use: id })}
+                  aria-haspopup="dialog"
+                  data-off={!canAct(state, { use: id }) || undefined}
+                  onClick={() => read(id)}
                 >
                   <Shape />
+                  {greece.text(`aids.${id}.name`)}
                 </button>
               );
             })}
           </div>
         </div>
+      )}
+      {reading && (
+        <AidSheet
+          id={reading}
+          canUse={choosing && canAct(state, { use: reading })}
+          onUse={() => choose({ use: reading })}
+          onClose={() => read(undefined)}
+        />
       )}
     </main>
   );
