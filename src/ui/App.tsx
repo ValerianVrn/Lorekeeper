@@ -1,9 +1,10 @@
 import { useState } from 'preact/hooks';
-import { greece, ui } from '../content.ts';
-import { FullScreenButton } from './FullScreen.tsx';
+import { type LoadedEpisode, mythologies } from '../content.ts';
 import { GameProvider, useGame } from './game.tsx';
+import { CyclesScreen } from './library/CyclesScreen.tsx';
+import { FirstScreen } from './library/FirstScreen.tsx';
+import { MythologiesScreen } from './library/MythologiesScreen.tsx';
 import { Play } from './Play.tsx';
-import { Poster } from './Poster.tsx';
 
 export const App = () => (
   <GameProvider>
@@ -11,28 +12,41 @@ export const App = () => (
   </GameProvider>
 );
 
-/** Stands for the mythology and cycle screens, which come next */
+/** Where the player is, from docs/screens.md. Only the way back is remembered */
+interface Place {
+  screen: 'mythologies' | 'cycles' | 'play';
+  mythology?: string;
+  cycle?: string;
+  episode?: LoadedEpisode;
+}
+
 function Screens() {
   const { save } = useGame();
-  const [playing, play] = useState(false);
-  const [episode] = greece.episodes;
-  if (!episode) return null;
-  if (playing) return <Play episode={episode} onLeave={() => play(false)} />;
+  const [place, setPlace] = useState<Place>({ screen: 'mythologies' });
+  const go = (next: Partial<Place>) => setPlace((last) => ({ ...last, ...next }));
+
+  if (save.settings.sensitive === undefined) return <FirstScreen />;
+  const { screen, episode } = place;
+  const mythology = mythologies.find(({ id }) => id === place.mythology);
+  const content = mythology?.content;
+  if (screen === 'play' && episode)
+    return <Play episode={episode} onLeave={() => go({ screen: 'cycles' })} />;
+  if (screen === 'cycles' && mythology && content)
+    return (
+      <CyclesScreen
+        mythology={mythology}
+        content={content}
+        at={place.cycle}
+        onMove={(cycle) => go({ cycle })}
+        onBack={() => go({ screen: 'mythologies' })}
+        onPlay={(next) => go({ screen: 'play', episode: next })}
+      />
+    );
   return (
-    <Poster
-      art="theseus"
-      top={
-        <>
-          <span>{ui('name')}</span>
-          <FullScreenButton />
-        </>
-      }
-    >
-      <h1>{greece.text(`heroes.${episode.hero}.name`)}</h1>
-      <p>{episode.text('title')}</p>
-      <button type="button" class="button main" onClick={() => play(true)}>
-        {ui(save.runs[episode.id] ? 'cycles.resume' : 'cycles.play')}
-      </button>
-    </Poster>
+    <MythologiesScreen
+      at={place.mythology}
+      onMove={(id) => setPlace({ screen: 'mythologies', mythology: id })}
+      onEnter={(id) => go({ screen: 'cycles', mythology: id })}
+    />
   );
 }
