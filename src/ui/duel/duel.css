@@ -121,6 +121,7 @@
   background: #cfe6fa;
 }
 .duel-tools {
+  display: flex;
   margin-top: -0.3rem;
 }
 /* What an earlier choice changed */

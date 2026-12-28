@@ -16,12 +16,13 @@ import { DefeatScreen } from './DefeatScreen.tsx';
 import { DuelScreen } from './duel/DuelScreen.tsx';
 import { duelLabels } from './duel/labels.ts';
 import type { Lesson } from './duel/lessons.ts';
+import { FullScreenButton } from './FullScreen.tsx';
 import { Laurels } from './Laurels.tsx';
 import { PauseButton, PauseSheet } from './PauseSheet.tsx';
 import { Poster } from './Poster.tsx';
 import { SceneScreen } from './SceneScreen.tsx';
 import { SetupScreen } from './setup/SetupScreen.tsx';
-import { useTitleFocus } from './use.ts';
+import { useTitleFocus, useWide } from './use.ts';
 
 export function App() {
   const [preparation, prepare] = useState<Preparation>();
@@ -31,6 +32,8 @@ export function App() {
   const [over, show] = useState<'pause' | 'defeat' | 'setup' | 'poster'>();
   /** Each try at a duel is a new one */
   const [tries, setTries] = useState(0);
+  /** On a phone, the button is in the pause sheet: the bars need the room */
+  const wide = useWide();
   const episode = greece.episodes[0];
   if (!episode) return null;
 
@@ -66,7 +69,12 @@ export function App() {
   }
 
   const step = currentStep(episode, run);
-  const tools = <PauseButton onPause={() => show('pause')} />;
+  const tools = (
+    <>
+      {wide && <FullScreenButton />}
+      <PauseButton onPause={() => show('pause')} />
+    </>
+  );
   const pause = step.type !== 'end' && over === 'pause' && (
     <PauseSheet
       within={step.type}
@@ -187,7 +195,14 @@ function StartScreen(props: {
 }) {
   const { episode, onPick, onResume } = props;
   return (
-    <Poster top={<span>{ui('name')}</span>}>
+    <Poster
+      top={
+        <>
+          <span>{ui('name')}</span>
+          <FullScreenButton />
+        </>
+      }
+    >
       <h1>{greece.text(`heroes.${episode.hero}.name`)}</h1>
       <p>
         {episode.text('title')}. {ui('start.example')}

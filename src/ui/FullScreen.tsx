@@ -1,0 +1,29 @@
+import { useEffect, useState } from 'preact/hooks';
+import { Icon } from '../art/icons.tsx';
+import { ui } from '../content.ts';
+
+/** Missing where the browser does not allow it: on iPhone, installing the game does the same */
+export function FullScreenButton() {
+  const [full, setFull] = useState(Boolean(document.fullscreenElement));
+  useEffect(() => {
+    // Escape, or the browser itself, can leave it too
+    const update = () => setFull(Boolean(document.fullscreenElement));
+    document.addEventListener('fullscreenchange', update);
+    return () => document.removeEventListener('fullscreenchange', update);
+  }, []);
+  if (!document.fullscreenEnabled) return null;
+
+  const toggle = () => {
+    const change = full ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+    // Refused by the browser: the game goes on in its window
+    change.catch(() => undefined);
+  };
+  const name = ui(full ? 'full-screen.leave' : 'full-screen.enter');
+  return (
+    <button type="button" class="tool" aria-label={name} title={name} onClick={toggle}>
+      <span>
+        <Icon name={full ? 'shrink' : 'expand'} />
+      </span>
+    </button>
+  );
+}

@@ -38,7 +38,7 @@ Then, in order:
 
 - **1a** one duel · **1b** the whole Minotaur episode · **2** three more episodes, made with the recipe · **3** the rest of Greece, cycle by cycle · **4** Norse, Egyptian and Celtic, one after another
 
-### Lot 1a: played by the author, second round to build
+### Lot 1a: second round built, to play by the author
 
 The author finds duels fun and the scenes very good. To change, before lot 1b (rules in `spec.md`, screens in `docs/screens.md`, drawn in `docs/art/mockups/duel-round-2.html`):
 
@@ -47,7 +47,7 @@ The author finds duels fun and the scenes very good. To change, before lot 1b (r
 3. ~~**Outcome scenes** after both answers in the corridor, with their pictures and texts, and the label in the duel.~~
 4. ~~**Hero setup:** stat tiles, « i » without numbers, warning for unused points, computer layout.~~
 5. ~~**Duel screen:** the scene fills the screen, bars over it, buttons without numbers, hint only when something is prepared.~~
-6. **Full-screen button** in browsers that allow it.
+6. ~~**Full-screen button** in browsers that allow it.~~
 
 The author then judges: is Hard worth training for, is the link between the choice and the duel clear, are points pleasant to place?
 

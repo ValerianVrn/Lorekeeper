@@ -355,7 +355,7 @@ h1:focus {
 }
 
 /* Pause */
-.pause-button {
+.tool {
   display: grid;
   place-items: center;
   width: 2.75rem;
@@ -364,7 +364,7 @@ h1:focus {
   border: 0;
   background: none;
 }
-.pause-button span {
+.tool span {
   display: grid;
   place-items: center;
   width: 2.15rem;
@@ -372,10 +372,10 @@ h1:focus {
   border-radius: 50%;
   background: #0b0705bb;
 }
-.pause-button .icon {
+.tool .icon {
   color: var(--text);
 }
-.bar .pause-button {
+.bar .tool {
   margin: -0.4rem -0.7rem -0.4rem -0.4rem;
 }
 .sheet {
@@ -396,6 +396,12 @@ h1:focus {
 .sheet h2 {
   font-size: 1.35rem;
   color: var(--accent);
+}
+.sheet-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 2.75rem;
 }
 .sheet .button {
   margin-top: 0.6rem;
