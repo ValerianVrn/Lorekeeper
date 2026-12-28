@@ -24,7 +24,7 @@ Texts and numbers in the drawings are examples. Mythologies, cycles, episodes, c
 | 13 | Rewards, battle episode | Difficulty finished, XP on the level bar, what each stat gained with the level, points to place, new cards, new item with its effect, difficulty opened; for a replay, one consumable to choose among three | Continuer → 3; a card → 17 |
 | 14 | Rewards, story episode | XP on the level bar, clue bar with what it earns, consumables, new item, new cards | Continuer → 3; a card → 17 |
 | 15 | Collection: cards | One page per cycle, cards grouped by kind; a missing card shows its silhouette | Arrows change cycle; owned card → 17; missing card shows its kind below; Objets → 16 |
-| 16 | Collection: items | Consumables with their number, items for the whole mythology, then for one hero | Cartes → 15 |
+| 16 | Collection: items | Consumables with their number, and those still to choose; items for the whole mythology, then for one hero. A missing item shows its shape, and the tale and difficulty that give it | Cartes → 15 |
 | 17 | Card in detail | Drawing, how it was won, facts, source | Back to 15, or to the rewards; flag → 20 |
 | 18 | Settings | Music, sound, sensitive content, reduced motion, text size, language | Comment jouer → 22; Signaler → 20; Ma sauvegarde → 21; Effacer → 19; Fermer → previous screen |
 | 19 | Erase progress | What will be lost | Keep → 18; erase → 1 |

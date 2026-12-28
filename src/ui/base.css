@@ -438,6 +438,12 @@ h1:focus {
   background: none;
 }
 
+.back {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+}
+
 /* Difficulty */
 .easy {
   --laurel: #9cc46f;
@@ -470,4 +476,70 @@ h1:focus {
 }
 .poster.dim .laurels {
   color: var(--laurel);
+}
+
+/* Cards and items, wherever they are shown */
+.myth-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 2px solid #f0a35f;
+  border-radius: 8px;
+  background: #1a0a06;
+}
+.vase {
+  display: block;
+  width: 100%;
+}
+.myth-card b {
+  display: grid;
+  place-items: center;
+  flex: 1;
+  min-height: 2.5em;
+  padding: 0.2rem;
+  font: 600 0.8rem / 1.15 var(--display);
+  text-align: center;
+  color: #f3dfc9;
+}
+
+/* Colours of rarity, always beside its name */
+.rarity {
+  --rarity: #d8a27a;
+}
+.rarity.rare {
+  --rarity: #8ec5ff;
+}
+.rarity.unique {
+  --rarity: #ffd35c;
+}
+.rarity .object {
+  color: var(--rarity);
+}
+/* An item or a consumable, on one line */
+.thing {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 3.5rem;
+  margin-top: 0.5rem;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid color-mix(in srgb, var(--rarity) 60%, transparent);
+  border-radius: 8px;
+  background: #1b0f09;
+  line-height: 1.2;
+  text-align: left;
+}
+.thing[aria-pressed="true"] {
+  outline: 2px solid var(--rarity);
+}
+.thing small {
+  display: block;
+  color: var(--muted);
+}
+.thing em {
+  flex: none;
+  margin-left: auto;
+  font-style: normal;
+  color: var(--rarity);
 }

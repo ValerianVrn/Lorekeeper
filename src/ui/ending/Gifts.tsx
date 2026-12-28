@@ -2,6 +2,7 @@ import { OBJECTS, type ObjectId } from '../../art/icons.tsx';
 import { greece, ui } from '../../content.ts';
 import { canTakeGift, takeGift } from '../../game.ts';
 import { useGame } from '../game.tsx';
+import './rewards.css';
 
 /** Consumables won by a replay: one to choose among three, now or later in the collection */
 export function Gifts() {

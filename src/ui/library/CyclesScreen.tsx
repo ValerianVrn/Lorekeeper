@@ -21,9 +21,10 @@ interface Props {
   onMove: (cycle: string) => void;
   onBack: () => void;
   onPlay: (episode: LoadedEpisode) => void;
+  onCards: () => void;
 }
 
-export function CyclesScreen({ mythology, content, at, onMove, onBack, onPlay }: Props) {
+export function CyclesScreen({ mythology, content, at, onMove, onBack, onPlay, onCards }: Props) {
   const { save } = useGame();
   const title = useTitleFocus();
   const poster = mythology.poster ?? '';
@@ -50,7 +51,7 @@ export function CyclesScreen({ mythology, content, at, onMove, onBack, onPlay }:
             const art = state.cycle.poster ?? poster;
             return state.open ? (
               <PosterPage art={art} near={near}>
-                <OpenCycle state={state} content={content} onPlay={onPlay} />
+                <OpenCycle state={state} content={content} onPlay={onPlay} onCards={onCards} />
               </PosterPage>
             ) : (
               <PosterPage art={art} near={near} kind="shut">
@@ -73,7 +74,8 @@ function OpenCycle({
   state,
   content,
   onPlay,
-}: CycleProps & { onPlay: (episode: LoadedEpisode) => void }) {
+  onCards,
+}: CycleProps & Pick<Props, 'onPlay' | 'onCards'>) {
   const { cycle, tales, finished } = state;
   const { save, update } = useGame();
   const cards = cardsOf(cycle, content);
@@ -100,6 +102,7 @@ function OpenCycle({
       <Counters
         cards={[cards.filter(({ id }) => save.cards.includes(id)).length, cards.length]}
         tales={[finished, tales.length]}
+        onCards={onCards}
       />
       <ul class="tales">
         {tales.map((tale) => (

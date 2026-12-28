@@ -1,5 +1,6 @@
 import { useState } from 'preact/hooks';
 import { type LoadedEpisode, mythologies } from '../content.ts';
+import { CollectionScreen } from './collection/CollectionScreen.tsx';
 import { GameProvider, useGame } from './game.tsx';
 import { CyclesScreen } from './library/CyclesScreen.tsx';
 import { FirstScreen } from './library/FirstScreen.tsx';
@@ -14,7 +15,9 @@ export const App = () => (
 
 /** Where the player is, from docs/screens.md. Only the way back is remembered */
 interface Place {
-  screen: 'mythologies' | 'cycles' | 'play';
+  screen: 'mythologies' | 'cycles' | 'play' | 'collection';
+  /** Where the collection was opened */
+  from?: 'mythologies' | 'cycles';
   mythology?: string;
   cycle?: string;
   episode?: LoadedEpisode;
@@ -31,6 +34,15 @@ function Screens() {
   const content = mythology?.content;
   if (screen === 'play' && episode)
     return <Play episode={episode} onLeave={() => go({ screen: 'cycles' })} />;
+  if (screen === 'collection' && mythology && content)
+    return (
+      <CollectionScreen
+        mythology={mythology}
+        content={content}
+        cycle={place.cycle}
+        onBack={() => go({ screen: place.from ?? 'cycles' })}
+      />
+    );
   if (screen === 'cycles' && mythology && content)
     return (
       <CyclesScreen
@@ -39,6 +51,7 @@ function Screens() {
         at={place.cycle}
         onMove={(cycle) => go({ cycle })}
         onBack={() => go({ screen: 'mythologies' })}
+        onCards={() => go({ screen: 'collection', from: 'cycles' })}
         onPlay={(next) => go({ screen: 'play', episode: next })}
       />
     );
@@ -46,6 +59,7 @@ function Screens() {
     <MythologiesScreen
       at={place.mythology}
       onMove={(id) => setPlace({ screen: 'mythologies', mythology: id })}
+      onCards={(id) => go({ screen: 'collection', mythology: id, from: 'mythologies' })}
       onEnter={(id) => go({ screen: 'cycles', mythology: id })}
     />
   );

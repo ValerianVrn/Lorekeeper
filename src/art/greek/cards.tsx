@@ -416,7 +416,7 @@ export const GREEK_CARDS: Record<string, FunctionComponent> = {
 export function GreekCard({ id }: { id: string }) {
   const Drawing = GREEK_CARDS[id];
   return (
-    <svg viewBox="0 0 236 275" aria-hidden="true">
+    <svg class="vase" viewBox="0 0 236 275" aria-hidden="true">
       <defs>
         <radialGradient id="clay" cx=".5" cy=".42" r=".75">
           <stop offset="0" stop-color="#ee9a58" />

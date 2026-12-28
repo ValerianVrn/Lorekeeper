@@ -96,9 +96,6 @@ const duel = z.strictObject({
   next: id,
 });
 
-export const CARD_KINDS = ['story', 'scenario', 'medium', 'hard', 'cycle'] as const;
-export type CardKind = (typeof CARD_KINDS)[number];
-
 export const episodeSchema = z.strictObject({
   id,
   hero: id,

@@ -35,6 +35,45 @@ cycles:
   replace: Recommencer le conte ?
   lost: Tu perdras le conte en cours, pas ton niveau ni tes cartes.
   keep: Garder le conte en cours
+collection:
+  title: Collection
+  cards: Cartes
+  items: Objets
+  consumables: Consommables
+  everywhere: Pour tous les contes grecs
+  only-with: "Seulement avec {hero}"
+  back: Retour
+  back-to-cards: Revenir à la collection
+# How each kind of card is won: before it is, then after
+cards:
+  missing: Carte à gagner
+  source: "D’après : {source}"
+  report: "Signaler un problème, bientôt"
+  story:
+    short: Histoire
+    name: Carte d’histoire
+    how: Termine le conte.
+    won: Gagnée en terminant le conte
+  scenario:
+    short: Scénario
+    name: Carte de scénario
+    how: Elle dépend d’un choix que tu fais dans l’histoire.
+    won: Gagnée par un de tes choix
+  medium:
+    short: Moyen
+    name: Carte de Moyen
+    how: Termine le conte en Moyen ou en Difficile.
+    won: Gagnée en terminant le conte en Moyen
+  hard:
+    short: Difficile
+    name: Carte de Difficile
+    how: Termine le conte en Difficile.
+    won: Gagnée en terminant le conte en Difficile
+  cycle:
+    short: Cycle
+    name: Carte de cycle
+    how: Termine tous les contes du cycle.
+    won: Gagnée en terminant tous les contes du cycle
 rewards:
   xp: "+{xp} XP"
   level: "Niveau {level}"

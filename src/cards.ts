@@ -1,6 +1,7 @@
 // Every card of a mythology, with the cycle it belongs to and how it is won.
-import type { CardKind, Cycle } from '../content/schema.ts';
+import type { Cycle } from '../content/schema.ts';
 import { greece, type Mythology } from './content.ts';
+import type { CardKind } from './rules/constants.ts';
 
 export interface CardEntry {
   id: string;
