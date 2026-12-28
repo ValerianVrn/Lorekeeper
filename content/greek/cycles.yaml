@@ -1,0 +1,90 @@
+# The approved Greek cycles, in the order of docs/greek-cycles.md. An episode that has no folder yet shows « Bientôt »
+- id: theseus
+  poster: theseus
+  card: theseus
+  episodes:
+    - { id: road-to-athens }
+    - { id: theseus-minotaur }
+    - { id: phaedra, sensitive: true }
+- id: loves
+  episodes:
+    - { id: orpheus }
+    - { id: echo }
+    - { id: daphne, sensitive: true }
+    - { id: europa, sensitive: true }
+    - { id: psyche }
+- id: perseus
+  # Greek episodes to finish, whichever they are
+  opensAt: 2
+  episodes:
+    - { id: medusa }
+    - { id: andromeda }
+- id: pride
+  opensAt: 3
+  episodes:
+    - { id: icarus }
+    - { id: midas }
+    - { id: arachne, sensitive: true }
+    - { id: phaethon }
+    - { id: sisyphus }
+- id: heracles
+  opensAt: 4
+  episodes:
+    - { id: heracles-madness, sensitive: true }
+    - { id: first-labours }
+    - { id: far-labours }
+    - { id: cerberus }
+    - { id: nessus, sensitive: true }
+- id: olympus
+  opensAt: 7
+  episodes:
+    - { id: athena-poseidon }
+    - { id: python }
+    - { id: demeter }
+    - { id: giants }
+- id: hunters
+  opensAt: 9
+  episodes:
+    - { id: chimera }
+    - { id: atalanta }
+- id: argonauts
+  opensAt: 11
+  episodes:
+    - { id: argo }
+    - { id: golden-fleece }
+    - { id: medea, sensitive: true }
+    - { id: dioscuri }
+- id: prometheus
+  opensAt: 13
+  episodes:
+    - { id: fire }
+    - { id: pandora }
+    - { id: flood }
+- id: thebes
+  opensAt: 15
+  episodes:
+    - { id: sphinx }
+    - { id: oedipus, sensitive: true }
+    - { id: seven }
+    - { id: antigone, sensitive: true }
+- id: troy
+  opensAt: 18
+  episodes:
+    - { id: golden-apple }
+    - { id: iphigenia, sensitive: true }
+    - { id: achilles-hector }
+    - { id: trojan-horse }
+    - { id: orestes, sensitive: true }
+- id: ulysses
+  opensAt: 21
+  episodes:
+    - { id: cyclops }
+    - { id: circe }
+    - { id: ithaca }
+- id: birth
+  opensAt: 24
+  episodes:
+    - { id: gaia, sensitive: true }
+    - { id: zeus-childhood }
+    - { id: titans }
+    - { id: typhon }

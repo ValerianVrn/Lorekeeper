@@ -3,19 +3,32 @@ import { describe, expect, test } from 'vitest';
 import { parse } from 'yaml';
 import {
   aidsSchema,
+  cyclesSchema,
   type Episode,
   episodeSchema,
   heroesSchema,
   itemsSchema,
+  mythologySchema,
   opponentsSchema,
   textsSchema,
 } from '../../content/schema.ts';
-import { FIGURES, PLACES } from '../../src/art/registry.tsx';
-import { greece, type Mythology } from '../../src/content.ts';
+import { CARDS, FIGURES, PLACES, POSTERS } from '../../src/art/registry.tsx';
+import { EMBLEMS } from '../../src/art/shared/emblems.tsx';
+import { greece, type Mythology, mythologies } from '../../src/content.ts';
 
 const file = (path: string) => parse(readFileSync(`content/${path}`, 'utf8'));
 const MYTHOLOGIES: [string, Mythology][] = [['greek', greece]];
 const words = (text: string) => text.split(/\s+/).filter((word) => /\p{L}/u.test(word)).length;
+
+test('every mythology has a name, a symbol, and a poster once it is made', () => {
+  expect(mythologies.length).toBeGreaterThan(1);
+  for (const { id, emblem, poster, content } of mythologies) {
+    mythologySchema.parse(file(`${id}/mythology.yaml`));
+    expect(EMBLEMS).toHaveProperty(emblem);
+    expect(Boolean(poster)).toBe(Boolean(content));
+    if (poster) expect(POSTERS).toHaveProperty(poster);
+  }
+});
 
 describe.each(MYTHOLOGIES)('%s', (name, mythology) => {
   test('shared files follow the format, and everything has a name', () => {
@@ -33,6 +46,25 @@ describe.each(MYTHOLOGIES)('%s', (name, mythology) => {
       for (const key of ['name', 'short']) text(`items.${id}.${key}`);
     for (const id in mythology.aids)
       for (const key of ['name', 'effect', 'used']) text(`aids.${id}.${key}`);
+  });
+
+  test('every cycle and tale has a name, and every made episode is in a cycle', () => {
+    cyclesSchema.parse(file(`${name}/cycles.yaml`));
+    const { text, cycles } = mythology;
+    const tales = cycles.flatMap(({ episodes }) => episodes.map(({ id }) => id));
+    expect(new Set(tales).size).toBe(tales.length);
+    for (const id of tales) text(`tales.${id}`);
+    for (const { id, card, poster } of cycles) {
+      text(`cycles.${id}`);
+      if (poster) expect(POSTERS).toHaveProperty(poster);
+      if (!card) continue;
+      expect(CARDS).toHaveProperty(card);
+      for (const key of ['name', 'text', 'source']) text(`cards.${card}.${key}`);
+    }
+    for (const { id, text: own } of mythology.episodes) {
+      expect(tales).toContain(id);
+      expect(text(`tales.${id}`)).toBe(own('title'));
+    }
   });
 
   describe.each(mythology.episodes.map((episode) => [episode.id, episode] as const))(
@@ -135,6 +167,7 @@ describe.each(MYTHOLOGIES)('%s', (name, mythology) => {
         );
         expect(chosen.sort()).toEqual(scenario.sort());
         for (const card of cards) {
+          expect(CARDS).toHaveProperty(card);
           text(`cards.${card}.name`);
           text(`cards.${card}.source`);
           const sentences = text(`cards.${card}.text`).split(/[.!?](?:\s|$)/).length - 1;

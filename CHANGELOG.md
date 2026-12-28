@@ -25,6 +25,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Rare and unique items have a small effect in duels: a first trick that a blow does not weaken, a first guard that takes no time
 - Drawings of the whole Minotaur tale: Égée, Minos, Taurus, Deucalion, Dionysos, the young Athenians, the pilot; the port, the deck, the games, the gate, Naxos and Délos
 - The whole Minotaur tale: every scene and answer, and two more duels, Taurus and Deucalion, tuned on every path
+- Rules of progression: what a finished tale gives, the outfit a hero finds again, cycles that open, the four mythologies and the 49 Greek episodes
 - Drawings of the ten Theseus cards, the three items, the poster of Greece, the black sail and the ring of mythologies
 - A run is saved at each step, and found again after closing the game
 

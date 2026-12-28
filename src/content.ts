@@ -1,5 +1,14 @@
 // Loads the content files. A new episode or mythology is found by its folder, without a change here.
-import type { Aids, Episode, Heroes, Items, Opponents, Texts } from '../content/schema.ts';
+import type {
+  Aids,
+  Cycles,
+  Episode,
+  Heroes,
+  Items,
+  MythologyFile,
+  Opponents,
+  Texts,
+} from '../content/schema.ts';
 import { reader } from './texts.ts';
 
 const files = import.meta.glob<unknown>('../content/**/*.yaml', { eager: true, import: 'default' });
@@ -27,6 +36,7 @@ function loadMythology(name: string) {
       };
     });
   return {
+    cycles: read<Cycles>(`${name}/cycles.yaml`),
     heroes: read<Heroes>(`${name}/heroes.yaml`),
     opponents: read<Opponents>(`${name}/opponents.yaml`),
     items: read<Items>(`${name}/items.yaml`),
@@ -41,5 +51,23 @@ export type Mythology = ReturnType<typeof loadMythology>;
 export type LoadedEpisode = Mythology['episodes'][number];
 
 export const greece = loadMythology('greek');
+export interface Shown extends MythologyFile {
+  id: string;
+  name: string;
+  /** Missing until the mythology is made */
+  content?: Mythology;
+}
+
+/** Every mythology with a folder, made or not */
+export const mythologies: Shown[] = Object.keys(files)
+  .filter((path) => path.endsWith('/mythology.yaml'))
+  .map((path) => path.slice('../content/'.length, -'/mythology.yaml'.length))
+  .map((id) => {
+    const name = reader(read<Texts>(`${id}/texts.fr.yaml`))('name');
+    const shown = { id, name, ...read<MythologyFile>(`${id}/mythology.yaml`) };
+    return id === 'greek' ? { ...shown, content: greece } : shown;
+  })
+  .sort((a, b) => a.order - b.order);
+
 /** Texts of the interface */
 export const ui = reader(read<Texts>('interface.fr.yaml'));

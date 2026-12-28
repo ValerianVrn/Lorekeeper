@@ -1,0 +1,5 @@
+# Place in the list, symbol and colour of its emblem, and poster
+order: 1
+emblem: greek
+colour: "#f0a35f"
+poster: zeus

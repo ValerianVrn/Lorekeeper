@@ -148,6 +148,29 @@ export const aidsSchema = z.record(
   }),
 );
 
+export const mythologySchema = z.strictObject({
+  /** Place in the list of mythologies */
+  order: z.number().int().positive(),
+  /** Its symbol, and the colour of its symbol */
+  emblem: id,
+  colour: z.string().regex(/^#[0-9a-f]{6}$/),
+  /** Left out until the mythology is made: only its symbol is shown */
+  poster: id.optional(),
+});
+
+export const cyclesSchema = z.array(
+  z.strictObject({
+    id,
+    /** Episodes of the mythology to finish first, whichever they are. Open from the start when left out */
+    opensAt: z.number().int().positive().optional(),
+    /** The poster of the mythology when left out */
+    poster: id.optional(),
+    /** Card won by finishing every episode of the cycle */
+    card: id.optional(),
+    episodes: z.array(z.strictObject({ id, sensitive: z.literal(true).optional() })).min(1),
+  }),
+);
+
 /** A tree of texts: a leaf is one text, or a list of paragraphs or variants */
 export interface Texts {
   [key: string]: string | string[] | Texts;
@@ -164,4 +187,7 @@ export type Picture = z.infer<typeof picture>;
 export type Heroes = z.infer<typeof heroesSchema>;
 export type Opponents = z.infer<typeof opponentsSchema>;
 export type Items = z.infer<typeof itemsSchema>;
+export type MythologyFile = z.infer<typeof mythologySchema>;
+export type Cycles = z.infer<typeof cyclesSchema>;
+export type Cycle = Cycles[number];
 export type Aids = z.infer<typeof aidsSchema>;

@@ -14,6 +14,8 @@ content/
       factcheck.md               step 6
       episode.yaml               scenes, choices, duels, numbers
       texts.fr.yaml              French texts, called by key
+    mythology.yaml               place in the list, symbol, colour, poster
+    cycles.yaml                  every approved cycle and episode, made or not
     heroes.yaml, opponents.yaml, items.yaml
     aids.yaml                    objects used in a duel: consumables, and what a duel gives
     texts.fr.yaml                names and descriptions shared by the episodes
