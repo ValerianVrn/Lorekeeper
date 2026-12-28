@@ -12,7 +12,7 @@ A game where adding an episode, a cycle or a mythology is **content work only**:
 
 | Lot | Adds | The author judges |
 |---|---|---|
-| 1a | The Minotaur duel, three difficulties, with the gate scene and the hero setup. Example players at levels 1, 4 and 6 | Are duels fun? |
+| 1a | The Minotaur duel, three difficulties, with the gate scene and the hero setup. Example players at levels 1, 4, 6 and 9 | Are duels fun? |
 | 1b | The whole Minotaur episode, all screens except My save and Report, XP, items, consumables, cards, save on the device, offline, sound effects | Does it work for someone who knows nothing about the game? |
 | 2 | La route d'Athènes, Méduse, Orphée aux Enfers, made with section 4 exactly as written. Save codes, reports, music | Progression, story episodes, and the quality of the recipe |
 | 3 | The rest of Greece, one cycle after another | Each cycle, by playing it |
@@ -36,8 +36,8 @@ There is no standard formula for role-playing games. These are built around the 
 | Divine | 1 | 0.95 | 0.95 | 1 | 1.1 | Athéna, Apollon, Zeus |
 
 - A stat is its multiplier × Base. Vitesse is always 150. A new profile is allowed if its five multipliers add up to 5.
-- One **point** per level: Vie, Force, Défense +25; Ruse +50; Divin +40; Vitesse +10. At most 2 + L / 3 points in one stat (rounded down), and never more than 5 in Vitesse.
-- **Power** is the sum of the six stats with items. Each placed point counts for 25, whatever its stat, so that moving points never changes the power.
+- Five **points** per level. Each adds: Vie, Force, Défense +5; Ruse +10; Divin +8; Vitesse +2. At most 5 × (2 + L / 3) points in one stat (L / 3 rounded down), and never more than 25 in Vitesse. At level 4: 20 points, at most 15 in one stat.
+- **Power** is the sum of the six stats with items. Each placed point counts for 5, whatever its stat, so that moving points never changes the power.
 
 ### 3.2 Time
 
@@ -45,9 +45,9 @@ A bar fills in 3 seconds × 150 / Vitesse. When the player's bar is full, **ever
 
 ### 3.3 Actions
 
-**Blow = Base(opponent's level) / 4 × attacker's Force / target's Défense × multiplier**
+**Blow = Base(opponent's level) / 4 × attacker's Force / target's Défense × multiplier × luck**
 
-There is no luck in damage. Only the opponent's choice of move varies.
+**Luck** is drawn evenly between 0.85 and 1.15 for each blow, on both sides, so that no fixed sequence wins and each point helps a little. Juste retour has none of its own: it sends back the blow as it was received. The opponent's choice of move varies too.
 
 | Action | Effect |
 |---|---|
@@ -55,7 +55,7 @@ There is no luck in damage. Only the opponent's choice of move varies.
 | Trick | The next attack is × (1 + Ruse / Base(opponent's level)). A hit taken before it halves this bonus, once, unless the player was protected. Not possible while a whole trick is waiting |
 | Protect | Damage taken × 0.22 until the player's next turn |
 | Juste retour | Last blow received × 1.5 × Divin / Base(opponent's level), at most × 2.5, ignoring protection. That blow is then used up. Recharges in 4 turns |
-| Ambroisie | Uses the turn. +40% of Vie |
+| Ambroisie | Uses the turn. +20% of Vie |
 | Vin de Maron | Uses the turn. Next attack × 1.8, damage taken × 1.3 until then |
 | Moly | Uses the turn. Cancels the big blow being prepared |
 
@@ -81,20 +81,20 @@ An opponent has Défense = Ref, Vie = Ref × *v* and Force = Ref × *f*. Their s
 ### 3.5 Levels and difficulty
 
 - **Tale level**, from the number *N* of episodes needed to reach this one: the whole part of 0.5 + √(0.25 + 8.4 × N). It gives 1, 3, 4, 5, 6 for N = 0 to 4, then 9 for 9 and 14 for 24.
-- **Recommended level**: the tale level in Easy, + 3 in Medium, + 5 in Hard. Recommended power is 825 + 100 × that level: 925, 1,225 and 1,425 for a first tale.
+- **Recommended level**: the tale level in Easy, + 3 in Medium, + 8 in Hard. Recommended power is 825 + 100 × that level: 925, 1,225 and 1,725 for a first tale. Hard asks for training: winning Easy then Medium leads to level 6 after a first tale and 9 after three, which is when the first Hard becomes fair.
 - **Opponent's level** = recommended level + 0.75 × the levels the player has above it. Coming back stronger always helps, but an old tale never becomes empty.
 
 ### 3.6 Progress and items
 
 - Going from level L to the next costs 100 × L XP.
-- First win: Easy 600, Medium 900, Hard 1,200. Then 50%, 25% and 10% at the same difficulty. 20% less per level above the recommended one, never under 10%.
+- First win: Easy 600, Medium 900, Hard 1,200. Then 50%, and 25% for every later win at the same difficulty. 20% less per level above the recommended one, never under 10%.
 - Story episode: 200 XP, and up to 100 more for the clues noticed.
 - **Items** give a share of Base(L), rounded to 5: common 10%, rare 20%, unique 30%, so +20, +40, +60 at level 4. On Vitesse: +10, +15, +20. A second item on the same stat counts half.
-- An item may have a special effect instead, worth about the same in automated duels.
+- Rare and unique items also have one small effect in duels, taken from their myth, such as a first protection that takes no time. It must change a decision, not only add damage. The stat is lowered if needed, so that the whole stays worth its rarity in automated duels. Common items only add to a stat. The effects are designed in lot 1b.
 - Item slots: one at level 1, two at level 3, three at level 10. Two consumables per run, at most five of each owned.
 - The first win at a difficulty gives its item; later wins give one consumable, chosen among three.
 - In Easy, each retry has +10% health, up to +50%.
-- Effects of choices: *full bar*, energy at 100% at the start; *less energy*, the opponent's bar starts 50% late; *more* or *less health*, 15%; *enraged*, Force × 1.2 and Défense × 0.85.
+- **Effects of choices**, always told by an outcome scene (section 4): *full bar*, energy at 100% at the start; *less energy*, the opponent's bar starts 50% late; *more* or *less health*, 15%; *enraged*, Force × 1.2 and Défense × 0.85.
 
 ### 3.7 Balance limits
 
@@ -108,14 +108,16 @@ Automated players play each duel 1,000 times, with a fixed random seed, at the r
 
 A careful duel lasts 6 to 16 player turns.
 
-**What was checked** with a throwaway simulation: with the table in 3.4, results stay about the same from level 1 to 40, and their average is within the limits. A single level can fall outside, mostly against swift opponents (Taurus in Medium at level 4: careful 72%), which is why each duel is tuned. Tuning only *v* and *f* for the three other profiles, against the opponents that suited them least, reached the careful and attack-only limits in 11 cases out of 12; the last was one point over. Over all 49 Greek episodes, a player who finishes everything stays 2 to 3 levels above Hard, and one who only plays Easy reaches level 17.
+**What was checked** with a throwaway simulation: with the table in 3.4, results stay about the same from level 1 to 40, and their average is within the limits. A single level can fall outside, mostly against swift opponents (Taurus in Medium at level 4: careful 72%), which is why each duel is tuned. Tuning only *v* and *f* for the three other profiles, against the opponents that suited them least, reached the careful and attack-only limits in 11 cases out of 12; the last was one point over. Over all 49 Greek episodes, a player who wins every difficulty once is 1 to 3 levels under Hard during the first nine tales, then level with it or up to 2 above. One who only plays Easy reaches level 17.
 
 **What lot 1a found**, with the real rules, one-stat builds and a balanced hero:
 
 - Ruse and Divin builds failed in Hard against swift opponents because of the starting values, not the formulas. A long duel against weak blows leaves nothing worth sending back, and swift blows spoil most tricks. With less health and more Force (*v* 1.05, *f* 0.95), the careful player wins 64% with Ruse, 60% with Divin, and 63 to 81% with the other stats; the old values gave 20%, 4% and 23 to 26%. The table in 3.4 now starts from there.
 - The two answers of a choice can be 20 points apart in Hard, so a duel is tuned on both.
 - An opponent may prepare more or less often than their style, by 10 points at most, when no *v* and *f* fit.
-- **Open:** in Hard, Ambroisie takes the careful player to 100% after the better choice in the corridor, over the 95% allowed. No *v* and *f* bring it down without breaking another limit. To settle before consumables arrive in lot 1b.
+- With Ambroisie at 40% of Vie, the careful player won 98 to 100% of Hard duels after the better choice, over the 95% allowed. At 20%, 95%.
+- Without luck, an extra point often changed nothing, because the number of blows needed stayed the same. With 15%, each one helps, and the averages barely move.
+- With the Minotaur tuned for Hard as a level 9 duel, the careful player wins about 2% at level 6, 40% at level 8 and 77% at level 9. **To confirm** when the duels are tuned again.
 
 Other abilities and special effects are not simulated yet.
 
@@ -128,11 +130,12 @@ The same steps for every episode, done by agents without the author. The list of
 | 1 | **Research** | `research.md`: versions of the myth, sources read, figures, places, objects, what is disputed | Every fact has a source that was opened and read, with its reference |
 | 2 | **Design** | `episode.md`, on the model of the Minotaur: scenes, choices with their clue and effect, duels, rewards, cards, drawings needed | Characters, main events and ending follow the sources; both answers to a choice can win; every item and card comes from the myth |
 | 3 | **Numbers** | Hero profile and ability, opponents' styles, *v* and *f* | Automated duels within 3.7, with each choice and each item. Change *v* and *f* first, then the style; never the general formulas |
-| 4 | **French texts** | Scenes, dialogues, hints, cards | 60 to 80 words a scene, short dialogue, a clue before each choice, names from `content/glossary.md`, sensitive themes told gently |
+| 4 | **French texts** | Scenes, dialogues, hints, cards | 60 to 80 words a scene, 25 to 45 for an outcome scene, short dialogue, a clue before each choice, names from `content/glossary.md`, sensitive themes told gently |
 | 5 | **Drawings** | Poster, places, characters, cards, items, in the mythology's style | Checked on screenshots, at phone and computer sizes, next to approved drawings |
 | 6 | **Fact check** | `factcheck.md` | Done in a fresh session that did not write the texts: every card and every claim against its source; nothing left in doubt |
 | 7 | **Play** | Automated playthrough of every path, screenshots of every screen | All checks of section 7 pass |
 
+- **Outcome scene:** each answer that changes a duel leads to its own short scene: one picture and 25 to 45 words, showing what the choice caused. When the duel comes next, the scene ends on its first move and says why it starts that way. When the duel comes later, the scene leads back to the story, and the label in the duel recalls it. It never says what the other answer would have given.
 - **Order:** 1 and 2 first; then 3, 4 and 5 can run together; then 6 and 7.
 - **Pull requests:** one for steps 1 and 2, then one per step, or several for drawings.
 - **When stuck:** a doubtful fact is left out of cards. If the myth does not fit the rules, or needs a new rule or screen, that episode stops and the question goes to the author; the others continue.
@@ -180,11 +183,11 @@ scenes:
       - id: put-out-torch
         clue: labyrinth.text       # where the text hints at it
         effects: [{ kind: full-bar, who: hero }]
-        next: duel-minotaur
+        next: in-the-dark          # its outcome scene, then the duel
       - id: walk-to-noise
         clue: labyrinth.text
         effects: [{ kind: full-bar, who: opponent }, { kind: less-health, who: opponent }]
-        next: duel-minotaur
+        next: heard
 ```
 
 ### Saves
@@ -197,8 +200,9 @@ Save codes and reports share the same small function and storage. A report holds
 
 ### Explaining the game
 
-- Tapping a stat's name or icon opens one line with the player's own numbers. These numbers come from the rules, never from a written text.
-- Duel buttons show their effect now: damage, multiplier, protection.
+- In the hero setup, each stat shows what its points change for the hero, in percent (« Dégâts +21 % »), as they are placed. These numbers come from the rules, never from a written text. They never announce the damage of a blow, which depends on the opponent.
+- A visible « i » opens one short description per stat, without numbers.
+- Duel buttons show an icon and a name, without numbers. A number appears on a fighter when a blow lands.
 - « Comment jouer » opens from the hero setup, a duel and the settings. A test checks that every icon of the interface is in it.
 - The first duel introduces the actions one at a time.
 

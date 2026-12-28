@@ -38,18 +38,19 @@ Then, in order:
 
 - **1a** one duel · **1b** the whole Minotaur episode · **2** three more episodes, made with the recipe · **3** the rest of Greece, cycle by cycle · **4** Norse, Egyptian and Celtic, one after another
 
-### Lot 1a: built, waiting for the author
+### Lot 1a: played by the author, second round to build
 
-A choice of example player, the hero setup, the gate scene, the corridor, the Minotaur duel at three difficulties, defeat and pause. To judge: are duels fun?
+The author finds duels fun and the scenes very good. To change, before lot 1b (rules in `spec.md`, screens in `docs/screens.md`, drawn in `docs/art/mockups/duel-round-2.html`):
 
-Share of duels won by the automated players, over 1,000 duels, with the thread, at the recommended level. The first number is after putting out the torch, the second after walking towards the noise.
+1. **Rules:** luck of 15% on each blow, five smaller points per level, Ambroisie at 20%, Hard at + 8 levels, example player at level 9.
+2. **Balance:** the Minotaur tuned again on both answers, and the known failing test on Ambroisie in Hard replaced by a real one.
+3. **Outcome scenes** after both answers in the corridor, with their pictures and texts, and the label in the duel.
+4. **Hero setup:** stat tiles, « i » without numbers, warning for unused points, computer layout.
+5. **Duel screen:** the scene fills the screen, bars over it, buttons without numbers, hint only when something is prepared.
+6. **Full-screen button** in browsers that allow it.
 
-| Player | Easy | Medium | Hard |
-|---|---|---|---|
-| Careful | 100 · 99% | 94 · 92% | 83 · 65% |
-| Distracted | 90 · 66% | 64 · 33% | 22 · 7% |
-| Only attacks | 67 · 19% | 23 · 0% | 0 · 0% |
+The author then judges: is Hard worth training for, is the link between the choice and the duel clear, are points pleasant to place?
 
-**Open question for the author, before lot 1b:** in Hard, Ambroisie takes the careful player to 100% after the better choice. The limit is 95%. Either it heals less than 40%, or it is not allowed in Hard, or the limit is accepted as it is.
+Moved to lot 1b: replays give at least 25% of the XP, the rewards screen shows which stats rose with the level, rare and unique items have an effect in duels.
 
 There is no lot spent writing everything on paper first: each episode is researched and designed when it is made, from the approved list.

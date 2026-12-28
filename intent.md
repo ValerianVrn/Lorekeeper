@@ -36,6 +36,7 @@ Mythology → **cycle** → **episode**.
 
 - Narration is long enough to teach the myth, about 60 to 80 words per screen. Dialogue is short. There is no storyteller character and no voice.
 - Choices have no visible stat or label. In a battle episode they change the next duel: health, who starts, a weakened or enraged opponent, a hint, an item. In a story episode they change the reward.
+- When a choice changes the next duel, a short scene follows and shows what it caused: the opponent passes in the dark without seeing the protagonist, or hears them and charges. In the duel, a small label recalls it.
 - The text always contains a clue to the better choice.
 - A choice that contradicts the myth gives a short message and returns to the choice, at most twice per episode.
 - Scenes already read can be skipped, at every difficulty.
@@ -53,11 +54,13 @@ Mythology → **cycle** → **episode**.
 
 - In Medium and Hard, points and items are locked once the episode starts.
 
-- Each button shows its effect in numbers.
+- Each blow varies a little, on both sides, so that no fixed sequence wins.
+- Buttons show an icon and a name, without numbers: the damage depends on the opponent, and appears when the blow lands.
+- Hard asks the player to train first, with other tales or by playing again.
 
 ## Explaining the game
 
-In the hero setup, tapping a stat's name or icon says what it does, with the player's own numbers. A guide, « Comment jouer », lists every stat, action and icon; it opens from the hero setup, a duel and the settings. The first duel introduces the actions one at a time.
+In the hero setup, each stat shows how much stronger the hero becomes as points are placed, and a visible « i » describes the stats without numbers. A guide, « Comment jouer », lists every stat, action and icon; it opens from the hero setup, a duel and the settings. The first duel introduces the actions one at a time.
 
 ## Endings and rewards
 
@@ -67,11 +70,11 @@ The end of the story has its own full-screen picture and text. Rewards come on t
 
 - The **player** has a level, shared by all protagonists. **Protagonists** have their own stats and one ability taken from their myth, the same in all their episodes.
 - Six stats, in the hundreds: Vie, Force, Défense, Ruse, Divin, Vitesse. All except Vitesse grow with the level.
-- Each level gives one point, placed freely and changeable before every run (and after a defeat in Easy). Values are in `spec.md`.
+- Each level gives five points, placed freely and changeable before every run (and after a defeat in Easy). Values are in `spec.md`.
 - Items are carried in slots; more slots unlock with the level. An item works in one episode, or for a whole mythology.
 - Items are chosen in the protagonist setup: tapping a slot lists the items that work in this episode, with picture, name and effect. All owned items are shown in the collection.
 - Rarity is shown by a coloured frame and by its name, never by colour alone.
-- Items are common, rare or unique. They are won by playing well, never by luck:
+- Items are common, rare or unique. They are won by playing well, never by luck. Rare and unique ones also have a small effect in duels:
 
 | | Common | Rare | Unique |
 |---|---|---|---|

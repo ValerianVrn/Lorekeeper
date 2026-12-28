@@ -35,8 +35,8 @@ Each choice has a clue in the text just before it. Both answers can win; one sui
 | | | « Jurer, sans rien montrer de ta peur » | She trusts him: Thésée enters the duel with more health. Card: Ariane |
 | 4, the gate | Ariane holds out the thread again | « Partir sans le fil » | **Against the myth**: short message, back to the choice |
 | | | « Attacher le fil à la porte » | The story goes on |
-| 4, inside | The breathing stops each time the torch crackles | « Éteindre la torche et écouter » | Thésée acts first |
-| | | « Marcher vers le bruit » | The Minotaur acts first, but he is tired: less health |
+| 4, inside | The breathing stops each time the torch crackles | « Éteindre la torche et écouter » | Outcome scene: the Minotaur passes in the dark without seeing him. Thésée acts first |
+| | | « Marcher vers le bruit » | Outcome scene: he hears the steps, runs and comes out of the corridor, out of breath. The Minotaur acts first, but he is tired: less health |
 | 5 | The captives are free. The Cretan ships are close, and badly guarded | « Percer la coque des navires » (Pherecydes, in Plutarch 19) | Some guards run to the ships: Deucalion has less protection |
 | | | « Faire sortir les captifs d'abord » | They help him up: Thésée gets some health back |
 | 6, Naxos | The vines grow over the deck in a single night | « Défier Dionysos » | **Against the myth**: short message, back to the choice |
