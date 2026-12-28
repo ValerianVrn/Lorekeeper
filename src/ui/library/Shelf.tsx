@@ -47,7 +47,9 @@ export function Shelf({ pages, at, onMove, label }: Props) {
   }, [current]);
 
   const settle = () => {
-    const index = Math.round((row.current?.scrollLeft ?? 0) / first());
+    // A last scroll can be told after the screen has closed: it says nothing any more
+    if (!row.current) return;
+    const index = Math.round(row.current.scrollLeft / first());
     if (index === current || !pages[index]) return;
     setCurrent(index);
     onMove(pages[index].id);
