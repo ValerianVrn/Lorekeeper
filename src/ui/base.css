@@ -174,13 +174,22 @@ h1:focus {
   padding: 7.5rem 1.1rem max(1.1rem, env(safe-area-inset-bottom));
   background: linear-gradient(#12050400, #120504d9 45%, #120504);
 }
+.poster.ending {
+  --title: 1.95rem;
+}
 .poster h1 {
-  font-size: 2.6rem;
+  font-size: var(--title, 2.6rem);
   letter-spacing: 0.02em;
   color: #fff0d6;
 }
 .poster-low p {
-  color: #f0c9a4;
+  color: var(--words, #f0c9a4);
+}
+/* The end of a story: the picture above, its words below, over the dark water */
+.poster.ending .poster-low {
+  padding-top: 2.5rem;
+  text-align: center;
+  --words: var(--text);
 }
 
 /* Scenes and duels: picture above, text below; side by side on a computer */
@@ -345,6 +354,14 @@ h1:focus {
   .poster-low .button {
     text-shadow: none;
   }
+  .poster.ending .poster-low {
+    width: 36rem;
+    height: 100dvh;
+    align-content: end;
+    padding: 0 4rem 7vh 5vw;
+    background: linear-gradient(90deg, #120504d9 55%, #12050400);
+    text-align: left;
+  }
   .poster h1 {
     font-size: clamp(3rem, 6vw, 5rem);
   }
@@ -445,15 +462,6 @@ h1:focus {
   opacity: 0.28;
 }
 
-/* Players to borrow, before saves exist */
-.examples {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 0.6rem;
-}
-.examples .button small {
-  line-height: 1.15;
-}
 .poster.dim .poster-low {
   text-align: center;
 }

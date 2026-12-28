@@ -107,6 +107,8 @@ export const episodeSchema = z.strictObject({
   start: id,
   scenes: z.array(scene).min(1),
   duels: z.array(duel),
+  /** Drawing of the end of the story */
+  ending: id,
   /** Item given by the first win at each difficulty */
   items: z.strictObject({ easy: id, medium: id, hard: id }),
   /** In the order of the collection. The cycle's own card is in cycles.yaml */
@@ -123,6 +125,8 @@ export const opponentsSchema = z.record(
     style: keysOf<Style>(STYLES),
     /** Where and how large the opponent stands in a duel, in a place drawn in 690 by 600 */
     stand: z.strictObject({ x: z.number(), y: z.number(), scale: z.number().positive() }),
+    /** Shown greyed after a defeat, instead of the opponent in the place of the duel */
+    poster: id.optional(),
   }),
 );
 export const itemsSchema = z.record(

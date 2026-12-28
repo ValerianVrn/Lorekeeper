@@ -2,8 +2,14 @@ import { Icon } from '../art/icons.tsx';
 import { ui } from '../content.ts';
 import { DIFFICULTIES, type Difficulty } from '../rules/constants.ts';
 
+interface Props {
+  difficulty: Difficulty;
+  /** Without its name, which a screen reader still reads */
+  silent?: boolean;
+}
+
 /** Greek symbols of difficulty: one to three laurels, with its name */
-export function Laurels({ difficulty }: { difficulty: Difficulty }) {
+export function Laurels({ difficulty, silent }: Props) {
   const count = DIFFICULTIES.indexOf(difficulty) + 1;
   return (
     <span class={`laurels ${difficulty}`}>
@@ -14,7 +20,7 @@ export function Laurels({ difficulty }: { difficulty: Difficulty }) {
           </span>
         ))}
       </span>
-      {ui(`difficulty.${difficulty}`)}
+      <span class={silent ? 'hidden' : ''}>{ui(`difficulty.${difficulty}`)}</span>
     </span>
   );
 }

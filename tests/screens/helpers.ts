@@ -27,18 +27,29 @@ export async function leaveSetup(page: Page, name = 'Commencer') {
 /** Goes on from another scene or duel of the tale, as if the player had left there */
 export async function jump(page: Page, step: string) {
   await page.evaluate((to) => {
-    const save = JSON.parse(localStorage.getItem('lorekeeper') ?? '');
-    for (const { run } of Object.values<{ run: { step: string } }>(save.runs)) run.step = to;
-    localStorage.setItem('lorekeeper', JSON.stringify(save));
+    for (const key of Object.keys(localStorage)) {
+      const save = JSON.parse(localStorage.getItem(key) ?? '');
+      for (const { run } of Object.values<{ run: { step: string } }>(save.runs)) run.step = to;
+      localStorage.setItem(key, JSON.stringify(save));
+    }
   }, step);
   await page.reload();
-  await page.getByRole('button', { name: 'Reprendre le conte' }).click();
+  await play(page, 'Reprendre');
 }
 
-/** From the poster to the door of the Labyrinth, or to another step, with an example player */
+/** From the poster of the tale */
+export const play = (page: Page, name: 'Jouer' | 'Reprendre' = 'Jouer') =>
+  page.getByRole('button', { name, exact: true }).click();
+
+/** Opens the hero setup, with a player of that level (src/save/trial.ts) */
+export async function openSetup(page: Page, level: number) {
+  await page.goto(`/?niveau=${level}`);
+  await play(page);
+}
+
+/** From the setup to the door of the Labyrinth, or to another step, with a player of that level */
 export async function begin(page: Page, level = 1, step = 'gate') {
-  await page.goto('/');
-  await page.getByRole('button', { name: `Niveau ${level}` }).click();
+  await openSetup(page, level);
   await leaveSetup(page);
   await jump(page, step);
 }

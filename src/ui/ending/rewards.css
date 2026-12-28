@@ -1,0 +1,254 @@
+.rewards {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  width: min(100%, 34rem);
+  min-height: 100dvh;
+  margin: auto;
+  padding: 1.4rem 1.1rem 0;
+  text-align: center;
+}
+.rewards > h1 {
+  font-size: 1.9rem;
+  color: #fff0d6;
+}
+.rewards > .laurels {
+  color: var(--laurel);
+}
+.rewards > .laurels .icon {
+  width: 2rem;
+  height: 2rem;
+}
+.rewards ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.rewards-end {
+  position: sticky;
+  bottom: 0;
+  width: 100%;
+  margin-top: auto;
+  padding: 1rem 0 max(1.1rem, env(safe-area-inset-bottom));
+  background: linear-gradient(#0b070500, var(--ground) 40%);
+}
+
+.level {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+.medal {
+  z-index: 1;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 3.4rem;
+  height: 3.4rem;
+  border: 3px solid #ffd35c;
+  border-radius: 50%;
+  background: #2a1a0b;
+  font-size: 1.7rem;
+  font-weight: 600;
+  color: #ffd35c;
+}
+.level-bar {
+  flex: 1;
+  height: 1.7rem;
+  margin-left: -0.6rem;
+  overflow: hidden;
+  border-radius: 0 0.9rem 0.9rem 0;
+  background: #3a2114;
+}
+.level-bar i {
+  display: block;
+  height: 100%;
+  background: #b9801f;
+}
+.level b {
+  position: absolute;
+  inset: 0 0 0 3.4rem;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  text-shadow: 0 1px 3px #000;
+}
+
+.grown {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: center;
+  gap: 0.45rem;
+}
+.grown li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 1.2rem;
+  background: #1b0f09;
+  font-weight: 600;
+}
+.grown .grown-points {
+  border-color: #c9943a;
+  color: #ffc65c;
+}
+
+.won-cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  width: 100%;
+}
+.won-cards li {
+  width: calc((100% - 1.2rem) / 3);
+  max-width: 9rem;
+}
+.myth-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 2px solid #f0a35f;
+  border-radius: 8px;
+  background: #1a0a06;
+}
+.myth-card svg {
+  display: block;
+  width: 100%;
+}
+.myth-card b {
+  display: grid;
+  place-items: center;
+  flex: 1;
+  min-height: 2.5em;
+  padding: 0.2rem;
+  font: 600 0.8rem / 1.15 var(--display);
+  text-align: center;
+  color: #f3dfc9;
+}
+
+.won {
+  display: grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  gap: 0.6rem;
+  width: 100%;
+}
+.won-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15rem;
+  padding: 0.7rem 0.5rem;
+  border: 2px solid var(--laurel, var(--rarity));
+  border-radius: 10px;
+  background: #1b0f09;
+  line-height: 1.2;
+}
+.won-tile .object {
+  width: 2.6rem;
+  height: 2.6rem;
+}
+.won-tile .laurels {
+  flex-direction: column;
+  font-weight: 600;
+}
+.won-tile > span:not(.laurels) {
+  color: var(--rarity);
+}
+
+/* Colours of rarity, always beside its name */
+.rarity {
+  --rarity: #d8a27a;
+}
+.rarity.rare {
+  --rarity: #8ec5ff;
+}
+.rarity.unique {
+  --rarity: #ffd35c;
+}
+.rarity .object {
+  color: var(--rarity);
+}
+
+.gifts {
+  width: 100%;
+}
+.gifts h2 {
+  margin-bottom: 0.6rem;
+  font-size: 1.15rem;
+  color: var(--accent);
+}
+.gifts ul {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+}
+.gift {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  width: 100%;
+  height: 100%;
+  padding: 0.6rem 0.3rem;
+  border: 2px solid #c9943a;
+  border-radius: 10px;
+  background: #1b0f09;
+  font-weight: 600;
+  line-height: 1.15;
+}
+.gift .object {
+  width: 2.4rem;
+  height: 2.4rem;
+}
+.gift small {
+  font-weight: 400;
+}
+.gift .owned {
+  margin-top: auto;
+  color: var(--muted);
+}
+.gift:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .level-bar i {
+    transform-origin: left;
+    animation: fill 1s 0.3s ease-out backwards;
+  }
+  .rewards > * {
+    animation: rise 0.45s ease-out backwards;
+  }
+  .rewards > :nth-child(4) {
+    animation-delay: 0.5s;
+  }
+  .rewards > :nth-child(5) {
+    animation-delay: 0.75s;
+  }
+  .rewards > :nth-child(6) {
+    animation-delay: 1s;
+  }
+}
+@keyframes fill {
+  from {
+    transform: scaleX(var(--from, 0));
+  }
+}
+
+@media (min-width: 900px) {
+  .rewards {
+    width: 44rem;
+  }
+  .grown {
+    grid-template-columns: repeat(6, auto);
+  }
+}

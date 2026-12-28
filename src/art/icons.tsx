@@ -24,6 +24,7 @@ const LINES = {
   lock: 'M6 11H18V20H6ZM8.5 11V8C8.5 3 15.5 3 15.5 8V11',
   settings:
     'M10.3 2.5H13.7L14.2 5.1L16.1 5.9L18.3 4.4L19.6 5.7L18.1 7.9L18.9 9.8L21.5 10.3V13.7L18.9 14.2L18.1 16.1L19.6 18.3L18.3 19.6L16.1 18.1L14.2 18.9L13.7 21.5H10.3L9.8 18.9L7.9 18.1L5.7 19.6L4.4 18.3L5.9 16.1L5.1 14.2L2.5 13.7V10.3L5.1 9.8L5.9 7.9L4.4 5.7L5.7 4.4L7.9 5.9L9.8 5.1ZM15 12A3 3 0 1 1 9 12A3 3 0 1 1 15 12Z',
+  add: 'M12 5V19M5 12H19',
   left: 'M15 5L8 12L15 19',
   right: 'M9 5L16 12L9 19',
   close: 'M6 6L18 18M18 6L6 18',
@@ -60,12 +61,12 @@ export function PauseIcon() {
   );
 }
 
-const object = (color: string, children: ComponentChildren) => () => (
+const object = (color: string | undefined, children: ComponentChildren) => () => (
   <svg
     class="object"
     viewBox="0 0 100 100"
     fill="currentColor"
-    style={{ color }}
+    style={color ? { color } : undefined}
     aria-hidden="true"
   >
     {children}
@@ -122,7 +123,7 @@ export const OBJECTS = {
   ),
   // Items take the colour of their rarity from the screen
   'aegeus-sandals': object(
-    'inherit',
+    undefined,
     <>
       <path d="M18 66C30 74 58 78 84 74C92 72 92 82 84 84C58 90 28 86 16 78Z" />
       <path
@@ -135,14 +136,14 @@ export const OBJECTS = {
     </>,
   ),
   'ariadne-crown': object(
-    'inherit',
+    undefined,
     <path
       fill-rule="evenodd"
       d="M14 72L10 30L32 50L50 18L68 50L90 30L86 72ZM14 78H86V88H14ZM50 53A7 7 0 1 0 50 67A7 7 0 1 0 50 53ZM28 60A4 4 0 1 0 28 68A4 4 0 1 0 28 60ZM72 60A4 4 0 1 0 72 68A4 4 0 1 0 72 60Z"
     />,
   ),
   'keraton-horn': object(
-    'inherit',
+    undefined,
     <>
       <path d="M12 82C44 88 78 70 84 34C85 24 82 14 76 8C74 30 58 48 34 54L20 58Z" />
       <path

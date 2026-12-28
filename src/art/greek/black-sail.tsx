@@ -10,13 +10,13 @@ export function BlackSail() {
         </linearGradient>
         <linearGradient id="sail-sea" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stop-color="#b8543a" />
-          <stop offset=".3" stop-color="#4a1c2e" />
-          <stop offset="1" stop-color="#120504" />
+          <stop offset=".18" stop-color="#4a1c2e" />
+          <stop offset=".6" stop-color="#120504" />
         </linearGradient>
       </defs>
       <rect x="-900" y="-60" width="1900" height="450" fill="url(#sail-sky)" />
       <circle cx="150" cy="352" r="82" fill="#ffd9a0" />
-      <rect x="-900" y="372" width="1900" height="408" fill="url(#sail-sea)" />
+      <rect x="-900" y="372" width="1900" height="700" fill="url(#sail-sea)" />
       <path
         d="M96 386H204M112 400H188M84 416H176M128 434H196M104 454H150"
         stroke="#ffd9a0"

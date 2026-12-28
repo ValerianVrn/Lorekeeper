@@ -88,15 +88,14 @@ export const dropRun = (save: Save, episode: string): Save => ({
   runs: without(save.runs, episode),
 });
 
-/** The run begins: the hero will find the same outfit next time */
-export function beginRun(save: Save, episode: LoadedEpisode, saved: SavedRun): Save {
-  const { points, items, consumables } = saved.preparation;
+/** The hero will find the same outfit next time */
+export function keepOutfit(
+  save: Save,
+  hero: string,
+  { points, items, consumables }: Preparation,
+): Save {
   const outfit = { points, items: [...items], consumables: [...consumables] };
-  return keepRun(
-    { ...save, outfits: { ...save.outfits, [episode.hero]: outfit } },
-    episode.id,
-    saved,
-  );
+  return { ...save, outfits: { ...save.outfits, [hero]: outfit } };
 }
 
 /** Consumables leave the stock when the duel that used them is over for good: a retry gives them back */

@@ -1,15 +1,11 @@
 import type { Page } from '@playwright/test';
-import { expect, expectGoodScreen, jump, leaveSetup, test } from './helpers.ts';
+import { expect, expectGoodScreen, jump, leaveSetup, openSetup, test } from './helpers.ts';
 
-const button = (page: Page, name: string) => page.getByRole('button', { name });
+const button = (page: Page, name: string) =>
+  page.getByRole('button', { name: new RegExp(`^${name}`) });
 const tile = (page: Page, name: string) => page.locator('.tile').filter({ hasText: name });
 const pointsLeft = (page: Page, points: number) =>
   expect(page.getByText(`Points à placer : ${points}`, { exact: true })).toBeAttached();
-
-async function openSetup(page: Page, level: number) {
-  await page.goto('/');
-  await button(page, `Niveau ${level}`).click();
-}
 
 test('points are placed on tiles, which say what they change, and taken back', async ({ page }) => {
   await openSetup(page, 4);
@@ -126,4 +122,43 @@ test('every difficulty can be chosen, and the setup is what the duel uses', asyn
   await button(page, 'Éteindre la torche').click();
   await button(page, 'Combattre').click();
   await expect(page.locator('.life.hero .health')).toHaveText('230');
+});
+
+test('a difficulty that is not open yet is locked, and says what opens it', async ({ page }) => {
+  await openSetup(page, 1);
+  await expect(button(page, 'Facile')).toBeEnabled();
+  await expect(button(page, 'Moyen')).toBeDisabled();
+  await expect(button(page, 'Moyen')).toContainText('après Facile');
+  await expect(button(page, 'Difficile')).toContainText('après Moyen');
+});
+
+test('items and consumables are taken, seen, and taken off', async ({ page }) => {
+  await openSetup(page, 6);
+  await button(page, 'Couronne d’Ariane').click();
+  const sheet = page.getByRole('dialog', { name: 'Choisis un objet' });
+  await expect(sheet).toContainText('Première ruse');
+  await expect(sheet).toContainText('Rare');
+  await expectGoodScreen(page);
+  await button(page, 'Laisser la place libre').click();
+  await expect(tile(page, 'Divin').locator('output')).toHaveText('145');
+
+  await button(page, 'Choisis un objet').click();
+  await expect(sheet).toContainText('145 → 190');
+  await button(page, 'Prendre').click();
+  await expect(sheet).toHaveCount(0);
+  await expect(tile(page, 'Divin').locator('output')).toHaveText('190');
+
+  await button(page, 'Choisis un consommable').click();
+  await expect(button(page, 'Moly')).toBeVisible();
+  await expectGoodScreen(page);
+  await button(page, 'Moly').click();
+  await button(page, 'Prendre').click();
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+  await expectGoodScreen(page);
+
+  // The hero finds the same outfit next time
+  await page.reload();
+  await page.getByRole('button', { name: 'Jouer' }).click();
+  await expect(button(page, 'Couronne d’Ariane')).toBeVisible();
+  await expect(button(page, 'Moly')).toBeVisible();
 });

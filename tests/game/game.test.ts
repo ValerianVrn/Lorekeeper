@@ -1,6 +1,14 @@
 import { expect, test } from 'vitest';
 import { greece } from '../../src/content.ts';
-import { beginRun, finishRun, markRead, preparationFor, spend, takeGift } from '../../src/game.ts';
+import {
+  finishRun,
+  keepOutfit,
+  keepRun,
+  markRead,
+  preparationFor,
+  spend,
+  takeGift,
+} from '../../src/game.ts';
 import type { Difficulty } from '../../src/rules/constants.ts';
 import { startRun } from '../../src/run.ts';
 import { newSave, type Save, type SavedRun } from '../../src/save/save.ts';
@@ -19,7 +27,7 @@ const finish = (difficulty: Difficulty, save: Save, answers?: [string, string][]
 
 test('a first win gives its XP, item and cards, and opens the next difficulty', () => {
   const start = newSave();
-  const begun = beginRun(start, episode, saved('easy', start));
+  const begun = keepRun(start, episode.id, saved('easy', start));
   const [save, rewards] = finish('easy', begun, [['promise', 'repeat-promise']]);
   expect(rewards).toMatchObject({
     xp: 600,
@@ -69,14 +77,11 @@ test('looking closer is worth more XP', () => {
 
 test('a hero finds the last outfit again, as far as it can still be worn', () => {
   const start = { ...newSave(), level: 4, items: ['aegeus-sandals'], consumables: { moly: 1 } };
-  const begun = beginRun(start, episode, {
-    run: startRun(episode),
-    preparation: {
-      ...preparationFor(start, greece, episode),
-      points: { strength: 7 },
-      items: ['aegeus-sandals'],
-      consumables: ['moly'],
-    },
+  const begun = keepOutfit(start, episode.hero, {
+    ...preparationFor(start, greece, episode),
+    points: { strength: 7 },
+    items: ['aegeus-sandals'],
+    consumables: ['moly'],
   });
   expect(preparationFor(begun, greece, episode)).toMatchObject({
     points: { strength: 7 },

@@ -44,7 +44,8 @@ interface Props {
   /** What the player already knows. Empty in the first duel */
   known: Lesson[];
   onLearn: (lesson: Lesson) => void;
-  onEnd: (winner: Side) => void;
+  /** With the objects that were not used */
+  onEnd: (winner: Side, left: string[]) => void;
 }
 
 export function DuelScreen(props: Props) {
@@ -99,9 +100,14 @@ export function DuelScreen(props: Props) {
   const lesson = choosing ? nextLesson(state, known) : undefined;
   const won = over && state.winner === 'hero';
 
+  const end = (winner: Side) =>
+    onEnd(
+      winner,
+      state.hero.aids.map(({ id }) => id),
+    );
   const lost = over && state.winner === 'opponent';
   useEffect(() => {
-    if (lost) onEnd('opponent');
+    if (lost) end('opponent');
   }, [lost]);
 
   const choose = (action: HeroAction) => {
@@ -207,7 +213,7 @@ export function DuelScreen(props: Props) {
       {won ? (
         <div class="duel-panel won">
           <p class="victory">{episode.text(`${duel.id}.victory`)}</p>
-          <button type="button" class="button main" onClick={() => onEnd('hero')}>
+          <button type="button" class="button main" onClick={() => end('hero')}>
             {ui('scene.continue')}
           </button>
         </div>

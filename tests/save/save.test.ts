@@ -51,7 +51,7 @@ test.each([
 ])('an unreadable save is kept aside, and the player is told: %s', (text) => {
   const storage = device();
   storage.setItem('lorekeeper', text);
-  expect(loadSave(storage, 5)).toEqual({ save: newSave(), unreadable: true });
+  expect(loadSave(storage, 'lorekeeper', 5)).toEqual({ save: newSave(), unreadable: true });
   expect(storage.getItem('lorekeeper-unreadable-5')).toBe(text);
 });
 

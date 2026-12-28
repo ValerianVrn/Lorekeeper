@@ -1,3 +1,5 @@
+import type { Duel } from '../../content/schema.ts';
+import { FIGURES, PLACES, POSTERS, type PosterArt } from '../art/registry.tsx';
 import { greece, type LoadedEpisode, ui } from '../content.ts';
 import type { Difficulty } from '../rules/constants.ts';
 import { Laurels } from './Laurels.tsx';
@@ -6,6 +8,7 @@ import { useTitleFocus } from './use.ts';
 
 interface Props {
   episode: LoadedEpisode;
+  duel: Duel;
   difficulty: Difficulty;
   /** The scene of the last choice, when there was one before the duel */
   lastChoice: string | undefined;
@@ -18,7 +21,7 @@ interface Props {
 
 /** What a defeat costs depends on the difficulty (intent.md, « Duels ») */
 export function DefeatScreen(props: Props) {
-  const { episode, difficulty, lastChoice } = props;
+  const { episode, duel, difficulty, lastChoice } = props;
   const title = useTitleFocus();
   const easy = difficulty === 'easy';
   const top = (
@@ -30,7 +33,7 @@ export function DefeatScreen(props: Props) {
     </>
   );
   return (
-    <Poster dim top={top}>
+    <Poster art={winner(duel)} kind="dim" top={top}>
       <h1 ref={title} tabIndex={-1}>
         {ui('defeat.title')}
       </h1>
@@ -65,4 +68,24 @@ export function DefeatScreen(props: Props) {
       )}
     </Poster>
   );
+}
+
+/** The opponent who won: their poster when they have one, or where they stood */
+function winner({ opponent, place }: Duel): PosterArt {
+  const poster = POSTERS[greece.opponents[opponent]?.poster ?? ''];
+  if (poster) return { ...poster, phone: '330 90 540 600' };
+  const Place = PLACES[place];
+  const Figure = FIGURES[opponent];
+  return {
+    Drawing: () => (
+      <>
+        {Place && <Place />}
+        <g transform="translate(130 60) scale(1.25)">
+          {Figure && <Figure expression="determined" />}
+        </g>
+      </>
+    ),
+    phone: '90 60 480 540',
+    wide: '-300 60 1040 585',
+  };
 }

@@ -4,12 +4,27 @@ soon: Bientôt
 full-screen:
   enter: Plein écran
   leave: Quitter le plein écran
-start:
-  # Until progress is saved, in lot 1b, the player borrows a level and its items
-  resume: Reprendre le conte
-  example: Choisis un exemple de joueur
-  level: Niveau {level}
-  no-item: Sans objet
+close: Fermer
+level: Niveau
+rarity:
+  common: Commun
+  rare: Rare
+  unique: Unique
+cycles:
+  play: Jouer
+  resume: Reprendre
+rewards:
+  xp: "+{xp} XP"
+  level: "Niveau {level}"
+  points: points à placer
+  cards: Nouvelles cartes
+  opened: Débloqué
+gifts:
+  one: Choisis un consommable
+  many: "Choisis {count} consommables"
+  # Nothing can be taken: five of each at most
+  full: Tes réserves sont pleines
+  owned: "Tu en as {count}"
 stats:
   health: Vie
   strength: Force
@@ -32,7 +47,13 @@ setup:
   slide: Glisse sur une case pour la remplir
   explain: "Les caractéristiques, à quoi ça sert ?"
   slot-empty: Libre
-  slot-locked: Au niveau {level}
+  choose-item: Choisis un objet
+  choose-consumable: Choisis un consommable
+  take: Prendre
+  put-back: Laisser la place libre
+  # Under a locked difficulty
+  after: "après {difficulty}"
+  slot-locked: "niv. {level}"
   bonus: "{stat} +{value}"
   recommended: Puissance conseillée
   begin: Commencer, puissance {power}
@@ -87,12 +108,6 @@ duel:
     protect: "Un grand coup se prépare. Se protéger en arrête presque tout."
     ability: "Nouvelle action : {ability}. {effect}."
     aid: "{name} : sert une seule fois et prend ton tour. {effect}."
-# After the victory, until the next scenes exist (lot 1b)
-end:
-  title: Victoire
-  soon: "La suite du conte arrive bientôt."
-  again: Rejouer ce conte
-  quit: Quitter
 pause:
   open: Pause
   title: Pause

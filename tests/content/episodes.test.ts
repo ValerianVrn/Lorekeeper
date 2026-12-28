@@ -61,7 +61,10 @@ describe.each(MYTHOLOGIES)('%s', (name, mythology) => {
       expect(CARDS).toHaveProperty(card);
       for (const key of ['name', 'text', 'source']) text(`cards.${card}.${key}`);
     }
-    for (const { id, text: own } of mythology.episodes) {
+    for (const { poster } of Object.values(mythology.opponents))
+      if (poster) expect(POSTERS).toHaveProperty(poster);
+    for (const { id, ending, text: own } of mythology.episodes) {
+      expect(POSTERS).toHaveProperty(ending);
       expect(tales).toContain(id);
       expect(text(`tales.${id}`)).toBe(own('title'));
     }

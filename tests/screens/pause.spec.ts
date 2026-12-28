@@ -12,7 +12,7 @@ test('a scene can be paused, left, and found again', async ({ page }) => {
   await page.getByRole('button', { name: 'Attacher le fil' }).click();
   await page.getByRole('button', { name: 'Pause' }).click();
   await page.getByRole('button', { name: 'Quitter le conte' }).click();
-  await page.getByRole('button', { name: 'Reprendre le conte' }).click();
+  await page.getByRole('button', { name: 'Reprendre' }).click();
   await expect(page.getByRole('heading', { name: 'Dans le Labyrinthe' })).toBeFocused();
 });
 
