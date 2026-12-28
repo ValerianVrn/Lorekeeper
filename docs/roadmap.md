@@ -45,7 +45,7 @@ The author finds duels fun and the scenes very good. To change, before lot 1b (r
 1. ~~**Rules:** luck of 15% on each blow, five smaller points per level, Ambroisie at 20%, Hard at + 8 levels, example player at level 9.~~
 2. ~~**Balance:** the Minotaur tuned again on both answers, and the known failing test on Ambroisie in Hard replaced by a real one.~~ Results below.
 3. ~~**Outcome scenes** after both answers in the corridor, with their pictures and texts, and the label in the duel.~~
-4. **Hero setup:** stat tiles, « i » without numbers, warning for unused points, computer layout.
+4. ~~**Hero setup:** stat tiles, « i » without numbers, warning for unused points, computer layout.~~
 5. **Duel screen:** the scene fills the screen, bars over it, buttons without numbers, hint only when something is prepared.
 6. **Full-screen button** in browsers that allow it.
 

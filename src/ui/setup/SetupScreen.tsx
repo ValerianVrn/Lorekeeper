@@ -3,15 +3,15 @@ import { Icon } from '../../art/icons.tsx';
 import { FIGURES, PLACES } from '../../art/registry.tsx';
 import type { Preparation } from '../../battle.ts';
 import { greece, type LoadedEpisode, ui } from '../../content.ts';
-import { DIFFICULTIES, POINT_VALUE, SLOT_LEVELS, STATS, type Stat } from '../../rules/constants.ts';
+import { DIFFICULTIES, SLOT_LEVELS, STATS, type Stat } from '../../rules/constants.ts';
 import {
   canAddPoint,
+  heroStats,
   itemBonus,
   mostPoints,
   placedPoints,
   pointsAt,
   power,
-  profileStat,
   recommendedLevel,
   recommendedPower,
   type StatItem,
@@ -20,7 +20,9 @@ import {
 import { thousands } from '../../texts.ts';
 import { Laurels } from '../Laurels.tsx';
 import { useTitleFocus, useWide } from '../use.ts';
-import { statHelp } from './help.ts';
+import { statGains } from './gains.ts';
+import { StatTile } from './StatTile.tsx';
+import { UnusedSheet } from './UnusedSheet.tsx';
 import './setup.css';
 
 interface Props {
@@ -37,37 +39,32 @@ export function SetupScreen(props: Props) {
   const { episode, preparation, onChange, resuming = false, onBack, onBegin } = props;
   const { level, points, items, difficulty } = preparation;
   const title = useTitleFocus();
-  const [explained, explain] = useState<Stat>();
+  const [explaining, explain] = useState(false);
+  const [warning, warn] = useState(false);
 
   const hero = `heroes.${episode.hero}`;
+  const ability = greece.text(`${hero}.ability`);
   const profile = greece.heroes[episode.hero]?.profile ?? 'balanced';
   const worn = items.flatMap((id): StatItem[] => {
     const item = greece.items[id];
     return item ? [item] : [];
   });
+  const stats = heroStats(profile, level, points, worn);
   const left = pointsAt(level) - placedPoints(points);
   const tale = taleLevel(episode.episodesBefore);
-  // Bars share one scale, wide enough for the highest value a stat can reach
-  const full = Math.max(
-    ...STATS.map(
-      (stat) =>
-        profileStat(profile, level, stat) +
-        mostPoints(level, stat) * POINT_VALUE[stat] +
-        itemBonus(level, stat, worn),
-    ),
-  );
+  const [duel] = episode.duels;
   const place = (stat: Stat, change: number) =>
     onChange({ ...preparation, points: { ...points, [stat]: (points[stat] ?? 0) + change } });
 
   return (
-    <main class="column setup">
+    <main class="setup">
       <header class="banner">
         <Banner hero={episode.hero} />
         <div class="banner-text">
           <h1 ref={title} tabIndex={-1}>
             {greece.text(`${hero}.name`)}
           </h1>
-          <p class="ability">{greece.text(`${hero}.ability`)}</p>
+          <p class="ability">{ability}</p>
           <p class="muted">{greece.text(`${hero}.ability-effect`)}</p>
         </div>
         <button type="button" class="pill" onClick={onBack}>
@@ -75,10 +72,11 @@ export function SetupScreen(props: Props) {
         </button>
       </header>
 
-      <div class="setup-body">
+      <section class="setup-points" aria-labelledby="points-title">
         <div class="points">
-          <h2>{ui('setup.points')}</h2>
-          <span class={left ? 'orb' : 'orb used'} aria-hidden="true">
+          <h2 id="points-title">{ui('setup.points')}</h2>
+          <span class={left ? 'gem' : 'gem used'} />
+          <span class="points-left" aria-hidden="true">
             {left}
           </span>
           <span class="hidden" role="status">
@@ -87,6 +85,15 @@ export function SetupScreen(props: Props) {
           <button
             type="button"
             class="round"
+            aria-label={ui('setup.explain')}
+            aria-expanded={explaining}
+            onClick={() => explain(!explaining)}
+          >
+            <span class="info">i</span>
+          </button>
+          <button
+            type="button"
+            class="round undo"
             aria-label={ui('setup.undo')}
             title={ui('setup.undo')}
             aria-disabled={left === pointsAt(level)}
@@ -95,71 +102,43 @@ export function SetupScreen(props: Props) {
             <Icon name="undo" />
           </button>
         </div>
-
-        {STATS.map((stat) => {
-          const start = profileStat(profile, level, stat);
-          const placed = (points[stat] ?? 0) * POINT_VALUE[stat];
-          const bonus = itemBonus(level, stat, worn);
-          const name = ui(`stats.${stat}`);
-          const duel = episode.duels[0];
-          const help = explained === stat && duel && statHelp(episode, duel, preparation, stat);
-          const canAdd = canAddPoint(level, points, stat);
-          const share = (value: number) => ({ width: `${(100 * value) / full}%` });
-          return (
-            <div key={stat}>
-              <div class="stat">
-                <button
-                  type="button"
-                  class="stat-name"
-                  aria-expanded={explained === stat}
-                  title={ui('setup.explain', { stat: name })}
-                  onClick={() => explain(explained === stat ? undefined : stat)}
-                >
+        {explaining && (
+          <dl class="stat-help">
+            {STATS.map((stat) => (
+              <div key={stat}>
+                <dt>
                   <Icon name={stat} />
-                  {name}
-                </button>
-                <span class="stat-bar" aria-hidden="true">
-                  <i style={share(start)} />
-                  <i class="from-points" style={share(placed)} />
-                  <i class="from-items" style={share(bonus)} />
-                </span>
-                <button
-                  type="button"
-                  class="step"
-                  aria-label={ui('setup.remove', { stat: name })}
-                  aria-disabled={!points[stat]}
-                  onClick={() => points[stat] && place(stat, -1)}
-                >
-                  <span>−</span>
-                </button>
-                <output class={placed ? 'from-points' : bonus ? 'from-items' : ''}>
-                  {start + placed + bonus}
-                </output>
-                <button
-                  type="button"
-                  class="step plus"
-                  aria-label={ui('setup.add', { stat: name })}
-                  aria-disabled={!canAdd}
-                  onClick={() => canAdd && place(stat, 1)}
-                >
-                  <span>+</span>
-                </button>
+                  {ui(`stats.${stat}`)}
+                </dt>
+                <dd>{ui(`setup.help.${stat}`, { ability })}</dd>
               </div>
-              {help && (
-                <p class="stat-help" role="status">
-                  <b>{help.now}</b> {help.more}
-                </p>
-              )}
-            </div>
-          );
-        })}
+            ))}
+          </dl>
+        )}
+        <ul class="tiles">
+          {STATS.map((stat) => (
+            <StatTile
+              key={stat}
+              stat={stat}
+              value={stats[stat]}
+              placed={points[stat] ?? 0}
+              most={mostPoints(level, stat)}
+              canAdd={canAddPoint(level, points, stat)}
+              gains={duel ? statGains(episode, duel, preparation, stat) : { points: 0, items: 0 }}
+              effect={ui(`setup.effect.${stat}`, { ability })}
+              onAdd={() => place(stat, 1)}
+              onRemove={() => place(stat, -1)}
+            />
+          ))}
+        </ul>
+      </section>
 
+      <div class="setup-gear">
         <ul class="slots">
           {SLOT_LEVELS.map((from, index) => (
             <Slot key={from} from={from} level={level} id={items[index]} />
           ))}
         </ul>
-
         <fieldset class="difficulties" disabled={resuming}>
           <legend class="hidden">{ui('setup.recommended')}</legend>
           {DIFFICULTIES.map((each) => (
@@ -178,12 +157,13 @@ export function SetupScreen(props: Props) {
       </div>
 
       <div class="setup-begin">
-        <button type="button" class="choice main" onClick={onBegin}>
+        <button type="button" class="choice main" onClick={() => (left ? warn(true) : onBegin())}>
           {resuming
             ? ui('setup.resume')
             : ui('setup.begin', { power: thousands(power(profile, level, points, worn)) })}
         </button>
       </div>
+      {warning && <UnusedSheet points={left} onStay={() => warn(false)} onBegin={onBegin} />}
     </main>
   );
 }
@@ -191,14 +171,17 @@ export function SetupScreen(props: Props) {
 function Banner({ hero }: { hero: string }) {
   const Place = PLACES.palace;
   const Hero = FIGURES[hero];
+  const wide = useWide();
   return (
     <svg
-      viewBox="-40 150 640 262"
-      preserveAspectRatio={useWide() ? 'xMaxYMid meet' : 'xMidYMid slice'}
+      viewBox={wide ? '60 40 640 560' : '-40 150 640 262'}
+      preserveAspectRatio={wide ? 'xMidYMax slice' : 'xMidYMid slice'}
       aria-hidden="true"
     >
       {Place && <Place />}
-      <g transform="translate(250 160)">{Hero && <Hero expression="determined" />}</g>
+      <g transform={`translate(${wide ? 250 : 226} 160)`}>
+        {Hero && <Hero expression="determined" />}
+      </g>
     </svg>
   );
 }

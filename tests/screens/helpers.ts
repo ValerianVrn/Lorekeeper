@@ -18,11 +18,17 @@ export const test = base.extend<{ quiet: undefined }>({
   ],
 });
 
+/** Leaves the hero setup without placing every point */
+export async function leaveSetup(page: Page, name = 'Commencer') {
+  await page.getByRole('button', { name }).click();
+  await page.getByRole('button', { name: 'Commencer quand même' }).click();
+}
+
 /** From the poster to the first scene, with an example player */
 export async function begin(page: Page, level = 1) {
   await page.goto('/');
   await page.getByRole('button', { name: `Niveau ${level}` }).click();
-  await page.getByRole('button', { name: 'Commencer' }).click();
+  await leaveSetup(page);
 }
 
 /** Plays movements and waits faster, to reach the end of a duel in a few seconds */
