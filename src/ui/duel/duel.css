@@ -193,14 +193,15 @@
   border-radius: 1rem;
   background: #0b0705cc;
   color: #ffe3ac;
-  font-size: 0.85rem;
-  white-space: nowrap;
+  font-size: min(0.85rem, 3.6vw);
+  line-height: 1.15;
 }
 .label.bad {
   border-color: #d0705a;
   color: #ffc3b3;
 }
 .label .icon {
+  flex: none;
   width: 0.95rem;
   height: 0.95rem;
   color: inherit;

@@ -42,9 +42,16 @@ Then, in order:
 
 Duels are fun, Hard is worth training for, the link between a choice and its duel is clear. The last remarks are done: placing many points in one gesture, saying what the thread does on a phone, the hero's portrait.
 
-### Lot 1b: the whole Minotaur episode, in progress
+### Lot 1b: the whole Minotaur episode, waiting for the author
 
-In the order of `spec.md`, section 9.
+Everything of `spec.md`, section 9, is built. `?niveau=9` at the end of the address lends a player of that level, whose progress is kept apart: **to remove before the public release** (`src/save/trial.ts`).
+
+**Questions for the author**
+
+1. **The way to Hard.** After the first win, a player is level 4; Medium leads to level 6; Hard is made for level 9. With one tale only, that is three to ten replays of Medium, from a player who notices every clue to one who notices none. Is it too long, or fine since other tales will give XP from lot 2?
+2. **Three duels in a row in Hard.** One defeat starts the tale again, and a careful player of level 9 wins each duel 55 to 83 times in 100: between one run in five and one in three reaches the end. Keep it, or start again from the last duel won?
+3. **The icon on iPhone.** Apple only takes a PNG for an installed game, and the project draws in code only. An iPhone shows a picture of the page instead. Allow one PNG made from the drawing?
+4. **The vine on Naxos.** The vine that covers the ship belongs to another story of Dionysos, the pirates (*Homeric Hymn* 7). No card says it, but a player could take it for a part of this myth. Keep it, or change the scene and its drawing?
 
 **Results of the balance.** Share of 1,000 automated duels won, from the worst to the best path of answers, at levels 1, 4 and 9, with points spread out and the items of `spec.md`, section 3.7:
 
@@ -81,7 +88,5 @@ Hard needs training. The careful player, in Hard:
 | Points spread out | 3 · 0 | 17 · 5 | 43 · 16 | 84 · 56 | 87 · 61 | 99 · 86 |
 
 At level 6, one build does better than spread points: everything in Divin wins 18 · 5.
-
-Moved to lot 1b: replays give at least 25% of the XP, the rewards screen shows which stats rose with the level, rare and unique items have an effect in duels.
 
 There is no lot spent writing everything on paper first: each episode is researched and designed when it is made, from the approved list.
