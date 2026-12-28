@@ -4,6 +4,7 @@ import { ui } from '../content.ts';
 import { newSave, type Save } from '../save/save.ts';
 import { loadSave, storeSave } from '../save/storage.ts';
 import { trialFrom } from '../save/trial.ts';
+import { allowSounds } from '../sound.ts';
 import { Sheet } from './Sheet.tsx';
 import { GuideLayer } from './settings/GuideLayer.tsx';
 import type { GuideTab } from './settings/guide.ts';
@@ -66,7 +67,8 @@ export function GameProvider({ children }: { children: ComponentChildren }) {
     setLayers([...layers, { layer, tab }]);
   const close = () => setLayers(layers.slice(0, -1));
 
-  const { calm, text } = save.settings;
+  const { calm, text, sound } = save.settings;
+  useLayoutEffect(() => allowSounds(sound), [sound]);
   useLayoutEffect(() => {
     document.documentElement.classList.toggle('calm', calm);
     document.documentElement.dataset.text = text;
