@@ -2,10 +2,12 @@ import { expect, test } from 'vitest';
 import { greece, type LoadedEpisode } from '../../src/content.ts';
 import {
   answer,
+  answered,
   backToLastChoice,
   contradicts,
   currentStep,
   duelEffects,
+  lastChoice,
   type Run,
   startRun,
   winDuel,
@@ -29,10 +31,10 @@ test('the thread, then either answer, leads through its scene to the Minotaur, w
   expect(outcome).toMatchObject({ type: 'scene', scene: { id: 'in-the-dark', outcome: true } });
   const fight = { ...dark, step: outcome.type === 'scene' ? (outcome.scene.next ?? '') : '' };
   expect(currentStep(minotaur, fight).type).toBe('duel');
-  expect(duelEffects(fight)).toEqual([{ kind: 'full-bar', who: 'hero' }]);
+  expect(duelEffects(minotaur, fight)).toEqual([{ kind: 'full-bar', who: 'hero' }]);
   const heard = choose(inside, 'walk-to-noise');
   expect(heard.step).toBe('heard');
-  expect(duelEffects(heard)).toHaveLength(2);
+  expect(duelEffects(minotaur, heard)).toHaveLength(2);
 });
 
 test('the duel recalls what the last answers changed, beside the right fighter', () => {
@@ -50,10 +52,20 @@ test('going back to the last choice forgets its effect', () => {
   const inside = choose(startRun(minotaur), 'tie-thread');
   const back = backToLastChoice(choose(inside, 'walk-to-noise'));
   expect(back).toEqual(inside);
-  expect(duelEffects(back)).toEqual([]);
+  expect(duelEffects(minotaur, back)).toEqual([]);
 });
 
-test('a victory leads to the next step', () => {
+test('a victory leads to the next step, and settles the answers before it', () => {
   const [duel] = minotaur.duels;
-  if (duel) expect(currentStep(minotaur, winDuel(duel)).type).toBe('end');
+  if (!duel) throw new Error('No duel');
+  const inside = choose(startRun(minotaur), 'tie-thread');
+  const won = winDuel({ ...choose(inside, 'walk-to-noise'), defeats: 2 }, duel);
+  expect(won).toMatchObject({ step: duel.next, defeats: 0 });
+  expect(duelEffects(minotaur, won)).toEqual([]);
+  expect(lastChoice(won)).toBeUndefined();
+  // The answers themselves are kept: they win cards at the end
+  expect(answered(minotaur, won).map(({ choice }) => choice.id)).toEqual([
+    'tie-thread',
+    'walk-to-noise',
+  ]);
 });

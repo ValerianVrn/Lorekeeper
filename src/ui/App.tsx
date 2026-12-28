@@ -8,6 +8,7 @@ import {
   backToLastChoice,
   currentStep,
   duelEffects,
+  lastChoice,
   type Run,
   startRun,
   winDuel,
@@ -111,7 +112,7 @@ export function App() {
         <DefeatScreen
           episode={episode}
           difficulty={difficulty}
-          lastChoice={run.answers.at(-1)?.scene}
+          lastChoice={lastChoice(run)}
           onRetry={retry}
           onChangeSetup={() => show('setup')}
           onLastChoice={() => goTo(backToLastChoice(run))}
@@ -124,7 +125,7 @@ export function App() {
           }}
         />
       );
-    const extra = { seed: Date.now(), effects: duelEffects(run), defeats: run.defeats };
+    const extra = { seed: Date.now(), effects: duelEffects(episode, run), defeats: run.defeats };
     return (
       <>
         <DuelScreen
@@ -138,7 +139,7 @@ export function App() {
           known={known}
           onLearn={(lesson) => setKnown((before) => [...before, lesson])}
           onEnd={(winner) => {
-            if (winner === 'hero') goTo(winDuel(duel));
+            if (winner === 'hero') goTo(winDuel(run, duel));
             else {
               setRun({ ...run, defeats: run.defeats + 1 });
               show('defeat');

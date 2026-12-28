@@ -37,7 +37,19 @@ export const ITEM_SHARE: Record<Rarity, number> = { common: 0.1, rare: 0.2, uniq
 export const ITEM_SPEED: Record<Rarity, number> = { common: 10, rare: 15, unique: 20 };
 export const SLOT_LEVELS = [1, 3, 10];
 export const CONSUMABLES_PER_RUN = 2;
+/** Consumables of one kind a player can own */
+export const MOST_OWNED = 5;
 export const RETRY_HEALTH = { perDefeat: 0.1, most: 0.5 };
+/** XP from level L to the next: this times L */
+export const LEVEL_XP = 100;
+export const FIRST_WIN_XP: Record<Difficulty, number> = { easy: 600, medium: 900, hard: 1200 };
+/** First win at a difficulty, second, then every later one */
+export const REPLAY_SHARES = [1, 0.5, 0.25];
+export const XP_LOST_PER_LEVEL = 0.2;
+/** Never less than this share of the first win */
+export const LEAST_XP_SHARE = 0.25;
+/** Added for each answer that looks closer instead of changing a duel */
+export const NOTICED_XP = 0.1;
 
 /** 3.2 */
 export const FILL_SECONDS = 3;

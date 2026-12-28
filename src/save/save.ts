@@ -1,0 +1,95 @@
+// The player's progress: one versioned document. A change of format raises VERSION, adds a step in
+// `migrate` and an example of the old format in tests/save (spec.md, section 5).
+import type { Preparation } from '../battle.ts';
+import type { HeroAction } from '../rules/duel.ts';
+import type { Progress, Wins } from '../rules/progress.ts';
+import type { Points } from '../rules/stats.ts';
+import type { Run } from '../run.ts';
+
+export const VERSION = 1;
+
+export const TEXT_SIZES = ['small', 'normal', 'large'] as const;
+export type TextSize = (typeof TEXT_SIZES)[number];
+
+export interface Settings {
+  sound: boolean;
+  /** Show episodes about sensitive themes. Missing until the first screen is answered */
+  sensitive?: boolean;
+  /** Less movement, on top of the setting of the device */
+  calm: boolean;
+  text: TextSize;
+}
+
+/** What a hero wore and carried last, offered again before the next run */
+export interface Outfit {
+  points: Points;
+  items: string[];
+  consumables: string[];
+}
+
+/** A run that was left, with what the player brought to it */
+export interface SavedRun {
+  run: Run;
+  preparation: Preparation;
+}
+
+export interface Save extends Progress {
+  version: typeof VERSION;
+  /** By hero */
+  outfits: Record<string, Outfit>;
+  items: string[];
+  consumables: Record<string, number>;
+  /** Consumables won and not chosen yet */
+  gifts: number;
+  cards: string[];
+  /** By episode, then the number of wins at each difficulty */
+  wins: Record<string, Wins>;
+  /** Scenes read, by episode */
+  read: Record<string, string[]>;
+  /** Actions and objects a duel has already introduced */
+  lessons: HeroAction[];
+  settings: Settings;
+  /** Unfinished runs, by episode */
+  runs: Record<string, SavedRun>;
+}
+
+export const newSave = (): Save => ({
+  version: VERSION,
+  level: 1,
+  xp: 0,
+  outfits: {},
+  items: [],
+  consumables: {},
+  gifts: 0,
+  cards: [],
+  wins: {},
+  read: {},
+  lessons: [],
+  settings: { sound: true, calm: false, text: 'normal' },
+  runs: {},
+});
+
+/** Reads any older format. Throws when the text is not a save this game can read */
+export function parseSave(text: string): Save {
+  const found: unknown = JSON.parse(text);
+  if (typeof found !== 'object' || found === null) throw new Error('Not a save');
+  return check(migrate(found as { version?: unknown }));
+}
+
+function migrate(found: { version?: unknown }): Partial<Save> {
+  // Version 1 is the first: older formats will be brought up to date here, one step at a time
+  if (found.version !== VERSION) throw new Error(`Unknown version: ${String(found.version)}`);
+  return found as Partial<Save>;
+}
+
+/** Every part must be of the kind the game expects, or the whole save is set aside */
+function check(found: Partial<Save>): Save {
+  const model = newSave();
+  const kind = (value: unknown) => (Array.isArray(value) ? 'list' : typeof value);
+  for (const key of Object.keys(model) as (keyof Save)[])
+    if (kind(found[key]) !== kind(model[key]) || found[key] === null)
+      throw new Error(`Unreadable part: ${key}`);
+  const { level, xp } = found as Save;
+  if (!Number.isInteger(level) || level < 1 || !(xp >= 0)) throw new Error('Unreadable level');
+  return { ...(found as Save), settings: { ...model.settings, ...found.settings } };
+}
