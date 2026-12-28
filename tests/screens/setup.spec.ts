@@ -89,5 +89,5 @@ test('every difficulty can be chosen, and the setup is what the duel uses', asyn
   await button(page, 'Attacher le fil').click();
   await button(page, 'Éteindre la torche').click();
   await button(page, 'Combattre').click();
-  await expect(page.locator('.life.hero')).toContainText('230/230');
+  await expect(page.locator('.life.hero .health')).toHaveText('230');
 });

@@ -3,23 +3,19 @@ import { greece, type LoadedEpisode, ui } from '../../content.ts';
 import type { DuelEvent } from '../../rules/duel.ts';
 import type { DuelView } from './useDuel.ts';
 
-/** The one line of text of a duel. While a big blow is being prepared, it always shows a hint */
-export function duelLine(episode: LoadedEpisode, duel: Duel, view: DuelView): string {
-  const { state, event, choosing } = view;
-  const { turns, winner, opponent } = state;
-  const variant = (key: string, after = 0) => {
-    const lines = episode.text.all(`${duel.id}.${key}`);
-    return lines[(turns + after) % lines.length] ?? '';
-  };
-
-  if (winner === 'hero') return episode.text(`${duel.id}.victory`);
+/** What the opponent's body does while a big blow is being prepared. Always shown then, and only then */
+export function duelHint(episode: LoadedEpisode, duel: Duel, view: DuelView): string | undefined {
+  const { event } = view;
+  const { turns, opponent, winner } = view.state;
   const landing = event?.type === 'blow' && event.from === 'opponent';
-  if (opponent.preparing && !landing) {
-    return opponent.secondCharge ? variant('again') : `${variant('hints')} ${variant('hints', 1)}`;
-  }
-  if (event) return eventLine(episode, duel, event);
-  // Before the first turn, or when it comes
-  return choosing || turns === 0 ? variant('calm') : '';
+  if (!opponent.preparing || landing || winner) return undefined;
+  const lines = episode.text.all(`${duel.id}.${opponent.secondCharge ? 'again' : 'hints'}`);
+  return lines[turns % lines.length];
+}
+
+/** What has just happened, for a screen reader: the picture shows it to the others */
+export function duelLine(episode: LoadedEpisode, duel: Duel, { event }: DuelView): string {
+  return event ? eventLine(episode, duel, event) : '';
 }
 
 function eventLine(episode: LoadedEpisode, duel: Duel, event: DuelEvent): string {

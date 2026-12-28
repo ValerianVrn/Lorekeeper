@@ -4,27 +4,31 @@ import type { Duel } from '../../../content/schema.ts';
 import { Icon, type IconName, OBJECTS, type ObjectId } from '../../art/icons.tsx';
 import { FIGURES, PLACES } from '../../art/registry.tsx';
 import { greece, type LoadedEpisode, ui } from '../../content.ts';
-import { PROTECTED_DAMAGE } from '../../rules/constants.ts';
+import { ABILITIES } from '../../rules/constants.ts';
 import {
-  abilityDamage,
-  attackDamage,
   canAct,
   type DuelSetup,
   type DuelState,
   type HeroAction,
   type Side,
-  trickMultiplier,
 } from '../../rules/duel.ts';
-import { decimal } from '../../texts.ts';
 import { useTitleFocus, useWide } from '../use.ts';
 import './duel.css';
 import type { Label } from './labels.ts';
 import { type Lesson, nextLesson, sameLesson } from './lessons.ts';
-import { duelLine } from './line.ts';
-import { Stage } from './stage.ts';
+import { duelHint, duelLine } from './line.ts';
+import { type Anchor, Stage } from './stage.ts';
 import { useDuel } from './useDuel.ts';
 
-const HERO = { x: 10, y: 172 };
+interface Stand {
+  x: number;
+  y: number;
+  scale: number;
+}
+/** Where the fighters stand. On a computer they stand further apart, and higher, over the buttons */
+const HERO: Stand = { x: 10, y: 172, scale: 1 };
+const HERO_WIDE: Stand = { x: -110, y: 128, scale: 1 };
+const further = ({ x, y, scale }: Stand): Stand => ({ x: x + 65, y: y + 10, scale: scale * 0.9 });
 
 interface Props {
   episode: LoadedEpisode;
@@ -55,7 +59,18 @@ export function DuelScreen(props: Props) {
   const effects = useRef<SVGGElement>(null);
   const flash = useRef<SVGRectElement>(null);
   const energy = { hero: useRef<HTMLElement>(null), opponent: useRef<HTMLElement>(null) };
-  const stand = greece.opponents[duel.opponent]?.stand ?? { x: 330, y: 118, scale: 1 };
+  const near = greece.opponents[duel.opponent]?.stand ?? { x: 330, y: 118, scale: 1 };
+  const stands = wide
+    ? { hero: HERO_WIDE, opponent: further(near) }
+    : { hero: HERO, opponent: near };
+  const chest = ({ x, y, scale }: Stand): Anchor => ({
+    x: x + 160 * scale,
+    y: y + 187 * scale,
+    top: wide ? 190 : y + 15,
+  });
+  const anchors = { hero: chest(stands.hero), opponent: chest(stands.opponent) };
+  const chests = useRef(anchors);
+  chests.current = anchors;
 
   const connect = () => {
     const elements = {
@@ -65,13 +80,9 @@ export function DuelScreen(props: Props) {
       effects: there(effects.current),
       flash: there(flash.current),
     };
-    const chests = {
-      hero: [HERO.x + 160, HERO.y + 188],
-      opponent: [stand.x + 160 * stand.scale, stand.y + 186 * stand.scale],
-    } as const;
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
     return {
-      stage: new Stage(elements, chests, calm),
+      stage: new Stage(elements, () => chests.current, calm),
       energy: { hero: there(energy.hero.current), opponent: there(energy.opponent.current) },
     };
   };
@@ -95,117 +106,117 @@ export function DuelScreen(props: Props) {
     act(action);
   };
 
+  const hint = duelHint(episode, duel, view);
   return (
-    <main class={`split duel${choosing ? ' choosing' : ''}`}>
+    <main class={`duel${choosing ? ' choosing' : ''}`}>
       <h1 ref={title} tabIndex={-1} class="hidden">
         {episode.text(`${duel.id}.title`)}
       </h1>
       <div class="arena">
-        {tools && <div class="arena-tools">{tools}</div>}
         <div class="shake" ref={shake}>
           <svg
-            class="arena-picture"
-            viewBox={wide ? '6 0 690 600' : '6 84 690 516'}
-            preserveAspectRatio={wide ? 'xMidYMax slice' : 'xMidYMax meet'}
+            class="arena-place"
+            viewBox={wide ? '-190 0 1066 600' : '6 0 690 600'}
+            preserveAspectRatio="xMidYMax slice"
+            aria-hidden="true"
+          >
+            {Place && <Place />}
+            <rect x="-400" width="1700" height="600" fill="#070403" opacity=".48" />
+          </svg>
+          <svg
+            class="arena-fighters"
+            viewBox={wide ? '-190 0 1066 600' : '6 84 690 516'}
+            preserveAspectRatio="xMidYMax meet"
             role="img"
             aria-label={episode.text(`${duel.id}.picture`)}
           >
-            {Place && <Place />}
-            <rect x="-400" y="44" width="1700" height="560" fill="#070403" opacity=".55" />
             <g ref={opponent} class={`fighter${state.opponent.preparing ? ' preparing' : ''}`}>
-              <g transform={`translate(${stand.x} ${stand.y}) scale(${stand.scale})`}>
+              <g transform={standing(stands.opponent)}>
                 {Opponent && <Opponent expression="determined" />}
               </g>
             </g>
             <g ref={hero} class="fighter">
               <g class={`trick-${state.hero.trick * 2}`}>
-                <g transform={`translate(${HERO.x} ${HERO.y})`}>
-                  {Hero && <Hero expression="determined" />}
-                </g>
+                <g transform={standing(stands.hero)}>{Hero && <Hero expression="determined" />}</g>
               </g>
             </g>
-            <Shield x={HERO.x + 160} y={HERO.y + 188} up={state.hero.protected} />
-            <Shield
-              x={stand.x + 160 * stand.scale}
-              y={stand.y + 186 * stand.scale}
-              up={state.opponent.protected}
-              back
-            />
+            <Shield at={anchors.hero} up={state.hero.protected} />
+            <Shield at={anchors.opponent} up={state.opponent.protected} back />
             <g ref={effects} />
-            <rect ref={flash} x="-400" width="1700" height="620" fill="#fff" opacity="0" />
+            <rect
+              ref={flash}
+              x="-1200"
+              y="-1200"
+              width="3200"
+              height="1900"
+              fill="#fff"
+              opacity="0"
+            />
           </svg>
         </div>
       </div>
 
-      <div class="duel-panel">
-        <div class="lives">
-          {(['hero', 'opponent'] as const).map((side) => (
-            <div key={side} class={`life ${side}`}>
+      <div class="lives">
+        {(['hero', 'opponent'] as const).map((side) => (
+          <div key={side} class={`life ${side}`}>
+            <p class="life-name">
               <span>{names[side]}</span>
-              <span>
-                {state[side].health}/{state[side].most}
-              </span>
-              <div class="life-bar">
-                <i style={{ transform: `scaleX(${state[side].health / state[side].most})` }} />
-              </div>
-              <div class={`energy${side === 'hero' && choosing ? ' full' : ''}`}>
-                <i ref={energy[side]} style="transform: scaleX(0)" />
-              </div>
-              <ul class="labels">
-                {labels
-                  .filter(({ who }) => who === side)
-                  .map(({ icon, text, good }) => (
-                    <li key={text} class={good ? 'label' : 'label bad'}>
-                      <Icon name={icon} />
-                      {text}
-                    </li>
-                  ))}
-              </ul>
+              <span class="health">{state[side].health}</span>
+            </p>
+            <div class="life-bar">
+              <i style={{ transform: `scaleX(${state[side].health / state[side].most})` }} />
             </div>
-          ))}
-        </div>
+            <div class={`energy${side === 'hero' && choosing ? ' full' : ''}`}>
+              <i ref={energy[side]} style="transform: scaleX(0)" />
+            </div>
+            <ul class="labels">
+              {labels
+                .filter(({ who }) => who === side)
+                .map(({ icon, text, good }) => (
+                  <li key={text} class={good ? 'label' : 'label bad'}>
+                    <Icon name={icon} />
+                    {text}
+                  </li>
+                ))}
+            </ul>
+          </div>
+        ))}
+        {tools && <div class="duel-tools">{tools}</div>}
+      </div>
 
-        <p class="duel-line" aria-live="polite">
-          {duelLine(episode, duel, view)}
+      <div class="says">
+        <p class="hint" aria-live="polite">
+          {hint && <span>{hint}</span>}
         </p>
+        {lesson && <p class="lesson">{lessonText(lesson, episode)}</p>}
+      </div>
+      <p class="hidden" aria-live="polite">
+        {duelLine(episode, duel, view)}
+      </p>
+      <div class="hidden" role="status">
+        {choosing && (
+          <>
+            <p>{ui('duel.turn', { hero: names.hero })}</p>
+            <p>{lives(state, names)}</p>
+          </>
+        )}
+      </div>
 
-        {won ? (
+      {won ? (
+        <div class="duel-panel won">
+          <p class="victory">{episode.text(`${duel.id}.victory`)}</p>
           <button type="button" class="button main" onClick={() => onEnd('hero')}>
             {ui('scene.continue')}
           </button>
-        ) : (
-          <>
-            <div class="turn" role="status">
-              {choosing && (
-                <>
-                  <p class="turn-name">{ui('duel.turn', { hero: names.hero })}</p>
-                  <p class="hidden">{lives(state, names)}</p>
-                  {lesson && <p class="lesson">{lessonText(lesson, episode)}</p>}
-                </>
-              )}
-            </div>
-            <div class="aids">
-              {state.hero.aids.map(({ id }, index) => {
-                const Shape = OBJECTS[id as ObjectId];
-                const name = greece.text(`aids.${id}.name`);
-                const effect = greece.text(`aids.${id}.effect`);
-                return (
-                  <button
-                    key={`${id}-${index}`}
-                    type="button"
-                    class={`aid${taught(lesson, { use: id })}`}
-                    aria-label={`${name}. ${effect}`}
-                    title={`${name}. ${effect}`}
-                    aria-disabled={!choosing || !canAct(state, { use: id })}
-                    onClick={() => choose({ use: id })}
-                  >
-                    <Shape />
-                  </button>
-                );
-              })}
-            </div>
-            <div class="actions">
-              {actions(state, episode).map(({ action, icon, name, effect }) => (
+        </div>
+      ) : (
+        <div class="duel-panel">
+          <div class="actions">
+            {ACTIONS.map((action) => {
+              const isAbility = action === 'ability';
+              const { ability } = setup;
+              const waited = 1 - state.hero.recharge / ABILITIES[ability].recharge;
+              return (
                 <button
                   key={action}
                   type="button"
@@ -214,18 +225,55 @@ export function DuelScreen(props: Props) {
                   data-off={!canAct(state, action) || undefined}
                   onClick={() => choose(action)}
                 >
-                  <Icon name={icon} />
-                  <b>{name}</b>
-                  <small>{effect}</small>
+                  <Icon name={isAbility ? ability : ICONS[action]} />
+                  {isAbility
+                    ? greece.text(`heroes.${episode.hero}.ability`)
+                    : ui(`duel.${action}.name`)}
+                  {isAbility && state.hero.recharge > 0 && (
+                    <span class="recharge">
+                      <i class="recharged" style={{ width: `${100 * waited}%` }} />
+                      <span class="hidden">{ui('duel.recharging')}</span>
+                    </span>
+                  )}
                 </button>
-              ))}
-            </div>
-          </>
-        )}
-      </div>
+              );
+            })}
+          </div>
+          <div class="aids">
+            {state.hero.aids.map(({ id }, index) => {
+              const Shape = OBJECTS[id as ObjectId];
+              const name = greece.text(`aids.${id}.name`);
+              const effect = greece.text(`aids.${id}.effect`);
+              return (
+                <button
+                  key={`${id}-${index}`}
+                  type="button"
+                  class={`aid${taught(lesson, { use: id })}`}
+                  aria-label={`${name}. ${effect}`}
+                  title={`${name}. ${effect}`}
+                  aria-disabled={!choosing || !canAct(state, { use: id })}
+                  onClick={() => choose({ use: id })}
+                >
+                  <Shape />
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
     </main>
   );
 }
+
+type Action = Exclude<HeroAction, object>;
+const ACTIONS: readonly Action[] = ['attack', 'trick', 'protect', 'ability'];
+const ICONS: Record<Exclude<Action, 'ability'>, IconName> = {
+  attack: 'strength',
+  trick: 'cunning',
+  protect: 'defense',
+};
+
+const standing = ({ x, y, scale }: Stand) => `translate(${x} ${y}) scale(${scale})`;
 
 function there<Part>(part: Part | null): Part {
   if (!part) throw new Error('The duel is not on the screen');
@@ -233,9 +281,9 @@ function there<Part>(part: Part | null): Part {
 }
 
 /** Two arcs of light in front of a protected fighter */
-function Shield({ x, y, up, back }: { x: number; y: number; up: boolean; back?: boolean }) {
+function Shield({ at, up, back }: { at: Anchor; up: boolean; back?: boolean }) {
   return (
-    <g transform={`translate(${x} ${y}) scale(${back ? -1 : 1} 1)`} fill="none">
+    <g transform={`translate(${at.x} ${at.y}) scale(${back ? -1 : 1} 1)`} fill="none">
       <g class={up ? 'shield up' : 'shield'} stroke-linecap="round">
         <path d="M118 -120C178 -60 178 70 118 130" stroke="#bfe6ff" stroke-width="16" />
         <path d="M98 -100C148 -50 148 60 98 110" stroke="#7fb8e8" stroke-width="7" />
@@ -267,48 +315,4 @@ function lessonText(lesson: Lesson, episode: LoadedEpisode): string {
     ability: greece.text(`heroes.${episode.hero}.ability`),
     effect: greece.text(`heroes.${episode.hero}.ability-effect`),
   });
-}
-
-interface Button {
-  action: Exclude<HeroAction, object>;
-  icon: IconName;
-  name: string;
-  /** What it does now, from the rules */
-  effect: string;
-}
-
-function actions(state: DuelState, episode: LoadedEpisode): Button[] {
-  const { hero, setup } = state;
-  const sentBack = abilityDamage(state);
-  const ability =
-    hero.recharge > 0
-      ? ui('duel.ability.recharge', { turns: hero.recharge })
-      : sentBack > 0
-        ? ui('duel.ability.effect', { damage: sentBack })
-        : ui('duel.ability.nothing');
-  const trick =
-    hero.trick === 1
-      ? ui('duel.trick.ready')
-      : ui('duel.trick.effect', { multiplier: decimal(trickMultiplier(state)) });
-  return [
-    {
-      action: 'attack',
-      icon: 'strength',
-      name: ui('duel.attack.name'),
-      effect: ui('duel.attack.effect', { damage: Math.round(attackDamage(state)) }),
-    },
-    { action: 'trick', icon: 'cunning', name: ui('duel.trick.name'), effect: trick },
-    {
-      action: 'protect',
-      icon: 'defense',
-      name: ui('duel.protect.name'),
-      effect: ui('duel.protect.effect', { share: Math.round(100 * (1 - PROTECTED_DAMAGE)) }),
-    },
-    {
-      action: 'ability',
-      icon: setup.ability,
-      name: greece.text(`heroes.${episode.hero}.ability`),
-      effect: ability,
-    },
-  ];
 }

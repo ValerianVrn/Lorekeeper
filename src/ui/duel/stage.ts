@@ -12,8 +12,13 @@ export interface StageElements {
   flash: SVGRectElement;
 }
 
-/** Middle of a fighter's chest, where blows land */
-export type Anchor = readonly [x: number, y: number];
+export interface Anchor {
+  /** Middle of a fighter's chest, where blows land */
+  x: number;
+  y: number;
+  /** Where the damage appears, over the head */
+  top: number;
+}
 
 interface Timing {
   /** When the blow lands: health changes then */
@@ -39,10 +44,15 @@ export class Stage {
 
   constructor(
     private readonly on: StageElements,
-    private readonly anchors: Record<Side, Anchor>,
+    /** Follows the shape of the window */
+    private readonly place: () => Record<Side, Anchor>,
     /** Reduced motion: only numbers and bars */
     private readonly calm: boolean,
   ) {}
+
+  private get anchors() {
+    return this.place();
+  }
 
   pause() {
     this.paused = true;
@@ -85,7 +95,7 @@ export class Stage {
 
   trick(): Timing {
     if (this.calm) return { impact: 0, end: 500 };
-    const [x, y] = this.anchors.hero;
+    const { x, y } = this.anchors.hero;
     this.go(this.on.hero, [move(0), move(-46, 0, 0.97, -3), move(0)], 0, 900, {
       easing: 'ease-in-out',
     });
@@ -105,7 +115,7 @@ export class Stage {
 
   protect(who: Side): Timing {
     if (this.calm) return { impact: 0, end: 500 };
-    const [x, y] = this.anchors[who];
+    const { x, y } = this.anchors[who];
     this.ring(who === 'hero' ? x + 140 : x - 140, y, 60, SKY, 7);
     return { impact: 0, end: 500 };
   }
@@ -113,7 +123,7 @@ export class Stage {
   prepare(): Timing {
     if (this.calm) return { impact: 0, end: 700 };
     const { opponent } = this.on;
-    const [x] = this.anchors.opponent;
+    const { x } = this.anchors.opponent;
     const steps = [move(0), move(10, 6, 1.02), move(-6), move(12, 8, 1.03), move(-4), move(0)];
     this.go(opponent, steps, 0, 1300, { easing: 'linear' });
     for (let index = 0; index < 9; index++)
@@ -130,7 +140,7 @@ export class Stage {
   }
 
   aid(effect: AidEffect, healed: number): Timing {
-    const [x, y] = this.anchors.hero;
+    const { x, y } = this.anchors.hero;
     if (healed > 0) this.number('hero', `+${healed}`, '#b9e59a', 58, 200);
     if (!this.calm) {
       const target = effect === 'cancel' ? this.anchors.opponent : this.anchors.hero;
@@ -140,7 +150,7 @@ export class Stage {
         strengthen: '#e06a86',
         cancel: '#f0f4ff',
       };
-      this.ring(target[0], target[1], 100, color[effect], 9);
+      this.ring(target.x, target.y, 100, color[effect], 9);
       if (effect === 'recover')
         this.draw(
           `<path d="M-60 560C40 470 90 610 ${x} ${y + 60}" fill="none" stroke="#ffe3b0" stroke-width="6" stroke-linecap="round"/>`,
@@ -152,7 +162,7 @@ export class Stage {
           ],
           800,
         );
-      else this.sparks(target[0], target[1], 100, color[effect], 16, 1.1);
+      else this.sparks(target.x, target.y, 100, color[effect], 16, 1.1);
     }
     return { impact: 250, end: 900 };
   }
@@ -193,7 +203,7 @@ export class Stage {
 
   /** The hero's blow: larger after a trick */
   private strike(kind: BlowKind, damage: number): Timing {
-    const [x, y] = this.anchors.opponent;
+    const { x, y } = this.anchors.opponent;
     const strong = kind === 'tricked';
     this.lunge(this.on.hero, 195);
     const hit = 395;
@@ -211,7 +221,7 @@ export class Stage {
 
   /** A normal blow of the opponent */
   private hit(damage: number, softened: boolean): Timing {
-    const [x, y] = this.anchors.hero;
+    const { x, y } = this.anchors.hero;
     this.lunge(this.on.opponent, softened ? -110 : -190);
     const hit = 395;
     if (softened) this.blocked(hit, damage);
@@ -226,7 +236,7 @@ export class Stage {
 
   /** The big blow, announced a turn before */
   private charge(damage: number, softened: boolean): Timing {
-    const [x, y] = this.anchors.hero;
+    const { x, y } = this.anchors.hero;
     const there = move(softened ? -150 : -250, 16, 1.24, -5);
     this.go(
       this.on.opponent,
@@ -268,8 +278,8 @@ export class Stage {
 
   /** Juste retour: the light goes back along an arc */
   private giveBack(damage: number): Timing {
-    const [fromX, fromY] = this.anchors.hero;
-    const [x, y] = this.anchors.opponent;
+    const { x: fromX, y: fromY } = this.anchors.hero;
+    const { x, y } = this.anchors.opponent;
     this.go(
       this.on.hero,
       [
@@ -302,7 +312,7 @@ export class Stage {
   }
 
   private blocked(at: number, damage: number) {
-    const [x, y] = this.anchors.hero;
+    const { x, y } = this.anchors.hero;
     this.ring(x + 140, y, at, SKY, 12);
     this.sparks(x + 140, y, at, '#cfe9ff', 14);
     this.shake(at, 5);
@@ -382,8 +392,7 @@ export class Stage {
   }
 
   private number(who: Side, text: string, color: string, size: number, at: number) {
-    const [x] = this.anchors[who];
-    const y = who === 'hero' ? 170 : 150;
+    const { x, top: y } = this.anchors[who];
     const steps: Keyframe[] = this.calm
       ? [{ opacity: 1 }, { opacity: 1, offset: 0.8 }, { opacity: 0 }]
       : [
