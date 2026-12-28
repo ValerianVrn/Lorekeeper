@@ -3,6 +3,7 @@ import { useState } from 'preact/hooks';
 import type { Choice, Scene } from '../../content/schema.ts';
 import { greece, type LoadedEpisode, ui } from '../content.ts';
 import { contradicts, type Skip } from '../run.ts';
+import { play } from '../sound.ts';
 import { ScenePicture } from './ScenePicture.tsx';
 import { useTitleFocus } from './use.ts';
 
@@ -66,7 +67,11 @@ export function SceneScreen({ episode, scene, tools, onAnswer, onContinue, skip,
                 type="button"
                 class="choice"
                 key={choice.id}
-                onClick={() => (contradicts(choice) ? refuse(choice) : onAnswer(choice))}
+                onClick={() => {
+                  play('choice');
+                  if (contradicts(choice)) refuse(choice);
+                  else onAnswer(choice);
+                }}
               >
                 {text(`${scene.id}.${choice.id}.choice`)}
               </button>

@@ -1,10 +1,11 @@
-import { useState } from 'preact/hooks';
+import { useEffect, useState } from 'preact/hooks';
 import { Icon, OBJECTS, type ObjectId } from '../../art/icons.tsx';
 import { allCards } from '../../cards.ts';
 import { greece, type LoadedEpisode, ui } from '../../content.ts';
 import type { Rewards } from '../../game.ts';
 import { levelCost } from '../../rules/progress.ts';
 import { itemBonus } from '../../rules/stats.ts';
+import { play } from '../../sound.ts';
 import { thousands } from '../../texts.ts';
 import { CardScreen } from '../collection/CardScreen.tsx';
 import { useGame } from '../game.tsx';
@@ -24,6 +25,7 @@ interface Props {
 export function RewardsScreen({ episode, rewards, onContinue }: Props) {
   const title = useTitleFocus();
   const { save } = useGame();
+  useEffect(() => play('reward', 300), []);
   const [gifts] = useState(save.gifts);
   const [reading, read] = useState<string>();
   const card = allCards(greece).find(({ id }) => id === reading);

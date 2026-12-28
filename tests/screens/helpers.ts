@@ -69,6 +69,10 @@ export const speedUp = (page: Page, rate = 40) =>
 
 /** Accessible, nothing wider than the screen, every button at least 44 px high */
 export async function expectGoodScreen(page: Page) {
+  // Safari's engine starts the animations of a new screen only once it is drawn
+  await page.evaluate(
+    () => new Promise((drawn) => requestAnimationFrame(() => requestAnimationFrame(drawn))),
+  );
   await page.evaluate(() =>
     Promise.all(
       document

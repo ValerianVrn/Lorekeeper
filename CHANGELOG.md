@@ -25,6 +25,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Rare and unique items have a small effect in duels: a first trick that a blow does not weaken, a first guard that takes no time
 - Drawings of the whole Minotaur tale: Égée, Minos, Taurus, Deucalion, Dionysos, the young Athenians, the pilot; the port, the deck, the games, the gate, Naxos and Délos
 - The whole Minotaur tale: every scene and answer, and two more duels, Taurus and Deucalion, tuned on every path
+- Sound effects in duels, choices and rewards, which can be turned off
 - The game opens and plays without a connection, and offers to be installed after the first finished tale
 - Settings: sound, sensitive tales, fewer movements, text size, and erasing the progress
 - « Comment jouer »: every stat, action and icon, from the setup, a duel and the settings
