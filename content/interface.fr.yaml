@@ -45,6 +45,7 @@ setup:
 scene:
   part: Scène {part} sur {parts}
   continue: Continuer
+  fight: Combattre
   against: Ce n’est pas ce que fit {hero}
   back: Revenir au choix
 duel:

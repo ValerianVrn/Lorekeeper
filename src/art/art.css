@@ -30,6 +30,10 @@
   .torchlight {
     animation: torchlight 3.1s ease-in-out infinite;
   }
+  .rush {
+    transform-origin: 330px 440px;
+    animation: rush 0.65s cubic-bezier(0.2, 0.8, 0.3, 1) backwards;
+  }
   .spark {
     animation: spark 9s linear infinite;
   }
@@ -72,6 +76,11 @@
   }
   66% {
     transform: scale(0.94, 1.07);
+  }
+}
+@keyframes rush {
+  from {
+    transform: scale(0.45);
   }
 }
 @keyframes torchlight {

@@ -1,0 +1,38 @@
+import type { IconName } from '../../art/icons.tsx';
+import type { LoadedEpisode } from '../../content.ts';
+import { CHOICE_HEALTH } from '../../rules/constants.ts';
+import type { DuelEffect, Side } from '../../rules/duel.ts';
+import type { Run } from '../../run.ts';
+
+/** Recalls what an earlier choice changed, beside the fighter it changed */
+export interface Label {
+  who: Side;
+  icon: IconName;
+  text: string;
+  /** Good for the hero */
+  good: boolean;
+}
+
+const ICONS: Record<DuelEffect['kind'], IconName> = {
+  'full-bar': 'speed',
+  'less-energy': 'speed',
+  'more-health': 'health',
+  'less-health': 'health',
+  enraged: 'strength',
+};
+
+export function duelLabels(episode: LoadedEpisode, run: Run): Label[] {
+  const health = Math.round(100 * CHOICE_HEALTH);
+  return run.answers.flatMap(({ scene, choice, effects }) =>
+    effects.map((effect, index) => {
+      const who = 'who' in effect ? effect.who : 'opponent';
+      const gain = effect.kind === 'full-bar' || effect.kind === 'more-health';
+      return {
+        who,
+        icon: ICONS[effect.kind],
+        text: episode.text(`${scene}.${choice}.labels.${index}`, { health }),
+        good: effect.kind !== 'enraged' && gain === (who === 'hero'),
+      };
+    }),
+  );
+}

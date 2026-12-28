@@ -38,5 +38,6 @@ test('every difficulty can be chosen, and the setup is what the duel uses', asyn
   await page.getByRole('button', { name: 'Commencer' }).click();
   await page.getByRole('button', { name: 'Attacher le fil' }).click();
   await page.getByRole('button', { name: 'Éteindre la torche' }).click();
+  await page.getByRole('button', { name: 'Combattre' }).click();
   await expect(page.locator('.life.hero')).toContainText('230/230');
 });

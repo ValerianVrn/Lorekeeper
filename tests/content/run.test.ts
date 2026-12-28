@@ -10,6 +10,7 @@ import {
   startRun,
   winDuel,
 } from '../../src/run.ts';
+import { duelLabels } from '../../src/ui/duel/labels.ts';
 
 const minotaur = greece.episodes.find(({ id }) => id === 'theseus-minotaur') as LoadedEpisode;
 
@@ -20,13 +21,29 @@ const choose = (run: Run, id: string) => {
   return answer(run, choice);
 };
 
-test('the thread, then either answer, leads to the Minotaur with its effect', () => {
+test('the thread, then either answer, leads through its scene to the Minotaur, with its effect', () => {
   const inside = choose(startRun(minotaur), 'tie-thread');
   expect(inside.step).toBe('labyrinth');
   const dark = choose(inside, 'put-out-torch');
-  expect(currentStep(minotaur, dark).type).toBe('duel');
-  expect(duelEffects(dark)).toEqual([{ kind: 'full-bar', who: 'hero' }]);
-  expect(duelEffects(choose(inside, 'walk-to-noise'))).toHaveLength(2);
+  const outcome = currentStep(minotaur, dark);
+  expect(outcome).toMatchObject({ type: 'scene', scene: { id: 'in-the-dark', outcome: true } });
+  const fight = { ...dark, step: outcome.type === 'scene' ? (outcome.scene.next ?? '') : '' };
+  expect(currentStep(minotaur, fight).type).toBe('duel');
+  expect(duelEffects(fight)).toEqual([{ kind: 'full-bar', who: 'hero' }]);
+  const heard = choose(inside, 'walk-to-noise');
+  expect(heard.step).toBe('heard');
+  expect(duelEffects(heard)).toHaveLength(2);
+});
+
+test('the duel recalls what the last answers changed, beside the right fighter', () => {
+  const inside = choose(startRun(minotaur), 'tie-thread');
+  expect(duelLabels(minotaur, choose(inside, 'put-out-torch'))).toMatchObject([
+    { who: 'hero', text: 'Tu agis en premier', good: true },
+  ]);
+  expect(duelLabels(minotaur, choose(inside, 'walk-to-noise'))).toMatchObject([
+    { who: 'opponent', text: 'Il agit en premier', good: false },
+    { who: 'opponent', text: 'Fatigué −\u00a015\u00a0%', good: true },
+  ]);
 });
 
 test('going back to the last choice forgets its effect', () => {

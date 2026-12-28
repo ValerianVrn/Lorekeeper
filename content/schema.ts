@@ -24,14 +24,24 @@ const effect = z.union([
   z.strictObject({ kind: z.literal('enraged') }),
 ]);
 
+/** From 0, as drawn, to 1, black */
+const darkness = z.number().min(0).max(1).optional();
+
 const picture = z.strictObject({
   place: id,
+  /** Another light on the place, behind the figures */
+  dark: darkness,
   figures: z.array(
     z.strictObject({
       id,
       expression: z.enum(['neutral', 'worried', 'determined', 'surprised']),
       x: z.number(),
       y: z.number(),
+      /** 1 when left out */
+      scale: z.number().positive().optional(),
+      dark: darkness,
+      /** Rushes towards the player when the scene opens */
+      rush: z.literal(true).optional(),
     }),
   ),
 });
@@ -52,6 +62,8 @@ const scene = z
   .strictObject({
     id,
     part: z.number().int().positive(),
+    /** Short scene that shows what a choice caused, when it changes a duel */
+    outcome: z.literal(true).optional(),
     picture,
     choices: z.array(choice).min(2).optional(),
     next: id.optional(),

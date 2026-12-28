@@ -14,6 +14,7 @@ import {
 } from '../run.ts';
 import { DefeatScreen } from './DefeatScreen.tsx';
 import { DuelScreen } from './duel/DuelScreen.tsx';
+import { duelLabels } from './duel/labels.ts';
 import type { Lesson } from './duel/lessons.ts';
 import { Laurels } from './Laurels.tsx';
 import { PauseButton, PauseSheet } from './PauseSheet.tsx';
@@ -123,6 +124,7 @@ export function App() {
           episode={episode}
           duel={duel}
           setup={duelSetup(greece, episode, duel, preparation, extra)}
+          labels={duelLabels(episode, run)}
           paused={over === 'pause'}
           tools={tools}
           known={known}

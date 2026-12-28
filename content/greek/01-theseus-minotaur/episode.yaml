@@ -40,13 +40,33 @@ scenes:
         clue: labyrinth.text
         effects:
           - { kind: full-bar, who: hero }
-        next: duel-minotaur
+        next: in-the-dark
       - id: walk-to-noise
         clue: labyrinth.text
         effects:
           - { kind: full-bar, who: opponent }
           - { kind: less-health, who: opponent }
-        next: duel-minotaur
+        next: heard
+
+  - id: in-the-dark
+    part: 4
+    outcome: true
+    picture:
+      place: labyrinth
+      dark: 0.6
+      figures:
+        - { id: minotaur, expression: neutral, x: 298, y: 168, scale: 1.05, dark: 0.66 }
+        - { id: theseus, expression: surprised, x: 6, y: 172, dark: 0.36 }
+    next: duel-minotaur
+
+  - id: heard
+    part: 4
+    outcome: true
+    picture:
+      place: labyrinth
+      figures:
+        - { id: minotaur, expression: determined, x: 42, y: 66, scale: 1.8, rush: true }
+    next: duel-minotaur
 
 duels:
   - id: duel-minotaur

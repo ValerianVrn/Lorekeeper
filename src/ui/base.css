@@ -228,6 +228,13 @@ h1:focus {
 .talk p {
   line-height: 1.36;
 }
+/* Fewer words, a larger picture */
+.outcome .picture {
+  height: clamp(9.5rem, 100dvh - 20rem, 84vw);
+}
+.outcome .talk {
+  font-size: 1.2rem;
+}
 .speech {
   font-size: 1.2rem;
 }
@@ -317,6 +324,9 @@ h1:focus {
   .split > .picture {
     grid-area: 1 / 1 / 3 / 2;
     height: 100%;
+  }
+  .outcome .talk {
+    font-size: 1.4rem;
   }
   .split > .bar,
   .split > .talk {

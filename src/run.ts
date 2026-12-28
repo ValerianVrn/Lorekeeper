@@ -6,7 +6,7 @@ export interface Run {
   /** Id of the scene or duel being played, or `end` */
   step: string;
   /** Answers given since the last duel, which change the next one */
-  answers: { scene: string; effects: readonly DuelEffect[] }[];
+  answers: { scene: string; choice: string; effects: readonly DuelEffect[] }[];
   /** Defeats in the current duel, which give a little health in Easy */
   defeats: number;
 }
@@ -35,7 +35,10 @@ export function answer(run: Run, choice: Exclude<Choice, { against: true }>): Ru
   return {
     ...run,
     step: choice.next,
-    answers: [...run.answers, { scene: run.step, effects: choice.effects ?? [] }],
+    answers: [
+      ...run.answers,
+      { scene: run.step, choice: choice.id, effects: choice.effects ?? [] },
+    ],
   };
 }
 
