@@ -37,11 +37,24 @@
   .spark {
     animation: spark 9s linear infinite;
   }
+  .sway {
+    transform-origin: 150px 372px;
+    animation: sway 7s ease-in-out infinite;
+  }
   .glow {
     animation: torchlight 4.5s ease-in-out infinite;
   }
 }
 
+@keyframes sway {
+  0%,
+  100% {
+    transform: rotate(-0.8deg);
+  }
+  50% {
+    transform: rotate(1deg) translateY(2px);
+  }
+}
 @keyframes breathe {
   50% {
     transform: translateY(-3px);
