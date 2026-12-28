@@ -5,17 +5,22 @@ import type { DuelEffect } from './rules/duel.ts';
 export interface Run {
   /** Id of the scene or duel being played, or `end` */
   step: string;
-  /** Answers given since the last duel, which change the next one */
-  answers: { scene: string; choice: string; effects: readonly DuelEffect[] }[];
+  /** Every answer given, in order. Only ids: the save keeps them */
+  answers: { scene: string; choice: string }[];
+  /** How many of these answers came before the last duel won: they have done their work */
+  settled: number;
   /** Defeats in the current duel, which give a little health in Easy */
   defeats: number;
 }
 
 export type Step = { type: 'scene'; scene: Scene } | { type: 'duel'; duel: Duel } | { type: 'end' };
+/** A choice that follows the myth */
+export type Way = Exclude<Choice, { against: true }>;
 
 export const startRun = (episode: Episode): Run => ({
   step: episode.start,
   answers: [],
+  settled: 0,
   defeats: 0,
 });
 
@@ -31,24 +36,44 @@ export function currentStep(episode: Episode, run: Run): Step {
 export const contradicts = (choice: Choice): choice is Extract<Choice, { against: true }> =>
   'against' in choice;
 
-export function answer(run: Run, choice: Exclude<Choice, { against: true }>): Run {
-  return {
-    ...run,
-    step: choice.next,
-    answers: [
-      ...run.answers,
-      { scene: run.step, choice: choice.id, effects: choice.effects ?? [] },
-    ],
-  };
-}
+export const answer = (run: Run, choice: Way): Run => ({
+  ...run,
+  step: choice.next,
+  answers: [...run.answers, { scene: run.step, choice: choice.id }],
+});
+
+/** The scene of the last answer that can still be taken back: a duel won since then settles it */
+export const lastChoice = ({ answers, settled }: Run) => answers.slice(settled).at(-1)?.scene;
 
 /** Back to the last scene with a choice, as if it had not been answered */
 export function backToLastChoice(run: Run): Run {
-  const last = run.answers.at(-1);
-  return last ? { ...run, step: last.scene, answers: run.answers.slice(0, -1) } : run;
+  const step = lastChoice(run);
+  return step ? { ...run, step, answers: run.answers.slice(0, -1) } : run;
 }
 
-export const duelEffects = (run: Run) => run.answers.flatMap(({ effects }) => effects);
+export interface Answered {
+  scene: string;
+  choice: Way;
+}
 
-/** After a victory, the earlier answers have done their work */
-export const winDuel = (duel: Duel): Run => ({ step: duel.next, answers: [], defeats: 0 });
+/** The answers of a run, with what the episode says of them */
+export const answered = (episode: Episode, run: Run): Answered[] =>
+  run.answers.flatMap(({ scene, choice: id }) => {
+    const choices = episode.scenes.find((each) => each.id === scene)?.choices ?? [];
+    const choice = choices.find((each) => each.id === id);
+    return choice && !contradicts(choice) ? [{ scene, choice }] : [];
+  });
+
+/** The answers that change the next duel */
+export const answeredSinceDuel = (episode: Episode, run: Run) =>
+  answered(episode, { ...run, answers: run.answers.slice(run.settled) });
+
+export const duelEffects = (episode: Episode, run: Run): DuelEffect[] =>
+  answeredSinceDuel(episode, run).flatMap(({ choice }) => choice.effects ?? []);
+
+export const winDuel = (run: Run, duel: Duel): Run => ({
+  ...run,
+  step: duel.next,
+  settled: run.answers.length,
+  defeats: 0,
+});
