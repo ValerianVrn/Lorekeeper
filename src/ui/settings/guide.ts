@@ -1,0 +1,63 @@
+// What « Comment jouer » explains. A test checks that every icon of the game is here.
+import type { IconName, ObjectId } from '../../art/icons.tsx';
+
+export const GUIDE_TABS = ['stats', 'duel', 'symbols'] as const;
+export type GuideTab = (typeof GUIDE_TABS)[number];
+
+export interface Entry {
+  /** Its texts are under `guide.<tab>.<id>`, or those of the object itself */
+  id: string;
+  icon?: IconName;
+  object?: ObjectId;
+  /** Drawn by the guide itself, as on the screens */
+  shape?: 'gem' | 'health' | 'energy' | 'words' | 'laurels' | 'rarities' | 'pause';
+}
+
+export const GUIDE: Record<GuideTab, Entry[]> = {
+  stats: [
+    { id: 'health', icon: 'health' },
+    { id: 'strength', icon: 'strength' },
+    { id: 'defense', icon: 'defense' },
+    { id: 'cunning', icon: 'cunning' },
+    { id: 'divine', icon: 'divine' },
+    { id: 'speed', icon: 'speed' },
+    { id: 'points', shape: 'gem' },
+    { id: 'undo', icon: 'undo' },
+  ],
+  duel: [
+    { id: 'life', shape: 'health' },
+    { id: 'energy', shape: 'energy' },
+    { id: 'attack', icon: 'strength' },
+    { id: 'trick', icon: 'cunning' },
+    { id: 'protect', icon: 'defense' },
+    { id: 'ability', icon: 'juste-retour' },
+    { id: 'hint', shape: 'words' },
+    { id: 'eye', icon: 'eye' },
+    { id: 'thread', object: 'ariadne-thread' },
+  ],
+  symbols: [
+    { id: 'laurels', icon: 'laurel', shape: 'laurels' },
+    { id: 'book', icon: 'book' },
+    { id: 'cards', icon: 'cards' },
+    { id: 'path', icon: 'path' },
+    { id: 'cup', icon: 'cup' },
+    { id: 'crown', icon: 'crown' },
+    { id: 'lock', icon: 'lock' },
+    { id: 'rarities', shape: 'rarities' },
+    { id: 'ambrosia', object: 'ambrosia' },
+    { id: 'maron-wine', object: 'maron-wine' },
+    { id: 'moly', object: 'moly' },
+    { id: 'aegeus-sandals', object: 'aegeus-sandals' },
+    { id: 'ariadne-crown', object: 'ariadne-crown' },
+    { id: 'keraton-horn', object: 'keraton-horn' },
+    { id: 'add', icon: 'add' },
+    { id: 'pause', shape: 'pause' },
+    { id: 'settings', icon: 'settings' },
+    { id: 'help', icon: 'help' },
+    { id: 'expand', icon: 'expand' },
+    { id: 'shrink', icon: 'shrink' },
+    { id: 'left', icon: 'left' },
+    { id: 'right', icon: 'right' },
+    { id: 'flag', icon: 'flag' },
+  ],
+};

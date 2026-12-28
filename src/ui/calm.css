@@ -1,0 +1,8 @@
+/* The setting « Réduire les animations » does what the one of the device does: it removes them all.
+   Loaded last, and stronger than any other rule. Life bars still slide: they are information */
+.calm *,
+.calm ::before,
+.calm ::after {
+  /* biome-ignore lint/complexity/noImportantStyles: no other rule may bring a movement back */
+  animation: none !important;
+}

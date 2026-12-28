@@ -77,3 +77,30 @@ export const winDuel = (run: Run, duel: Duel): Run => ({
   settled: run.answers.length,
   defeats: 0,
 });
+
+/** How far a scene already read can be skipped, and what waits there */
+export interface Skip {
+  step: string;
+  to: 'choice' | 'duel' | 'new' | 'end';
+}
+
+/** Through the scenes already read, up to the next answer to give, duel or new scene. Nothing when « Continuer » does the same */
+export function skipFrom(
+  episode: Episode,
+  scene: Scene,
+  read: readonly string[],
+): Skip | undefined {
+  if (scene.choices || !scene.next || !read.includes(scene.id)) return undefined;
+  let step = scene.next;
+  for (;;) {
+    const next = episode.scenes.find(({ id }) => id === step);
+    const known = next && read.includes(next.id);
+    if (next?.next && known && !next.choices) {
+      step = next.next;
+      continue;
+    }
+    if (step === scene.next) return undefined;
+    if (next) return { step, to: known ? 'choice' : 'new' };
+    return { step, to: step === 'end' ? 'end' : 'duel' };
+  }
+}

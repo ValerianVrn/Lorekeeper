@@ -2,9 +2,9 @@ import { EmblemPoster } from '../../art/shared/emblems.tsx';
 import { allCards } from '../../cards.ts';
 import { mythologies, type Shown, ui } from '../../content.ts';
 import { allTales, finishedTales } from '../../unlocks.ts';
-import { FullScreenButton } from '../FullScreen.tsx';
 import { useGame } from '../game.tsx';
 import { PosterPage } from '../Poster.tsx';
+import { FullScreenButton, LayerButton } from '../Tools.tsx';
 import { useTitleFocus } from '../use.ts';
 import { Counters } from './Counters.tsx';
 import { Shelf } from './Shelf.tsx';
@@ -28,7 +28,10 @@ export function MythologiesScreen({ at, onMove, onEnter, onCards }: Props) {
         <span>
           {ui('level')} {save.level}
         </span>
-        <FullScreenButton />
+        <span class="bar-end">
+          <FullScreenButton />
+          <LayerButton layer="settings" />
+        </span>
       </header>
       <Shelf
         label={ui('library.mythologies')}

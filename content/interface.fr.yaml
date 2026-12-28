@@ -6,6 +6,76 @@ full-screen:
   leave: Quitter le plein écran
 close: Fermer
 level: Niveau
+settings:
+  title: Réglages
+  music: Musique
+  sound: Effets sonores
+  sensitive: Contes sensibles
+  sensitive-note: Suicide, inceste, violences sexuelles, enfants tués
+  calm: Réduire les animations
+  calm-note: Suit aussi le réglage de ton appareil
+  text: Taille du texte
+  sizes: { small: Petite, normal: Normale, large: Grande }
+  guide: Comment jouer
+  report: Signaler un problème
+  save: Ma sauvegarde
+  save-note: Automatique, sur cet appareil
+  language: Langue
+  french: Français
+  erase: Effacer ma progression
+erase:
+  title: Effacer ta progression ?
+  lost: Ton niveau, tes cartes et tes objets seront perdus. C’est définitif.
+  keep: Garder ma progression
+  all: Tout effacer
+notice:
+  unreadable:
+    title: Sauvegarde illisible
+    text: "Ta progression n’a pas pu être lue. Elle est gardée de côté sur cet appareil, et une nouvelle partie commence."
+  refused:
+    title: Rien n’est gardé
+    text: "Cet appareil refuse de garder ta progression. Tu peux jouer, mais elle sera perdue en fermant le jeu."
+guide:
+  title: Comment jouer
+  stats:
+    tab: Forces
+    health: { name: Vie, text: Les dégâts que tu peux encaisser }
+    strength: { name: Force, text: Tes attaques font plus de dégâts }
+    defense: { name: Défense, text: Chaque coup reçu fait moins mal }
+    cunning: { name: Ruse, text: L’attaque qui suit une ruse est plus forte }
+    divine: { name: Divin, text: Ton pouvoir est plus puissant }
+    speed: { name: Vitesse, text: Ton tour revient plus vite }
+    points: { name: Points, text: "Cinq par niveau. Tu peux les déplacer avant chaque conte" }
+    undo: { name: Retirer, text: Reprend tous les points placés }
+  duel:
+    tab: Duel
+    life: { name: Barre de vie, text: "À zéro, le duel est perdu. ×3 : il reste trois barres" }
+    energy: { name: Barre d’énergie, text: "Pleine, c’est à toi. Le temps s’arrête" }
+    attack: { name: Attaquer, text: Frappe tout de suite }
+    trick: { name: Ruser, text: Renforce ta prochaine attaque. Un coup reçu avant l’affaiblit }
+    protect: { name: Se protéger, text: Presque plus de dégâts jusqu’à ton prochain tour }
+    ability: { name: Pouvoir du héros, text: "Unique à chaque héros. Il se recharge" }
+    hint: { name: Le texte, text: "Un grand coup se prépare. Lis-le bien" }
+    eye: { name: Œil, text: Un choix t’aide à lire ton adversaire }
+  symbols:
+    tab: Symboles
+    laurels: { name: Lauriers, text: "Un : Facile. Deux : Moyen. Trois : Difficile" }
+    book: { name: Livre ouvert, text: "Contes terminés, et cartes d’histoire" }
+    cards: { name: Cartes, text: Cartes gagnées }
+    path: { name: Chemin, text: Cartes gagnées par tes choix }
+    cup: { name: Coupe, text: Cartes gagnées en Moyen ou en Difficile }
+    crown: { name: Couronne, text: Carte d’un cycle entier }
+    lock: { name: Cadenas, text: Pas encore ouvert }
+    rarities: { name: Cadre d’un objet, text: "Commun, rare, unique" }
+    add: { name: Place libre, text: Choisis ce que tu emportes }
+    pause: { name: Pause, text: Tout s’arrête. Tu peux partir et revenir }
+    settings: { name: Réglages, text: "Sons, animations, taille du texte" }
+    help: { name: Aide, text: Ouvre cette page }
+    expand: { name: Plein écran, text: Le jeu prend tout l’écran }
+    shrink: { name: Quitter le plein écran, text: Le jeu revient dans sa fenêtre }
+    left: { name: Précédent, text: "L’écran d’avant, ou l’affiche précédente" }
+    right: { name: Suivant, text: L’affiche suivante }
+    flag: { name: Signaler, text: Bientôt }
 rarity:
   common: Commun
   rare: Rare
@@ -148,6 +218,12 @@ scene:
   part: Scène {part} sur {parts}
   continue: Continuer
   fight: Combattre
+  # On scenes already read, up to the next answer to give
+  skip: Passer
+  skip-to-choice: jusqu’au prochain choix
+  skip-to-duel: jusqu’au duel
+  skip-to-new: jusqu’à la suite
+  skip-to-end: jusqu’à la fin
   against: Ce n’est pas ce que fit {hero}
   back: Revenir au choix
 duel:
@@ -157,6 +233,8 @@ duel:
   trick: { name: Ruser, done: Tu feintes. Il perd ta trace. }
   protect: { name: Se protéger, done: Tu te mets en garde. }
   recharging: se recharge
+  # Beside the hint, when a choice of the tale helps to read the opponent
+  big-blow: Un grand coup !
   # The sheet of an object, opened by a tap
   use: Utiliser
   keep: Garder

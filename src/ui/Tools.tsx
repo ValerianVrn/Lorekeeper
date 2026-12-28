@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'preact/hooks';
 import { Icon } from '../art/icons.tsx';
 import { ui } from '../content.ts';
+import { useGame } from './game.tsx';
+import type { GuideTab } from './settings/guide.ts';
 
 /** Missing where the browser does not allow it: on iPhone, installing the game does the same */
 export function FullScreenButton() {
@@ -23,6 +25,25 @@ export function FullScreenButton() {
     <button type="button" class="tool" aria-label={name} title={name} onClick={toggle}>
       <span>
         <Icon name={full ? 'shrink' : 'expand'} />
+      </span>
+    </button>
+  );
+}
+
+/** Opens a screen over this one: the settings, or the guide */
+export function LayerButton({ layer, tab }: { layer: 'settings' | 'guide'; tab?: GuideTab }) {
+  const { open } = useGame();
+  const name = ui(`${layer}.title`);
+  return (
+    <button
+      type="button"
+      class="tool"
+      aria-label={name}
+      title={name}
+      onClick={() => open(layer, tab)}
+    >
+      <span>
+        <Icon name={layer === 'settings' ? 'settings' : 'help'} />
       </span>
     </button>
   );

@@ -2,7 +2,7 @@ import type { ComponentChildren } from 'preact';
 import { useState } from 'preact/hooks';
 import type { Choice, Scene } from '../../content/schema.ts';
 import { greece, type LoadedEpisode, ui } from '../content.ts';
-import { contradicts } from '../run.ts';
+import { contradicts, type Skip } from '../run.ts';
 import { ScenePicture } from './ScenePicture.tsx';
 import { useTitleFocus } from './use.ts';
 
@@ -13,9 +13,12 @@ interface Props {
   tools?: ComponentChildren;
   onAnswer: (choice: Exclude<Choice, { against: true }>) => void;
   onContinue: () => void;
+  /** Where a scene already read can jump to */
+  skip: Skip | undefined;
+  onSkip: (step: string) => void;
 }
 
-export function SceneScreen({ episode, scene, tools, onAnswer, onContinue }: Props) {
+export function SceneScreen({ episode, scene, tools, onAnswer, onContinue, skip, onSkip }: Props) {
   const { text } = episode;
   const title = useTitleFocus();
   const [refused, refuse] = useState<Extract<Choice, { against: true }>>();
@@ -70,6 +73,11 @@ export function SceneScreen({ episode, scene, tools, onAnswer, onContinue }: Pro
             )) ?? (
               <button type="button" class="choice main" onClick={onContinue}>
                 {ui(leadsToDuel ? 'scene.fight' : 'scene.continue')}
+              </button>
+            )}
+            {skip && (
+              <button type="button" class="choice skip" onClick={() => onSkip(skip.step)}>
+                {ui('scene.skip')} <small>{ui(`scene.skip-to-${skip.to}`)}</small>
               </button>
             )}
           </div>

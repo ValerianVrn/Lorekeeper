@@ -12,7 +12,7 @@ import {
   type HeroAction,
   type Side,
 } from '../../rules/duel.ts';
-import { useTitleFocus, useWide } from '../use.ts';
+import { isCalm, useTitleFocus, useWide } from '../use.ts';
 import { AidSheet } from './AidSheet.tsx';
 import './duel.css';
 import { LifeBar } from './LifeBar.tsx';
@@ -83,9 +83,8 @@ export function DuelScreen(props: Props) {
       effects: there(effects.current),
       flash: there(flash.current),
     };
-    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
     return {
-      stage: new Stage(elements, () => chests.current, calm),
+      stage: new Stage(elements, () => chests.current, isCalm()),
       energy: { hero: there(energy.hero.current), opponent: there(energy.opponent.current) },
     };
   };
@@ -195,6 +194,11 @@ export function DuelScreen(props: Props) {
       <div class="says">
         <p class="hint" aria-live="polite">
           {hint && <span>{hint}</span>}
+          {state.opponent.plain && state.opponent.preparing && (
+            <b class="told">
+              <Icon name="eye" /> {ui('duel.big-blow')}
+            </b>
+          )}
         </p>
         {lesson && <p class="lesson">{lessonText(lesson, episode)}</p>}
       </div>
