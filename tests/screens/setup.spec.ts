@@ -1,5 +1,5 @@
 import type { Page } from '@playwright/test';
-import { expect, expectGoodScreen, leaveSetup, test } from './helpers.ts';
+import { expect, expectGoodScreen, jump, leaveSetup, test } from './helpers.ts';
 
 const button = (page: Page, name: string) => page.getByRole('button', { name });
 const tile = (page: Page, name: string) => page.locator('.tile').filter({ hasText: name });
@@ -112,7 +112,7 @@ test('beginning with points left asks first', async ({ page }) => {
 
   await button(page, 'Ajouter un point en Force').click();
   await button(page, 'Commencer').click();
-  await expect(page.getByRole('heading', { name: 'Le seuil' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Le tribut' })).toBeVisible();
 });
 
 test('every difficulty can be chosen, and the setup is what the duel uses', async ({ page }) => {
@@ -121,6 +121,7 @@ test('every difficulty can be chosen, and the setup is what the duel uses', asyn
   await button(page, 'Facile').click();
   await expect(button(page, 'Facile')).toHaveAttribute('aria-pressed', 'true');
   await leaveSetup(page);
+  await jump(page, 'gate');
   await button(page, 'Attacher le fil').click();
   await button(page, 'Éteindre la torche').click();
   await button(page, 'Combattre').click();

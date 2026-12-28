@@ -5,7 +5,8 @@ import { createDuel, type DuelState } from '../../src/rules/duel.ts';
 import { duelHint } from '../../src/ui/duel/line.ts';
 
 const [episode] = greece.episodes;
-const [duel] = episode?.duels ?? [];
+// The Minotaur, the only one who can charge twice in a row
+const duel = episode?.duels.find(({ id }) => id === 'duel-minotaur');
 if (!episode || !duel) throw new Error('No duel');
 
 const calm = createDuel(

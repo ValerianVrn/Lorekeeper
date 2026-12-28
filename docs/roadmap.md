@@ -42,9 +42,29 @@ Then, in order:
 
 Duels are fun, Hard is worth training for, the link between a choice and its duel is clear. The last remarks are done: placing many points in one gesture, saying what the thread does on a phone, the hero's portrait.
 
-**Next: lot 1b**, in the order of `spec.md`, section 9.
+### Lot 1b: the whole Minotaur episode, in progress
 
-**Results of the balance.** Share of 1,000 automated duels won after putting out the torch · after walking towards the noise, at levels 1, 4 and 9, with points spread out:
+In the order of `spec.md`, section 9.
+
+**Results of the balance.** Share of 1,000 automated duels won, from the worst to the best path of answers, at levels 1, 4 and 9, with points spread out and the items of `spec.md`, section 3.7:
+
+| Player | Duel | Easy | Medium | Hard |
+|---|---|---|---|---|
+| Careful (limits 95 to 100, 80 to 97, 55 to 85) | Taurus | 97 to 100 | 85 to 97 | 62 to 83 |
+| | The Minotaur | 99 to 100 | 83 to 96 | 58 to 80 |
+| | Deucalion | 99 | 88 to 90 | 55 |
+| Distracted (60 to 95, 25 to 65, 5 to 50) | Taurus | 64 to 68 | 26 to 46 | 27 to 43 |
+| | The Minotaur | 76 to 91 | 26 to 60 | 7 to 18 |
+| | Deucalion | 85 to 88 | 44 to 49 | 5 to 7 |
+| Only attacks (at most 80, 35, 10) | Taurus | 17 to 72 | 0 to 10 | 0 to 8 |
+| | The Minotaur | 17 to 79 | 0 to 1 | 0 |
+| | Deucalion | 54 to 76 | 4 to 11 | 0 |
+| Careful, turns (6 to 16) | All three | 7.7 to 14.7 | 8.3 to 14.3 | 6.7 to 11.7 |
+| Careful, level 6 in Hard (under 10) | All three | | | 0 to 8 |
+
+Every one-stat build wins at least 30% in Medium on every path; the weakest is Divin against Taurus, 39%.
+
+**Results of lot 1a**, on the Minotaur alone, before the other choices existed. After putting out the torch · after walking towards the noise:
 
 | Player | Easy | Medium | Hard |
 |---|---|---|---|

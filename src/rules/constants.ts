@@ -88,6 +88,8 @@ export const RECOMMENDED_ABOVE_TALE: Record<Difficulty, number> = { easy: 0, med
 export const OPPONENT_FOLLOWS = 0.75;
 
 /** 3.6, effects of choices */
-export const CHOICE_HEALTH = 0.15;
+export const MORE_HEALTH = 0.1;
+/** Larger than MORE_HEALTH: it always comes with an opponent who strikes first */
+export const LESS_HEALTH = 0.2;
 export const ENRAGED = { strength: 1.2, defense: 0.85 };
 export const LESS_DEFENSE = 0.85;

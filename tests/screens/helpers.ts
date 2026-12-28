@@ -24,11 +24,23 @@ export async function leaveSetup(page: Page, name = 'Commencer') {
   await page.getByRole('button', { name: 'Commencer quand même' }).click();
 }
 
-/** From the poster to the first scene, with an example player */
-export async function begin(page: Page, level = 1) {
+/** Goes on from another scene or duel of the tale, as if the player had left there */
+export async function jump(page: Page, step: string) {
+  await page.evaluate((to) => {
+    const save = JSON.parse(localStorage.getItem('lorekeeper') ?? '');
+    for (const { run } of Object.values<{ run: { step: string } }>(save.runs)) run.step = to;
+    localStorage.setItem('lorekeeper', JSON.stringify(save));
+  }, step);
+  await page.reload();
+  await page.getByRole('button', { name: 'Reprendre le conte' }).click();
+}
+
+/** From the poster to the door of the Labyrinth, or to another step, with an example player */
+export async function begin(page: Page, level = 1, step = 'gate') {
   await page.goto('/');
   await page.getByRole('button', { name: `Niveau ${level}` }).click();
   await leaveSetup(page);
+  await jump(page, step);
 }
 
 /** Plays movements and waits faster, to reach the end of a duel in a few seconds */

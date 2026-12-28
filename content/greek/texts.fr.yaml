@@ -8,6 +8,10 @@ heroes:
 opponents:
   minotaur:
     name: Le Minotaure
+  taurus:
+    name: Taurus
+  deucalion:
+    name: Deucalion
 items:
   aegeus-sandals: { name: Sandales d’Égée, short: Sandales }
   ariadne-crown: { name: Couronne d’Ariane, short: Couronne }

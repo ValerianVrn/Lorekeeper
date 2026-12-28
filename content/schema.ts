@@ -54,6 +54,10 @@ const choice = z.union([
     /** The text that hints at the better answer */
     clue: z.string(),
     effects: z.array(effect).optional(),
+    /** Scenario card won by this answer, when the episode is finished */
+    card: id.optional(),
+    /** Looks closer instead of changing a duel: a little more XP at the end */
+    noticed: z.literal(true).optional(),
     next: id,
   }),
   /** A choice that contradicts the myth: a short message, then back to the choice */
@@ -87,10 +91,13 @@ const duel = z.strictObject({
   opponent: id,
   place: id,
   /** Objects given for this duel only */
-  aids: z.array(id).default([]),
+  aids: z.array(id),
   tuning: z.strictObject({ easy: tuning, medium: tuning, hard: tuning }),
   next: id,
 });
+
+export const CARD_KINDS = ['story', 'scenario', 'medium', 'hard', 'cycle'] as const;
+export type CardKind = (typeof CARD_KINDS)[number];
 
 export const episodeSchema = z.strictObject({
   id,
@@ -100,6 +107,10 @@ export const episodeSchema = z.strictObject({
   start: id,
   scenes: z.array(scene).min(1),
   duels: z.array(duel),
+  /** Item given by the first win at each difficulty */
+  items: z.strictObject({ easy: id, medium: id, hard: id }),
+  /** In the order of the collection. The cycle's own card is in cycles.yaml */
+  cards: z.array(z.strictObject({ id, kind: z.enum(['story', 'scenario', 'medium', 'hard']) })),
 });
 
 export const heroesSchema = z.record(

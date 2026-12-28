@@ -1,6 +1,6 @@
 import type { IconName } from '../../art/icons.tsx';
 import type { LoadedEpisode } from '../../content.ts';
-import { CHOICE_HEALTH } from '../../rules/constants.ts';
+import { LESS_HEALTH, MORE_HEALTH } from '../../rules/constants.ts';
 import type { DuelEffect, Side } from '../../rules/duel.ts';
 import { answeredSinceDuel, type Run } from '../../run.ts';
 
@@ -24,7 +24,6 @@ const ICONS: Record<DuelEffect['kind'], IconName> = {
 };
 
 export function duelLabels(episode: LoadedEpisode, run: Run): Label[] {
-  const health = Math.round(100 * CHOICE_HEALTH);
   return answeredSinceDuel(episode, run).flatMap(({ scene, choice }) =>
     (choice.effects ?? []).map((effect, index) => {
       const who = 'who' in effect ? effect.who : 'opponent';
@@ -33,7 +32,9 @@ export function duelLabels(episode: LoadedEpisode, run: Run): Label[] {
       return {
         who,
         icon: ICONS[effect.kind],
-        text: episode.text(`${scene}.${choice.id}.labels.${index}`, { health }),
+        text: episode.text(`${scene}.${choice.id}.labels.${index}`, {
+          health: Math.round(100 * (gain ? MORE_HEALTH : LESS_HEALTH)),
+        }),
         good: effect.kind !== 'enraged' && good,
       };
     }),

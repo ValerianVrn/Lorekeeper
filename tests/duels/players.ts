@@ -63,9 +63,9 @@ export const careful: Player = (state) => {
 /** Misses four hints out of ten, and tricks one turn out of ten */
 export const distracted: Player = (state, chance) => {
   const { hero, opponent } = state;
-  // Told plainly, nobody misses it
-  if (opponent.preparing && !hero.swiftGuard && (chance() > 0.4 || opponent.plain))
-    return 'protect';
+  // Told plainly, he misses one in ten, and answers most of the others well
+  if (opponent.preparing && opponent.plain && chance() > 0.3) return careful(state, chance);
+  if (opponent.preparing && !hero.swiftGuard && chance() > 0.4) return 'protect';
   if (canAct(state, 'ability') && chance() < 0.5) return 'ability';
   if (state.hero.trick === 0 && chance() < 0.1) return 'trick';
   return 'attack';
