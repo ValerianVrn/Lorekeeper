@@ -70,7 +70,7 @@ test('a duel waits behind the settings and the guide', async ({ page }) => {
   await expect(page.getByRole('dialog', { name: 'Réglages' })).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(page.getByRole('dialog', { name: 'Pause' })).toBeVisible();
-  await button(page, 'Comment jouer').click();
+  await page.getByRole('dialog').getByRole('button', { name: 'Comment jouer' }).click();
   await expect(page.getByText('Pleine, c’est à toi')).toBeVisible();
   const bars = () =>
     page
