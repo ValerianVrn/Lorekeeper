@@ -37,7 +37,8 @@ import { useWide } from './use.ts';
 
 interface Props {
   episode: LoadedEpisode;
-  onLeave: () => void;
+  /** `finished` after the rewards */
+  onLeave: (finished?: true) => void;
 }
 
 /** One episode, from the hero setup to the rewards. A run that was left goes on where it was */
@@ -58,7 +59,8 @@ export function Play({ episode, onLeave }: Props) {
   const saved = save.runs[episode.id];
   const difficulty = (saved?.preparation ?? draft).difficulty;
 
-  if (rewards) return <RewardsScreen episode={episode} rewards={rewards} onContinue={onLeave} />;
+  if (rewards)
+    return <RewardsScreen episode={episode} rewards={rewards} onContinue={() => onLeave(true)} />;
 
   const restart = () => {
     update((last) => {
@@ -81,7 +83,7 @@ export function Play({ episode, onLeave }: Props) {
           if (saved) goTo(backToLastChoice(saved.run));
         }}
         onRestart={restart}
-        onQuit={onLeave}
+        onQuit={() => onLeave()}
       />
     );
 
@@ -146,7 +148,7 @@ export function Play({ episode, onLeave }: Props) {
     </>
   );
   const pause = over === 'pause' && (
-    <PauseSheet within={step.type} onResume={() => show(undefined)} onQuit={onLeave} />
+    <PauseSheet within={step.type} onResume={() => show(undefined)} onQuit={() => onLeave()} />
   );
 
   if (step.type === 'scene') {

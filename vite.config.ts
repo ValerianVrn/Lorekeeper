@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { defineConfig } from 'vitest/config';
 import { parse } from 'yaml';
+import { offline } from './scripts/offline.ts';
 
 /** Content files become plain data at build time: the game never reads YAML */
 const yaml = {
@@ -19,7 +20,7 @@ const yaml = {
 const { globalHeaders } = JSON.parse(readFileSync('public/staticwebapp.config.json', 'utf8'));
 
 export default defineConfig({
-  plugins: [yaml],
+  plugins: [yaml, offline()],
   build: {
     // Older browsers named in spec.md, section 6
     target: ['chrome120', 'edge120', 'firefox121', 'safari17'],

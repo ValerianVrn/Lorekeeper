@@ -35,6 +35,14 @@ notice:
   refused:
     title: Rien n’est gardé
     text: "Cet appareil refuse de garder ta progression. Tu peux jouer, mais elle sera perdue en fermant le jeu."
+# Installing the game, offered once after the first finished tale
+install:
+  title: Garde Lorekeeper avec toi
+  text: "Installe le jeu : il s’ouvre en plein écran et marche sans connexion."
+  accept: Installer
+  later: Plus tard
+  # iPhone and iPad have no button for it
+  iphone: "Touche Partager, puis « Sur l’écran d’accueil » : le jeu s’ouvre en plein écran et marche sans connexion."
 guide:
   title: Comment jouer
   stats:

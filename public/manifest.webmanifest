@@ -1,0 +1,11 @@
+{
+  "name": "Lorekeeper",
+  "short_name": "Lorekeeper",
+  "description": "Un jeu de rôle pour découvrir les mythologies du monde",
+  "lang": "fr",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b0705",
+  "theme_color": "#120504",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
