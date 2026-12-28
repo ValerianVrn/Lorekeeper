@@ -12,6 +12,7 @@ import {
   HARD_SECOND_CHARGE,
   HEAL_SHARE,
   HURT_TRICK_SHARE,
+  LUCK,
   PROTECTED_DAMAGE,
   STYLES,
   type Stats,
@@ -170,13 +171,21 @@ export function advance(state: DuelState, seconds: number): DuelState {
 }
 
 const scale = (state: DuelState) => base(state.setup.opponent.level);
+/** Before luck and rounding */
 const blow = (state: DuelState, strength: number, defense: number, multiplier: number) =>
-  Math.max(1, Math.round((scale(state) / 4) * (strength / defense) * multiplier));
+  (scale(state) / 4) * (strength / defense) * multiplier;
+
+/** Each blow varies a little, on both sides. Uses up one draw of the duel */
+function lucky(state: DuelState, damage: number): [damage: number, state: DuelState] {
+  const [value, seed] = draw(state.seed);
+  const luck = 1 - LUCK + 2 * LUCK * value;
+  return [Math.max(1, Math.round(damage * luck)), { ...state, seed }];
+}
 
 export const trickMultiplier = (state: DuelState, share = 1) =>
   1 + (share * state.setup.stats.cunning) / scale(state);
 
-/** What the hero's next attack takes from the opponent */
+/** What the hero's next attack takes from the opponent, before luck */
 export function attackDamage(state: DuelState): number {
   const { hero, opponent, setup } = state;
   const guard = opponent.protected && hero.trick === 0 ? GUARDED_DAMAGE : 1;
@@ -195,7 +204,7 @@ export function abilityShare(state: DuelState): number {
 export const abilityDamage = (state: DuelState) =>
   Math.round(state.hero.lastBlow * abilityShare(state));
 
-/** What a blow of the opponent takes from the hero now */
+/** What a blow of the opponent takes from the hero now, before luck */
 export function blowTaken(state: DuelState, multiplier: number): number {
   const { hero, opponent, setup } = state;
   const shield = hero.protected ? PROTECTED_DAMAGE : 1;
@@ -230,8 +239,8 @@ function hitOpponent(state: DuelState, kind: BlowKind, damage: number, softened 
   return [{ ...next, winner: 'hero' }, [...events, { type: 'end', winner: 'hero' }]];
 }
 
-function hitHero(state: DuelState, kind: BlowKind, multiplier: number): Step {
-  const damage = blowTaken(state, multiplier);
+function hitHero(before: DuelState, kind: BlowKind, multiplier: number): Step {
+  const [damage, state] = lucky(before, blowTaken(before, multiplier));
   const { hero } = state;
   const health = Math.max(0, hero.health - damage);
   const events: DuelEvent[] = [
@@ -270,9 +279,10 @@ export function heroAct(before: DuelState, action: HeroAction): Step {
   if (action === 'attack') {
     const { trick } = hero;
     const guarded = state.opponent.protected && trick === 0;
-    const after: DuelState = { ...state, hero: { ...hero, trick: 0, wine: false } };
+    const [damage, drawn] = lucky(state, attackDamage(before));
+    const after: DuelState = { ...drawn, hero: { ...hero, trick: 0, wine: false } };
     const kind = trick > 0 ? 'tricked' : 'attack';
-    return then(hitOpponent(after, kind, attackDamage(before), guarded), (next) =>
+    return then(hitOpponent(after, kind, damage, guarded), (next) =>
       guarded && state.setup.hard && state.setup.opponent.style === 'guarded'
         ? hitHero(next, 'answer', HARD_ANSWER.multiplier)
         : [next, []],

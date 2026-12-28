@@ -13,7 +13,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Drawings of the Minotaur duel: Thésée, Ariane, the Minotaur, Cnossos at night, a corridor of the Labyrinth, the poster, the icons
 - Episode format, and the first scenes: the gate of the Labyrinth and its corridor, with their choices
 - The duel screen: bars that run in real time and stop for the player, the drawn movements, buttons with their effect in numbers, a first duel that introduces each action
-- Hero setup: points to place, each stat explained with the player's own numbers, three difficulties, and example players at levels 1, 4 and 6
+- Hero setup: points to place, each stat explained with the player's own numbers, three difficulties, and example players at levels 1, 4, 6 and 9
 - Pause in a scene or a duel, and defeat with what each difficulty allows
 - Automated duels read the episode files, and cover each choice, item, consumable, one-stat build, level and retry
 - Each merge into `develop` is published at its own address
@@ -21,6 +21,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Changed
 
 - Design after the first test: luck in damage, five points per level, a harder Hard, a scene between a choice and its duel, a new hero setup and duel screen
+- Rules: each blow varies by 15%, a level gives five smaller points, Ambroisie gives back 20%, Hard is eight levels above the tale
 
 ### Fixed
 

@@ -3,6 +3,7 @@ import {
   abilityDamage,
   advance,
   attackDamage,
+  blowTaken,
   canAct,
   createDuel,
   type DuelSetup,
@@ -15,7 +16,7 @@ import {
 import { heroStats, opponentStats } from '../../src/rules/stats.ts';
 
 const setup = (more: Partial<DuelSetup> = {}): DuelSetup => ({
-  stats: heroStats('balanced', 4, { strength: 2, defense: 1 }),
+  stats: heroStats('balanced', 4, { strength: 10, defense: 5 }),
   ability: 'juste-retour',
   opponent: opponentStats('heavy', 4, { health: 1.4, strength: 1.1 }),
   hard: false,
@@ -35,14 +36,41 @@ function opponentDoes(state: DuelState, wanted: 'blow' | 'prepare' | 'protect') 
   throw new Error(`The opponent never does this: ${wanted}`);
 }
 
-test('an attack does what the button of the approved drawing says', () => {
+/** Damage of the first blow, over many seeds */
+const manyBlows = (step: (seed: number) => ReturnType<typeof heroAct>) =>
+  Array.from({ length: 2000 }, (_, index) => {
+    const blow = step(index * 7919)[1].find((event) => event.type === 'blow');
+    return blow?.type === 'blow' ? blow.damage : 0;
+  });
+const average = (values: number[]) => values.reduce((sum, value) => sum + value, 0) / values.length;
+
+test('an attack follows the formula, and takes that much health', () => {
   const duel = createDuel(setup());
-  expect(attackDamage(duel)).toBe(53);
+  expect(attackDamage(duel)).toBeCloseTo(((195 / 4) * 245) / 227);
   const [after, events] = heroAct(duel, 'attack');
-  expect(after.opponent.health).toBe(318 - 53);
-  expect(events).toEqual([
-    { type: 'blow', from: 'hero', kind: 'attack', damage: 53, softened: false },
-  ]);
+  const damage = 318 - after.opponent.health;
+  expect(events).toEqual([{ type: 'blow', from: 'hero', kind: 'attack', damage, softened: false }]);
+});
+
+test('luck changes each blow by 15% at most, on both sides, and evens out', () => {
+  const duel = createDuel(setup());
+  const preparing = { ...duel, opponent: { ...duel.opponent, preparing: true } };
+  const cases = [
+    { expected: attackDamage(duel), step: (seed: number) => heroAct({ ...duel, seed }, 'attack') },
+    { expected: blowTaken(duel, 2.8), step: (seed: number) => opponentAct({ ...preparing, seed }) },
+  ];
+  for (const { expected, step } of cases) {
+    const blows = manyBlows(step);
+    expect(Math.min(...blows)).toBe(Math.round(expected * 0.85));
+    expect(Math.max(...blows)).toBe(Math.round(expected * 1.15));
+    expect(Math.abs(average(blows) / expected - 1)).toBeLessThan(0.01);
+  }
+});
+
+test('Juste retour has no luck of its own', () => {
+  const [hit] = opponentDoes(createDuel(setup()), 'blow');
+  const blows = manyBlows((seed) => heroAct({ ...hit, seed }, 'ability'));
+  expect(new Set(blows)).toEqual(new Set([abilityDamage(hit)]));
 });
 
 test('bars fill in 3 seconds at 150 of speed, and the hero goes first when both are full', () => {
@@ -64,8 +92,8 @@ test('bars fill in 3 seconds at 150 of speed, and the hero goes first when both 
 
 test('a trick makes the next attack stronger, once', () => {
   const tricked = act(createDuel(setup()), 'trick');
-  expect(attackDamage(tricked)).toBe(Math.round(((195 / 4) * 245 * (1 + 265 / 195)) / 227));
-  expect(attackDamage(act(tricked, 'attack'))).toBe(53);
+  expect(attackDamage(tricked)).toBeCloseTo(((195 / 4) * 245 * (1 + 265 / 195)) / 227);
+  expect(attackDamage(act(tricked, 'attack'))).toBe(attackDamage(createDuel(setup())));
 });
 
 test('a trick waits until the last one is spent or spoiled', () => {
@@ -85,10 +113,8 @@ test('a hit halves the bonus of a trick, once, unless the hero was protected', (
 
 test('protection lasts until the next turn of the hero', () => {
   const duel = createDuel(setup());
-  const taken = (state: DuelState) => state.hero.lastBlow;
-  const bare = taken(opponentDoes(duel, 'blow')[0]);
   const guarded = act(duel, 'protect');
-  expect(taken(opponentDoes(guarded, 'blow')[0])).toBeCloseTo(bare * 0.22, -0.5);
+  expect(blowTaken(guarded, 1)).toBeCloseTo(blowTaken(duel, 1) * 0.22);
   expect(guarded.hero.protected).toBe(true);
   expect(act(guarded, 'attack').hero.protected).toBe(false);
 });
@@ -129,17 +155,15 @@ test('the consumables and the thread take the turn, and work once', () => {
   expect(aids.map(({ id }) => canAct(duel, use(id)))).toEqual([false, true, false, false]);
 
   const wine = act(duel, use('wine'));
-  expect(attackDamage(wine)).toBe(Math.round(((195 / 4) * 245 * 1.8) / 227));
-  expect(opponentDoes(wine, 'blow')[0].hero.lastBlow).toBeGreaterThan(
-    opponentDoes(duel, 'blow')[0].hero.lastBlow,
-  );
+  expect(attackDamage(wine)).toBeCloseTo(((195 / 4) * 245 * 1.8) / 227);
+  expect(blowTaken(wine, 1)).toBeCloseTo(blowTaken(duel, 1) * 1.3);
 
   const [preparing] = opponentDoes(duel, 'prepare');
   expect(act(preparing, use('moly')).opponent.preparing).toBe(false);
 
   const [charged] = opponentAct(preparing);
   expect(act(charged, use('thread')).hero.health).toBe(195);
-  expect(act(charged, use('ambrosia')).hero.health).toBe(charged.hero.health + 78);
+  expect(act(charged, use('ambrosia')).hero.health).toBe(charged.hero.health + 39);
   expect(canAct(act(charged, use('ambrosia')), use('ambrosia'))).toBe(false);
 });
 
@@ -151,7 +175,7 @@ test('choices change the start of the duel', () => {
   expect(start({ kind: 'less-health', who: 'opponent' }).opponent.health).toBe(270);
   expect(start({ kind: 'more-health', who: 'hero' }).hero.health).toBe(224);
   const enraged = start({ kind: 'enraged' });
-  expect(attackDamage(enraged)).toBe(Math.round(((195 / 4) * 245) / (227 * 0.85)));
+  expect(attackDamage(enraged)).toBeCloseTo(((195 / 4) * 245) / (227 * 0.85));
   expect(createDuel(setup({ bonusHealth: 0.1 })).hero.most).toBe(215);
 });
 

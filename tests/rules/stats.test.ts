@@ -7,6 +7,7 @@ import {
   mostPoints,
   opponentLevel,
   opponentStats,
+  pointsAt,
   power,
   recommendedLevel,
   recommendedPower,
@@ -16,7 +17,7 @@ import {
 const sandals = { stat: 'speed', rarity: 'common' } as const;
 
 test('a level 4 Thésée has the stats of the approved drawing, rounded to 5', () => {
-  const stats = heroStats('balanced', 4, { strength: 2, defense: 1 }, [sandals]);
+  const stats = heroStats('balanced', 4, { strength: 10, defense: 5 }, [sandals]);
   expect(stats).toEqual({
     health: 195,
     strength: 245,
@@ -25,7 +26,7 @@ test('a level 4 Thésée has the stats of the approved drawing, rounded to 5', (
     divine: 125,
     speed: 160,
   });
-  expect(power('balanced', 4, { strength: 2, defense: 1 }, [sandals])).toBe(1210);
+  expect(power('balanced', 4, { strength: 10, defense: 5 }, [sandals])).toBe(1210);
 });
 
 test('every profile adds up to 5', () => {
@@ -35,16 +36,17 @@ test('every profile adds up to 5', () => {
 });
 
 test('moving a point never changes the power', () => {
-  const one = power('balanced', 6, { cunning: 3, speed: 1 });
-  expect(power('balanced', 6, { health: 2, divine: 2 })).toBe(one);
+  const one = power('balanced', 6, { cunning: 15, speed: 5 });
+  expect(power('balanced', 6, { health: 10, divine: 10 })).toBe(one);
 });
 
 test('points are limited by the level, by stat and in speed', () => {
-  expect([1, 4, 6].map((level) => mostPoints(level, 'health'))).toEqual([2, 3, 4]);
-  expect(mostPoints(40, 'speed')).toBe(5);
-  expect(canAddPoint(4, { health: 3 }, 'health')).toBe(false);
-  expect(canAddPoint(4, { health: 3 }, 'defense')).toBe(true);
-  expect(canAddPoint(4, { health: 3, defense: 1 }, 'defense')).toBe(false);
+  expect([1, 4, 9].map(pointsAt)).toEqual([5, 20, 45]);
+  expect([1, 4, 6].map((level) => mostPoints(level, 'health'))).toEqual([10, 15, 20]);
+  expect(mostPoints(40, 'speed')).toBe(25);
+  expect(canAddPoint(4, { health: 15 }, 'health')).toBe(false);
+  expect(canAddPoint(4, { health: 15 }, 'defense')).toBe(true);
+  expect(canAddPoint(4, { health: 15, defense: 5 }, 'defense')).toBe(false);
 });
 
 test('items give a share of the level, and a second one on the same stat counts half', () => {
@@ -61,7 +63,7 @@ test('levels, slots and recommended power', () => {
   expect([0, 1, 2, 3, 4, 9, 24].map(taleLevel)).toEqual([1, 3, 4, 5, 6, 9, 14]);
   expect([1, 2, 3, 9, 10].map(itemSlots)).toEqual([1, 1, 2, 2, 3]);
   const levels = (['easy', 'medium', 'hard'] as const).map((d) => recommendedLevel(1, d));
-  expect(levels.map(recommendedPower)).toEqual([925, 1225, 1425]);
+  expect(levels.map(recommendedPower)).toEqual([925, 1225, 1725]);
   expect(opponentLevel(4, 2)).toBe(4);
   expect(opponentLevel(4, 8)).toBe(7);
 });

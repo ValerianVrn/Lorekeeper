@@ -7,6 +7,7 @@ import {
   OPPONENT_FOLLOWS,
   POINT_POWER,
   POINT_VALUE,
+  POINTS_PER_LEVEL,
   PROFILES,
   type Profile,
   type Rarity,
@@ -73,16 +74,18 @@ export function power(
   return STATS.reduce((sum, stat) => sum + stats[stat], 0) + placed * POINT_POWER;
 }
 
+export const pointsAt = (level: number) => POINTS_PER_LEVEL * level;
+
 export const placedPoints = (points: Points) =>
   STATS.reduce((sum, stat) => sum + (points[stat] ?? 0), 0);
 
 export function mostPoints(level: number, stat: Stat): number {
-  const most = 2 + Math.floor(level / 3);
+  const most = POINTS_PER_LEVEL * (2 + Math.floor(level / 3));
   return stat === 'speed' ? Math.min(most, MAX_SPEED_POINTS) : most;
 }
 
 export function canAddPoint(level: number, points: Points, stat: Stat): boolean {
-  return placedPoints(points) < level && (points[stat] ?? 0) < mostPoints(level, stat);
+  return placedPoints(points) < pointsAt(level) && (points[stat] ?? 0) < mostPoints(level, stat);
 }
 
 export const itemSlots = (level: number) => SLOT_LEVELS.filter((from) => level >= from).length;

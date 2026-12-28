@@ -54,10 +54,10 @@ duels:
     opponent: minotaur
     place: palace
     aids: [ariadne-thread]
-    # v and f of spec.md, section 3.4, and in Hard a share of charges a little under the style's 45%
+    # v and f of spec.md, section 3.4. The style prepares a charge 45% of the time: less in Medium, more in Hard
     tuning:
-      easy: { health: 1.95, strength: 0.58 }
-      medium: { health: 1.6, strength: 0.9 }
-      hard: { health: 1.65, strength: 1.38, prepare: 0.42 }
+      easy: { health: 1.95, strength: 0.56 }
+      medium: { health: 1.94, strength: 0.72, prepare: 0.37 }
+      hard: { health: 1.86, strength: 1.36, prepare: 0.54 }
     # The next scenes come with lot 1b
     next: end

@@ -283,7 +283,7 @@ function actions(state: DuelState, episode: LoadedEpisode): Button[] {
       action: 'attack',
       icon: 'strength',
       name: ui('duel.attack.name'),
-      effect: ui('duel.attack.effect', { damage: attackDamage(state) }),
+      effect: ui('duel.attack.effect', { damage: Math.round(attackDamage(state)) }),
     },
     { action: 'trick', icon: 'cunning', name: ui('duel.trick.name'), effect: trick },
     {
