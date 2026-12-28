@@ -38,8 +38,10 @@ export async function jump(page: Page, step: string) {
 }
 
 /** From the poster of the tale */
-export const play = (page: Page, name: 'Jouer' | 'Reprendre' = 'Jouer') =>
-  page.getByRole('button', { name, exact: true }).click();
+export async function play(page: Page, name: 'Jouer' | 'Reprendre' = 'Jouer') {
+  await page.getByRole('button', { name: 'Entrer' }).click();
+  await page.getByRole('button', { name: new RegExp(`^${name}`) }).click();
+}
 
 /** Opens the hero setup, with a player of that level (src/save/trial.ts) */
 export async function openSetup(page: Page, level: number) {

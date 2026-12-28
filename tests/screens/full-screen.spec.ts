@@ -4,7 +4,7 @@ import { begin, expect, expectGoodScreen, test } from './helpers.ts';
 const isFull = (page: Page) => page.evaluate(() => Boolean(document.fullscreenElement));
 
 test('the game goes full screen, and comes back', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/?niveau=1');
   // Not on iPhone
   test.skip(!(await page.evaluate(() => document.fullscreenEnabled)), 'not allowed here');
   await page.getByRole('button', { name: 'Plein écran', exact: true }).click();

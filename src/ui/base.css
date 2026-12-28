@@ -138,6 +138,9 @@ h1:focus {
 }
 
 /* Posters */
+.alone {
+  position: relative;
+}
 .poster {
   position: relative;
   min-height: 100dvh;

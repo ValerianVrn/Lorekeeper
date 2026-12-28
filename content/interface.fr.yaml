@@ -10,9 +10,31 @@ rarity:
   common: Commun
   rare: Rare
   unique: Unique
+first:
+  question: "Certains mythes parlent de suicide, d’inceste, de violences sexuelles ou d’enfants tués. Veux-tu voir les contes qui portent sur ces thèmes ?"
+  show: Oui, tout afficher
+  hide: Non, les masquer
+  later: Tu pourras changer d’avis dans les réglages.
+library:
+  mythologies: Mythologies
+  enter: Entrer
+  before: Précédent
+  after: Suivant
+  place: "{place} sur {places}"
+  # Read by a screen reader beside the icons
+  cards: Cartes
+  tales: Contes terminés
 cycles:
   play: Jouer
   resume: Reprendre
+  again: Recommencer
+  new: Nouveau
+  locked: Finis d’abord le conte précédent
+  needed: Contes à finir pour l’ouvrir
+  # Before a run that was left is replaced
+  replace: Recommencer le conte ?
+  lost: Tu perdras le conte en cours, pas ton niveau ni tes cartes.
+  keep: Garder le conte en cours
 rewards:
   xp: "+{xp} XP"
   level: "Niveau {level}"

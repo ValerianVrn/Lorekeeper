@@ -1,5 +1,5 @@
 import type { Page } from '@playwright/test';
-import { expect, expectGoodScreen, jump, leaveSetup, openSetup, test } from './helpers.ts';
+import { expect, expectGoodScreen, jump, leaveSetup, openSetup, play, test } from './helpers.ts';
 
 const button = (page: Page, name: string) =>
   page.getByRole('button', { name: new RegExp(`^${name}`) });
@@ -158,7 +158,7 @@ test('items and consumables are taken, seen, and taken off', async ({ page }) =>
 
   // The hero finds the same outfit next time
   await page.reload();
-  await page.getByRole('button', { name: 'Jouer' }).click();
+  await play(page);
   await expect(button(page, 'Couronne d’Ariane')).toBeVisible();
   await expect(button(page, 'Moly')).toBeVisible();
 });

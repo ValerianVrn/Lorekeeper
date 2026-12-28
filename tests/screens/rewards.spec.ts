@@ -1,4 +1,13 @@
-import { begin, expect, expectGoodScreen, openSetup, test } from './helpers.ts';
+import {
+  begin,
+  expect,
+  expectGoodScreen,
+  jump,
+  leaveSetup,
+  openSetup,
+  play,
+  test,
+} from './helpers.ts';
 
 test('the first win: the end of the story, then everything it gives', async ({ page }) => {
   await begin(page, 1, 'end');
@@ -16,7 +25,7 @@ test('the first win: the end of the story, then everything it gives', async ({ p
 
   // Everything is already saved
   await page.reload();
-  await page.getByRole('button', { name: 'Jouer' }).click();
+  await play(page);
   await expect(page.getByRole('button', { name: /^Moyen/ })).toBeEnabled();
   await expect(page.getByText('Points à placer : 20', { exact: true })).toBeAttached();
 });
@@ -24,16 +33,8 @@ test('the first win: the end of the story, then everything it gives', async ({ p
 test('a replay gives a consumable to choose', async ({ page }) => {
   await openSetup(page, 9);
   await page.getByRole('button', { name: 'Facile' }).click();
-  await page.getByRole('button', { name: 'Commencer' }).click();
-  await page.getByRole('button', { name: 'Commencer quand même' }).click();
-  await page.evaluate(() => {
-    for (const key of Object.keys(localStorage)) {
-      const text = localStorage.getItem(key) ?? '';
-      localStorage.setItem(key, text.replace('"step":"tribute"', '"step":"end"'));
-    }
-  });
-  await page.reload();
-  await page.getByRole('button', { name: 'Reprendre' }).click();
+  await leaveSetup(page);
+  await jump(page, 'end');
   await page.getByRole('button', { name: 'Continuer' }).click();
   await expect(page.getByRole('heading', { name: 'Choisis un consommable' })).toBeVisible();
   await expectGoodScreen(page);

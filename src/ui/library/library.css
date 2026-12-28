@@ -1,0 +1,235 @@
+/* Posters side by side, with the edge of the next one */
+.library {
+  position: relative;
+}
+.shelf {
+  display: flex;
+  height: 100dvh;
+  min-height: 36rem;
+  overflow: auto hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.shelf::-webkit-scrollbar {
+  display: none;
+}
+.shelf > div {
+  flex: 0 0 calc(100% - 1rem);
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+.shelf > div:last-child {
+  flex-basis: 100%;
+}
+.library .poster {
+  height: 100%;
+  min-height: 0;
+}
+.library .poster-low {
+  padding-bottom: calc(2.6rem + env(safe-area-inset-bottom));
+}
+.library .poster-top {
+  z-index: 2;
+  min-height: 3.6rem;
+  padding-block: 0.4rem;
+  background: linear-gradient(#000a, #0000);
+}
+.library h2 {
+  font-size: 2.4rem;
+  letter-spacing: 0.02em;
+  text-align: center;
+  color: #fff0d6;
+}
+.soon {
+  text-align: center;
+}
+.dots {
+  position: absolute;
+  inset: auto 0 calc(1.1rem + env(safe-area-inset-bottom));
+  display: flex;
+  justify-content: center;
+  gap: 0.45rem;
+  pointer-events: none;
+}
+.dots i {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 0.25rem;
+  background: #ffd9a066;
+}
+.dots .here {
+  width: 1.5rem;
+  background: #ffd9a0;
+}
+.turn {
+  position: absolute;
+  z-index: 1;
+  top: 42%;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 3.6rem;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.turn .icon {
+  width: 2rem;
+  height: 2rem;
+  color: #fff0d6;
+  filter: drop-shadow(0 1px 4px #000);
+}
+.turn.before {
+  left: 0;
+}
+.turn.after {
+  right: 0;
+}
+.back {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+  margin: 0 0 0 -0.6rem;
+}
+.counters {
+  display: flex;
+  justify-content: center;
+  gap: 1.4rem;
+  font-size: 1.2rem;
+}
+.counter {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.counter .icon {
+  color: inherit;
+}
+
+.tales {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tale {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.3rem;
+  width: 100%;
+  height: 100%;
+  min-height: 4.8rem;
+  padding: 0.5rem 0.55rem;
+  border: 1px solid #a8683c;
+  border-radius: 8px;
+  background: #120504cc;
+  font-size: 1rem;
+  line-height: 1.15;
+  text-align: left;
+}
+.tale small {
+  color: #f0c9a4;
+}
+.tale[aria-pressed="true"] {
+  border: 2px solid #ffd9a0;
+  background: #5a2a14e6;
+  font-weight: 600;
+}
+.tale .icon {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+.tale.shut {
+  border-color: #6a3b24;
+  color: var(--muted);
+}
+.tale.shut .icon,
+.tale.shut small {
+  color: inherit;
+}
+
+/* A cycle that is not open yet */
+.poster.shut > svg {
+  filter: saturate(0.3) brightness(0.32);
+}
+.shut-book {
+  display: grid;
+  justify-items: center;
+  gap: 0.7rem;
+  margin-bottom: 9dvh;
+}
+.shut-drawing {
+  width: 10.5rem;
+}
+.needed {
+  font: 600 2.8rem / 1 var(--display);
+}
+.poster-low .needed {
+  color: #fff0d6;
+}
+.needed-bar {
+  width: 10rem;
+  height: 0.55rem;
+  overflow: hidden;
+  border-radius: 0.3rem;
+  background: #ffffff2e;
+}
+.needed-bar i {
+  display: block;
+  height: 100%;
+  background: #ffd35c;
+}
+.poster.first .poster-low {
+  text-align: center;
+}
+
+@media (min-width: 900px) {
+  .shelf > div {
+    flex-basis: 100%;
+  }
+  .library .poster-low {
+    width: 46rem;
+    max-width: 60%;
+    height: 100%;
+    align-content: end;
+    padding: 0 12rem 6rem 7vw;
+    background: linear-gradient(90deg, #120504b3 45%, #12050400);
+  }
+  .library h2 {
+    font-size: clamp(3rem, 5vw, 4.4rem);
+    text-align: left;
+  }
+  .counters {
+    justify-content: flex-start;
+    font-size: 1.4rem;
+  }
+  .soon {
+    text-align: left;
+  }
+  .library .poster-top {
+    padding-inline: 1.6rem;
+  }
+  .turn {
+    width: 4.5rem;
+    height: 6rem;
+  }
+  .turn .icon {
+    width: 3rem;
+    height: 3rem;
+  }
+  .poster.shut .poster-low {
+    width: 100%;
+    max-width: none;
+    justify-items: center;
+    padding-inline: 0;
+    background: none;
+  }
+  .poster.first .poster-low {
+    width: 34rem;
+    text-align: left;
+  }
+}

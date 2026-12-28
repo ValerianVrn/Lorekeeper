@@ -25,3 +25,8 @@ export function useTitleFocus() {
   }, []);
   return title;
 }
+
+/** Less movement: the setting of the device, or the one of the game */
+export const isCalm = () =>
+  matchMedia('(prefers-reduced-motion: reduce)').matches ||
+  document.documentElement.classList.contains('calm');
