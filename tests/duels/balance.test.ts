@@ -115,6 +115,13 @@ describe.each(duels)('$name', ({ episode, duel }) => {
       expect(playDuel('hard', careful, { effects, items: [id] }).wins).toBeLessThanOrEqual(95);
     });
 
+    // Winning Easy, then Medium, of a first tale leads to level 6 (spec.md, section 3.5)
+    test.runIf(episode.episodesBefore === 0)('in Hard, a first tale asks for training', () => {
+      const wins = (level: number) => playDuel('hard', careful, { effects, level }).wins;
+      expect(wins(6)).toBeLessThan(10);
+      expect(wins(8)).toBeLessThan(wins(9));
+    });
+
     test('coming back stronger helps', () => {
       for (const difficulty of DIFFICULTIES) {
         const now = playDuel(difficulty, careful, { effects }).wins;

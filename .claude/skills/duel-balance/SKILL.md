@@ -30,6 +30,7 @@ Formulas, starting values and limits: `spec.md` section 3. An episode only sets 
 - The limits of 3.7 hold at the recommended level, with either answer of every choice.
 - No single item or consumable makes the careful player win more than 95% in Hard.
 - Every one-stat build wins at least 30% in Medium with a careful player.
+- In the Hard of a first tale, a careful player at level 6 wins under 10%.
 - Results are in the pull request, as a table.
 
 A limit that cannot be met is a question for the author, with the table.
