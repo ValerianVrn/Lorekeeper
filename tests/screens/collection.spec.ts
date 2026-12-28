@@ -1,0 +1,54 @@
+import type { Page } from '@playwright/test';
+import { begin, expect, expectGoodScreen, test } from './helpers.ts';
+
+const button = (page: Page, name: string | RegExp) => page.getByRole('button', { name });
+
+test('cards by kind: a won one opens, a missing one says how to win it', async ({ page }) => {
+  await page.goto('/?niveau=6');
+  await button(page, 'Cartes 3/10').click();
+  await expect(page.getByRole('heading', { name: 'Collection' })).toBeFocused();
+  await expect(page.locator('.card')).toHaveCount(10);
+  await expect(page.locator('.card.missing')).toHaveCount(7);
+  await expectGoodScreen(page);
+  for (const [index, text] of [
+    [0, 'Elle dépend d’un choix'],
+    [5, 'Termine le conte en Difficile'],
+    [6, 'Termine tous les contes du cycle'],
+  ] as const) {
+    await page.locator('.card.missing').nth(index).click();
+    await expect(page.locator('.asked')).toContainText(text);
+  }
+  await expectGoodScreen(page);
+
+  await button(page, 'Dionysos').click();
+  await expect(page.getByRole('heading', { name: 'Carte de Moyen' })).toBeFocused();
+  await expect(page.getByText('D’après')).toContainText('Apollodore');
+  await expectGoodScreen(page);
+  await button(page, 'Revenir à la collection').click();
+  await button(page, 'Grèce').click();
+  await expect(button(page, 'Entrer')).toBeVisible();
+});
+
+test('items: what is owned, and where the others are won', async ({ page }) => {
+  await page.goto('/?niveau=6');
+  await button(page, 'Entrer').click();
+  await button(page, 'Cartes 3/10').click();
+  await button(page, 'Objets 2/3').click();
+  await expect(page.locator('.thing').filter({ hasText: 'Moly' })).toContainText('×2');
+  await expect(page.locator('.thing').filter({ hasText: 'Couronne d’Ariane' })).toContainText(
+    'Rare',
+  );
+  await expect(page.locator('.thing.none')).toContainText('Difficile');
+  await expectGoodScreen(page);
+  await button(page, 'Grèce').click();
+  await expect(button(page, 'Jouer')).toBeVisible();
+});
+
+test('a card can be read from the rewards', async ({ page }) => {
+  await begin(page, 1, 'end');
+  await button(page, 'Continuer').click();
+  await button(page, 'Le Minotaure').click();
+  await expect(page.getByRole('heading', { name: 'Carte d’histoire' })).toBeVisible();
+  await button(page, 'Retour').click();
+  await expect(page.getByText('+600 XP')).toBeVisible();
+});

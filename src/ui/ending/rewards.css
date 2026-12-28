@@ -109,29 +109,6 @@
   width: calc((100% - 1.2rem) / 3);
   max-width: 9rem;
 }
-.myth-card {
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  border: 2px solid #f0a35f;
-  border-radius: 8px;
-  background: #1a0a06;
-}
-.myth-card svg {
-  display: block;
-  width: 100%;
-}
-.myth-card b {
-  display: grid;
-  place-items: center;
-  flex: 1;
-  min-height: 2.5em;
-  padding: 0.2rem;
-  font: 600 0.8rem / 1.15 var(--display);
-  text-align: center;
-  color: #f3dfc9;
-}
-
 .won {
   display: grid;
   grid-auto-columns: 1fr;
@@ -160,20 +137,6 @@
   font-weight: 600;
 }
 .won-tile > span:not(.laurels) {
-  color: var(--rarity);
-}
-
-/* Colours of rarity, always beside its name */
-.rarity {
-  --rarity: #d8a27a;
-}
-.rarity.rare {
-  --rarity: #8ec5ff;
-}
-.rarity.unique {
-  --rarity: #ffd35c;
-}
-.rarity .object {
   color: var(--rarity);
 }
 

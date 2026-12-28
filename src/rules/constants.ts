@@ -93,3 +93,6 @@ export const MORE_HEALTH = 0.1;
 export const LESS_HEALTH = 0.2;
 export const ENRAGED = { strength: 1.2, defense: 0.85 };
 export const LESS_DEFENSE = 0.85;
+
+export const CARD_KINDS = ['story', 'scenario', 'medium', 'hard', 'cycle'] as const;
+export type CardKind = (typeof CARD_KINDS)[number];

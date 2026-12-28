@@ -35,6 +35,9 @@
   padding-block: 0.4rem;
   background: linear-gradient(#000a, #0000);
 }
+.library .back {
+  margin: 0 0 0 -0.6rem;
+}
 .library h2 {
   font-size: 2.4rem;
   letter-spacing: 0.02em;
@@ -86,17 +89,20 @@
 .turn.after {
   right: 0;
 }
-.back {
-  display: flex;
-  align-items: center;
-  gap: 0.2rem;
-  margin: 0 0 0 -0.6rem;
-}
 .counters {
   display: flex;
+  align-items: center;
   justify-content: center;
-  gap: 1.4rem;
+  gap: 1.1rem;
   font-size: 1.2rem;
+}
+.counters button {
+  min-height: 2.75rem;
+  margin: -0.4rem 0;
+  padding: 0 0.6rem;
+  border: 1px solid #ffd9a066;
+  border-radius: 1.4rem;
+  background: #12050466;
 }
 .counter {
   display: inline-flex;

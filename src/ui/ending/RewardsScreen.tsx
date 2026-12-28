@@ -1,10 +1,12 @@
 import { useState } from 'preact/hooks';
 import { Icon, OBJECTS, type ObjectId } from '../../art/icons.tsx';
+import { allCards } from '../../cards.ts';
 import { greece, type LoadedEpisode, ui } from '../../content.ts';
 import type { Rewards } from '../../game.ts';
 import { levelCost } from '../../rules/progress.ts';
 import { itemBonus } from '../../rules/stats.ts';
 import { thousands } from '../../texts.ts';
+import { CardScreen } from '../collection/CardScreen.tsx';
 import { useGame } from '../game.tsx';
 import { Laurels } from '../Laurels.tsx';
 import { MythCard } from '../MythCard.tsx';
@@ -23,9 +25,13 @@ export function RewardsScreen({ episode, rewards, onContinue }: Props) {
   const title = useTitleFocus();
   const { save } = useGame();
   const [gifts] = useState(save.gifts);
+  const [reading, read] = useState<string>();
+  const card = allCards(greece).find(({ id }) => id === reading);
   const { before, after, stats, points, cards, item, opened } = rewards;
   const grown = after.level > before.level;
   const filled = (100 * after.xp) / levelCost(after.level);
+  if (card)
+    return <CardScreen card={card} back={ui('collection.back')} onBack={() => read(undefined)} />;
   return (
     <main class="rewards">
       <h1 ref={title} tabIndex={-1}>
@@ -68,7 +74,9 @@ export function RewardsScreen({ episode, rewards, onContinue }: Props) {
         <ul class="won-cards" aria-label={ui('rewards.cards')}>
           {cards.map((id) => (
             <li key={id}>
-              <MythCard id={id} />
+              <button type="button" class="card" onClick={() => read(id)}>
+                <MythCard id={id} />
+              </button>
             </li>
           ))}
         </ul>

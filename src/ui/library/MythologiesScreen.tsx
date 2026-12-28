@@ -13,9 +13,10 @@ interface Props {
   at: string | undefined;
   onMove: (id: string) => void;
   onEnter: (id: string) => void;
+  onCards: (id: string) => void;
 }
 
-export function MythologiesScreen({ at, onMove, onEnter }: Props) {
+export function MythologiesScreen({ at, onMove, onEnter, onCards }: Props) {
   const { save } = useGame();
   const title = useTitleFocus();
   return (
@@ -36,7 +37,12 @@ export function MythologiesScreen({ at, onMove, onEnter }: Props) {
         pages={mythologies.map((mythology) => ({
           id: mythology.id,
           page: (near) => (
-            <Page mythology={mythology} near={near} onEnter={() => onEnter(mythology.id)} />
+            <Page
+              mythology={mythology}
+              near={near}
+              onEnter={() => onEnter(mythology.id)}
+              onCards={() => onCards(mythology.id)}
+            />
           ),
         }))}
       />
@@ -44,7 +50,12 @@ export function MythologiesScreen({ at, onMove, onEnter }: Props) {
   );
 }
 
-function Page(props: { mythology: Shown; near: boolean; onEnter: () => void }) {
+function Page(props: {
+  mythology: Shown;
+  near: boolean;
+  onEnter: () => void;
+  onCards: () => void;
+}) {
   const { save } = useGame();
   const { name, emblem, colour, poster, content } = props.mythology;
   const art = poster ?? {
@@ -61,6 +72,7 @@ function Page(props: { mythology: Shown; near: boolean; onEnter: () => void }) {
           <Counters
             cards={[cards.filter(({ id }) => save.cards.includes(id)).length, cards.length]}
             tales={[finishedTales(save, content), allTales(content)]}
+            onCards={props.onCards}
           />
           <button type="button" class="button main" onClick={props.onEnter}>
             {ui('library.enter')}

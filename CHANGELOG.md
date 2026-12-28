@@ -25,6 +25,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Rare and unique items have a small effect in duels: a first trick that a blow does not weaken, a first guard that takes no time
 - Drawings of the whole Minotaur tale: Égée, Minos, Taurus, Deucalion, Dionysos, the young Athenians, the pilot; the port, the deck, the games, the gate, Naxos and Délos
 - The whole Minotaur tale: every scene and answer, and two more duels, Taurus and Deucalion, tuned on every path
+- Collection: cards by cycle and kind, items, and each card with its facts and source
 - First launch with the sensitive content question, mythologies to swipe through, cycles and their tales: open, locked with what they need, or « Bientôt »
 - A run that was left is offered again, or replaced after a warning
 - The end of the story, then the rewards: XP, stats gained with the level, points, cards, item, difficulty opened, a consumable to choose after a replay

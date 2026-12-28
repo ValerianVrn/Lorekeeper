@@ -365,34 +365,6 @@ button.slot {
 .sheet .picks-change .icon {
   color: var(--accent);
 }
-/* An item or a consumable, on one line */
-.thing {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  width: 100%;
-  min-height: 3.5rem;
-  margin-top: 0.5rem;
-  padding: 0.45rem 0.75rem;
-  border: 1px solid color-mix(in srgb, var(--rarity) 60%, transparent);
-  border-radius: 8px;
-  background: #1b0f09;
-  line-height: 1.2;
-  text-align: left;
-}
-.thing[aria-pressed="true"] {
-  outline: 2px solid var(--rarity);
-}
-.thing small {
-  display: block;
-  color: var(--muted);
-}
-.thing em {
-  flex: none;
-  margin-left: auto;
-  font-style: normal;
-  color: var(--rarity);
-}
 .difficulty {
   display: grid;
   place-items: center;
