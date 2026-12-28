@@ -66,8 +66,8 @@ What a blow does depends on stats; formulas are in `spec.md`, section 3; Taurus 
 | Difficulty | Item | Effect | Works for | Link with the myth |
 |---|---|---|---|---|
 | Easy, common | Sandales d'Égée | Vitesse +10 | Thésée | Left under a rock by his father, to be recognised (Plutarch 3) |
-| Medium, rare | Couronne d'Ariane | Divin +40 | Every Greek episode | Dionysos's gift, whose gems lit the Labyrinth, set among the stars (Hyginus, *Astronomica* 2.5) |
-| Hard, unique | Corne du Kératon | Force +60 | Every Greek episode | The altar on Délos built of horns, around which they danced (Plutarch 21) |
+| Medium, rare | Couronne d'Ariane | Divin +40; the first trick of each duel is not weakened by a blow | Every Greek episode | Dionysos's gift, whose gems lit the Labyrinth, set among the stars (Hyginus, *Astronomica* 2.5) |
+| Hard, unique | Corne du Kératon | Force +20; the first guard of each duel takes no time | Every Greek episode | The altar on Délos built of horns, around which they danced (Plutarch 21) |
 
 Values are for a level 4 player. Each item comes with the first win at its difficulty; replaying gives a consumable.
 

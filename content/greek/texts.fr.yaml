@@ -11,6 +11,7 @@ opponents:
 items:
   aegeus-sandals: { name: Sandales d’Égée, short: Sandales }
   ariadne-crown: { name: Couronne d’Ariane, short: Couronne }
+  keraton-horn: { name: Corne du Kératon, short: Corne }
 aids:
   ambrosia: { name: Ambroisie, effect: Rend de la vie, used: "L’ambroisie te rend des forces." }
   maron-wine:

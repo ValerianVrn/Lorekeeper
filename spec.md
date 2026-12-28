@@ -90,11 +90,18 @@ An opponent has Défense = Ref, Vie = Ref × *v* and Force = Ref × *f*. Their s
 - First win: Easy 600, Medium 900, Hard 1,200. Then 50%, and 25% for every later win at the same difficulty. 20% less per level above the recommended one. Never under 25% of the first win, whatever the replays and the level: training always pays. An answer that only looks closer, without changing a duel, adds 10% of the first win.
 - Story episode: 200 XP, and up to 100 more for the clues noticed.
 - **Items** give a share of Base(L), rounded to 5: common 10%, rare 20%, unique 30%, so +20, +40, +60 at level 4. On Vitesse: +10, +15, +20. A second item on the same stat counts half.
-- Rare and unique items also have one small effect in duels, taken from their myth, such as a first protection that takes no time. It must change a decision, not only add damage. The stat is lowered if needed, so that the whole stays worth its rarity in automated duels. Common items only add to a stat. The effects are designed in lot 1b.
+- Rare and unique items also have one small effect in duels, taken from their myth, such as a first protection that takes no time. It must change a decision, not only add damage. The stat is lowered if needed, so that the whole stays worth its rarity in automated duels. Common items only add to a stat. Each effect works once in a duel:
+
+| Item | Effect | Stat | Careful player in Hard, after either answer |
+|---|---|---|---|
+| Couronne d'Ariane, rare | The first trick is not weakened by a blow | Divin 20%, unchanged | 69 · 37%, against 69 · 36% with the stat alone |
+| Corne du Kératon, unique | The first guard takes no time, and lasts one action longer | Force 10% instead of 30% | 87 · 64%, against 82 · 40% for a plain 30% |
+
+  Measured on the Minotaur at level 9, wearing that item only (51 · 25% with nothing). With the full 30%, the horn wins 95 · 77%: too much for one item.
 - Item slots: one at level 1, two at level 3, three at level 10. Two consumables per run, at most five of each owned.
 - The first win at a difficulty gives its item; later wins give one consumable, chosen among three.
 - In Easy, each retry has +10% health, up to +50%.
-- **Effects of choices**, always told by an outcome scene (section 4): *full bar*, energy at 100% at the start; *less energy*, the opponent's bar starts 50% late; *more* or *less health*, 15%; *enraged*, Force × 1.2 and Défense × 0.85.
+- **Effects of choices**, always told by an outcome scene (section 4): *full bar*, energy at 100% at the start; *less energy*, the opponent's bar starts 50% late; *more* or *less health*, 15%; *enraged*, Force × 1.2 and Défense × 0.85; *less defense*, Défense × 0.85; *plain hints*, each big blow is announced plainly with its icon, instead of being hinted at.
 
 ### 3.7 Balance limits
 

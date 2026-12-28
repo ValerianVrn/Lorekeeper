@@ -24,6 +24,8 @@ export type Points = Partial<Record<Stat, number>>;
 export interface StatItem {
   stat: Stat;
   rarity: Rarity;
+  /** Replaces the share of its rarity, when its effect in duels is worth the rest */
+  share?: number | undefined;
 }
 
 const round5 = (value: number) => Math.round(value / 5) * 5;
@@ -40,8 +42,8 @@ export function profileStat(profile: Profile, level: number, stat: Stat): number
 export function itemBonus(level: number, stat: Stat, items: readonly StatItem[]): number {
   return items
     .filter((item) => item.stat === stat)
-    .map(({ rarity }) =>
-      stat === 'speed' ? ITEM_SPEED[rarity] : round5(ITEM_SHARE[rarity] * base(level)),
+    .map(({ rarity, share = ITEM_SHARE[rarity] }) =>
+      stat === 'speed' ? ITEM_SPEED[rarity] : round5(share * base(level)),
     )
     .sort((a, b) => b - a)
     .reduce((sum, value, index) => sum + (index === 0 ? value : value / 2), 0);

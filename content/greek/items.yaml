@@ -6,3 +6,11 @@ aegeus-sandals:
 ariadne-crown:
   stat: divine
   rarity: rare
+  # Its gems lit the way in the Labyrinth: a blow does not make the hero lose his trick
+  effect: steady-trick
+keraton-horn:
+  stat: strength
+  rarity: unique
+  share: 0.1
+  # The altar of Délos, built of horns fitted together like a rampart
+  effect: swift-guard

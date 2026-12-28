@@ -42,6 +42,10 @@ setup:
   unused-one: 1 point à placer
   place: Les placer
   begin-anyway: Commencer quand même
+  # What rare and unique items do, once in each duel
+  item-effect:
+    steady-trick: "Première ruse : un coup reçu ne l’affaiblit pas"
+    swift-guard: "Première protection : elle ne prend pas ton tour"
   # What each stat changes. The screen adds how much, in percent, from the rules
   effect:
     health: Santé

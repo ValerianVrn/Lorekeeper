@@ -233,3 +233,37 @@ test('the same seed plays the same duel', () => {
   };
   expect(run()).toEqual(run());
 });
+
+test('with the crown, a blow does not weaken the first trick, but weakens the second', () => {
+  const tricked = act(createDuel(setup({ itemEffects: ['steady-trick'] })), 'trick');
+  const [struck] = opponentDoes(tricked, 'blow');
+  expect(struck.hero.trick).toBe(1);
+  const again = act({ ...struck, winner: undefined } as unknown as DuelState, 'attack', 'trick');
+  expect(opponentDoes(again, 'blow')[0].hero.trick).toBe(0.5);
+});
+
+test('with the horn, the first guard takes no time, and covers the next action too', () => {
+  const ready = advance(createDuel(setup({ itemEffects: ['swift-guard'] })), 3);
+  const [guarded, events] = heroAct(ready, 'protect');
+  expect(events).toEqual([{ type: 'protect', who: 'hero', swift: true }]);
+  expect(nextTurn(guarded)).toEqual({ who: 'hero', seconds: 0 });
+  expect(guarded.turns).toBe(ready.turns);
+  expect(canAct(guarded, 'protect')).toBe(false);
+
+  const attacked = act(guarded, 'attack');
+  expect(attacked.hero.protected).toBe(true);
+  const after = act(attacked, 'attack');
+  expect(after.hero.protected).toBe(false);
+  // The next guard is an ordinary one
+  expect(nextTurn(act(after, 'protect')).seconds).toBeGreaterThan(0);
+});
+
+test('an answer can lower the defense of the opponent, or make their big blows plain', () => {
+  const plain = createDuel(setup());
+  const duel = createDuel(
+    setup({ effects: [{ kind: 'less-defense', who: 'opponent' }, { kind: 'plain-hints' }] }),
+  );
+  expect(attackDamage(duel) / attackDamage(plain)).toBeCloseTo(1 / 0.85);
+  expect(blowTaken(duel, 1)).toBe(blowTaken(plain, 1));
+  expect([plain.opponent.plain, duel.opponent.plain]).toEqual([false, true]);
+});

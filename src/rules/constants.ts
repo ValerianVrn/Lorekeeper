@@ -34,6 +34,9 @@ export const MAX_SPEED_POINTS = 25;
 export const RARITIES = ['common', 'rare', 'unique'] as const;
 export type Rarity = (typeof RARITIES)[number];
 export const ITEM_SHARE: Record<Rarity, number> = { common: 0.1, rare: 0.2, unique: 0.3 };
+/** Small effects of rare and unique items, once in each duel */
+export const ITEM_EFFECTS = ['steady-trick', 'swift-guard'] as const;
+export type ItemEffect = (typeof ITEM_EFFECTS)[number];
 export const ITEM_SPEED: Record<Rarity, number> = { common: 10, rare: 15, unique: 20 };
 export const SLOT_LEVELS = [1, 3, 10];
 export const CONSUMABLES_PER_RUN = 2;
@@ -87,3 +90,4 @@ export const OPPONENT_FOLLOWS = 0.75;
 /** 3.6, effects of choices */
 export const CHOICE_HEALTH = 0.15;
 export const ENRAGED = { strength: 1.2, defense: 0.85 };
+export const LESS_DEFENSE = 0.85;

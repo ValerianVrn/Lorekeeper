@@ -40,7 +40,8 @@ export const careful: Player = (state) => {
   if (ability >= opponent.health) return 'ability';
 
   const comesFirst = opponentComesFirst(state);
-  if (opponent.preparing && comesFirst) return aid(state, 'cancel') ?? 'protect';
+  if (opponent.preparing && comesFirst && !hero.swiftGuard)
+    return aid(state, 'cancel') ?? 'protect';
 
   if (hero.health <= hero.most / 2) {
     if (hero.lastLoss >= hero.most / 4) {
@@ -54,13 +55,17 @@ export const careful: Player = (state) => {
   if (ability > attack) return 'ability';
   if (hero.trick > 0) return 'attack';
   // A trick pays when no blow is about to spoil it, or when it opens a guard
-  const worthIt = !comesFirst || opponent.protected || trickMultiplier(state) > 2.3;
+  const safe = !comesFirst || hero.swiftGuard || hero.itemEffects.includes('steady-trick');
+  const worthIt = safe || opponent.protected || trickMultiplier(state) > 2.3;
   return worthIt ? 'trick' : 'attack';
 };
 
 /** Misses four hints out of ten, and tricks one turn out of ten */
 export const distracted: Player = (state, chance) => {
-  if (state.opponent.preparing && chance() > 0.4) return 'protect';
+  const { hero, opponent } = state;
+  // Told plainly, nobody misses it
+  if (opponent.preparing && !hero.swiftGuard && (chance() > 0.4 || opponent.plain))
+    return 'protect';
   if (canAct(state, 'ability') && chance() < 0.5) return 'ability';
   if (state.hero.trick === 0 && chance() < 0.1) return 'trick';
   return 'attack';

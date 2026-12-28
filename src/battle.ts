@@ -48,6 +48,7 @@ export function duelSetup(
     hard: difficulty === 'hard',
     seed: extra.seed,
     effects: extra.effects ?? [],
+    itemEffects: worn.flatMap(({ effect }) => (effect ? [effect] : [])),
     aids: [...consumables, ...duel.aids].map((id) => ({
       id,
       effect: pick(mythology.aids, id).effect,
