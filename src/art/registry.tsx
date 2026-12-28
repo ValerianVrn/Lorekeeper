@@ -57,7 +57,7 @@ export interface PosterArt {
   wide: string;
 }
 export const POSTERS: Record<string, PosterArt> = {
-  'black-sail': { Drawing: BlackSail, phone: '0 0 392 740', wide: '-640 -10 1100 619' },
+  'black-sail': { Drawing: BlackSail, phone: '-24 104 440 800', wide: '-640 -10 1100 619' },
   theseus: { Drawing: TheseusPoster, phone: '0 -62 1200 850', wide: '0 -14 1200 675' },
   zeus: { Drawing: ZeusPoster, phone: '0 -62 1200 850', wide: '0 -14 1200 675' },
 };

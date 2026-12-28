@@ -3,11 +3,12 @@ import { Icon } from '../../art/icons.tsx';
 import { FIGURES, PLACES } from '../../art/registry.tsx';
 import type { Preparation } from '../../battle.ts';
 import { greece, type LoadedEpisode, ui } from '../../content.ts';
-import { DIFFICULTIES, SLOT_LEVELS, STATS, type Stat } from '../../rules/constants.ts';
+import { winsOf } from '../../game.ts';
+import { DIFFICULTIES, STATS, type Stat } from '../../rules/constants.ts';
+import { isOpen } from '../../rules/progress.ts';
 import {
   canAddPoint,
   heroStats,
-  itemBonus,
   mostPoints,
   placedPoints,
   pointsAt,
@@ -19,9 +20,11 @@ import {
   taleLevel,
 } from '../../rules/stats.ts';
 import { thousands } from '../../texts.ts';
+import { useGame } from '../game.tsx';
 import { Laurels } from '../Laurels.tsx';
 import { useTitleFocus } from '../use.ts';
 import { statGains } from './gains.ts';
+import { Slots } from './Slots.tsx';
 import { StatTile } from './StatTile.tsx';
 import { UnusedSheet } from './UnusedSheet.tsx';
 import './setup.css';
@@ -40,6 +43,7 @@ export function SetupScreen(props: Props) {
   const { episode, preparation, onChange, resuming = false, onBack, onBegin } = props;
   const { level, points, items, difficulty } = preparation;
   const title = useTitleFocus();
+  const wins = winsOf(useGame().save, episode.id);
   const [explaining, explain] = useState(false);
   const [warning, warn] = useState(false);
 
@@ -138,25 +142,34 @@ export function SetupScreen(props: Props) {
       </section>
 
       <div class="setup-gear">
-        <ul class="slots">
-          {SLOT_LEVELS.map((from, index) => (
-            <Slot key={from} from={from} level={level} id={items[index]} />
-          ))}
-        </ul>
+        <Slots episode={episode} preparation={preparation} onChange={onChange} />
         <fieldset class="difficulties" disabled={resuming}>
           <legend class="hidden">{ui('setup.recommended')}</legend>
-          {DIFFICULTIES.map((each) => (
-            <button
-              key={each}
-              type="button"
-              class={`difficulty ${each}`}
-              aria-pressed={each === difficulty}
-              onClick={() => onChange({ ...preparation, difficulty: each })}
-            >
-              <Laurels difficulty={each} />
-              <small>{thousands(recommendedPower(recommendedLevel(tale, each)))}</small>
-            </button>
-          ))}
+          {DIFFICULTIES.map((each, index) => {
+            const open = isOpen(wins, each);
+            return (
+              <button
+                key={each}
+                type="button"
+                class={`difficulty ${each}`}
+                aria-pressed={each === difficulty}
+                disabled={!open}
+                onClick={() => onChange({ ...preparation, difficulty: each })}
+              >
+                <Laurels difficulty={each} />
+                {open ? (
+                  <small>{thousands(recommendedPower(recommendedLevel(tale, each)))}</small>
+                ) : (
+                  <small class="shut">
+                    <Icon name="lock" />
+                    {ui('setup.after', {
+                      difficulty: ui(`difficulty.${DIFFICULTIES[index - 1] ?? each}`),
+                    })}
+                  </small>
+                )}
+              </button>
+            );
+          })}
         </fieldset>
       </div>
 
@@ -190,18 +203,5 @@ function Banner({ hero }: { hero: string }) {
         {Hero && <Hero expression="determined" />}
       </svg>
     </>
-  );
-}
-
-function Slot({ from, level, id }: { from: number; level: number; id: string | undefined }) {
-  const item = id ? greece.items[id] : undefined;
-  if (level < from) return <li class="slot locked">{ui('setup.slot-locked', { level: from })}</li>;
-  if (!id || !item) return <li class="slot">{ui('setup.slot-empty')}</li>;
-  const stat = ui(`stats.${item.stat}`);
-  return (
-    <li class={`slot worn ${item.rarity}`}>
-      {greece.text(`items.${id}.short`)}
-      <small>{ui('setup.bonus', { stat, value: itemBonus(level, item.stat, [item]) })}</small>
-    </li>
   );
 }

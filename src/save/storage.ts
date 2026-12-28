@@ -1,9 +1,7 @@
 // Where the save lives on the device.
 import { newSave, parseSave, type Save } from './save.ts';
 
-const KEY = 'lorekeeper';
-/** Unreadable saves are kept beside, never erased */
-const ASIDE = `${KEY}-unreadable-`;
+export const KEY = 'lorekeeper';
 
 export interface Loaded {
   save: Save;
@@ -11,15 +9,16 @@ export interface Loaded {
   unreadable: boolean;
 }
 
-export function loadSave(storage: Storage, now = Date.now()): Loaded {
+export function loadSave(storage: Storage, key = KEY, now = Date.now()): Loaded {
   let text: string | null = null;
   try {
-    text = storage.getItem(KEY);
+    text = storage.getItem(key);
     if (text === null) return { save: newSave(), unreadable: false };
     return { save: parseSave(text), unreadable: false };
   } catch {
     try {
-      if (text !== null) storage.setItem(`${ASIDE}${now}`, text);
+      // Kept beside, never erased
+      if (text !== null) storage.setItem(`${key}-unreadable-${now}`, text);
     } catch {
       // No room to keep a second copy: the first one stays until the next change
     }
@@ -28,13 +27,13 @@ export function loadSave(storage: Storage, now = Date.now()): Loaded {
 }
 
 /** Says whether the progress was kept: a private window or a full device can refuse */
-export function storeSave(storage: Storage, save: Save): boolean {
+export function storeSave(storage: Storage, save: Save, key = KEY): boolean {
   try {
-    storage.setItem(KEY, JSON.stringify(save));
+    storage.setItem(key, JSON.stringify(save));
     return true;
   } catch {
     return false;
   }
 }
 
-export const eraseSave = (storage: Storage) => storage.removeItem(KEY);
+export const eraseSave = (storage: Storage, key = KEY) => storage.removeItem(key);

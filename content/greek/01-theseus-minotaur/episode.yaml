@@ -326,6 +326,8 @@ duels:
       hard: { health: 1.85, strength: 1.5, prepare: 0.16 }
     next: naxos
 
+ending: black-sail
+
 items: { easy: aegeus-sandals, medium: ariadne-crown, hard: keraton-horn }
 
 cards:

@@ -2,6 +2,7 @@
 minotaur:
   style: heavy
   stand: { x: 330, y: 118, scale: 1.14 }
+  poster: theseus
 taurus:
   style: swift
   stand: { x: 322, y: 136, scale: 1.08 }
