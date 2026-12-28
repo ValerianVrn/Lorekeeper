@@ -37,6 +37,12 @@ const without = <Entry>(table: Record<string, Entry>, id: string) => {
 
 export const winsOf = (save: Save, episode: string): Wins => save.wins[episode] ?? {};
 
+/** Tales finished, replays included */
+export const totalWins = ({ wins }: Pick<Save, 'wins'>) =>
+  Object.values(wins)
+    .flatMap((each) => Object.values(each))
+    .reduce((sum, count) => sum + count, 0);
+
 /** Does this item work for this hero? */
 export const suits = ({ items }: Pick<Mythology, 'items'>, id: string, hero: string) => {
   const item = items[id];

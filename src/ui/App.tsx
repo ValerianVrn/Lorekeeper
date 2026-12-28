@@ -1,7 +1,10 @@
 import { useState } from 'preact/hooks';
 import { type LoadedEpisode, mythologies } from '../content.ts';
+import { totalWins } from '../game.ts';
+import { keepProgress } from '../install.ts';
 import { CollectionScreen } from './collection/CollectionScreen.tsx';
 import { GameProvider, useGame } from './game.tsx';
+import { InstallSheet } from './InstallSheet.tsx';
 import { CyclesScreen } from './library/CyclesScreen.tsx';
 import { FirstScreen } from './library/FirstScreen.tsx';
 import { MythologiesScreen } from './library/MythologiesScreen.tsx';
@@ -26,6 +29,7 @@ interface Place {
 function Screens() {
   const { save } = useGame();
   const [place, setPlace] = useState<Place>({ screen: 'mythologies' });
+  const [offering, offer] = useState(false);
   const go = (next: Partial<Place>) => setPlace((last) => ({ ...last, ...next }));
 
   if (save.settings.sensitive === undefined) return <FirstScreen />;
@@ -33,7 +37,17 @@ function Screens() {
   const mythology = mythologies.find(({ id }) => id === place.mythology);
   const content = mythology?.content;
   if (screen === 'play' && episode)
-    return <Play episode={episode} onLeave={() => go({ screen: 'cycles' })} />;
+    return (
+      <Play
+        episode={episode}
+        onLeave={(finished) => {
+          go({ screen: 'cycles' });
+          if (!finished || totalWins(save) !== 1) return;
+          keepProgress();
+          offer(true);
+        }}
+      />
+    );
   if (screen === 'collection' && mythology && content)
     return (
       <CollectionScreen
@@ -45,15 +59,18 @@ function Screens() {
     );
   if (screen === 'cycles' && mythology && content)
     return (
-      <CyclesScreen
-        mythology={mythology}
-        content={content}
-        at={place.cycle}
-        onMove={(cycle) => go({ cycle })}
-        onBack={() => go({ screen: 'mythologies' })}
-        onCards={() => go({ screen: 'collection', from: 'cycles' })}
-        onPlay={(next) => go({ screen: 'play', episode: next })}
-      />
+      <>
+        <CyclesScreen
+          mythology={mythology}
+          content={content}
+          at={place.cycle}
+          onMove={(cycle) => go({ cycle })}
+          onBack={() => go({ screen: 'mythologies' })}
+          onCards={() => go({ screen: 'collection', from: 'cycles' })}
+          onPlay={(next) => go({ screen: 'play', episode: next })}
+        />
+        {offering && <InstallSheet onClose={() => offer(false)} />}
+      </>
     );
   return (
     <MythologiesScreen
