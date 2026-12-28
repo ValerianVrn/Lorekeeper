@@ -1,4 +1,4 @@
-/** Bust, drawn in 320 by 440. `minotaur-rage` lights up while he prepares to charge */
+/** Bust, drawn in 320 by 440. `rage` lights up while he prepares to charge */
 export function Minotaur() {
   return (
     <g class="breathe">
@@ -61,7 +61,7 @@ export function Minotaur() {
         stroke-width="8"
         stroke-linecap="round"
       />
-      <g class="minotaur-rage">
+      <g class="rage">
         <circle cx="130" cy="140" r="26" fill="#ff5a1f" opacity=".6" />
         <circle cx="190" cy="140" r="26" fill="#ff5a1f" opacity=".6" />
         <ellipse cx="130" cy="140" rx="12" ry="7" fill="#fff2b0" />

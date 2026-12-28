@@ -50,7 +50,7 @@
 .shield.up {
   opacity: 1;
 }
-.preparing .minotaur-rage {
+.preparing .rage {
   opacity: 1;
 }
 
@@ -373,7 +373,7 @@
   .shield.up {
     translate: 0 0;
   }
-  .minotaur-rage {
+  .rage {
     transition: opacity 0.4s;
   }
   .preparing > g {
