@@ -7,6 +7,7 @@ import {
   finishRun,
   keepOutfit,
   keepRun,
+  markRead,
   preparationFor,
   type Rewards,
   spend,
@@ -18,6 +19,7 @@ import {
   duelEffects,
   lastChoice,
   type Run,
+  skipFrom,
   startRun,
   winDuel,
 } from '../run.ts';
@@ -26,11 +28,11 @@ import { DuelScreen } from './duel/DuelScreen.tsx';
 import { duelLabels } from './duel/labels.ts';
 import { EndingScreen } from './ending/EndingScreen.tsx';
 import { RewardsScreen } from './ending/RewardsScreen.tsx';
-import { FullScreenButton } from './FullScreen.tsx';
 import { useGame } from './game.tsx';
 import { PauseButton, PauseSheet } from './PauseSheet.tsx';
 import { SceneScreen } from './SceneScreen.tsx';
 import { SetupScreen } from './setup/SetupScreen.tsx';
+import { FullScreenButton, LayerButton } from './Tools.tsx';
 import { useWide } from './use.ts';
 
 interface Props {
@@ -40,7 +42,7 @@ interface Props {
 
 /** One episode, from the hero setup to the rewards. A run that was left goes on where it was */
 export function Play({ episode, onLeave }: Props) {
-  const { save, update } = useGame();
+  const { save, update, covered } = useGame();
   /** Before the run begins. Once it has, the save holds it */
   const [draft, prepare] = useState<Preparation>(() => preparationFor(save, greece, episode));
   /** Over the run: a sheet, or the setup changed after a defeat */
@@ -110,10 +112,13 @@ export function Play({ episode, onLeave }: Props) {
   }
 
   const { run, preparation } = saved;
+  const read = save.read[episode.id] ?? [];
   function goTo(next: Run) {
     update((last) => {
       const current = last.runs[episode.id];
-      return current ? keepRun(last, episode.id, { ...current, run: next }) : last;
+      if (!current) return last;
+      const seen = markRead(last, episode.id, current.run.step);
+      return keepRun(seen, episode.id, { ...current, run: next });
     });
     show(undefined);
   }
@@ -136,6 +141,7 @@ export function Play({ episode, onLeave }: Props) {
   const tools = (
     <>
       {wide && <FullScreenButton />}
+      {wide && step.type === 'duel' && <LayerButton layer="guide" tab="duel" />}
       <PauseButton onPause={() => show('pause')} />
     </>
   );
@@ -154,6 +160,8 @@ export function Play({ episode, onLeave }: Props) {
           tools={tools}
           onAnswer={(choice) => goTo(answer(run, choice))}
           onContinue={() => scene.next && goTo({ ...run, step: scene.next })}
+          skip={skipFrom(episode, scene, read)}
+          onSkip={(step) => goTo({ ...run, step })}
         />
         {pause}
       </>
@@ -188,7 +196,7 @@ export function Play({ episode, onLeave }: Props) {
         duel={duel}
         setup={duelSetup(greece, episode, duel, preparation, extra)}
         labels={duelLabels(episode, run)}
-        paused={over === 'pause'}
+        paused={over === 'pause' || covered}
         tools={tools}
         known={save.lessons}
         onLearn={(lesson) => update((last) => ({ ...last, lessons: [...last.lessons, lesson] }))}

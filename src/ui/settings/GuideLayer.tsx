@@ -1,0 +1,78 @@
+import type { ComponentChildren } from 'preact';
+import { useState } from 'preact/hooks';
+import { Icon, OBJECTS, PauseIcon } from '../../art/icons.tsx';
+import { greece, ui } from '../../content.ts';
+import { RARITIES } from '../../rules/constants.ts';
+import { useGame } from '../game.tsx';
+import { Laurels } from '../Laurels.tsx';
+import { Layer } from '../Layer.tsx';
+import { type Entry, GUIDE, GUIDE_TABS, type GuideTab } from './guide.ts';
+import './settings.css';
+
+/** Every stat, action and icon of the game, in one line each */
+export function GuideLayer({ tab: first, onClose }: { tab: GuideTab; onClose: () => void }) {
+  const [tab, setTab] = useState(first);
+  const { save } = useGame();
+  return (
+    <Layer title={ui('guide.title')} onClose={onClose}>
+      <nav class="tabs">
+        {GUIDE_TABS.map((each) => (
+          <button
+            key={each}
+            type="button"
+            aria-current={each === tab ? 'page' : undefined}
+            onClick={() => setTab(each)}
+          >
+            {ui(`guide.${each}.tab`)}
+          </button>
+        ))}
+      </nav>
+      <dl class="talk guide">
+        {GUIDE[tab].map((entry) => {
+          const item = entry.object && greece.items[entry.object];
+          // An item not won yet stays a surprise
+          if (item && !save.items.includes(entry.id)) return null;
+          const [name, text] = words(tab, entry);
+          return (
+            <div key={entry.id}>
+              <dt>
+                <span class={item ? `sign rarity ${item.rarity}` : 'sign'}>
+                  <Sign {...entry} />
+                </span>
+                {name}
+              </dt>
+              <dd>{text}</dd>
+            </div>
+          );
+        })}
+      </dl>
+    </Layer>
+  );
+}
+
+function words(tab: GuideTab, { id, object }: Entry): [string, string] {
+  if (object && greece.items[object]) {
+    const { stat = 'health', effect } = greece.items[object] ?? {};
+    const does = effect ? ui(`setup.item-effect.${effect}`) : ui(`stats.${stat}`);
+    return [greece.text(`items.${id}.name`), does];
+  }
+  if (object) return [greece.text(`aids.${object}.name`), greece.text(`aids.${object}.effect`)];
+  return [ui(`guide.${tab}.${id}.name`), ui(`guide.${tab}.${id}.text`)];
+}
+
+const SHAPES: Record<NonNullable<Entry['shape']>, () => ComponentChildren> = {
+  gem: () => <span class="gem" />,
+  health: () => <i class="sample life-sample" />,
+  energy: () => <i class="sample energy-sample" />,
+  words: () => '« »',
+  laurels: () => <Laurels difficulty="medium" silent />,
+  pause: () => <PauseIcon />,
+  rarities: () => RARITIES.map((rarity) => <i key={rarity} class={`frame rarity ${rarity}`} />),
+};
+
+function Sign({ icon, object, shape }: Entry) {
+  if (shape) return <>{SHAPES[shape]()}</>;
+  if (icon) return <Icon name={icon} />;
+  const Shape = OBJECTS[object ?? 'ambrosia'];
+  return <Shape />;
+}

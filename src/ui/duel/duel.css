@@ -4,7 +4,8 @@
   display: flex;
   flex-direction: column;
   height: 100dvh;
-  min-height: 35rem;
+  /* Not in rem: larger text takes room from the picture, not from the buttons */
+  min-height: 560px;
   overflow: hidden;
 }
 .arena {
@@ -230,6 +231,19 @@
   border-radius: 12px;
   background: #0b0705e6;
 }
+.told {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  margin-top: 0.3rem;
+  padding: 0.25rem 0.7rem;
+  border-radius: 12px;
+  background: #ffd9a0;
+  font-size: 1rem;
+  font-style: normal;
+  color: #170e0a;
+}
 .lesson {
   justify-self: center;
   border: 1px solid #ffd9a0;
@@ -311,6 +325,7 @@
   border: 1px solid var(--line);
   border-radius: 7px;
   background: #170c07;
+  font-size: min(1.125rem, 4.9vw);
   font-weight: 600;
   line-height: 1.2;
   text-align: left;

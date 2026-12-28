@@ -1,39 +1,3 @@
-/* One centred column, on a phone and on a computer */
-.column {
-  display: flex;
-  flex-direction: column;
-  width: min(100%, 44rem);
-  min-height: 100dvh;
-  margin: auto;
-}
-.column .bar {
-  min-height: 3.6rem;
-}
-.column h2 {
-  font-size: 1.25rem;
-  color: var(--accent);
-}
-.column .back {
-  margin-right: -0.6rem;
-}
-.tabs {
-  display: grid;
-  grid-auto-columns: 1fr;
-  grid-auto-flow: column;
-}
-.tabs button {
-  min-height: 3rem;
-  padding: 0;
-  border: 0;
-  border-bottom: 2px solid var(--line);
-  background: none;
-  color: var(--muted);
-}
-.tabs [aria-current],
-.tabs [aria-selected="true"] {
-  border-color: var(--accent);
-  color: var(--text);
-}
 .cycle-name {
   display: flex;
   align-items: center;
@@ -94,7 +58,8 @@
 }
 .card .myth-card b {
   padding: 0.15rem 0.1rem;
-  font-size: 0.68rem;
+  /* Never so large that a name is cut */
+  font-size: min(0.68rem, 2.8vw);
   overflow-wrap: anywhere;
 }
 /* A missing card: its shape, without its name */

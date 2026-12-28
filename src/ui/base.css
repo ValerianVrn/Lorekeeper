@@ -24,7 +24,7 @@
   src: url("@fontsource/cinzel/files/cinzel-latin-600-normal.woff2") format("woff2");
 }
 
-/* Sizes are in rem, so that the text size setting of lot 1b changes every screen */
+/* Sizes are in rem, so that the text size setting changes every screen */
 :root {
   color-scheme: dark;
   --ground: #0b0705;
@@ -36,6 +36,13 @@
   --display: Cinzel, Georgia, serif;
 }
 
+/* The setting « Taille du texte »: every size is in rem */
+[data-text="small"] {
+  font-size: 93.75%;
+}
+[data-text="large"] {
+  font-size: 118.75%;
+}
 *,
 ::before,
 ::after {
@@ -179,6 +186,8 @@ h1:focus {
 }
 .poster.ending {
   --title: 1.95rem;
+  /* With large text, the page grows rather than covering the picture */
+  padding-top: 60vw;
 }
 .poster h1 {
   font-size: var(--title, 2.6rem);
@@ -264,6 +273,9 @@ h1:focus {
   background: #d984530f;
   line-height: 1.2;
   text-align: left;
+}
+.choice small {
+  color: var(--muted);
 }
 .choice.main {
   background: var(--accent);
@@ -356,6 +368,9 @@ h1:focus {
   }
   .poster-low .button {
     text-shadow: none;
+  }
+  .poster.ending {
+    padding-top: 0;
   }
   .poster.ending .poster-low {
     width: 36rem;
@@ -542,4 +557,67 @@ h1:focus {
   margin-left: auto;
   font-style: normal;
   color: var(--rarity);
+}
+
+/* One centred column, on a phone and on a computer */
+.column {
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 44rem);
+  min-height: 100dvh;
+  margin: auto;
+}
+.column .bar {
+  min-height: 3.6rem;
+}
+.column h2 {
+  font-size: 1.25rem;
+  color: var(--accent);
+}
+.column .back {
+  margin-right: -0.6rem;
+}
+.tabs {
+  display: grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+}
+.tabs button {
+  min-height: 3rem;
+  padding: 0;
+  border: 0;
+  border-bottom: 2px solid var(--line);
+  background: none;
+  color: var(--muted);
+}
+.tabs [aria-current],
+.tabs [aria-selected="true"] {
+  border-color: var(--accent);
+  color: var(--text);
+}
+.layer {
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background: var(--ground);
+  color: var(--text);
+}
+.layer .column {
+  min-height: 100%;
+}
+.gem {
+  flex: none;
+  width: 1.15rem;
+  height: 1.15rem;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff2c4, #ffc65c 45%, #c97a1a);
+  box-shadow: 0 0 9px #ffc65c88;
+}
+.gem.used {
+  border: 2px solid #6a4a2a;
+  background: none;
+  box-shadow: none;
 }

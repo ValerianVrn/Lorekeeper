@@ -22,6 +22,7 @@ import {
 import { thousands } from '../../texts.ts';
 import { useGame } from '../game.tsx';
 import { Laurels } from '../Laurels.tsx';
+import { LayerButton } from '../Tools.tsx';
 import { useTitleFocus } from '../use.ts';
 import { statGains } from './gains.ts';
 import { Slots } from './Slots.tsx';
@@ -75,9 +76,12 @@ export function SetupScreen(props: Props) {
           <p class="ability">{ability}</p>
           <p class="muted">{greece.text(`${hero}.ability-effect`)}</p>
         </div>
-        <button type="button" class="pill" onClick={onBack}>
-          {ui('setup.back')}
-        </button>
+        <div class="banner-tools">
+          <LayerButton layer="guide" />
+          <button type="button" class="pill" onClick={onBack}>
+            {ui('setup.back')}
+          </button>
+        </div>
       </header>
 
       <section class="setup-points" aria-labelledby="points-title">

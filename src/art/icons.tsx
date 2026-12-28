@@ -27,14 +27,13 @@ const LINES = {
   add: 'M12 5V19M5 12H19',
   left: 'M15 5L8 12L15 19',
   right: 'M9 5L16 12L9 19',
-  close: 'M6 6L18 18M18 6L6 18',
   help: 'M8.5 9C8.5 4 16 4 16 9C16 12 12 12 12 15.500M12 19.500V20',
-  sound: 'M4 9H8L13 5V19L8 15H4ZM16.5 9C18 10.5 18 13.5 16.5 15M19 6.500C22 9.5 22 14.5 19 17.5',
   laurel:
     'M10 21C3 18 2 9 7 3M14 21C21 18 22 9 17 3M4 15L1.5 13M3.5 10L1.5 7.5M20 15L22.5 13M20.5 10L22.5 7.5M8 19L4.5 19.5M16 19L19.5 19.5',
 } satisfies Record<Stat, string> & Record<string, string>;
 
 export type IconName = keyof typeof LINES;
+export const ICON_NAMES = Object.keys(LINES) as IconName[];
 
 export function Icon({ name }: { name: IconName }) {
   return (

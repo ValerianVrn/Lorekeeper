@@ -10,6 +10,7 @@ import { useGame } from '../game.tsx';
 import { Laurels } from '../Laurels.tsx';
 import { PosterPage } from '../Poster.tsx';
 import { Sheet } from '../Sheet.tsx';
+import { LayerButton } from '../Tools.tsx';
 import { useTitleFocus } from '../use.ts';
 import { Counters } from './Counters.tsx';
 import { Shelf } from './Shelf.tsx';
@@ -40,6 +41,7 @@ export function CyclesScreen({ mythology, content, at, onMove, onBack, onPlay, o
           <Icon name="left" />
           {mythology.name}
         </button>
+        <LayerButton layer="settings" />
       </header>
       <Shelf
         label={mythology.name}

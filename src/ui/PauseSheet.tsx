@@ -1,7 +1,8 @@
 import { useEffect, useRef } from 'preact/hooks';
 import { Icon, PauseIcon } from '../art/icons.tsx';
 import { ui } from '../content.ts';
-import { FullScreenButton } from './FullScreen.tsx';
+import { useGame } from './game.tsx';
+import { FullScreenButton } from './Tools.tsx';
 
 export function PauseButton({ onPause }: { onPause: () => void }) {
   return (
@@ -22,6 +23,7 @@ interface Props {
 
 /** A sheet over the scene or the duel, which stays visible behind it */
 export function PauseSheet({ within, onResume, onQuit }: Props) {
+  const { open } = useGame();
   const sheet = useRef<HTMLDialogElement>(null);
   useEffect(() => sheet.current?.showModal(), []);
   return (
@@ -33,9 +35,15 @@ export function PauseSheet({ within, onResume, onQuit }: Props) {
       <button type="button" class="button main" onClick={() => sheet.current?.close()}>
         {ui('pause.resume')}
       </button>
-      <button type="button" class="button" disabled>
+      <button type="button" class="button" onClick={() => open('settings')}>
         {ui('pause.settings')}
-        <small>{ui('soon')}</small>
+      </button>
+      <button
+        type="button"
+        class="button"
+        onClick={() => open('guide', within === 'duel' ? 'duel' : 'symbols')}
+      >
+        {ui('settings.guide')}
       </button>
       <button type="button" class="button" disabled>
         <Icon name="flag" /> {ui('pause.report')}
