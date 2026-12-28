@@ -67,13 +67,20 @@
   font-size: 1rem;
   line-height: 1.2;
 }
+/* One colour per health bar in the pile, each unlike the one under it */
 .life {
-  --side: #e9c46a;
   --origin: 0 50%;
+  --layer-0: #e9c46a;
+  --layer-1: #79b86f;
+  --layer-2: #54b3c4;
+  --layer-3: #b39af0;
 }
 .life.opponent {
-  --side: #d0503a;
   --origin: 100% 50%;
+  --layer-0: #d0503a;
+  --layer-1: #eb9a3c;
+  --layer-2: #c4569b;
+  --layer-3: #8d7be6;
 }
 .life-name {
   display: flex;
@@ -91,10 +98,37 @@
   overflow: hidden;
   border-radius: 9px;
 }
-.life-bar {
-  height: 10px;
+.life-row {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
   margin-top: 0.25rem;
+}
+.opponent .life-row {
+  flex-direction: row-reverse;
+}
+.life-track {
+  flex: 1;
+  display: flex;
+}
+.opponent .life-track {
+  justify-content: flex-end;
+}
+.life-bar {
+  position: relative;
+  height: 10px;
   background: #3e2519;
+}
+/* Keeps its room when one bar is left, so that nothing moves */
+.life-count {
+  flex: none;
+  min-width: 1.35rem;
+  height: 10px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 10px;
+  text-align: center;
+  text-shadow: 0 1px 4px #000;
 }
 .energy {
   height: 6px;
@@ -108,8 +142,21 @@
   transform-origin: var(--origin);
 }
 .life-bar i {
-  background: var(--side);
+  position: absolute;
+  inset: 0;
   transition: transform 0.42s ease-out;
+}
+.layer-0 {
+  background: var(--layer-0);
+}
+.layer-1 {
+  background: var(--layer-1);
+}
+.layer-2 {
+  background: var(--layer-2);
+}
+.layer-3 {
+  background: var(--layer-3);
 }
 .energy i {
   background: #7fa7c9;
@@ -365,8 +412,14 @@
   .duel-tools {
     grid-area: 1 / 2;
   }
-  .life-bar {
+  .life-bar,
+  .life-count {
     height: 18px;
+  }
+  .life-count {
+    min-width: 1.9rem;
+    font-size: 1.25rem;
+    line-height: 18px;
   }
   .energy {
     width: 70%;

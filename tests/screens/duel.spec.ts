@@ -142,3 +142,16 @@ test('a duel can be played with the keyboard', async ({ page, isMobile }) => {
   await myTurn(page);
   await expect(button(page, 'Attaquer')).toBeFocused();
 });
+
+test('health is shown as stacked bars of 250, with their count', async ({ page }) => {
+  await begin(page, 9);
+  for (const name of ['Attacher le fil', 'Éteindre la torche', 'Combattre'])
+    await button(page, name).click();
+  await myTurn(page);
+  const health = Number(await page.locator('.life.opponent .health').innerText());
+  await expect(page.locator('.life.opponent .life-count')).toHaveText(
+    `×${Math.ceil(health / 250)}`,
+  );
+  await expect(page.locator('.life.opponent .life-bar i')).toHaveCount(Math.ceil(health / 250));
+  await expectGoodScreen(page);
+});

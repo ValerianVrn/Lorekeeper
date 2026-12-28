@@ -199,6 +199,10 @@ One versioned document: level, XP, points, items, consumables, cards, finished e
 
 Save codes and reports share the same small function and storage. A report holds a reason, a place (episode, scene or card), the game version and an optional detail of 500 characters at most: no name, email or stored network address. Sending is limited per minute; without a connection, it is sent later. If reports turn out to need more than this, they are postponed.
 
+### Health bars in a duel
+
+One bar is worth **250 health**, for both fighters. More health is shown as bars laid over each other: each layer has its own colour, unlike the one under it, and the last one keeps the fighter's own. Beside them, a small « ×3 » says how many bars are left, the one being emptied included, so that nothing is told by colour alone; it disappears with the last bar. A fighter with less than 250 health has a shorter bar, full at the start. The rules do not change: the bars only show health.
+
 ### Explaining the game
 
 - In the hero setup, each stat shows what its points change for the hero, in percent (« Dégâts +21 % »), as they are placed. These numbers come from the rules, never from a written text. They never announce the damage of a blow, which depends on the opponent.
