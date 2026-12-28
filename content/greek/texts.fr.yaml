@@ -1,4 +1,76 @@
 # French names and descriptions shared by every Greek episode
+name: Grèce
+cycles:
+  theseus: Thésée
+  loves: Amours mythiques
+  perseus: Persée
+  pride: Orgueil et châtiments
+  heracles: Héraclès
+  olympus: Les dieux de l’Olympe
+  hunters: Chasseurs de monstres
+  argonauts: Les Argonautes
+  prometheus: Prométhée et les hommes
+  thebes: Thèbes
+  troy: La guerre de Troie
+  ulysses: Ulysse
+  birth: La naissance des dieux
+# Every approved episode, made or not
+tales:
+  road-to-athens: La route d’Athènes
+  theseus-minotaur: Le Minotaure
+  phaedra: Phèdre et Hippolyte
+  orpheus: Orphée aux Enfers
+  echo: Écho et Narcisse
+  daphne: Apollon et Daphné
+  europa: Europe et le taureau
+  psyche: Psyché
+  medusa: Méduse
+  andromeda: Andromède
+  icarus: Dédale et Icare
+  midas: Midas
+  arachne: Arachné
+  phaethon: Phaéton
+  sisyphus: Sisyphe
+  heracles-madness: La folie d’Héraclès
+  first-labours: Les premiers travaux
+  far-labours: Les confins du monde
+  cerberus: Cerbère
+  nessus: La tunique de Nessos
+  athena-poseidon: Athéna et Poséidon
+  python: Apollon et Python
+  demeter: Déméter et Perséphone
+  giants: La guerre des Géants
+  chimera: Bellérophon et la Chimère
+  atalanta: Atalante et le sanglier de Calydon
+  argo: Le voyage de l’Argo
+  golden-fleece: La Toison d’or
+  medea: Médée à Corinthe
+  dioscuri: Castor et Pollux
+  fire: Le feu volé
+  pandora: Pandore
+  flood: Deucalion et le déluge
+  sphinx: L’énigme du Sphinx
+  oedipus: Œdipe roi
+  seven: Les Sept contre Thèbes
+  antigone: Antigone
+  golden-apple: La pomme de discorde
+  iphigenia: Iphigénie
+  achilles-hector: Achille et Hector
+  trojan-horse: Le cheval de Troie
+  orestes: Oreste
+  cyclops: Le Cyclope
+  circe: Circé et les Sirènes
+  ithaca: Le retour à Ithaque
+  gaia: Gaïa et Ouranos
+  zeus-childhood: L’enfance de Zeus
+  titans: La guerre des Titans
+  typhon: Typhon
+# Cards of whole cycles. Facts only, each with its source
+cards:
+  theseus:
+    name: Thésée
+    text: "Fils d’Égée, il laissa le trône d’Athènes à son père et partit pour la Crète. Selon Plutarque, il réunit ensuite les habitants de l’Attique en une seule cité. Les Athéniens gardèrent son navire pendant des siècles."
+    source: "Plutarque, Vie de Thésée, 17, 23 et 24"
 heroes:
   theseus:
     name: Thésée
