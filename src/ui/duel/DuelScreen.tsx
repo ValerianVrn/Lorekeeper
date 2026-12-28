@@ -15,6 +15,7 @@ import {
 import { useTitleFocus, useWide } from '../use.ts';
 import { AidSheet } from './AidSheet.tsx';
 import './duel.css';
+import { LifeBar } from './LifeBar.tsx';
 import type { Label } from './labels.ts';
 import { type Lesson, nextLesson, sameLesson } from './lessons.ts';
 import { duelHint, duelLine } from './line.ts';
@@ -166,9 +167,7 @@ export function DuelScreen(props: Props) {
               <span>{names[side]}</span>
               <span class="health">{state[side].health}</span>
             </p>
-            <div class="life-bar">
-              <i style={{ transform: `scaleX(${state[side].health / state[side].most})` }} />
-            </div>
+            <LifeBar health={state[side].health} most={state[side].most} />
             <div class={`energy${side === 'hero' && choosing ? ' full' : ''}`}>
               <i ref={energy[side]} style="transform: scaleX(0)" />
             </div>
