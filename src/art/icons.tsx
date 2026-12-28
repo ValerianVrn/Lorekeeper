@@ -16,6 +16,19 @@ const LINES = {
   shrink: 'M9 4V9H4M20 9H15V4M15 20V15H20M4 15H9V20',
   eye: 'M2 12C6 5 18 5 22 12C18 19 6 19 2 12ZM15.2 12A3.2 3.2 0 1 1 8.8 12A3.2 3.2 0 1 1 15.2 12Z',
   flag: 'M5 21V4C9 2 13 6 19 4V14C13 16 9 12 5 14',
+  book: 'M12 6C9 4 6 4 3 5V18C6 17 9 17 12 19C15 17 18 17 21 18V5C18 4 15 4 12 6ZM12 6V19',
+  cards: 'M9 7H20V21H9ZM6 17H4V3H15V5',
+  path: 'M12 21V14M12 14C12 9 5 11 5 4M12 14C12 9 19 11 19 4M2.5 6.5L5 4L7.5 6.5M16.5 6.5L19 4L21.5 6.5',
+  cup: 'M7 5H17V10C17 14 14 15 12 15C10 15 7 14 7 10ZM7 7H3C3 11 5 12 7 12M17 7H21C21 11 19 12 17 12M12 15V19M8 20H16',
+  crown: 'M4 18L3 8L8 12L12 5L16 12L21 8L20 18ZM4 21H20',
+  lock: 'M6 11H18V20H6ZM8.5 11V8C8.5 3 15.5 3 15.5 8V11',
+  settings:
+    'M10.3 2.5H13.7L14.2 5.1L16.1 5.9L18.3 4.4L19.6 5.7L18.1 7.9L18.9 9.8L21.5 10.3V13.7L18.9 14.2L18.1 16.1L19.6 18.3L18.3 19.6L16.1 18.1L14.2 18.9L13.7 21.5H10.3L9.8 18.9L7.9 18.1L5.7 19.6L4.4 18.3L5.9 16.1L5.1 14.2L2.5 13.7V10.3L5.1 9.8L5.9 7.9L4.4 5.7L5.7 4.4L7.9 5.9L9.8 5.1ZM15 12A3 3 0 1 1 9 12A3 3 0 1 1 15 12Z',
+  left: 'M15 5L8 12L15 19',
+  right: 'M9 5L16 12L9 19',
+  close: 'M6 6L18 18M18 6L6 18',
+  help: 'M8.5 9C8.5 4 16 4 16 9C16 12 12 12 12 15.500M12 19.500V20',
+  sound: 'M4 9H8L13 5V19L8 15H4ZM16.5 9C18 10.5 18 13.5 16.5 15M19 6.500C22 9.5 22 14.5 19 17.5',
   laurel:
     'M10 21C3 18 2 9 7 3M14 21C21 18 22 9 17 3M4 15L1.5 13M3.5 10L1.5 7.5M20 15L22.5 13M20.5 10L22.5 7.5M8 19L4.5 19.5M16 19L19.5 19.5',
 } satisfies Record<Stat, string> & Record<string, string>;
@@ -104,6 +117,39 @@ export const OBJECTS = {
         stroke="currentColor"
         stroke-width="5"
         stroke-linecap="round"
+      />
+    </>,
+  ),
+  // Items take the colour of their rarity from the screen
+  'aegeus-sandals': object(
+    'inherit',
+    <>
+      <path d="M18 66C30 74 58 78 84 74C92 72 92 82 84 84C58 90 28 86 16 78Z" />
+      <path
+        d="M26 66C30 44 34 30 44 18M44 18C50 36 60 56 78 74M34 44C44 48 54 48 60 46M28 58C42 64 58 64 68 62"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="6"
+        stroke-linecap="round"
+      />
+    </>,
+  ),
+  'ariadne-crown': object(
+    'inherit',
+    <path
+      fill-rule="evenodd"
+      d="M14 72L10 30L32 50L50 18L68 50L90 30L86 72ZM14 78H86V88H14ZM50 53A7 7 0 1 0 50 67A7 7 0 1 0 50 53ZM28 60A4 4 0 1 0 28 68A4 4 0 1 0 28 60ZM72 60A4 4 0 1 0 72 68A4 4 0 1 0 72 60Z"
+    />,
+  ),
+  'keraton-horn': object(
+    'inherit',
+    <>
+      <path d="M12 82C44 88 78 70 84 34C85 24 82 14 76 8C74 30 58 48 34 54L20 58Z" />
+      <path
+        d="M30 58C36 66 38 74 36 82M46 50C54 58 58 66 56 76M60 40C68 46 74 54 74 62"
+        fill="none"
+        stroke="#170e0a"
+        stroke-width="4"
       />
     </>,
   ),
