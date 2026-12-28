@@ -117,7 +117,8 @@ A careful duel lasts 6 to 16 player turns.
 - An opponent may prepare more or less often than their style, by 10 points at most, when no *v* and *f* fit.
 - With Ambroisie at 40% of Vie, the careful player won 98 to 100% of Hard duels after the better choice, over the 95% allowed. At 20%, 95%.
 - Without luck, an extra point often changed nothing, because the number of blows needed stayed the same. With 15%, each one helps, and the averages barely move.
-- With the Minotaur tuned for Hard as a level 9 duel, the careful player wins about 2% at level 6, 40% at level 8 and 77% at level 9. **To confirm** when the duels are tuned again.
+- With the Minotaur tuned for Hard as a level 9 duel, the careful player wins 0 to 3% at level 6, 16 to 43% at level 8 and 56 to 84% at level 9, depending on the answer given before (table in `docs/roadmap.md`).
+- With both answers of a choice to satisfy, few values fit: the Minotaur prepares a charge 37% of the time in Medium and 54% in Hard, instead of 45%.
 
 Other abilities and special effects are not simulated yet.
 
