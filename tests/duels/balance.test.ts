@@ -11,7 +11,13 @@ import {
   type Stat,
 } from '../../src/rules/constants.ts';
 import type { DuelEffect } from '../../src/rules/duel.ts';
-import { mostPoints, type Points, recommendedLevel, taleLevel } from '../../src/rules/stats.ts';
+import {
+  mostPoints,
+  type Points,
+  pointsAt,
+  recommendedLevel,
+  taleLevel,
+} from '../../src/rules/stats.ts';
 import { attackOnly, careful, distracted, type Player, playMany } from './players.ts';
 
 const LIMITS = {
@@ -33,10 +39,10 @@ const ORDER: Stat[] = [
 ];
 
 /** One point in each stat in turn, starting with the most obvious */
-function spreadPoints(level: number): Points {
+function spreadPoints(count: number, among: readonly Stat[] = ORDER): Points {
   const points: Points = {};
-  for (let index = 0; index < level; index++) {
-    const stat = ORDER[index % ORDER.length] as Stat;
+  for (let index = 0; index < count; index++) {
+    const stat = among[index % among.length] as Stat;
     points[stat] = (points[stat] ?? 0) + 1;
   }
   return points;
@@ -44,9 +50,9 @@ function spreadPoints(level: number): Points {
 
 /** As many points as allowed in one stat, the others spread out */
 function oneStat(level: number, stat: Stat): Points {
-  const most = Math.min(level, mostPoints(level, stat));
-  const others = ORDER.filter((other) => other !== stat).slice(0, level - most);
-  return { [stat]: most, ...Object.fromEntries(others.map((other) => [other, 1])) };
+  const most = Math.min(pointsAt(level), mostPoints(level, stat));
+  const others = ORDER.filter((other) => other !== stat);
+  return { ...spreadPoints(pointsAt(level) - most, others), [stat]: most };
 }
 
 /** What the player may have answered since the last duel, one entry for each path */
@@ -100,7 +106,7 @@ describe.each(duels)('$name', ({ episode, duel }) => {
       expect(playDuel('medium', careful, { effects, points }).wins).toBeGreaterThanOrEqual(30);
     });
 
-    test.each(['maron-wine', 'moly'])('%s wins at most 95%% in Hard', (id) => {
+    test.each(['ambrosia', 'maron-wine', 'moly'])('%s wins at most 95%% in Hard', (id) => {
       const { wins } = playDuel('hard', careful, { effects, consumables: [id] });
       expect(wins).toBeLessThanOrEqual(95);
     });
@@ -127,15 +133,6 @@ describe.each(duels)('$name', ({ episode, duel }) => {
     });
   });
 
-  // Over the limit after the better choice: an open question for lot 1b (docs/roadmap.md).
-  // `fails` turns red as soon as the limit holds, so that this cannot be forgotten.
-  test.fails('ambrosia wins at most 95% in Hard', () => {
-    for (const { effects } of paths) {
-      const { wins } = playDuel('hard', careful, { effects, consumables: ['ambrosia'] });
-      expect(wins).toBeLessThanOrEqual(95);
-    }
-  });
-
   test('stays within 10 points of the style', () => {
     const style = STYLES[greece.opponents[duel.opponent]?.style ?? 'heavy'];
     for (const difficulty of DIFFICULTIES) {
@@ -160,7 +157,7 @@ function duelPlayer(
     const preparation: Preparation = {
       level,
       difficulty,
-      points: spreadPoints(level),
+      points: spreadPoints(pointsAt(level)),
       items: EXPECTED_ITEMS[difficulty],
       consumables: [],
       ...rest,

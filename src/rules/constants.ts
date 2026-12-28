@@ -17,17 +17,18 @@ export const PROFILES = {
 export type Profile = keyof typeof PROFILES;
 
 export const HERO_SPEED = 150;
+export const POINTS_PER_LEVEL = 5;
 export const POINT_VALUE: Stats = {
-  health: 25,
-  strength: 25,
-  defense: 25,
-  cunning: 50,
-  divine: 40,
-  speed: 10,
+  health: 5,
+  strength: 5,
+  defense: 5,
+  cunning: 10,
+  divine: 8,
+  speed: 2,
 };
 /** What a placed point adds to the power, whatever its stat */
-export const POINT_POWER = 25;
-export const MAX_SPEED_POINTS = 5;
+export const POINT_POWER = 5;
+export const MAX_SPEED_POINTS = 25;
 
 /** 3.6 */
 export const RARITIES = ['common', 'rare', 'unique'] as const;
@@ -43,13 +44,15 @@ export const FILL_SECONDS = 3;
 export const FILL_SPEED = 150;
 
 /** 3.3 */
+/** Each blow is drawn evenly between 1 − this and 1 + this */
+export const LUCK = 0.15;
 export const PROTECTED_DAMAGE = 0.22;
 export const HURT_TRICK_SHARE = 0.5;
 export const ABILITIES = {
   'juste-retour': { returned: 1.5, most: 2.5, recharge: 4 },
 };
 export type AbilityId = keyof typeof ABILITIES;
-export const HEAL_SHARE = 0.4;
+export const HEAL_SHARE = 0.2;
 export const WINE = { attack: 1.8, damageTaken: 1.3 };
 
 /** 3.4 */
@@ -66,7 +69,7 @@ export const HARD_SECOND_CHARGE = { chance: 0.5 };
 export const HARD_ANSWER = { multiplier: 0.6 };
 
 /** 3.5 */
-export const RECOMMENDED_ABOVE_TALE: Record<Difficulty, number> = { easy: 0, medium: 3, hard: 5 };
+export const RECOMMENDED_ABOVE_TALE: Record<Difficulty, number> = { easy: 0, medium: 3, hard: 8 };
 export const OPPONENT_FOLLOWS = 0.75;
 
 /** 3.6, effects of choices */

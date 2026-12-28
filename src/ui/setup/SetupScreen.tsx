@@ -9,6 +9,7 @@ import {
   itemBonus,
   mostPoints,
   placedPoints,
+  pointsAt,
   power,
   profileStat,
   recommendedLevel,
@@ -44,7 +45,7 @@ export function SetupScreen(props: Props) {
     const item = greece.items[id];
     return item ? [item] : [];
   });
-  const left = level - placedPoints(points);
+  const left = pointsAt(level) - placedPoints(points);
   const tale = taleLevel(episode.episodesBefore);
   // Bars share one scale, wide enough for the highest value a stat can reach
   const full = Math.max(
@@ -88,7 +89,7 @@ export function SetupScreen(props: Props) {
             class="round"
             aria-label={ui('setup.undo')}
             title={ui('setup.undo')}
-            aria-disabled={left === level}
+            aria-disabled={left === pointsAt(level)}
             onClick={() => onChange({ ...preparation, points: {} })}
           >
             <Icon name="undo" />

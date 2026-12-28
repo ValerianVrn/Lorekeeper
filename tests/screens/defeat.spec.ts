@@ -55,7 +55,7 @@ test('in Easy, the setup can change after a defeat, but not the difficulty', asy
   await expect(page.getByRole('button', { name: 'Moyen' })).toBeDisabled();
   await press(page, 'Ajouter un point en Vie');
   await press(page, 'Reprendre le duel');
-  await expect(page.locator('.life.hero')).toContainText('/193');
+  await expect(page.locator('.life.hero')).toContainText('/171');
 });
 
 test('in Medium, the duel starts again as it was, or the tale does', async ({ page }) => {
@@ -73,12 +73,12 @@ test('in Medium, the duel starts again as it was, or the tale does', async ({ pa
 
 test('in Hard, the tale starts again', async ({ page }) => {
   await speedUp(page);
-  await begin(page, 6);
+  await begin(page, 9);
   await toDuel(page);
   await lose(page);
   await expect(choices(page)).toHaveText([/Recommencer/]);
   await expectGoodScreen(page);
   await press(page, 'Quitter');
-  await expect(page.getByRole('button', { name: 'Niveau 6' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Niveau 9' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Reprendre le conte' })).toHaveCount(0);
 });

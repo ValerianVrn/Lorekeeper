@@ -17,8 +17,8 @@ import { decimal } from '../../texts.ts';
 /** What each stat gives, read from the rules, never from a written text */
 const MEASURES: Record<Stat, (state: DuelState) => string> = {
   health: ({ hero }) => String(hero.most),
-  strength: (state) => String(attackDamage(state)),
-  defense: (state) => String(blowTaken(state, 1)),
+  strength: (state) => String(Math.round(attackDamage(state))),
+  defense: (state) => String(Math.round(blowTaken(state, 1))),
   cunning: (state) => decimal(trickMultiplier(state)),
   divine: (state) => decimal(abilityShare(state)),
   speed: (state) => decimal(secondsLeft(state).hero),
