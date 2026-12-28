@@ -69,7 +69,7 @@ tales:
 cards:
   theseus:
     name: Thésée
-    text: "Fils d’Égée, il laissa le trône d’Athènes à son père et partit pour la Crète. Selon Plutarque, il réunit ensuite les habitants de l’Attique en une seule cité. Les Athéniens gardèrent son navire pendant des siècles."
+    text: "Fils d’Égée, il partit pour la Crète de lui-même, sans attendre le tirage au sort. Selon Plutarque, il réunit ensuite les habitants de l’Attique en une seule cité. Les Athéniens gardèrent son navire pendant des siècles."
     source: "Plutarque, Vie de Thésée, 17, 23 et 24"
 heroes:
   theseus:

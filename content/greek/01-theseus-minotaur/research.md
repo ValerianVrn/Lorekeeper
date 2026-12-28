@@ -1,6 +1,6 @@
 # Le Minotaure: research
 
-Sources read on 2026-12-26 and 2026-12-27. The design made from it is in `episode.md`.
+Sources read on 2026-12-26 and 2026-12-27; 14 to 17 added by the fact check on 2026-12-28. The design made from it is in `episode.md`.
 
 ## The myth as we play it
 
@@ -37,6 +37,10 @@ Seven young men and seven young women · Thésée offers himself · the promise 
 | 11 | Plutarch, *Theseus* 3, 6, 12 | Égée left "a sword and a pair of sandals hidden under a great rock"; Thésée lifts it easily; his father recognises him by the sword |
 | 12 | Hyginus, *Fabulae* 41 to 43 ([ToposText](https://topostext.org/work/206)) | Égée threw himself into the sea, "which was called Aegean from this" |
 | 13 | Hyginus, *Astronomica* 2.5 ([ToposText](https://topostext.org/work/207)) | Ariane's crown, a gift of Dionysos when he came to Crete, or of Venus and the Hours at her wedding; its gems lit the Labyrinth for Thésée; Dionysos placed it among the stars |
+| 14 | Pausanias 2.31.1 ([Theoi](https://www.theoi.com/Text/Pausanias2C.html)) | The form Astérion: Thésée overcame "Asterion the son of Minos" in Crete |
+| 15 | Diodorus 4.61.3 to 4.61.8 ([ToposText](https://topostext.org/work/133)) | Every nine years; Ariane taken by Dionysos on Naxos; the sail forgotten out of grief; Égée throws himself from the Acropolis |
+| 16 | Plutarch, *Theseus* 24 | "Settled all the residents of Attica in one city", for the cycle card |
+| 17 | *Homeric Hymn* 7 ([Theoi](https://www.theoi.com/Text/HomericHymns3.html)) | Dionysos makes a vine grow over the sail and ivy around the mast of the pirates' ship. Borrowed for Naxos |
 
 ## Figures
 
@@ -60,7 +64,7 @@ Seven young men and seven young women · Thésée offers himself · the promise 
 | Androgée's death | Not settled in the story; the card gives both | Bull of Marathon, or murder |
 | The sail | White | Scarlet (Simonides, in Plutarch 17) |
 | Why he forgot | Grief (Apollodorus, Pausanias) | Joy (Plutarch 22) |
-| Égée's death | From the Acropolis | Into the sea, named after him (Hyginus 43) |
+| Égée's death | From the Acropolis (Apollodorus, Pausanias, Diodorus) | From "the rock" (Plutarch 22); into the sea, named after him (Hyginus 43) |
 | Taurus | Beaten, alive (Philochorus) | Killed in the harbour (Demon) |
 | Deucalion | Killed at the gate, a fight borrowed from a version where Thésée comes back with a fleet (Cleidemus) | Absent from Apollodorus |
 | Ariane | Taken by Dionysos | Several other ends (Plutarch 20) |
