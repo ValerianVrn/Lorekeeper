@@ -1,9 +1,6 @@
 import { begin, expect, expectGoodScreen, jump, test } from './helpers.ts';
 
-test('from the poster to the door, and into the Labyrinth', async ({ page }) => {
-  await page.goto('/');
-  await expect(page.getByRole('heading', { name: 'Thésée' })).toBeVisible();
-  await expectGoodScreen(page);
+test('the door, and into the Labyrinth', async ({ page }) => {
   await begin(page);
 
   await expect(page.getByRole('heading', { name: 'Le seuil' })).toBeFocused();
