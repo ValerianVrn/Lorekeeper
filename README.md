@@ -2,7 +2,7 @@
 
 A free web RPG to learn the world's mythologies by playing them: illustrated scenes, choices, duels, items and a card collection. The game is in French first. *Lorekeeper* is a working name.
 
-**Status:** lot 1a, a first duel to try. The rest of the game is designed, not built yet.
+**Status:** lot 1b, one whole tale to play: the Minotaur, from the first launch to the rewards. The other tales are designed, not built yet.
 
 The latest version of `develop`: https://brave-tree-00dbbaf03-develop.westeurope.5.azurestaticapps.net
 
