@@ -57,7 +57,7 @@ test('in Easy, the setup can change after a defeat, but not the difficulty', asy
   await toDuel(page);
   await lose(page);
   await press(page, 'Changer la préparation');
-  await expect(page.getByRole('button', { name: 'Moyen' })).toBeDisabled();
+  await expect(page.getByRole('button', { name: /^Moyen/ })).toBeDisabled();
   await press(page, 'Ajouter un point en Vie');
   await leaveSetup(page, 'Reprendre le duel');
   await expectFullHealth(page, 171);

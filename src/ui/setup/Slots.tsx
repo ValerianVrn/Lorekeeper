@@ -63,11 +63,13 @@ export function Slots({ episode, preparation, onChange }: Props) {
                 type="button"
                 class={`slot rarity ${item.rarity}`}
                 aria-haspopup="dialog"
-                aria-label={`${greece.text(`items.${id}.name`)}, ${bonus(item, value)}`}
                 onClick={() => setOpen({ kind: 'item', index })}
               >
                 <Shape />
-                <small>
+                <span class="hidden">
+                  {greece.text(`items.${id}.name`)}, {bonus(item, value)}
+                </span>
+                <small aria-hidden="true">
                   <Icon name={item.stat} />+{value}
                 </small>
               </button>
@@ -99,11 +101,10 @@ export function Slots({ episode, preparation, onChange }: Props) {
                 type="button"
                 class="slot"
                 aria-haspopup="dialog"
-                aria-label={greece.text(`aids.${id}.name`)}
                 onClick={() => setOpen({ kind: 'consumable', index })}
               >
                 <Shape />
-                <small>×1</small>
+                <span class="hidden">{greece.text(`aids.${id}.name`)}</span>
               </button>
             </li>
           );

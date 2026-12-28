@@ -149,9 +149,11 @@ test('items and consumables are taken, seen, and taken off', async ({ page }) =>
   await expect(tile(page, 'Divin').locator('output')).toHaveText('190');
 
   await button(page, 'Choisis un consommable').click();
+  await expect(button(page, 'Moly')).toBeVisible();
   await expectGoodScreen(page);
   await button(page, 'Moly').click();
   await button(page, 'Prendre').click();
+  await expect(page.getByRole('dialog')).toHaveCount(0);
   await expectGoodScreen(page);
 
   // The hero finds the same outfit next time
