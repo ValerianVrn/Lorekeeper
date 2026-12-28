@@ -20,6 +20,7 @@ test('pausing a duel stops time', async ({ page }) => {
   await begin(page);
   await page.getByRole('button', { name: 'Attacher le fil' }).click();
   await page.getByRole('button', { name: 'Marcher vers le bruit' }).click();
+  await page.getByRole('button', { name: 'Combattre' }).click();
   await page.getByText('À toi, Thésée').waitFor();
   await page.getByRole('button', { name: 'Attaquer' }).click();
   // Once the blow is over, the bars fill again

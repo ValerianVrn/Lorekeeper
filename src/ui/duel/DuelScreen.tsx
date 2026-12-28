@@ -18,6 +18,7 @@ import {
 import { decimal } from '../../texts.ts';
 import { useTitleFocus, useWide } from '../use.ts';
 import './duel.css';
+import type { Label } from './labels.ts';
 import { type Lesson, nextLesson, sameLesson } from './lessons.ts';
 import { duelLine } from './line.ts';
 import { Stage } from './stage.ts';
@@ -29,6 +30,7 @@ interface Props {
   episode: LoadedEpisode;
   duel: Duel;
   setup: DuelSetup;
+  labels: Label[];
   /** Stops time, for a sheet over the duel */
   paused?: boolean;
   /** Buttons over the picture */
@@ -40,7 +42,7 @@ interface Props {
 }
 
 export function DuelScreen(props: Props) {
-  const { episode, duel, setup, paused = false, tools, known, onLearn, onEnd } = props;
+  const { episode, duel, setup, labels, paused = false, tools, known, onLearn, onEnd } = props;
   const names = {
     hero: greece.text(`heroes.${episode.hero}.name`),
     opponent: greece.text(`opponents.${duel.opponent}.name`),
@@ -149,6 +151,16 @@ export function DuelScreen(props: Props) {
               <div class={`energy${side === 'hero' && choosing ? ' full' : ''}`}>
                 <i ref={energy[side]} style="transform: scaleX(0)" />
               </div>
+              <ul class="labels">
+                {labels
+                  .filter(({ who }) => who === side)
+                  .map(({ icon, text, good }) => (
+                    <li key={text} class={good ? 'label' : 'label bad'}>
+                      <Icon name={icon} />
+                      {text}
+                    </li>
+                  ))}
+              </ul>
             </div>
           ))}
         </div>

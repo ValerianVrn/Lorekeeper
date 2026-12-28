@@ -3,7 +3,7 @@ import type { Texts } from '../content/schema.ts';
 type Values = Record<string, string | number>;
 
 export interface Reader {
-  /** One text. `{name}` in it is replaced by the value of that name */
+  /** One text. `{name}` in it is replaced by the value of that name. A number picks one of a list */
   (key: string, values?: Values): string;
   /** A list of paragraphs or variants */
   all: (key: string) => string[];
@@ -25,7 +25,8 @@ export const thousands = (value: number) => String(value).replace(/\B(?=(\d{3})+
 export function reader(texts: Texts): Reader {
   const find = (key: string) =>
     key.split('.').reduce<Texts[string] | undefined>((node, part) => {
-      return typeof node === 'object' && !Array.isArray(node) ? node[part] : undefined;
+      if (Array.isArray(node)) return node[Number(part)];
+      return typeof node === 'object' ? node[part] : undefined;
     }, texts);
 
   const read = (key: string, values: Values = {}) => {

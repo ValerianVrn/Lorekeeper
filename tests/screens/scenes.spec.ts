@@ -20,3 +20,29 @@ test('from the poster to the end of the gate scene', async ({ page }) => {
     ratio: 1,
   });
 });
+
+const answers = [
+  {
+    choice: 'Éteindre la torche',
+    title: 'Dans le noir',
+    labels: { hero: ['Tu agis en premier'], opponent: [] },
+  },
+  {
+    choice: 'Marcher vers le bruit',
+    title: 'Le bruit de tes pas',
+    labels: { hero: [], opponent: ['Il agit en premier', 'Fatigué − 15 %'] },
+  },
+];
+for (const { choice, title, labels } of answers)
+  test(`« ${choice} » shows what it caused, and the duel recalls it`, async ({ page }) => {
+    await begin(page);
+    await page.getByRole('button', { name: 'Attacher le fil' }).click();
+    await page.getByRole('button', { name: choice }).click();
+    await expect(page.getByRole('heading', { name: title })).toBeFocused();
+    await expectGoodScreen(page);
+    const fight = page.getByRole('button', { name: 'Combattre' });
+    await expect(fight).toBeInViewport({ ratio: 1 });
+    await fight.click();
+    await expect(page.locator('.life.hero .label')).toHaveText(labels.hero);
+    await expect(page.locator('.life.opponent .label')).toHaveText(labels.opponent);
+  });

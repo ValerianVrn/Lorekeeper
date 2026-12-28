@@ -24,8 +24,25 @@ labyrinth:
     - "La torche crépite. Aussitôt, le souffle s’arrête. Il ne reprend que lorsque la flamme se calme."
   put-out-torch:
     choice: Éteindre la torche et écouter
+    # What the duel recalls, one label for each effect in episode.yaml
+    labels: [Tu agis en premier]
   walk-to-noise:
     choice: Marcher vers le bruit
+    labels: [Il agit en premier, "Fatigué − {health} %"]
+
+in-the-dark:
+  title: Dans le noir
+  picture: "Dans le noir, le Minotaure passe tout près de Thésée sans le voir."
+  text:
+    - "Tu écrases la torche contre les dalles. Le noir se referme. Le souffle reprend, puis s’approche. Un pas lourd. Une odeur de bête. Il passe devant toi sans te voir."
+    - "Le voilà à portée de main. À toi de frapper."
+
+heard:
+  title: Le bruit de tes pas
+  picture: "Le Minotaure surgit au bout du couloir et se jette sur Thésée."
+  text:
+    - "Tes pas résonnent sur les dalles, de couloir en couloir. Au loin, le souffle s’arrête. Puis des pieds frappent le sol, de plus en plus vite. Il court vers toi."
+    - "Il surgit du tournant, essoufflé par sa course. Il est déjà sur toi."
 
 duel-minotaur:
   title: Le Minotaure

@@ -6,6 +6,7 @@ const press = (page: Page, name: string) => page.getByRole('button', { name }).c
 async function toDuel(page: Page) {
   await press(page, 'Attacher le fil');
   await press(page, 'Marcher vers le bruit');
+  await press(page, 'Combattre');
   await expect(page.getByText('À toi, Thésée')).toBeVisible();
 }
 

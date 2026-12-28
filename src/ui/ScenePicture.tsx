@@ -14,11 +14,19 @@ export function ScenePicture({ picture, description }: { picture: Picture; descr
       aria-label={description}
     >
       {Place && <Place />}
-      {picture.figures.map(({ id, expression, x, y }) => {
+      {picture.dark && (
+        <rect x="-600" y="-200" width="2100" height="1000" fill="#050302" opacity={picture.dark} />
+      )}
+      {picture.figures.map(({ id, expression, x, y, scale = 1, dark, rush }) => {
         const Figure = FIGURES[id];
         return (
-          <g key={id} transform={`translate(${x} ${y})`}>
-            {Figure && <Figure expression={expression} />}
+          <g key={id} class={rush && 'rush'}>
+            <g
+              transform={`translate(${x} ${y}) scale(${scale})`}
+              style={dark ? { filter: `brightness(${1 - dark}) saturate(0.75)` } : undefined}
+            >
+              {Figure && <Figure expression={expression} />}
+            </g>
           </g>
         );
       })}

@@ -75,13 +75,13 @@ describe.each(MYTHOLOGIES)('%s', (name, mythology) => {
         }
       });
 
-      test('scenes have 60 to 80 words, and every choice a text and a clue', () => {
-        for (const { id: scene, choices = [] } of episode.scenes) {
+      test('scenes have 60 to 80 words, outcome scenes 25 to 45, every choice a text and a clue', () => {
+        for (const { id: scene, outcome, choices = [] } of episode.scenes) {
           text(`${scene}.title`);
           text(`${scene}.picture`);
           const length = text.all(`${scene}.text`).reduce((sum, line) => sum + words(line), 0);
-          expect(length, scene).toBeGreaterThanOrEqual(60);
-          expect(length, scene).toBeLessThanOrEqual(80);
+          expect(length, scene).toBeGreaterThanOrEqual(outcome ? 25 : 60);
+          expect(length, scene).toBeLessThanOrEqual(outcome ? 45 : 80);
           for (const choice of choices) {
             expect(words(text(`${scene}.${choice.id}.choice`))).toBeLessThan(10);
             text.all(choice.clue);
@@ -89,6 +89,20 @@ describe.each(MYTHOLOGIES)('%s', (name, mythology) => {
               for (const key of ['chosen', 'against']) text(`${scene}.${choice.id}.${key}`);
           }
         }
+      });
+
+      test('each answer that changes a duel has its own outcome scene, and one label per effect', () => {
+        const outcomes: string[] = [];
+        for (const { id: scene, choices = [] } of episode.scenes)
+          for (const choice of choices) {
+            if ('against' in choice || !choice.effects) continue;
+            outcomes.push(choice.next);
+            const labels = text.all(`${scene}.${choice.id}.labels`);
+            expect(labels).toHaveLength(choice.effects.length);
+            for (const label of labels) expect(words(label)).toBeLessThan(6);
+          }
+        const told = episode.scenes.filter(({ outcome }) => outcome).map((scene) => scene.id);
+        expect(outcomes.sort()).toEqual(told.sort());
       });
 
       test('at most two choices contradict the myth, and never both answers of one scene', () => {

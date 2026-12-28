@@ -19,10 +19,11 @@ export function SceneScreen({ episode, scene, tools, onAnswer, onContinue }: Pro
   const { text } = episode;
   const title = useTitleFocus();
   const [refused, refuse] = useState<Extract<Choice, { against: true }>>();
+  const leadsToDuel = episode.duels.some(({ id }) => id === scene.next);
   const paragraphs = text.all(`${scene.id}.text`);
 
   return (
-    <main class="split scene">
+    <main class={scene.outcome ? 'split scene outcome' : 'split scene'}>
       <header class="bar">
         <h1 ref={title} tabIndex={-1}>
           {text(`${scene.id}.title`)}
@@ -68,7 +69,7 @@ export function SceneScreen({ episode, scene, tools, onAnswer, onContinue }: Pro
               </button>
             )) ?? (
               <button type="button" class="choice main" onClick={onContinue}>
-                {ui('scene.continue')}
+                {ui(leadsToDuel ? 'scene.fight' : 'scene.continue')}
               </button>
             )}
           </div>

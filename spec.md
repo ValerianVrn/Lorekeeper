@@ -173,7 +173,7 @@ tests/          rules, automated duels, content, screens
 
 ### Episode format
 
-Texts are referenced by key, so that a language can be added without touching the structure: the texts of the scene `labyrinth` are under `labyrinth` in `texts.fr.yaml`. The schema is `content/schema.ts`.
+Texts are referenced by key, so that a language can be added without touching the structure: the texts of the scene `labyrinth` are under `labyrinth` in `texts.fr.yaml`. An answer that changes a duel has a `labels` list there: what the duel recalls, one label for each effect. The schema is `content/schema.ts`.
 
 ```yaml
 id: theseus-minotaur
@@ -184,7 +184,7 @@ scenes:
       - id: put-out-torch
         clue: labyrinth.text       # where the text hints at it
         effects: [{ kind: full-bar, who: hero }]
-        next: in-the-dark          # its outcome scene, then the duel
+        next: in-the-dark          # its outcome scene (`outcome: true`), then the duel
       - id: walk-to-noise
         clue: labyrinth.text
         effects: [{ kind: full-bar, who: opponent }, { kind: less-health, who: opponent }]

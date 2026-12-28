@@ -3,7 +3,7 @@ import { begin, expect, expectGoodScreen, speedUp, test } from './helpers.ts';
 
 async function openDuel(page: Page) {
   await begin(page);
-  for (const name of ['Attacher le fil à la porte', 'Éteindre la torche et écouter'])
+  for (const name of ['Attacher le fil à la porte', 'Éteindre la torche et écouter', 'Combattre'])
     await page.getByRole('button', { name }).click();
 }
 const button = (page: Page, name: string) => page.getByRole('button', { name });
