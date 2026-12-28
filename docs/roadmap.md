@@ -48,7 +48,7 @@ Everything of `spec.md`, section 9, is built. `?niveau=9` at the end of the addr
 
 **Questions for the author**
 
-1. **The way to Hard.** After the first win, a player is level 4; Medium leads to level 6; Hard is made for level 9. With one tale only, that is three to ten replays of Medium, from a player who notices every clue to one who notices none. Is it too long, or fine since other tales will give XP from lot 2?
+1. **The way to Hard.** After the first win, a player is level 4; Medium leads to level 6; Hard is made for level 9. With one tale only, that is seven to ten replays of Medium, seven for a player who always takes the answer that gives extra XP. Is it too long, or fine since other tales will give XP from lot 2?
 2. **Three duels in a row in Hard.** One defeat starts the tale again, and a careful player of level 9 wins each duel 55 to 83 times in 100: between one run in five and one in three reaches the end. Keep it, or start again from the last duel won?
 3. **The icon on iPhone.** Apple only takes a PNG for an installed game, and the project draws in code only. An iPhone shows a picture of the page instead. Allow one PNG made from the drawing?
 4. **The vine on Naxos.** The vine that covers the ship belongs to another story of Dionysos, the pirates (*Homeric Hymn* 7). No card says it, but a player could take it for a part of this myth. Keep it, or change the scene and its drawing?
