@@ -16,6 +16,7 @@ Present tense, « tu » to the player. Concrete and visual: what is seen, heard,
 ## Rules
 
 - **Scene:** 60 to 80 words, choices not counted. One scene teaches one or two things about the myth, told through the action.
+- **Outcome scene:** 25 to 45 words after a choice that changes a duel. Shows what the choice caused. If the duel comes next, it ends on its first move (« Il surgit du tournant, essoufflé par sa course. Il frappe déjà. »). Never mentions the other answer.
 - **Dialogue:** one to three lines, each under 20 words. Invented lines agree with what the sources say of the person.
 - **Clue:** a detail in the scene, just before the choice, that a careful reader connects to the better answer. Written as part of the story.
 - **Choice:** starts with a verb, under 10 words, says what the hero does. No stat, no hint of the reward.

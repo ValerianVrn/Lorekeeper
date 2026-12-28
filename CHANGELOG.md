@@ -18,6 +18,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Automated duels read the episode files, and cover each choice, item, consumable, one-stat build, level and retry
 - Each merge into `develop` is published at its own address
 
+### Changed
+
+- Design after the first test: luck in damage, five points per level, a harder Hard, a scene between a choice and its duel, a new hero setup and duel screen
+
 ### Fixed
 
 - One merge into `develop` no longer publishes twice

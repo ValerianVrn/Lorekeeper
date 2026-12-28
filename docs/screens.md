@@ -1,6 +1,6 @@
 # Screens
 
-Every screen of the game and where each action leads. The drawings, with the same numbers, are in `docs/art/mockups/full-path.html`: open it in a browser. If the two disagree, this file is right. Rules are in `intent.md`.
+Every screen of the game and where each action leads. The drawings, with the same numbers, are in `docs/art/mockups/full-path.html`: open it in a browser. If the two disagree, this file is right. Screens 4, 6b and 9 were redrawn after the first test: `docs/art/mockups/duel-round-2.html`, where points and choices can be tried. Rules are in `intent.md`.
 
 The game's icon, a circle of mythologies around a book, is `docs/art/icon.svg`.
 
@@ -11,12 +11,13 @@ Texts and numbers in the drawings are examples. Mythologies, cycles, episodes, c
 | 1 | First launch | Title, a ring with one symbol per mythology (any number), the sensitive content question | Either answer → 2. Seen once; after that the game opens on 2 |
 | 2 | Mythologies | One poster per mythology, level, card counter, counter of finished episodes (open book). A mythology that is not playable shows « Bientôt » and no counters | Swipe; Entrer → 3; card counter → 15; settings icon → 18 |
 | 3 | Cycle and episodes | One poster per cycle, card and finished episode counters, episodes with their best difficulty. A locked cycle is darkened, with a lock inside the open book and the number of episodes finished out of the number needed; a locked episode shows a lock | Swipe; pick an episode; Jouer → 4 (battle) or 6 (story); Reprendre, if a run was left → same scene, or start of the duel; card counter → 15; back → 2; settings icon → 18 |
-| 4 | Hero setup | Ability, points left, one line per stat with its value and a bar (gold for points, blue for items), item slots, two consumables, three difficulties with their recommended power | − and + on each line, undo all; a stat's name or icon → one line explaining it, with the player's own numbers; ? → 22; empty slot → 5; Commencer → first scene; Retour → 3 |
+| 4 | Hero setup | Ability, points left, one tile per stat with its value, the points placed, a bar, and what they change in percent (gold for points, blue for items), item slots, two consumables, three difficulties with their recommended power | Tap a tile to add a point, hold it to add many, − to take back, undo all; « i » → one description per stat, without numbers; ? → 22; empty slot → 5; Commencer → first scene, or, with points left, a sheet offering « Les placer » or « Commencer quand même »; Retour → 3 |
 | 5 | Choosing an item | Items that work in this episode, with effect and rarity, and the resulting stat | Take an item → 4 |
-| 6 | Scene with a choice | Picture, 60 to 80 words, choices without any stat | A choice → next scene or duel; a choice against the myth → 8; pause → 10 |
+| 6 | Scene with a choice | Picture, 60 to 80 words, choices without any stat | A choice → next scene, or 6b if it changes a duel; a choice against the myth → 8; pause → 10 |
+| 6b | Outcome scene | What the choice caused: its own picture and 25 to 45 words | Combattre → 9, or Continuer → next scene if the duel comes later |
 | 7 | Scene already read | The scene, and a way to skip it, at every difficulty | Continuer → next scene; Passer → next choice or duel |
 | 8 | Choice against the myth | What the hero did instead | Back to the choice (6) |
-| 9 | Duel | Health and energy bars, one line of text, four actions with their effect in numbers, the consumables carried, the thread in the Minotaur duel | Victory → next scene, or 12 after the last one; defeat → 11; pause → 10; ? → 22 |
+| 9 | Duel | The scene, with each fighter's health and energy bars over it, a small label recalling what the choice changed, a hint beside the opponent only while they prepare something, four actions with icon and name, the consumables carried, the thread in the Minotaur duel | Victory → next scene, or 12 after the last one; defeat → 11; pause → 10; ? → 22 |
 | 10 | Pause | A sheet over the scene or duel: the same buttons, and a note saying where the player will come back | Reprendre; Réglages → 18; Signaler → 20; Quitter → 3 |
 | 11 | Defeat | The opponent, greyed, and the difficulty | Easy: retry → 9, setup → 4, last choice → 6. Medium: retry → 9, restart → 4. Hard: restart → 4. Quitter → 3 |
 | 12 | End of the story | Full-screen picture and closing text, no reward | Continuer → 13 (battle) or 14 (story) |
@@ -33,4 +34,6 @@ Texts and numbers in the drawings are examples. Mythologies, cycles, episodes, c
 
 ## On a computer
 
-Same path and content. Posters fill the window, with arrows and keyboard keys to move between them. Scenes and duels put the picture on the left and the text on the right. Other screens stay in a centred column.
+Same path and content. Posters fill the window, with arrows and keyboard keys to move between them. Scenes put the picture on the left and the text on the right. A duel fills the window: bars at the top, each on its fighter's side, actions and consumables in one row at the bottom. The hero setup uses the full width: the hero, ability, items and difficulties on the left, the stat tiles on the right. Other screens stay in a centred column.
+
+A button puts the game in full screen, in browsers that allow it (not on iPhone, where installing the game does it).

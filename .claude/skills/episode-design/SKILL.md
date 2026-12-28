@@ -12,12 +12,13 @@ Writes `content/<mythology>/<episode-id>/episode.md` from `research.md`. Model, 
 1. **Scenes**, 6 to 9. For each: what happens, what the player learns, its source. Every fixed point of the research has its scene, in order.
 2. **Choices**, one in most scenes. For each: the clue placed in the text just before, both answers, the effect of each.
    - Battle episode: both answers can win; each suits a different way of fighting the next duel.
+   - Battle episode: each answer that changes a duel leads to its own outcome scene (`spec.md` section 4). Say what it shows, and why the duel starts that way.
    - Story episode: 5 to 8 clues in total, and what they earn (one, two, three consumables, then the unique item if the list gives one).
    - An answer against the myth sends back to the choice, twice per episode at most.
    - A choice never lets the player hope to change a fixed point.
 3. **Duels** (battle), 1 to 3. For each: opponent, style from `spec.md` 3.4, the one thing it teaches, its hints in French, what is added in Hard, how it ends in the myth. Two duels in a row have different styles.
 4. **Hero.** Existing hero: same profile and ability. New hero: profile from `spec.md` 3.1, ability from the list.
-5. **Rewards.** Items: common in Easy, rare in Medium, unique in Hard, each an object from the myth, with stat, reach (hero or mythology) and source. Look at the items already made: every stat should stay useful, and no item repeats another.
+5. **Rewards.** Items: common in Easy, rare in Medium, unique in Hard, each an object from the myth, with stat, reach (hero or mythology) and source. Rare and unique ones also have a small effect in duels that comes from the myth. Look at the items already made: every stat should stay useful, and no item repeats another.
 6. **Cards.** One story card, two to five scenario cards, at least one Medium and one Hard. Each has facts found in the research.
 7. **Drawings needed:** poster, places, characters, cards, items. Mark what already exists.
 

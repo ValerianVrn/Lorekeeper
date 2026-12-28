@@ -53,6 +53,9 @@ _Avoid_: Turn, action points
 The one power unique to a protagonist, taken from their myth, which must recharge after use.
 _Avoid_: Special, skill
 
+**Outcome scene**:
+A short scene after a choice that changes a duel, showing what the choice caused.
+
 **Hint**:
 A line of text suggesting that the opponent is preparing a big blow.
 
@@ -70,7 +73,7 @@ One of Vie, Force, Défense, Ruse, Divin and Vitesse.
 _Avoid_: Attribute, characteristic
 
 **Point**:
-A stat increase given by a level, which the player can move before each run.
+A small stat increase, five of which are given by each level, which the player can move before each run.
 
 **Power**:
 The total of a protagonist's stats, points and items, compared with what a difficulty recommends.
