@@ -134,8 +134,8 @@ test('a duel can be played with the keyboard', async ({ page, isMobile }) => {
   await speedUp(page);
   await openDuel(page);
   await myTurn(page);
-  // Full screen, pause, then the actions
-  for (let press = 0; press < 3; press++) await page.keyboard.press('Tab');
+  // Full screen, guide, pause, then the actions
+  for (let press = 0; press < 4; press++) await page.keyboard.press('Tab');
   await expect(button(page, 'Attaquer')).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(page.locator('.choosing')).toHaveCount(0);
