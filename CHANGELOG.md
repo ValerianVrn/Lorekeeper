@@ -18,6 +18,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Automated duels read the episode files, and cover each choice, item, consumable, one-stat build, level and retry
 - Each merge into `develop` is published at its own address
 - Outcome scenes: each answer in the corridor shows what it caused before the duel, which recalls it with a label
+- Full-screen button, in browsers that allow it
 
 ### Changed
 

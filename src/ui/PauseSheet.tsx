@@ -1,10 +1,11 @@
 import { useEffect, useRef } from 'preact/hooks';
 import { Icon, PauseIcon } from '../art/icons.tsx';
 import { ui } from '../content.ts';
+import { FullScreenButton } from './FullScreen.tsx';
 
 export function PauseButton({ onPause }: { onPause: () => void }) {
   return (
-    <button type="button" class="pause-button" aria-label={ui('pause.open')} onClick={onPause}>
+    <button type="button" class="tool" aria-label={ui('pause.open')} onClick={onPause}>
       <span>
         <PauseIcon />
       </span>
@@ -25,7 +26,10 @@ export function PauseSheet({ within, onResume, onQuit }: Props) {
   useEffect(() => sheet.current?.showModal(), []);
   return (
     <dialog ref={sheet} class="sheet" aria-labelledby="pause-title" onClose={onResume}>
-      <h2 id="pause-title">{ui('pause.title')}</h2>
+      <div class="sheet-top">
+        <h2 id="pause-title">{ui('pause.title')}</h2>
+        <FullScreenButton />
+      </div>
       <button type="button" class="button main" onClick={() => sheet.current?.close()}>
         {ui('pause.resume')}
       </button>

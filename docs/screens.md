@@ -36,4 +36,4 @@ Texts and numbers in the drawings are examples. Mythologies, cycles, episodes, c
 
 Same path and content. Posters fill the window, with arrows and keyboard keys to move between them. Scenes put the picture on the left and the text on the right. A duel fills the window: bars at the top, each on its fighter's side, actions and consumables in one row at the bottom. The hero setup uses the full width: the hero, ability, items and difficulties on the left, the stat tiles on the right. Other screens stay in a centred column.
 
-A button puts the game in full screen, in browsers that allow it (not on iPhone, where installing the game does it).
+A button puts the game in full screen, in browsers that allow it (not on iPhone, where installing the game does it). It is on the first poster and in the pause sheet, and on a computer beside the pause button.

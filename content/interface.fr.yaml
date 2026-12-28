@@ -1,6 +1,9 @@
 # French texts of the interface, shared by every mythology
 name: Lorekeeper
 soon: Bientôt
+full-screen:
+  enter: Plein écran
+  leave: Quitter le plein écran
 start:
   # Until progress is saved, in lot 1b, the player borrows a level and its items
   resume: Reprendre le conte
