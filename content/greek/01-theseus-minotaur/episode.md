@@ -42,7 +42,7 @@ Each choice has a clue in the text just before it. Both answers can win; one sui
 | 6, Naxos | The vines grow over the deck in a single night | « Défier Dionysos » | **Against the myth**: short message, back to the choice |
 | | | « Reprendre la mer sans elle » | The story goes on |
 | 6, Délos | The young people walk in single file, like in the corridors | « Mener la danse » | Card: La danse de la Grue |
-| | | « Les regarder danser » | Extra XP |
+| | | « Les regarder, puis danser avec eux » | Extra XP |
 
 Some of these scenes are split on screen, so that no text goes over 80 words: a place first, then the choice. Each answer that changes a duel has its own outcome scene.
 
@@ -94,5 +94,7 @@ All sources were read on 2026-12-26 and 2026-12-27; the list, with addresses, is
 
 - Taurus is beaten at wrestling and disgraced (Philochorus, in Plutarch 19). In another version he dies in the harbour (Demon).
 - Deucalion is killed with his bodyguard at the gate of the Labyrinth (Cleidemus, in Plutarch 19), in a version where Thésée comes back with a fleet. We only borrow that fight.
+- The vine that covers the ship on Naxos is borrowed from another story of Dionysos, the pirates (*Homeric Hymn* 7). No source read tells it of Ariane.
+- On Délos, Thésée dances with the young people on both paths, as in Plutarch 21.
 - Plutarch says joy made Thésée forget the sail; Apollodorus says grief for Ariane. We follow Apollodorus.
-- The name of the Aegean Sea comes from Hyginus, where Égée throws himself into the sea. The card must say so.
+- The name of the Aegean Sea comes from Hyginus, where Égée throws himself into the sea. No card uses it; the ending says « On raconte ».

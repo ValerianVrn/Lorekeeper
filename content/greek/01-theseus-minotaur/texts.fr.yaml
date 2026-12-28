@@ -241,7 +241,7 @@ naxos:
   defy-dionysus:
     choice: Défier Dionysos
     chosen: "Tu as choisi : défier Dionysos."
-    against: "Il ne combattit pas le dieu. Il reprit la mer sans Ariane, et la pleura longtemps."
+    against: "Il ne combattit pas le dieu. Il reprit la mer sans Ariane, plein de chagrin."
   sail-on:
     choice: Reprendre la mer sans elle
 
@@ -255,7 +255,7 @@ delos:
   lead-dance:
     choice: Mener la danse
   watch-dance:
-    choice: Les regarder danser
+    choice: Les regarder, puis danser avec eux
 
 ending:
   title: La voile noire
@@ -281,7 +281,7 @@ cards:
     source: "Apollodore, Bibliothèque, 3.15.7 et 3.15.8"
   daedalus:
     name: Dédale
-    text: "C’est lui qui construisit le Labyrinthe. À la demande d’Ariane, il révéla aussi le moyen d’en sortir : attacher un fil à la porte, et le dérouler en marchant."
+    text: "C’est lui qui construisit le Labyrinthe. À la demande d’Ariane, il révéla aussi le moyen d’en sortir : un fil. Thésée l’attacha à la porte, et le déroula en marchant."
     source: "Apollodore, Bibliothèque, 3.1.4 ; Épitomé, 1.8 et 1.9"
   ariadne:
     name: Ariane
@@ -297,9 +297,9 @@ cards:
     source: "Plutarque, Vie de Thésée, 19"
   dionysus:
     name: Dionysos
-    text: "Ce dieu enleva Ariane à Naxos. Selon Hygin, il lui avait offert une couronne d’or et de pierres précieuses. On la voit encore dans le ciel : c’est une constellation, la Couronne."
+    text: "Ce dieu enleva Ariane à Naxos. Selon un récit cité par Hygin, il lui avait offert une couronne d’or et de pierres précieuses. On la voit encore dans le ciel : c’est une constellation, la Couronne."
     source: "Apollodore, Épitomé, 1.9 ; Hygin, Astronomie, 2.5"
   asterion:
     name: Astérion
-    text: "Astérion, ou Astérios, est le vrai nom du Minotaure. Certains Crétois disaient qu’il n’y avait jamais eu de monstre. Pour eux, le Labyrinthe était une prison, et les captifs, le prix offert aux vainqueurs des jeux."
-    source: "Apollodore, Bibliothèque, 3.1.4 ; Plutarque, Vie de Thésée, 16"
+    text: "Astérion, ou Astérios, est le vrai nom du Minotaure. Selon l’historien Philochore, les Crétois n’admettaient pas l’histoire du monstre. Pour eux, le Labyrinthe était une prison, et les captifs, le prix offert aux vainqueurs des jeux."
+    source: "Apollodore, Bibliothèque, 3.1.4 ; Pausanias, Description de la Grèce, 2.31.1 ; Plutarque, Vie de Thésée, 16"
