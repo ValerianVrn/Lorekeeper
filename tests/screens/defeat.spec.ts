@@ -1,5 +1,5 @@
 import type { Page } from '@playwright/test';
-import { begin, expect, expectGoodScreen, speedUp, test } from './helpers.ts';
+import { begin, expect, expectGoodScreen, leaveSetup, speedUp, test } from './helpers.ts';
 
 const press = (page: Page, name: string) => page.getByRole('button', { name }).click();
 
@@ -55,7 +55,7 @@ test('in Easy, the setup can change after a defeat, but not the difficulty', asy
   await press(page, 'Changer la préparation');
   await expect(page.getByRole('button', { name: 'Moyen' })).toBeDisabled();
   await press(page, 'Ajouter un point en Vie');
-  await press(page, 'Reprendre le duel');
+  await leaveSetup(page, 'Reprendre le duel');
   await expect(page.locator('.life.hero')).toContainText('/171');
 });
 

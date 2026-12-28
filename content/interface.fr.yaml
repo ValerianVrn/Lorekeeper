@@ -25,23 +25,34 @@ setup:
   undo: Retirer tous les points
   add: "Ajouter un point en {stat}"
   remove: "Retirer un point en {stat}"
-  explain: "{stat} : à quoi ça sert ?"
+  explain: "Les caractéristiques, à quoi ça sert ?"
   slot-empty: Libre
   slot-locked: Au niveau {level}
   bonus: "{stat} +{value}"
   recommended: Puissance conseillée
   begin: Commencer, puissance {power}
   resume: Reprendre le duel
-  # What each stat does, with the player's own numbers
+  # Shown when points are left
+  unused: "{points} points à placer"
+  unused-one: 1 point à placer
+  place: Les placer
+  begin-anyway: Commencer quand même
+  # What each stat changes. The screen adds how much, in percent, from the rules
+  effect:
+    health: Santé
+    strength: Dégâts
+    defense: Dégâts subis
+    cunning: Bonus de ruse
+    divine: "{ability}"
+    speed: Attente
+  # Behind the « i », without numbers
   help:
-    health: "Tu tombes après avoir perdu {value} de vie."
-    strength: "Ton attaque enlève {value} de vie."
-    defense: "Un coup simple t’enlève {value} de vie."
-    cunning: "Après une ruse, ton attaque frappe × {value}."
-    divine: "{ability} renvoie le dernier coup × {value}."
-    speed: "Ton tour revient après {value} secondes."
-    more: "Avec 1 point de plus : {value}."
-    more-times: "Avec 1 point de plus : × {value}."
+    health: "Ce que tu peux perdre en duel avant de tomber."
+    strength: "Plus elle est haute, plus tes coups blessent."
+    defense: "Réduit les dégâts de chaque coup reçu."
+    cunning: "Renforce l’attaque qui suit une ruse."
+    divine: "Renforce ton pouvoir : {ability}."
+    speed: "Ton tour revient plus vite."
 scene:
   part: Scène {part} sur {parts}
   continue: Continuer
