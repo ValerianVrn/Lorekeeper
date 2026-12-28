@@ -3,6 +3,7 @@ import { z } from 'zod';
 import {
   ABILITIES,
   type AbilityId,
+  ITEM_EFFECTS,
   PROFILES,
   type Profile,
   RARITIES,
@@ -21,7 +22,8 @@ const effect = z.union([
     kind: z.enum(['full-bar', 'less-energy', 'more-health', 'less-health']),
     who: side,
   }),
-  z.strictObject({ kind: z.literal('enraged') }),
+  z.strictObject({ kind: z.literal('less-defense'), who: z.literal('opponent') }),
+  z.strictObject({ kind: z.enum(['enraged', 'plain-hints']) }),
 ]);
 
 /** From 0, as drawn, to 1, black */
@@ -114,11 +116,18 @@ export const opponentsSchema = z.record(
 );
 export const itemsSchema = z.record(
   id,
-  z.strictObject({
-    stat: z.enum(STATS),
-    rarity: z.enum(RARITIES),
-    heroes: z.array(id).optional(),
-  }),
+  z
+    .strictObject({
+      stat: z.enum(STATS),
+      rarity: z.enum(RARITIES),
+      /** Replaces the share of its rarity (spec.md, section 3.6) */
+      share: z.number().positive().optional(),
+      effect: z.enum(ITEM_EFFECTS).optional(),
+      heroes: z.array(id).optional(),
+    })
+    .refine((item) => Boolean(item.effect) === (item.rarity !== 'common'), {
+      message: 'Rare and unique items have an effect, common ones do not',
+    }),
 );
 export const aidsSchema = z.record(
   id,

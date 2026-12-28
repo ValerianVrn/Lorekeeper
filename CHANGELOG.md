@@ -22,6 +22,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Stacked health bars: each is worth 250 health, with its own colour, and « ×3 » says how many are left
 - Saves: one versioned document on the device, and an unreadable one is kept aside
 - XP for a finished episode: half, then a quarter for replays, and never under a quarter of the first win
+- Rare and unique items have a small effect in duels: a first trick that a blow does not weaken, a first guard that takes no time
 
 ### Changed
 

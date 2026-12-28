@@ -12,6 +12,8 @@ import {
   HARD_SECOND_CHARGE,
   HEAL_SHARE,
   HURT_TRICK_SHARE,
+  type ItemEffect,
+  LESS_DEFENSE,
   LUCK,
   PROTECTED_DAMAGE,
   STYLES,
@@ -29,6 +31,9 @@ export type DuelEffect =
   | { kind: 'less-energy'; who: Side }
   | { kind: 'more-health'; who: Side }
   | { kind: 'less-health'; who: Side }
+  | { kind: 'less-defense'; who: 'opponent' }
+  /** Each big blow is announced plainly, instead of being hinted at */
+  | { kind: 'plain-hints' }
   | { kind: 'enraged' };
 
 /** What a carried object does. Each one is used once and takes the turn */
@@ -49,6 +54,8 @@ export interface DuelSetup {
   seed: number;
   effects?: readonly DuelEffect[];
   aids?: readonly Aid[];
+  /** What the items worn do, once in the duel each */
+  itemEffects?: readonly ItemEffect[];
   /** Extra health after defeats, in Easy: 0.1 for +10% */
   bonusHealth?: number;
 }
@@ -72,6 +79,12 @@ export interface DuelState {
     lastLoss: number;
     recharge: number;
     aids: readonly Aid[];
+    /** Effects of items still to come */
+    itemEffects: readonly ItemEffect[];
+    /** A trick that a blow cannot weaken */
+    steady: boolean;
+    /** The guard that took no time covers the action that follows it too */
+    swiftGuard: boolean;
   };
   opponent: {
     health: number;
@@ -84,6 +97,8 @@ export interface DuelState {
     preparing: boolean;
     /** The blow being prepared follows another one */
     secondCharge: boolean;
+    /** The player is told plainly when a big blow comes */
+    plain: boolean;
   };
   winner?: Side;
 }
@@ -92,7 +107,8 @@ export type BlowKind = 'attack' | 'tricked' | 'ability' | 'big' | 'second' | 'an
 export type DuelEvent =
   | { type: 'blow'; from: Side; kind: BlowKind; damage: number; softened: boolean }
   | { type: 'trick' }
-  | { type: 'protect'; who: Side }
+  /** `swift`: the turn is not used up */
+  | { type: 'protect'; who: Side; swift?: true }
   | { type: 'prepare' }
   | { type: 'aid'; id: string; effect: AidEffect; healed: number }
   | { type: 'end'; winner: Side };
@@ -130,13 +146,20 @@ export function createDuel(setup: DuelSetup): DuelState {
       lastLoss: 0,
       recharge: 0,
       aids: setup.aids ?? [],
+      itemEffects: setup.itemEffects ?? [],
+      steady: false,
+      swiftGuard: false,
     },
     opponent: {
       ...side('opponent', setup.opponent.health),
       strength: setup.opponent.strength * (enraged ? ENRAGED.strength : 1),
-      defense: setup.opponent.defense * (enraged ? ENRAGED.defense : 1),
+      defense:
+        setup.opponent.defense *
+        (enraged ? ENRAGED.defense : 1) *
+        (has('less-defense', 'opponent') ? LESS_DEFENSE : 1),
       preparing: false,
       secondCharge: false,
+      plain: effects.some((effect) => effect.kind === 'plain-hints'),
     },
   };
 }
@@ -223,6 +246,8 @@ export function canAct(state: DuelState, action: HeroAction): boolean {
   if (action === 'ability') return state.hero.recharge === 0 && abilityDamage(state) > 0;
   // A trick that is still whole gains nothing from another
   if (action === 'trick') return state.hero.trick < 1;
+  // Already behind a guard that took no time
+  if (action === 'protect') return !state.hero.swiftGuard;
   if (!isAid(action)) return true;
   const aid = state.hero.aids.find(({ id }) => id === action.use);
   if (!aid) return false;
@@ -251,7 +276,7 @@ function hitHero(before: DuelState, kind: BlowKind, multiplier: number): Step {
     hero: {
       ...hero,
       health,
-      trick: hero.trick === 1 && !hero.protected ? HURT_TRICK_SHARE : hero.trick,
+      trick: hero.trick === 1 && !hero.protected && !hero.steady ? HURT_TRICK_SHARE : hero.trick,
       lastBlow: damage,
       lastLoss: hero.health - health,
     },
@@ -266,12 +291,25 @@ function then([state, events]: Step, step: (state: DuelState) => Step): Step {
   return [next, [...events, ...more]];
 }
 
+/** The first guard of a duel, with the right item: it takes no time, and lasts one action longer */
+function guardAtOnce(state: DuelState): Step {
+  const { hero } = state;
+  const itemEffects = hero.itemEffects.filter((effect) => effect !== 'swift-guard');
+  return [
+    { ...state, hero: { ...hero, protected: true, swiftGuard: true, itemEffects } },
+    [{ type: 'protect', who: 'hero', swift: true }],
+  ];
+}
+
 export function heroAct(before: DuelState, action: HeroAction): Step {
   if (!canAct(before, action)) throw new Error(`Not possible now: ${JSON.stringify(action)}`);
+  if (action === 'protect' && before.hero.itemEffects.includes('swift-guard'))
+    return guardAtOnce(before);
   const hero = {
     ...before.hero,
     energy: 0,
-    protected: false,
+    protected: before.hero.swiftGuard,
+    swiftGuard: false,
     recharge: Math.max(0, before.hero.recharge - 1),
   };
   const state: DuelState = { ...before, turns: before.turns + 1, hero };
@@ -280,7 +318,10 @@ export function heroAct(before: DuelState, action: HeroAction): Step {
     const { trick } = hero;
     const guarded = state.opponent.protected && trick === 0;
     const [damage, drawn] = lucky(state, attackDamage(before));
-    const after: DuelState = { ...drawn, hero: { ...hero, trick: 0, wine: false } };
+    const after: DuelState = {
+      ...drawn,
+      hero: { ...hero, trick: 0, steady: false, wine: false },
+    };
     const kind = trick > 0 ? 'tricked' : 'attack';
     return then(hitOpponent(after, kind, damage, guarded), (next) =>
       guarded && state.setup.hard && state.setup.opponent.style === 'guarded'
@@ -288,7 +329,11 @@ export function heroAct(before: DuelState, action: HeroAction): Step {
         : [next, []],
     );
   }
-  if (action === 'trick') return [{ ...state, hero: { ...hero, trick: 1 } }, [{ type: 'trick' }]];
+  if (action === 'trick') {
+    const steady = hero.itemEffects.includes('steady-trick');
+    const itemEffects = hero.itemEffects.filter((effect) => effect !== 'steady-trick');
+    return [{ ...state, hero: { ...hero, trick: 1, steady, itemEffects } }, [{ type: 'trick' }]];
+  }
   if (action === 'protect')
     return [{ ...state, hero: { ...hero, protected: true } }, [{ type: 'protect', who: 'hero' }]];
   if (action === 'ability') {

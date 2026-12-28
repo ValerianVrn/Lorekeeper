@@ -18,6 +18,8 @@ const ICONS: Record<DuelEffect['kind'], IconName> = {
   'less-energy': 'speed',
   'more-health': 'health',
   'less-health': 'health',
+  'less-defense': 'defense',
+  'plain-hints': 'eye',
   enraged: 'strength',
 };
 
@@ -27,11 +29,12 @@ export function duelLabels(episode: LoadedEpisode, run: Run): Label[] {
     (choice.effects ?? []).map((effect, index) => {
       const who = 'who' in effect ? effect.who : 'opponent';
       const gain = effect.kind === 'full-bar' || effect.kind === 'more-health';
+      const good = effect.kind === 'plain-hints' || gain === (who === 'hero');
       return {
         who,
         icon: ICONS[effect.kind],
         text: episode.text(`${scene}.${choice.id}.labels.${index}`, { health }),
-        good: effect.kind !== 'enraged' && gain === (who === 'hero'),
+        good: effect.kind !== 'enraged' && good,
       };
     }),
   );

@@ -93,7 +93,7 @@ export function useDuel(setup: DuelSetup, connect: () => DuelParts, paused: bool
           });
           [state, events] = heroAct(state, action);
         } else [state, events] = opponentAct(state);
-        energy[who].style.transform = 'scaleX(0)';
+        energy[who].style.transform = `scaleX(${state[who].energy})`;
 
         for (const [index, event] of events.entries()) {
           setView({ state: shown, event, choosing: false, over: false });
