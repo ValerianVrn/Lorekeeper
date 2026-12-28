@@ -16,9 +16,6 @@ export const spaced = (text: string) =>
     .replace(/([«×+−]) /g, '$1\u00a0')
     .replace(/(\d) (?=\d{3})/g, '$1\u00a0');
 
-/** French decimal: 2,3 */
-export const decimal = (value: number) => value.toFixed(1).replace('.', ',').replace(',0', '');
-
 /** French number: 1 225 */
 export const thousands = (value: number) => String(value).replace(/\B(?=(\d{3})+$)/g, '\u00a0');
 

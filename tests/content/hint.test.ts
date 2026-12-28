@@ -1,0 +1,30 @@
+import { expect, test } from 'vitest';
+import { duelSetup } from '../../src/battle.ts';
+import { greece } from '../../src/content.ts';
+import { createDuel, type DuelState } from '../../src/rules/duel.ts';
+import { duelHint } from '../../src/ui/duel/line.ts';
+
+const [episode] = greece.episodes;
+const [duel] = episode?.duels ?? [];
+if (!episode || !duel) throw new Error('No duel');
+
+const calm = createDuel(
+  duelSetup(
+    greece,
+    episode,
+    duel,
+    { level: 1, difficulty: 'easy', points: {}, items: [], consumables: [] },
+    { seed: 1 },
+  ),
+);
+const hint = (state: DuelState) =>
+  duelHint(episode, duel, { state, choosing: true, over: false }) ?? '';
+
+test('a hint shows only while a big blow is being prepared, and never after the end', () => {
+  const preparing = { ...calm, opponent: { ...calm.opponent, preparing: true } };
+  const again = { ...calm, opponent: { ...preparing.opponent, secondCharge: true } };
+  expect(hint(calm)).toBe('');
+  expect(episode.text.all(`${duel.id}.hints`)).toContain(hint(preparing));
+  expect(episode.text.all(`${duel.id}.again`)).toContain(hint(again));
+  expect(hint({ ...preparing, winner: 'hero' })).toBe('');
+});

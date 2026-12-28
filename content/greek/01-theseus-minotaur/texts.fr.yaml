@@ -58,12 +58,6 @@ duel-minotaur:
     - Il se retourne déjà.
     - Ses pieds frappent encore le sol.
     - Il recule pour prendre son élan.
-  # Nothing is being prepared
-  calm:
-    - Il tourne lentement autour de toi.
-    - Il te cherche dans l’ombre.
-    - Il lève la tête et flaire l’air.
-    - Son regard ne te quitte pas.
   attack: Il frappe.
   attack-softened: Il frappe. Tu tiens bon.
   big: Il charge !

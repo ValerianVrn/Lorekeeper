@@ -9,12 +9,13 @@ async function openDuel(page: Page) {
 const button = (page: Page, name: string) => page.getByRole('button', { name });
 const myTurn = (page: Page) => expect(page.getByText('À toi, Thésée')).toBeVisible();
 
-test('the first turn waits for the player, and shows what each action does', async ({ page }) => {
+test('the first turn waits for the player, with buttons that say no number', async ({ page }) => {
   await openDuel(page);
   await expect(page.getByRole('heading', { name: 'Le Minotaure' })).toBeFocused();
   await myTurn(page);
   await expect(page.getByText('Attaquer enlève de la vie')).toBeVisible();
-  await expect(button(page, 'Attaquer')).toContainText(/\d+ dégâts/);
+  for (const action of await page.locator('.actions button').allInnerTexts())
+    expect(action).not.toMatch(/\d/);
   await expect(button(page, 'Juste retour')).toHaveAttribute('aria-disabled', 'true');
   await expectGoodScreen(page);
   for (const name of ['Attaquer', 'Juste retour'])
@@ -60,13 +61,35 @@ test('a duel with reduced motion shows numbers and bars, and nothing moves', asy
   await expectGoodScreen(page);
 });
 
+test('a hint shows while a big blow is being prepared, and only then', async ({ page }) => {
+  await speedUp(page);
+  await openDuel(page);
+  const over = page.getByRole('heading', { name: 'Tu tombes' });
+  const hint = page.locator('.hint span');
+  const seen = { hint: 0, none: 0 };
+  for (let turn = 0; turn < 30 && !(seen.hint && seen.none); turn++) {
+    await over.or(page.locator('.duel.choosing')).waitFor();
+    if (await over.isVisible()) break;
+    const preparing = await page.locator('.fighter.preparing').count();
+    await expect(hint).toHaveCount(preparing);
+    if (preparing) {
+      await expect(hint).toBeInViewport({ ratio: 1 });
+      seen.hint++;
+    } else seen.none++;
+    await button(page, 'Se protéger').click();
+    await page.locator('.duel:not(.choosing)').or(over).waitFor();
+  }
+  expect(seen.hint).toBeGreaterThan(0);
+  expect(seen.none).toBeGreaterThan(0);
+});
+
 test('a duel can be played with the keyboard', async ({ page, isMobile }) => {
   test.skip(isMobile, 'no keyboard on a phone');
   await speedUp(page);
   await openDuel(page);
   await myTurn(page);
-  // Pause, the thread, then the actions
-  for (let press = 0; press < 3; press++) await page.keyboard.press('Tab');
+  // Pause, then the actions
+  for (let press = 0; press < 2; press++) await page.keyboard.press('Tab');
   await expect(button(page, 'Attaquer')).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(page.locator('.choosing')).toHaveCount(0);

@@ -62,14 +62,10 @@ scene:
 duel:
   turn: À toi, {hero}
   lives: "{hero} : {health} sur {most}. {opponent} : {opponent-health} sur {opponent-most}."
-  attack: { name: Attaquer, effect: "{damage} dégâts", done: Tu frappes. }
-  trick:
-    name: Ruser
-    effect: Attaque suivante × {multiplier}
-    ready: Ruse prête
-    done: Tu feintes. Il perd ta trace.
-  protect: { name: Se protéger, effect: "Dégâts − {share} %", done: Tu te mets en garde. }
-  ability: { effect: "{damage} dégâts", recharge: "Recharge {turns}", nothing: Aucun coup reçu }
+  attack: { name: Attaquer, done: Tu frappes. }
+  trick: { name: Ruser, done: Tu feintes. Il perd ta trace. }
+  protect: { name: Se protéger, done: Tu te mets en garde. }
+  recharging: se recharge
   fallen: Tu tombes.
   # The first duel introduces each action once, when it becomes useful
   first:

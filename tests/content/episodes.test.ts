@@ -119,7 +119,7 @@ describe.each(MYTHOLOGIES)('%s', (name, mythology) => {
         for (const duel of episode.duels) {
           expect(mythology.opponents).toHaveProperty(duel.opponent);
           for (const aid of duel.aids) expect(mythology.aids).toHaveProperty(aid);
-          for (const kind of ['hints', 'again', 'calm']) {
+          for (const kind of ['hints', 'again']) {
             const lines = text.all(`${duel.id}.${kind}`);
             expect(lines.length).toBeGreaterThanOrEqual(3);
             for (const line of lines) expect(words(line)).toBeLessThan(8);

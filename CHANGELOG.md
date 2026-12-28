@@ -25,6 +25,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Rules: each blow varies by 15%, a level gives five smaller points, Ambroisie gives back 20%, Hard is eight levels above the tale
 - The Minotaur tuned again on both answers: Hard is nearly out of reach at level 6 and fair at level 9
 - Hero setup: one tile per stat, tapped or held to place points, with what they change in percent; an « i » without numbers; a warning when points are left; a computer layout that fills the window
+- Duel screen: the scene fills the screen with the bars over it, buttons have no numbers, and a hint shows only while a big blow is being prepared
 
 ### Fixed
 
