@@ -45,6 +45,52 @@ test('a duel goes on until one side falls', async ({ page }) => {
   await expect(over).toBeVisible();
 });
 
+test('an object says its name, then what it does, before it is used', async ({ page }) => {
+  await speedUp(page);
+  await openDuel(page);
+  await myTurn(page);
+  const thread = button(page, 'Fil d’Ariane');
+  await expect(thread).toContainText('Fil d’Ariane');
+  await thread.click();
+  const sheet = page.getByRole('dialog', { name: 'Fil d’Ariane' });
+  await expect(sheet).toContainText('Rend la vie perdue au dernier coup');
+  await expectGoodScreen(page);
+  // Nothing was lost yet, so it cannot be used
+  await expect(button(page, 'Utiliser')).toHaveAttribute('aria-disabled', 'true');
+  await button(page, 'Garder').click();
+  await expect(sheet).toHaveCount(0);
+  await myTurn(page);
+
+  const use = button(page, 'Utiliser');
+  for (let turn = 0; turn < 20; turn++) {
+    await button(page, 'Attaquer').click();
+    await page.locator('.duel:not(.choosing)').waitFor();
+    await myTurn(page);
+    await thread.click();
+    if ((await use.getAttribute('aria-disabled')) === 'false') break;
+    await button(page, 'Garder').click();
+  }
+  await use.click();
+  await expect(sheet).toHaveCount(0);
+  await expect(thread).toHaveCount(0);
+  // The duel goes on
+  await myTurn(page);
+});
+
+test('an object can be read while the opponent acts, and time stops', async ({ page }) => {
+  await openDuel(page);
+  await myTurn(page);
+  await button(page, 'Attaquer').click();
+  await page.locator('.duel:not(.choosing)').waitFor();
+  await button(page, 'Fil d’Ariane').click();
+  const lives = await page.locator('.lives').innerText();
+  await page.waitForTimeout(3500);
+  expect(await page.locator('.lives').innerText()).toBe(lives);
+  await expect(page.locator('.duel.choosing')).toHaveCount(0);
+  await button(page, 'Garder').click();
+  await myTurn(page);
+});
+
 test('a duel with reduced motion shows numbers and bars, and nothing moves', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await openDuel(page);
