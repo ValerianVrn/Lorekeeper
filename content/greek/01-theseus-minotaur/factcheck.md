@@ -1,7 +1,7 @@
 # Le Minotaure: fact check
 
-- Date: 2026-12-30 for the texts between scenes; 2026-12-28 for everything else
-- Fingerprint of the texts checked: `a1fd90e3f7bb`
+- Date: 2026-12-30 for the texts between scenes and the scenes changed with them; 2026-12-28 for everything else
+- Fingerprint of the texts checked: `6db222d7d2ea`
 - By a reviewer who did not write the episode. Every passage below, except in "Texts between scenes", was opened and read again on 2026-12-28, in English translation, with the Greek of Plutarch 19 on [Remacle](https://remacle.org/bloodwolf/historiens/Plutarque/thesee.htm)
 
 ## Sources
@@ -59,13 +59,13 @@
 | Scene | Compared with | Result |
 |---|---|---|
 | Tribute, promise | Plutarch 15, 17 | Every nine years, seven and seven, third time, own will, sail given to the pilot |
-| Games, Taurus | Plutarch 16, 19 | Games for Androgée, Thésée asks to compete, Ariane sees him win. Minos does not give the captives back, as Philochorus says; the card tells it |
-| Ariane, the gate | *Epitome* 1.8, 1.9 | Oath, then thread, on Dédale's advice. Here she has seen Dédale before the oath, not after: a shorter telling, accepted |
-| The Labyrinth | *Epitome* 1.9 | Thread tied to the door, Minotaur killed with fists, way out by the thread |
+| Games, Taurus | Plutarch 16, 19 | Games for Androgée, Thésée asks to compete, Ariane sees him win. In Philochorus, Minos then gives the captives back; here he keeps them, and the card tells the other version |
+| Ariane, the gate | *Epitome* 1.8, 1.9 | Ariane in love, oath, then thread, on Dédale's advice. Here she has seen Dédale before the oath, not after: a shorter telling, accepted |
+| The Labyrinth | *Epitome* 1.9 | Thread tied to the door, Minotaur killed with fists, way out by the thread, all in one night. No source gives the hour |
 | The flight | Plutarch 19 | Hulls pierced (Pherecydes); Deucalion killed at the gate with his guards (Cleidemus), borrowed from a version with a fleet; escape by night, *Epitome* 1.9 |
-| Naxos | *Epitome* 1.9, Diodorus 4.61.5 | Dionysos takes Ariane, Thésée leaves in grief. Pausanias 10.29.4 has the god come with a larger fleet; not used |
+| Naxos | *Epitome* 1.9, Diodorus 4.61.5 | Dionysos loves Ariane and takes her, Thésée leaves in grief. Pausanias 10.29.4 has the god come with a larger fleet; not used |
 | Délos | Plutarch 21 | Sacrifice, altar, horns "from the left side of the head", dance |
-| The black sail | *Epitome* 1.10, Pausanias 1.22.5, Diodorus 4.61.7 | « Du haut de l'Acropole » is right in all three. Plutarch 22 only says "the rock" |
+| The black sail | *Epitome* 1.10, Pausanias 1.22.5, Diodorus 4.61.6 and 4.61.7 | The white sail forgotten out of grief. « Du haut de l'Acropole » is right in all three. Plutarch 22 only says "the rock" |
 | The end | *Epitome* 1.11, *Fabulae* 43, Plutarch 23 | Thésée king; the sea "called Aegean from this", told with « On raconte »; planks replaced |
 
 **Items and consumables**
@@ -82,6 +82,7 @@
 **Inventions accepted**
 
 - Words spoken, the pilot's talk, the training on deck, the old Cretan, the vase of Minos, the night before the Labyrinth: small scenes that change no event.
+- The length of the crossings, the guards on the shore, the way to the gate while the palace sleeps, the companions waiting in the first corridor, the guards who run away: they link the scenes, and no card says them.
 - The Minotaur scraping the ground, and the torch put out: they describe the fight, which no source tells in detail.
 - The vine over the ship on Naxos: a true wonder of Dionysos, but from the story of the pirates (*Homeric Hymn* 7, [Theoi](https://www.theoi.com/Text/HomericHymns3.html): "a vine spread out"). No card says it. Accepted as a borrowing, and noted in `episode.md`.
 
@@ -89,20 +90,29 @@
 
 ## Texts between scenes
 
-The `opening` and `announce` texts, checked on 2026-12-30. The LacusCurtius page of Plutarch could not be read in its own words that day: `curl` refused its certificate, and the web reader gave only a summary. Plutarch 16 to 19, 21 and 22 were read on [Perseus](https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A2008.01.0067%3Achapter%3D19) instead, in Perrin's translation.
+The `opening` and `announce` texts, checked on 2026-12-30, with every path of answers read from start to end. The LacusCurtius page of Plutarch could not be read in its own words that day: `curl` refused its certificate, and the web reader gave only a summary. Plutarch 15 to 19, 21 and 22 were read on [Perseus](https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A2008.01.0067%3Achapter%3D19) instead, in Perrin's translation.
 
 | Text | Claim | Source, and its words | Verdict |
 |---|---|---|---|
-| Tribute: « Le port, au couchant » | They leave by sea from Athens | Plutarch 18.1: "went down to the sea" | True. No source gives the hour: sunset is an invention, the same as in the picture |
-| Cnossos: « Le palais de Minos, en Crète » | Minos reigns there | *Odyssey* 19 ([Theoi](https://www.theoi.com/Text/HomerOdyssey19.html)): "the great city Cnosus, where Minos reigned" | True |
+| Tribute | They leave by sea from Athens, at sunset | Plutarch 18.1: "went down to the sea" | True. No source gives the hour: sunset is ours, as in the picture |
+| En mer, twice | A crossing of several days | No source read gives its length | Invention, likely for such a distance |
+| Cnossos | Minos reigns there | *Odyssey* 19 ([Theoi](https://www.theoi.com/Text/HomerOdyssey19.html)): "the great city Cnosus, where Minos reigned" | True |
+| | Guards wait at the landing | None | Invention |
 | Taurus: « Général de Minos, jamais vaincu à la lutte » | General | Plutarch 19.2: "the general of Minos" | True |
 | | Never beaten at wrestling | Plutarch 19.2: "expected to conquer all his competitors", "as he had done before"; 19.3: Thésée "conquered Taurus in wrestling" | Accepted: he had won the games before, but Plutarch does not name wrestling for those. It repeats the pilot's « personne n’a jamais renversé Taurus » |
-| Minotaur: « Un corps d’homme, une tête de taureau » | His shape | *Library* 3.1.4: "the face of a bull, but the rest of him was human" | True |
+| La nuit | Minos salutes the victory | Plutarch 19.3: "delighted with him" | True |
+| | He keeps the captives, and the tribute is still due | Against Plutarch 19.3, from Philochorus: "gave back the youths", "remitting its tribute" | Accepted: Philochorus has no monster, so the two versions cannot both be followed to the end. The Taurus card tells his |
+| En pleine nuit | Ariane leads them to the gate while the guards sleep | *Epitome* 1.9 only says she gave the thread "when he went in" | Invention |
+| Le Labyrinthe | The companions wait in the first corridor | None | Invention. *Epitome* 1.9 has Thésée alone find and kill the Minotaur |
+| Minotaur: « Nul ne lui a jamais échappé » | No one came back from him | Plutarch 15.2: "destroyed by the Minotaur in the Labyrinth", or "unable to find an exit, perished there" | Accepted: in the second version the maze kills, not the monster, but no one comes out either |
+| Le chemin du retour | No more tribute | Plutarch 17.3, from Hellanicus: "if the Minotaur was killed the penalty should cease" | True |
+| Dehors | They leave Crete by night, unseen by Minos | Diodorus 4.61.5: "sailed out unobserved during the night"; *Epitome* 1.12: Minos learns of "the flight of Theseus and his company" | True. That Minos would hold them back is our reason for the haste |
 | Deucalion: « Fils de Minos, à la tête de ses gardes » | Son of Minos | *Library* 3.1.2: "He begat sons, to wit, Catreus, Deucalion"; Plutarch 19.5: "Deucalion, his son" | True |
-| | With his guards | Plutarch 19.6: "slew Deucalion and his body-guard" | True |
-| Naxos: « Une île, loin de la Crète » | An island, out at sea | Diodorus 4.61.5: "put in at the island", "now called Naxos" | True. « Loin » is ours: the crossing fits in the story's night |
-| Délos: « L’île d’Apollon » | His island | *Homeric Hymn* 3 ([Theoi](https://www.theoi.com/Text/HomericHymns1.html)): "in Delos do you most delight your heart"; Plutarch 21.1: "sacrificed to the god" | True |
-| Ending: « En vue du port, au couchant » | The ship is still at sea when Égée sees it | *Epitome* 1.10: "when he stood for port"; Plutarch 22.1: "as they drew nigh the coast of Attica" | Corrected. Sunset as in the picture |
+| | With his guards | Plutarch 19.6: "slew Deucalion and his body-guard" | True. That the last guards run away is ours |
+| Naxos | A halt at an island, at night | Diodorus 4.61.5: "put in at the island", "now called Naxos"; *Epitome* 1.9: "by night he arrived" | True. « Quelques jours plus tard » is ours |
+| Délos | Grief after Naxos | Diodorus 4.61.6: "vexed exceedingly", "his grief" | True |
+| | Another island, reached the same evening | Plutarch 21.1: "put in at Delos" | The island is true, the hour is ours: the two are close, and the picture shows sunset |
+| Athènes | The companions sing, Thésée is silent | Plutarch 22.1: "their joy and exultation"; *Epitome* 1.10: "In his grief on account of Ariadne" | Both sources joined; the song is ours |
 
 ## Corrected
 
@@ -115,10 +125,18 @@ The `opening` and `announce` texts, checked on 2026-12-30. The LacusCurtius page
 | Card Astérion, source | Apollodorus and Plutarch | Pausanias 2.31.1 added | The two others do not give the form Astérion |
 | Naxos, answer against the myth | « et la pleura longtemps » | « plein de chagrin » | The grief is in the sources, not how long it lasted |
 | Délos, second answer | « Les regarder danser » | « Les regarder, puis danser avec eux » | Thésée himself dances in Plutarch 21 |
-| Ending, opening | « Le port, au couchant » | « En vue du port, au couchant » | Égée dies before the ship lands; the scene and its picture show it still at sea |
+| Cnossos, link | « Des gardes attendent le navire » | « Après plusieurs jours de mer, des gardes vous attendent » | After the pilot's talk, only one night at sea was told |
+| Ariane | « Elle t’a vu renverser Taurus. » | « Elle t’a vu renverser Taurus, et elle t’aime. » | Nothing said why she helps; *Epitome* 1.8: "amorously disposed to him" |
+| The gate, opening | « Avant l’aube » | « En pleine nuit », and « Sans attendre le matin » | See the next line |
+| Way out | « La nuit est revenue. » | « Il fait encore nuit. » | A whole day inside meant guards who miss no captive, and Ariane at the door in daylight |
+| The Labyrinth | « le fils de Pasiphaé » | « le fils de la reine Pasiphaé » | A newcomer does not know her |
+| The flight | « au mouillage »; « Même épuisés » | « dans le port »; « Même effrayés » | A rare word; the companions only waited near the door |
+| Naxos, link | « Vous courez au navire » | « à votre navire », « avant qu’on vous poursuive » | Only Cretan ships had been named, and nothing said why no one follows when their hulls are whole |
+| Naxos | « Elle reste ici. » | « J’aime Ariane. Elle reste ici. » | Nothing said why the god takes her; *Epitome* 1.9: "fell in love with Ariadne" |
+| Délos, link | « Pendant des jours […] Puis une autre île apparaît. » | « De toute la journée […] Vers le soir, vous abordez une autre île. » | Naxos and Délos are neighbours, and the picture shows sunset |
 
 `episode.md` and `research.md` follow these corrections.
 
 ## Verdict
 
-**Passed.** Every claim of the ten cards has its passage, and no doubt is left on a card. The texts between scenes pass too, after one correction.
+**Passed.** Every claim of the ten cards has its passage, and no doubt is left on a card. The texts between scenes pass too, after the corrections above.

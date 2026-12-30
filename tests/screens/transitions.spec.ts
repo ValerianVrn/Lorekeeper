@@ -44,15 +44,29 @@ test('a new place shows its name on black, then its words one by one, then the b
   await expectGoodScreen(page);
 });
 
-test('a tap skips the black screen, and the keyboard does too', async ({ page }) => {
+test('the link between two scenes is told word by word, and waits for a tap', async ({ page }) => {
   await begin(page, 1, 'knossos');
-  await expect(curtain(page)).toBeVisible();
+  await expect(curtain(page).getByRole('heading', { name: 'Cnossos' })).toBeFocused();
+  await expect(curtain(page)).toContainText('au palais du roi Minos');
+  const goOn = curtain(page).getByRole('button', { name: 'Continuer' });
+  await expect(goOn).toBeHidden();
   await tap(page);
-  await expect(curtain(page)).toHaveCount(0, { timeout: 1000 });
+  await expect(goOn).toBeVisible({ timeout: 1000 });
+  await expectGoodScreen(page);
+  // Longer than a name alone would last
+  await page.waitForTimeout(2500);
+  await expect(goOn).toBeVisible();
+  await tap(page);
+  await expect(curtain(page)).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: 'Les jeux de Cnossos' })).toBeFocused();
+
+  // The keyboard does the same
   await jump(page, 'naxos');
   await expect(curtain(page)).toBeVisible();
   await page.keyboard.press('Enter');
-  await expect(curtain(page)).toHaveCount(0, { timeout: 1000 });
+  await expect(goOn).toBeVisible({ timeout: 1000 });
+  await page.keyboard.press('Enter');
+  await expect(curtain(page)).toHaveCount(0);
   await page.keyboard.press('Enter');
   await expect(button(page, 'Défier Dionysos')).toBeVisible({ timeout: 1000 });
 });
@@ -112,6 +126,7 @@ test.describe('with reduced motion', () => {
   test('everything is shown at once, but a new place still says its name', async ({ page }) => {
     await begin(page, 1, 'knossos');
     await expect(curtain(page).getByRole('heading', { name: 'Cnossos' })).toBeVisible();
+    await curtain(page).getByRole('button', { name: 'Continuer' }).click({ timeout: 500 });
     await expect(curtain(page)).toHaveCount(0);
     await expect(button(page, 'Continuer')).toBeVisible({ timeout: 500 });
     await button(page, 'Continuer').click();

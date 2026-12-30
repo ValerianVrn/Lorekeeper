@@ -20,7 +20,11 @@ export const test = base.extend<{ quiet: undefined; pace: 'fast' | 'real'; story
   pace: ['fast', { option: true }],
   story: [
     async ({ page, pace }, use) => {
-      if (pace === 'fast') await page.addInitScript(hurryStory);
+      if (pace === 'fast') {
+        await page.addInitScript(hurryStory);
+        // Whatever comes next waits behind the link between two scenes
+        await page.addLocatorHandler(page.locator('.curtain .choice.main'), (goOn) => goOn.click());
+      }
       await use(undefined);
     },
     { auto: true },
