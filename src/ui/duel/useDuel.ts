@@ -43,7 +43,7 @@ function shownAfter(shown: DuelState, event: DuelEvent): DuelState {
 function movement(stage: Stage, event: DuelEvent) {
   switch (event.type) {
     case 'blow':
-      return stage.blow(event.from, event.kind, event.damage, event.softened);
+      return stage.blow(event);
     case 'trick':
       return stage.trick();
     case 'protect':

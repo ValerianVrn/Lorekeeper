@@ -106,7 +106,15 @@ export interface DuelState {
 
 export type BlowKind = 'attack' | 'tricked' | 'ability' | 'big' | 'second' | 'answer';
 export type DuelEvent =
-  | { type: 'blow'; from: Side; kind: BlowKind; damage: number; softened: boolean }
+  /** `broke`: it stopped the big blow being prepared */
+  | {
+      type: 'blow';
+      from: Side;
+      kind: BlowKind;
+      damage: number;
+      softened: boolean;
+      broke?: true;
+    }
   | { type: 'trick' }
   /** `swift`: the turn is not used up */
   | { type: 'protect'; who: Side; swift?: true }
@@ -258,9 +266,16 @@ export function canAct(state: DuelState, action: HeroAction): boolean {
   return healing(state, aid.effect) > 0;
 }
 
-function hitOpponent(state: DuelState, kind: BlowKind, damage: number, softened = false): Step {
+function hitOpponent(
+  state: DuelState,
+  kind: BlowKind,
+  damage: number,
+  { softened = false, broke = false } = {},
+): Step {
   const health = Math.max(0, state.opponent.health - damage);
-  const events: DuelEvent[] = [{ type: 'blow', from: 'hero', kind, damage, softened }];
+  const events: DuelEvent[] = [
+    { type: 'blow', from: 'hero', kind, damage, softened, ...(broke && { broke }) },
+  ];
   const next: DuelState = { ...state, opponent: { ...state.opponent, health } };
   if (health > 0) return [next, events];
   return [{ ...next, winner: 'hero' }, [...events, { type: 'end', winner: 'hero' }]];
@@ -293,6 +308,10 @@ function then([state, events]: Step, step: (state: DuelState) => Step): Step {
   return [next, [...events, ...more]];
 }
 
+/** The first attack on an opponent who prepares a big blow, with the right item: it stops them */
+export const breaksCharge = ({ hero, opponent }: DuelState) =>
+  opponent.preparing && hero.itemEffects.includes('charge-breaker');
+
 /** The first guard of a duel, with the right item: it takes no time, and lasts one action longer */
 function guardAtOnce(state: DuelState): Step {
   const { hero } = state;
@@ -320,12 +339,17 @@ export function heroAct(before: DuelState, action: HeroAction): Step {
     const { trick } = hero;
     const guarded = state.opponent.protected && trick === 0;
     const [damage, drawn] = lucky(state, attackDamage(before));
+    const breaks = breaksCharge(before);
+    const itemEffects = hero.itemEffects.filter((effect) => !breaks || effect !== 'charge-breaker');
     const after: DuelState = {
       ...drawn,
-      hero: { ...hero, trick: 0, steady: false, wine: false },
+      hero: { ...hero, trick: 0, steady: false, wine: false, itemEffects },
+      opponent: breaks
+        ? { ...drawn.opponent, preparing: false, secondCharge: false }
+        : drawn.opponent,
     };
     const kind = trick > 0 && !state.opponent.protected ? 'tricked' : 'attack';
-    return then(hitOpponent(after, kind, damage, guarded), (next) =>
+    return then(hitOpponent(after, kind, damage, { softened: guarded, broke: breaks }), (next) =>
       guarded && state.setup.hard && state.setup.opponent.style === 'guarded'
         ? hitHero(next, 'answer', HARD_ANSWER.multiplier)
         : [next, []],
@@ -339,9 +363,11 @@ export function heroAct(before: DuelState, action: HeroAction): Step {
   if (action === 'protect')
     return [{ ...state, hero: { ...hero, protected: true } }, [{ type: 'protect', who: 'hero' }]];
   if (action === 'ability') {
-    // Ready again on the hero's 4th turn after this one
-    const { recharge } = ABILITIES[state.setup.ability];
-    const after: DuelState = { ...state, hero: { ...hero, lastBlow: 0, recharge: recharge - 1 } };
+    // Ready again on the hero's 4th turn after this one, or at once the first time with the right item
+    const atOnce = hero.itemEffects.includes('ready-ability');
+    const recharge = atOnce ? 0 : ABILITIES[state.setup.ability].recharge - 1;
+    const itemEffects = hero.itemEffects.filter((effect) => effect !== 'ready-ability');
+    const after: DuelState = { ...state, hero: { ...hero, lastBlow: 0, recharge, itemEffects } };
     return hitOpponent(after, 'ability', abilityDamage(before));
   }
 

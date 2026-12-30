@@ -3,6 +3,7 @@ import {
   abilityDamage,
   advance,
   attackDamage,
+  breaksCharge,
   canAct,
   createDuel,
   type DuelSetup,
@@ -41,7 +42,7 @@ export const careful: Player = (state) => {
 
   const comesFirst = opponentComesFirst(state);
   if (opponent.preparing && comesFirst && !hero.swiftGuard)
-    return aid(state, 'cancel') ?? 'protect';
+    return breaksCharge(state) ? 'attack' : (aid(state, 'cancel') ?? 'protect');
 
   if (hero.health <= hero.most / 2) {
     if (hero.lastLoss >= hero.most / 4) {
