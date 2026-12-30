@@ -11,6 +11,8 @@ test('the iPhone icon is made from the present drawing, and is the only bitmap (
   expect(readFileSync('index.html', 'utf8')).toContain(
     '<link rel="apple-touch-icon" href="/apple-touch-icon.png" />',
   );
-  const bitmaps = globSync('{public,src,content}/**/*.{png,jpg,jpeg,webp,gif,avif}');
+  const bitmaps = globSync('{public,src,content}/**/*.{png,jpg,jpeg,webp,gif,avif}')
+    // Windows writes its paths with another separator
+    .map((path) => path.replaceAll('\\', '/'));
   expect(bitmaps).toEqual(['public/apple-touch-icon.png']);
 });
