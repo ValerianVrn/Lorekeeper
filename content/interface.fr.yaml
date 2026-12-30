@@ -69,6 +69,8 @@ guide:
       text: "Renforce la prochaine attaque. Un coup reçu avant l’affaiblit, une garde l’annule"
     protect: { name: Se protéger, text: Presque plus de dégâts jusqu’au prochain tour }
     ability: { name: Pouvoir du héros, text: "Unique à chaque héros. Il se recharge" }
+    dodge:
+      { name: Esquive, text: "Un coup reçu avant le prochain tour est évité, et rend de l’énergie" }
     hint: { name: Le texte, text: "Un grand coup se prépare. À lire avec attention" }
     eye: { name: Œil, text: "Un choix aide à lire l’adversaire, ou rapporte de l’XP" }
   symbols:
@@ -226,6 +228,8 @@ setup:
     swift-guard: "Première protection : elle ne prend pas de tour"
     ready-ability: "Premier usage du pouvoir : il est prêt à resservir"
     charge-breaker: "Première attaque contre un grand coup préparé : elle l’annule"
+    double-trick: "Première ruse : elle sert pour deux attaques"
+    last-stroke: "Adversaire presque vaincu : une attaque suffit"
   # What each stat changes. The screen adds how much, in percent, from the rules
   effect:
     health: Santé
@@ -266,6 +270,9 @@ duel:
     # Read by a screen reader, for the sign that stays until the next attack
     ready: Une ruse est prête pour la prochaine attaque.
     weakened: "Un coup a affaibli la ruse : elle attend toujours la prochaine attaque."
+  dodged: Tu esquives !
+  # Read by a screen reader while the hero is ready to dodge
+  dodge-ready: Le prochain coup sera esquivé.
   protect: { name: Se protéger, done: Tu te mets en garde. }
   recharging: se recharge
   # Beside the hint, when a choice of the tale helps to read the opponent

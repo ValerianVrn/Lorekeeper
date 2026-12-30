@@ -1,10 +1,10 @@
 // The player's progress: one versioned document. A change of format raises VERSION, adds a step in
 // `migrate` and an example of the old format in tests/save (spec.md, section 5).
 import type { Preparation } from '../battle.ts';
-import type { HeroAction } from '../rules/duel.ts';
 import type { Progress, Wins } from '../rules/progress.ts';
 import type { Points } from '../rules/stats.ts';
 import type { Run } from '../run.ts';
+import type { Lesson } from '../ui/duel/lessons.ts';
 
 export const VERSION = 2;
 
@@ -46,7 +46,7 @@ export interface Save extends Progress {
   /** Scenes read, by episode */
   read: Record<string, string[]>;
   /** Actions and objects a duel has already introduced */
-  lessons: HeroAction[];
+  lessons: Lesson[];
   settings: Settings;
   /** Unfinished runs, by episode */
   runs: Record<string, SavedRun>;

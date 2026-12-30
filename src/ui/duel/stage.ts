@@ -48,6 +48,8 @@ export class Stage {
     private readonly place: () => Record<Side, Anchor>,
     /** Reduced motion: only numbers and bars */
     private readonly calm: boolean,
+    /** The opponent strikes from afar, with a look */
+    private readonly gaze = false,
   ) {}
 
   private get anchors() {
@@ -119,6 +121,45 @@ export class Stage {
     const { x, y } = this.anchors[who];
     this.ring(who === 'hero' ? x + 140 : x - 140, y, 60, SKY, 7);
     return { impact: 0, end: 500 };
+  }
+
+  /** Wings open: the next blow will miss */
+  poise(): Timing {
+    if (this.calm) return { impact: 0, end: 500 };
+    const { x, y } = this.anchors.hero;
+    this.go(this.on.hero, [move(0), move(0, -34, 1.02), move(0)], 0, 900, {
+      easing: 'ease-in-out',
+    });
+    this.ring(x, y, 60, GOLD, 7);
+    this.sparks(x, y + 120, 120, PALE, 12, 1.1);
+    return { impact: 300, end: 900 };
+  }
+
+  /** The blow comes, and finds no one */
+  dodge(kind: BlowKind): Timing {
+    if (this.calm) {
+      this.number('hero', '0', SKY, 58, 0);
+      return { impact: 100, end: 800 };
+    }
+    const { x, y } = this.anchors.hero;
+    const big = kind === 'big';
+    if (this.gaze) this.beam(300, big);
+    else this.lunge(this.on.opponent, big ? -210 : -170);
+    this.go(
+      this.on.hero,
+      [
+        move(0),
+        { ...move(-70, -150, 0.96, -8), offset: 0.35 },
+        { ...move(-60, -140, 0.96, -6), offset: 0.6 },
+        move(0),
+      ],
+      180,
+      900,
+      { easing: 'ease-in-out' },
+    );
+    this.sparks(x - 40, y + 60, 300, PALE, 14, 1.2);
+    this.number('hero', '0', SKY, 58, 420);
+    return { impact: 480, end: 1100 };
   }
 
   prepare(): Timing {
@@ -225,7 +266,7 @@ export class Stage {
   /** A normal blow of the opponent */
   private hit(damage: number, softened: boolean): Timing {
     const { x, y } = this.anchors.hero;
-    this.lunge(this.on.opponent, softened ? -110 : -190);
+    this.lunge(this.on.opponent, this.gaze ? -46 : softened ? -110 : -190);
     const hit = 395;
     if (softened) this.blocked(hit, damage);
     else {
@@ -239,6 +280,7 @@ export class Stage {
 
   /** The big blow, announced a turn before */
   private charge(damage: number, softened: boolean): Timing {
+    if (this.gaze) return this.stare(damage, softened);
     const { x, y } = this.anchors.hero;
     const there = move(softened ? -150 : -250, 16, 1.24, -5);
     this.go(
@@ -277,6 +319,51 @@ export class Stage {
     this.shake(hit, 20, 640);
     this.number('hero', `−${damage}`, FIRE, 84, hit + 60);
     return { impact: hit + 60, end: hit + 1150 };
+  }
+
+  /** The big blow of an opponent whose look turns to stone */
+  private stare(damage: number, softened: boolean): Timing {
+    const { x, y } = this.anchors.hero;
+    const hit = 420;
+    this.beam(120, true);
+    if (softened) {
+      this.blocked(hit, damage);
+      return { impact: hit + 60, end: 1150 };
+    }
+    this.flash(hit, 0.5);
+    const stone = 'grayscale(1) brightness(1.25)';
+    this.go(
+      this.on.hero,
+      [
+        { filter: 'none' },
+        { filter: stone, offset: 0.2 },
+        { filter: stone, offset: 0.7 },
+        { filter: 'none' },
+      ],
+      hit,
+      1000,
+    );
+    this.ring(x, y, hit, '#d7e6c0', 14);
+    this.shake(hit, 12, 500);
+    this.number('hero', `−${damage}`, FIRE, 84, hit + 60);
+    return { impact: hit + 60, end: hit + 1150 };
+  }
+
+  /** From the eyes of the opponent to the hero, wide for a big blow */
+  private beam(at: number, wide: boolean) {
+    const { x, y } = this.anchors.hero;
+    const from = this.anchors.opponent;
+    const [eyeX, eyeY, half] = [from.x - 10, from.y - 26, wide ? 74 : 26];
+    this.draw(
+      `<path d="M${eyeX} ${eyeY - 7}L${x - 30} ${y - half}V${y + half}L${eyeX} ${eyeY + 7}Z" fill="#e6f2b8" opacity=".55"/><path d="M${eyeX} ${eyeY - 3}L${x - 10} ${y - half * 0.4}V${y + half * 0.4}L${eyeX} ${eyeY + 3}Z" fill="#fffbe0"/>`,
+      at,
+      [
+        { clipPath: 'inset(-20% 0 -20% 100%)', opacity: 1 },
+        { clipPath: 'inset(-20% 0 -20% 0)', opacity: 1, offset: 0.4 },
+        { clipPath: 'inset(-20% 0 -20% 0)', opacity: 0 },
+      ],
+      760,
+    );
   }
 
   /** Juste retour: the light goes back along an arc */

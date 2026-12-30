@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- Les sandales ailées, the ability of Persée: a dodge, with its icon, its wings and its line in « Comment jouer ». Two more item effects, and an opponent who strikes with a look
+- Research and design of Méduse
 - La route d'Athènes, the first tale of the Thésée cycle, which now teaches the game: Trézène, Périphétès, Sinis, Sciron, Cercyon, Procuste, the Phytalides and the banquet of Égée, with three duels, nine cards and three items
 - `npm run tune` searches the numbers of a duel on every path of answers
 - Two more effects for rare and unique items: an ability ready again after its first use, and a first attack that stops a big blow

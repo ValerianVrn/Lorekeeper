@@ -40,8 +40,12 @@ export const ITEM_EFFECTS = [
   'swift-guard',
   'ready-ability',
   'charge-breaker',
+  'double-trick',
+  'last-stroke',
 ] as const;
 export type ItemEffect = (typeof ITEM_EFFECTS)[number];
+/** « last-stroke »: an attack ends the duel when the opponent has no more than this share left */
+export const LAST_STROKE = 0.2;
 export const ITEM_SPEED: Record<Rarity, number> = { common: 10, rare: 15, unique: 20 };
 export const SLOT_LEVELS = [1, 3, 10];
 export const CONSUMABLES_PER_RUN = 2;
@@ -69,7 +73,10 @@ export const LUCK = 0.15;
 export const PROTECTED_DAMAGE = 0.22;
 export const HURT_TRICK_SHARE = 0.5;
 export const ABILITIES = {
-  'juste-retour': { returned: 1.5, most: 2.5, recharge: 4 },
+  /** Sends back that share of the last blow, for a hero with as much Divin as the base */
+  'juste-retour': { share: 1.5, most: 2.5, recharge: 4 },
+  /** Dodges a blow that comes before the next turn, and gives back that share of the energy */
+  'winged-sandals': { share: 0.45, most: 1, recharge: 4 },
 };
 export type AbilityId = keyof typeof ABILITIES;
 export const HEAL_SHARE = 0.2;

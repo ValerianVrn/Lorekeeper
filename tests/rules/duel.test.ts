@@ -32,7 +32,7 @@ const act = (state: DuelState, ...actions: HeroAction[]) =>
   actions.reduce((current, action) => heroAct(current, action)[0], state);
 
 /** Plays the opponent's turn with the first seed that leads to the wanted event */
-function opponentDoes(state: DuelState, wanted: 'blow' | 'prepare' | 'protect') {
+function opponentDoes(state: DuelState, wanted: 'blow' | 'prepare' | 'protect' | 'dodge') {
   for (let seed = 1; seed < 500; seed++) {
     const step = opponentAct({ ...state, seed });
     if (step[1][0]?.type === wanted) return step;
@@ -325,4 +325,53 @@ test('with the club, the first attack on a big blow being prepared stops it', ()
   const [next, [ordinary]] = heroAct(twice, 'attack');
   expect(ordinary).not.toHaveProperty('broke');
   expect(next.opponent.preparing).toBe(true);
+});
+
+const winged = (more: Partial<DuelSetup> = {}) =>
+  createDuel(setup({ ability: 'winged-sandals', ...more }));
+
+test('the winged sandals dodge a blow that comes before the next turn', () => {
+  const [ready, events] = heroAct(act(winged(), 'trick'), 'ability');
+  expect(events).toEqual([{ type: 'poise' }]);
+  const [missed, [dodge]] = opponentDoes(ready, 'dodge');
+  expect(dodge).toEqual({ type: 'dodge', kind: 'attack' });
+  // The trick stays whole, and nothing was received
+  expect(missed.hero).toMatchObject({ trick: 1, dodging: false, lastBlow: 0 });
+  expect(missed.hero.health).toBe(missed.hero.most);
+  // Only one blow, and only until he acts again
+  expect(opponentDoes(missed, 'blow')[0].hero.health).toBeLessThan(missed.hero.most);
+  expect(act(ready, 'attack').hero.dodging).toBe(false);
+  expect(canAct(act(ready, 'attack'), 'ability')).toBe(false);
+});
+
+test('a dodge gives energy back, more with Divin', () => {
+  const regained = (divine: number) => {
+    const stats = heroStats('balanced', 4, { divine });
+    const [after] = opponentDoes(act(winged({ stats }), 'ability'), 'dodge');
+    return after.hero.energy;
+  };
+  expect(regained(0)).toBeGreaterThan(0);
+  expect(regained(10)).toBeGreaterThan(regained(0));
+  expect(regained(10)).toBeLessThanOrEqual(1);
+});
+
+test('with the cap, the first trick serves two attacks, the next ones only one', () => {
+  const duel = act(createDuel(setup({ itemEffects: ['double-trick'] })), 'trick');
+  const [once, [first]] = heroAct(duel, 'attack');
+  expect(first).toMatchObject({ kind: 'tricked' });
+  const [twice, [second]] = heroAct(once, 'attack');
+  expect(second).toMatchObject({ kind: 'tricked' });
+  expect(twice.hero.trick).toBe(0);
+  expect(act(twice, 'trick', 'attack').hero.trick).toBe(0);
+});
+
+test('with the harpè, one attack is enough once the opponent is almost beaten', () => {
+  const duel = createDuel(setup({ itemEffects: ['last-stroke'] }));
+  const left = (share: number) => ({
+    ...duel,
+    opponent: { ...duel.opponent, health: Math.floor(duel.opponent.most * share) },
+  });
+  for (let seed = 0; seed < 50; seed++)
+    expect(heroAct({ ...left(0.2), seed }, 'attack')[0].winner).toBe('hero');
+  expect(attackDamage(left(0.25))).toBe(attackDamage(duel));
 });

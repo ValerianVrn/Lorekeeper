@@ -46,6 +46,10 @@ function movement(stage: Stage, event: DuelEvent) {
       return stage.blow(event);
     case 'trick':
       return stage.trick();
+    case 'poise':
+      return stage.poise();
+    case 'dodge':
+      return stage.dodge(event.kind);
     case 'protect':
       return stage.protect(event.who);
     case 'prepare':
@@ -103,6 +107,8 @@ export function useDuel(setup: DuelSetup, connect: () => DuelParts, paused: bool
           setView({ state: shown, event, choosing: false, over: false });
           await stage.wait(end - impact);
         }
+        // A dodge gives energy back during the opponent's turn
+        energy.hero.style.transform = `scaleX(${Math.max(0, state.hero.energy)})`;
       }
       setView((last) => ({ ...last, over: true }));
     };

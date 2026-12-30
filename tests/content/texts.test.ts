@@ -37,6 +37,7 @@ test('only the narrator says « tu », in the menus as in the shared texts', () 
     'defeat.title',
     'duel.attack.broke',
     'duel.attack.done',
+    'duel.dodged',
     'duel.fallen',
     'duel.protect.done',
     'duel.trick.done',

@@ -67,7 +67,7 @@ One protagonist, one ability, valid in all their episodes. It comes from their m
 | Protagonist | Ability | Effect | From the myth |
 |---|---|---|---|
 | Thésée | Juste retour | Sends part of the last blow he took back to his opponent | He punished the bandits with their own methods (Plutarch) |
-| Persée | Les sandales ailées | Dodges the next blow | Winged sandals received before facing Méduse |
+| Persée | Les sandales ailées | Dodges a blow that comes before his next turn, and gives energy back | Winged sandals received before facing Méduse |
 | Héraclès | L'étreinte | Stops his opponent's energy for a while | He strangled the lion and crushed Antée in his arms |
 | Apollon | Les flèches | Wounds that hurt again each time the opponent acts | He killed Python with his arrows |
 | Athéna | L'égide | Halves the blows she takes for a while | The protective aegis |

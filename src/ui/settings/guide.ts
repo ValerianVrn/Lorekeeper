@@ -31,6 +31,7 @@ export const GUIDE: Record<GuideTab, Entry[]> = {
     { id: 'trick', icon: 'cunning' },
     { id: 'protect', icon: 'defense' },
     { id: 'ability', icon: 'juste-retour' },
+    { id: 'dodge', icon: 'winged-sandals' },
     { id: 'hint', shape: 'words' },
     { id: 'eye', icon: 'eye' },
     { id: 'thread', object: 'ariadne-thread' },

@@ -17,7 +17,7 @@ import { AidSheet } from './AidSheet.tsx';
 import './duel.css';
 import { LifeBar } from './LifeBar.tsx';
 import type { Label } from './labels.ts';
-import { type Lesson, nextLesson, sameLesson } from './lessons.ts';
+import { actionOf, type Lesson, nextLesson, sameLesson } from './lessons.ts';
 import { duelHint, duelLine } from './line.ts';
 import { type Anchor, Stage } from './stage.ts';
 import { useDuel } from './useDuel.ts';
@@ -75,7 +75,8 @@ export function DuelScreen(props: Props) {
   const effects = useRef<SVGGElement>(null);
   const flash = useRef<SVGRectElement>(null);
   const energy = { hero: useRef<HTMLElement>(null), opponent: useRef<HTMLElement>(null) };
-  const near = greece.opponents[duel.opponent]?.stand ?? { x: 330, y: 118, scale: 1 };
+  const opponentKind = greece.opponents[duel.opponent];
+  const near = opponentKind?.stand ?? { x: 330, y: 118, scale: 1 };
   const stands = wide
     ? { hero: HERO_WIDE, opponent: further(near) }
     : { hero: HERO, opponent: near };
@@ -97,7 +98,7 @@ export function DuelScreen(props: Props) {
       flash: there(flash.current),
     };
     return {
-      stage: new Stage(elements, () => chests.current, isCalm()),
+      stage: new Stage(elements, () => chests.current, isCalm(), opponentKind?.gaze),
       energy: { hero: there(energy.hero.current), opponent: there(energy.opponent.current) },
     };
   };
@@ -162,6 +163,7 @@ export function DuelScreen(props: Props) {
                 <g transform={standing(stands.hero)}>{Hero && <Hero expression="determined" />}</g>
               </g>
             </g>
+            <Wings at={anchors.hero} up={state.hero.dodging} />
             <Shield at={anchors.hero} up={state.hero.protected} />
             <Shield at={anchors.opponent} up={state.opponent.protected} back />
             <g ref={effects} />
@@ -222,6 +224,7 @@ export function DuelScreen(props: Props) {
             <p>{ui('duel.turn', { hero: names.hero })}</p>
             <p>{lives(state, names)}</p>
             {state.hero.trick > 0 && <p>{trickText(state.hero.trick)}</p>}
+            {state.hero.dodging && <p>{ui('duel.dodge-ready')}</p>}
           </>
         )}
       </div>
@@ -338,8 +341,29 @@ function Shield({ at, up, back }: { at: Anchor; up: boolean; back?: boolean }) {
   );
 }
 
+/** Two wings beside a hero ready to dodge */
+function Wings({ at, up }: { at: Anchor; up: boolean }) {
+  return (
+    <g transform={`translate(${at.x} ${at.y})`}>
+      <g class={up ? 'shield up' : 'shield'}>
+        {[-1, 1].map((side) => (
+          <path
+            key={side}
+            transform={`translate(${side * 96} -28) scale(${side} 1)`}
+            d="M0 40C6 0 40 -34 92 -52C86 -34 78 -24 64 -16C76 -18 84 -18 90 -20C82 -4 70 4 56 8C66 8 72 10 78 10C64 26 34 44 0 40Z"
+            fill="#fff0d6"
+            stroke="#ffd35c"
+            stroke-width="5"
+            stroke-linejoin="round"
+          />
+        ))}
+      </g>
+    </g>
+  );
+}
+
 const taught = (lesson: Lesson | undefined, action: HeroAction) =>
-  lesson && sameLesson(lesson, action) ? ' taught' : '';
+  lesson && sameLesson(actionOf(lesson), action) ? ' taught' : '';
 
 const lives = ({ hero, opponent }: DuelState, names: Record<Side, string>) =>
   ui('duel.lives', {
@@ -357,7 +381,7 @@ function lessonText(lesson: Lesson, episode: LoadedEpisode): string {
       name: greece.text(`aids.${lesson.use}.name`),
       effect: greece.text(`aids.${lesson.use}.effect`),
     });
-  return ui(`duel.first.${lesson}`, {
+  return ui(`duel.first.${actionOf(lesson)}`, {
     ability: greece.text(`heroes.${episode.hero}.ability`),
     effect: greece.text(`heroes.${episode.hero}.ability-effect`),
   });

@@ -27,6 +27,10 @@ function eventLine(episode: LoadedEpisode, duel: Duel, event: DuelEvent): string
       return ui(event.broke ? 'duel.attack.broke' : 'duel.attack.done');
     case 'trick':
       return ui('duel.trick.done');
+    case 'poise':
+      return greece.text(`heroes.${episode.hero}.ability-used`);
+    case 'dodge':
+      return ui('duel.dodged');
     case 'protect':
       return event.who === 'hero' ? ui('duel.protect.done') : episode.text(`${duel.id}.protect`);
     case 'aid':
