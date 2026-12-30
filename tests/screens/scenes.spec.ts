@@ -74,3 +74,40 @@ test('the tale can be played up to the first duel, and Taurus strikes', async ({
   await heroTurn(page);
   await expectGoodScreen(page);
 });
+
+test('an answer that gives a card or XP shows it just after, never before', async ({ page }) => {
+  await begin(page, 4, 'ariadne');
+  const gains = page.locator('.gains .gain.first');
+  const given = [
+    { scene: 'promise', answer: 'Répéter la promesse', gain: 'La voile blanche' },
+    { scene: 'promise', answer: 'T’entraîner', gain: undefined },
+    { scene: 'taurus', answer: 'Demander à Minos', gain: 'Androgée' },
+    { scene: 'ariadne', answer: 'Jurer, et demander', gain: 'Dédale' },
+    { scene: 'ariadne', answer: 'Jurer, sans rien', gain: 'Ariane' },
+    { scene: 'delos', answer: 'Mener la danse', gain: 'La danse de la Grue' },
+    { scene: 'delos', answer: 'Les regarder', gain: '+90 XP' },
+  ];
+  for (const { scene, answer, gain } of given) {
+    await jump(page, scene);
+    const button = page.getByRole('button', { name: answer });
+    await expect(button).toBeVisible();
+    await expect(gains).toHaveCount(0);
+    await button.click();
+    if (gain) await expect(gains).toContainText(gain);
+    await expect(page.locator('.scene h1, .ending h1').first()).toBeFocused();
+    if (!gain) await expect(gains).toHaveCount(0);
+  }
+  // It leaves by itself
+  await expect(gains).toHaveCount(0);
+
+  // A card already won says nothing
+  await page.evaluate(() => {
+    const save = JSON.parse(localStorage.getItem('lorekeeper-trial-4') ?? '');
+    save.cards.push('androgeus');
+    localStorage.setItem('lorekeeper-trial-4', JSON.stringify(save));
+  });
+  await jump(page, 'taurus');
+  await page.getByRole('button', { name: 'Demander à Minos' }).click();
+  await expect(page.getByRole('heading', { name: 'Le silence du roi' })).toBeFocused();
+  await expect(gains).toHaveCount(0);
+});

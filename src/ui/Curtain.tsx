@@ -1,3 +1,4 @@
+import type { ComponentChildren } from 'preact';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import type { Duel } from '../../content/schema.ts';
 import { type LoadedEpisode, ui } from '../content.ts';
@@ -43,13 +44,15 @@ interface Props {
   /** The screen under it can change */
   onBlack: () => void;
   onDone: () => void;
+  /** Stays over it: what the last answer gave */
+  children?: ComponentChildren;
 }
 
 /**
  * Fades to black, says where we are and how we got there, or puts both fighters face to face, and
  * waits for the player
  */
-export function Curtain({ episode, arrival, black, onBlack, onDone }: Props) {
+export function Curtain({ episode, arrival, black, onBlack, onDone, children }: Props) {
   const curtain = useRef<HTMLDialogElement>(null);
   const said = useRef<HTMLDivElement>(null);
   const title = useRef<HTMLHeadingElement>(null);
@@ -140,6 +143,7 @@ export function Curtain({ episode, arrival, black, onBlack, onDone }: Props) {
           {button}
         </div>
       )}
+      {children}
     </dialog>
   );
 }

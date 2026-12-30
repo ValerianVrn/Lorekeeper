@@ -1,0 +1,64 @@
+/* What the last answer gave, over the picture, at the same place over a black screen */
+.gains {
+  position: fixed;
+  z-index: 3;
+  top: calc(3.6rem + env(safe-area-inset-top));
+  right: 0.9rem;
+  display: grid;
+  justify-items: end;
+  gap: 0.4rem;
+  max-width: calc(100% - 1.8rem);
+  pointer-events: none;
+}
+.gain {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.35rem 0.8rem 0.35rem 0.4rem;
+  border: 2px solid #ffc65c;
+  border-radius: 10px;
+  background: #1b0d05f2;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #ffe2a6;
+}
+.gain .icon {
+  width: 1.6rem;
+  height: 1.6rem;
+  color: inherit;
+}
+.gain .myth-card {
+  flex: none;
+  width: 2.4rem;
+  border-width: 1px;
+  border-radius: 4px;
+}
+.gains.leaving {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .gains.leaving {
+    transition: opacity 0.4s;
+  }
+  .gain.first {
+    animation: gain 0.4s ease-out;
+  }
+}
+@keyframes gain {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+}
+
+/* The picture is on the left */
+@media (min-width: 900px) {
+  .gains {
+    top: 1.4rem;
+    right: calc(max(24rem, 40%) + 1.4rem);
+  }
+  .gain .myth-card {
+    width: 3.2rem;
+  }
+}
