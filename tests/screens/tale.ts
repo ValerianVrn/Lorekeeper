@@ -1,5 +1,5 @@
 import type { Page } from '@playwright/test';
-import { expect } from './helpers.ts';
+import { acted, expect } from './helpers.ts';
 
 /** Plays one duel as an attentive player: a guard when a big blow comes, otherwise tricks and blows */
 export async function fight(page: Page): Promise<'won' | 'lost'> {
@@ -22,7 +22,7 @@ export async function fight(page: Page): Promise<'won' | 'lost'> {
     else if (!(await off('Juste retour'))) await press('Juste retour');
     else if (turn % 2 === 0 && !(await off('Ruser'))) await press('Ruser');
     else await press('Attaquer');
-    await page.locator('.duel:not(.choosing)').or(won).or(lost).waitFor();
+    await acted(page, won.or(lost));
   }
   throw new Error('The duel never ends');
 }

@@ -49,6 +49,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Changed
 
 - Naxos: the vine leaves the scene, its picture and the Dionysos card, since it belongs to the story of the pirates
+- The checks before a merge run on several machines at once
 - Rewards come one after the other: the bar fills and each level rings, then the stats, the cards turned over, the item. A tap shows them all
 - Health bars: the same colours for both fighters, the number inside, one small square per full bar left instead of « ×2 », and a white trace after each blow
 - Rules: a guard cancels the bonus of a trick, and opponents resist blows, so that their health can be compared with the hero's; Deucalion tuned again
