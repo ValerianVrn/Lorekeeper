@@ -263,7 +263,14 @@ function Reason(props: { reason: XpReason; episode: LoadedEpisode; rewards: Rewa
   const difficulty = ui(`difficulty.${rewards.difficulty}`);
   return (
     <>
-      {answer ? <Icon name="eye" /> : <Laurels difficulty={rewards.difficulty} silent />}
+      {answer ? (
+        <Icon name="eye" />
+      ) : (
+        // The words beside them say the difficulty
+        <span class="reason-laurels" aria-hidden="true">
+          <Laurels difficulty={rewards.difficulty} silent />
+        </span>
+      )}
       <span>
         {answer
           ? episode.text(`${answer.scene}.${answer.choice}.choice`)

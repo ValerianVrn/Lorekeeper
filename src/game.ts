@@ -130,13 +130,13 @@ export const markRead = (save: Save, episode: string, scene: string): Save => {
   return { ...save, read: { ...save.read, [episode]: [...read, scene] } };
 };
 
-/** Kept apart from the texts and drawings of the rewards screen, which shows all of it */
 /** One part of the XP won, and the answer that earned it. Without one, it is for finishing the tale */
 export interface XpReason {
   xp: number;
   answer?: { scene: string; choice: string };
 }
 
+/** Kept apart from the texts and drawings of the rewards screen, which shows all of it */
 export interface Rewards {
   difficulty: Difficulty;
   /** The XP won is their sum */
