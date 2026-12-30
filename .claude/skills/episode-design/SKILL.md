@@ -14,7 +14,7 @@ Writes `content/<mythology>/<episode-id>/episode.md` from `research.md`. Model, 
 2. **Choices**, one in most scenes. For each: the clue placed in the text just before, both answers, the effect of each.
    - Battle episode: both answers can win; each suits a different way of fighting the next duel.
    - Battle episode: each answer that changes a duel leads to its own outcome scene (`spec.md` section 4). Say what it shows, and why the duel starts that way.
-   - Story episode: 5 to 8 clues in total, and what they earn (one, two, three consumables, then the unique item if the list gives one).
+   - Story episode: exactly 5 clues, in five different choices. What they earn is fixed (`spec.md` 3.6); the unique item exists only if the list gives one. Add one strong moment, played by holding a button (`spec.md` section 5, "Story episodes"): say what moves, the few words that come with it, and how it ends in the myth.
    - An answer against the myth sends back to the choice, twice per episode at most.
    - A choice never lets the player hope to change a fixed point.
 3. **Duels** (battle), 1 to 3. For each: opponent, style from `spec.md` 3.4, the one thing it teaches, its hints in French, what is added in Hard, how it ends in the myth. Two duels in a row have different styles.
