@@ -10,7 +10,7 @@ const button = (page: Page, name: string) => page.getByRole('button', { name });
 
 test('the first turn waits for the player, with buttons that say no number', async ({ page }) => {
   await openDuel(page);
-  await expect(page.getByRole('heading', { name: 'Le Minotaure' })).toBeFocused();
+  await expect(page.getByRole('heading', { name: 'Le Minotaure', exact: true })).toBeFocused();
   await heroTurn(page);
   await expect(page.getByText('Attaquer enlève de la vie')).toBeVisible();
   for (const action of await page.locator('.actions button').allInnerTexts())
