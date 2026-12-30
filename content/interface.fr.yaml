@@ -1,4 +1,6 @@
-# French texts of the interface, shared by every mythology
+# French texts of the interface, shared by every mythology. Neutral, without « tu » or an order to the
+# player (intent.md, « Speaking to the player »). Only the narrator's lines say « tu »: those of the duel,
+# and the defeat. A test lists them
 name: Lorekeeper
 soon: Bientôt
 full-screen:
@@ -11,7 +13,7 @@ settings:
   sensitive: Contes sensibles
   sensitive-note: Suicide, inceste, violences sexuelles, enfants tués
   calm: Réduire les animations
-  calm-note: Suit aussi le réglage de ton appareil
+  calm-note: Suit aussi le réglage de l’appareil
   text: Taille du texte
   sizes: { small: Petite, normal: Normale, large: Grande }
   guide: Comment jouer
@@ -22,36 +24,36 @@ settings:
   french: Français
   erase: Effacer ma progression
 erase:
-  title: Effacer ta progression ?
-  lost: Ton niveau, tes cartes et tes objets seront perdus. C’est définitif.
+  title: Effacer la progression ?
+  lost: Le niveau, les cartes et les objets seront perdus. C’est définitif.
   keep: Garder ma progression
   all: Tout effacer
 notice:
   unreadable:
     title: Sauvegarde illisible
-    text: "Ta progression n’a pas pu être lue. Elle est gardée de côté sur cet appareil, et une nouvelle partie commence."
+    text: "La progression n’a pas pu être lue. Elle est gardée de côté sur cet appareil, et une nouvelle partie commence."
   refused:
     title: Rien n’est gardé
-    text: "Cet appareil refuse de garder ta progression. Tu peux jouer, mais elle sera perdue en fermant le jeu."
+    text: "Cet appareil refuse de garder la progression. Le jeu fonctionne, mais elle sera perdue à la fermeture."
 # Installing the game, offered once after the first finished tale
 install:
-  title: Garde Lorekeeper avec toi
-  text: "Installe le jeu : il s’ouvre en plein écran et marche sans connexion."
+  title: Installer Lorekeeper
+  text: "Une fois installé, le jeu s’ouvre en plein écran et marche sans connexion."
   accept: Installer
   later: Plus tard
   # iPhone and iPad have no button for it
-  iphone: "Touche Partager, puis « Sur l’écran d’accueil » : le jeu s’ouvre en plein écran et marche sans connexion."
+  iphone: "Avec Partager, puis « Sur l’écran d’accueil », le jeu s’ouvre en plein écran et marche sans connexion."
 guide:
   title: Comment jouer
   stats:
     tab: Forces
-    health: { name: Vie, text: Les dégâts que tu peux encaisser }
-    strength: { name: Force, text: Tes attaques font plus de dégâts }
+    health: { name: Vie, text: Les dégâts que le héros peut encaisser }
+    strength: { name: Force, text: Les attaques font plus de dégâts }
     defense: { name: Défense, text: Chaque coup reçu fait moins mal }
     cunning: { name: Ruse, text: L’attaque qui suit une ruse est plus forte }
-    divine: { name: Divin, text: Ton pouvoir est plus puissant }
-    speed: { name: Vitesse, text: Ton tour revient plus vite }
-    points: { name: Points, text: "Cinq par niveau. Tu peux les déplacer avant chaque conte" }
+    divine: { name: Divin, text: Le pouvoir du héros est plus puissant }
+    speed: { name: Vitesse, text: Le tour du héros revient plus vite }
+    points: { name: Points, text: "Cinq par niveau, à déplacer avant chaque conte" }
     undo: { name: Retirer, text: Reprend tous les points placés }
   duel:
     tab: Duel
@@ -60,27 +62,27 @@ guide:
         name: Barre de vie,
         text: "À zéro, le duel est perdu. Chaque petit carré est une barre pleine en plus",
       }
-    energy: { name: Barre d’énergie, text: "Pleine, c’est à toi. Le temps s’arrête" }
+    energy: { name: Barre d’énergie, text: "Pleine, c’est au héros d’agir. Le temps s’arrête" }
     attack: { name: Attaquer, text: Frappe tout de suite }
     trick:
       name: Ruser
-      text: "Renforce ta prochaine attaque. Un coup reçu avant l’affaiblit, une garde l’annule"
-    protect: { name: Se protéger, text: Presque plus de dégâts jusqu’à ton prochain tour }
+      text: "Renforce la prochaine attaque. Un coup reçu avant l’affaiblit, une garde l’annule"
+    protect: { name: Se protéger, text: Presque plus de dégâts jusqu’au prochain tour }
     ability: { name: Pouvoir du héros, text: "Unique à chaque héros. Il se recharge" }
-    hint: { name: Le texte, text: "Un grand coup se prépare. Lis-le bien" }
-    eye: { name: Œil, text: Un choix t’aide à lire ton adversaire }
+    hint: { name: Le texte, text: "Un grand coup se prépare. À lire avec attention" }
+    eye: { name: Œil, text: "Un choix aide à lire l’adversaire, ou rapporte de l’XP" }
   symbols:
     tab: Symboles
     laurels: { name: Lauriers, text: "Un : Facile. Deux : Moyen. Trois : Difficile" }
     book: { name: Livre ouvert, text: "Contes terminés, et cartes d’histoire" }
     cards: { name: Cartes, text: Cartes gagnées }
-    path: { name: Chemin, text: Cartes gagnées par tes choix }
+    path: { name: Chemin, text: Cartes gagnées par un choix }
     cup: { name: Coupe, text: Cartes gagnées en Moyen ou en Difficile }
     crown: { name: Couronne, text: Carte d’un cycle entier }
     lock: { name: Cadenas, text: Pas encore ouvert }
     rarities: { name: Cadre d’un objet, text: "Commun, rare, unique" }
-    add: { name: Place libre, text: Choisis ce que tu emportes }
-    pause: { name: Pause, text: Tout s’arrête. Tu peux partir et revenir }
+    add: { name: Place libre, text: Un objet ou un consommable à choisir }
+    pause: { name: Pause, text: "Tout s’arrête. Le conte reprendra au même endroit" }
     settings: { name: Réglages, text: "Animations, taille du texte, progression" }
     help: { name: Aide, text: Ouvre cette page }
     expand: { name: Plein écran, text: Le jeu prend tout l’écran }
@@ -93,10 +95,10 @@ rarity:
   rare: Rare
   unique: Unique
 first:
-  question: "Certains mythes parlent de suicide, d’inceste, de violences sexuelles ou d’enfants tués. Veux-tu voir les contes qui portent sur ces thèmes ?"
+  question: "Certains mythes parlent de suicide, d’inceste, de violences sexuelles ou d’enfants tués. Afficher les contes qui portent sur ces thèmes ?"
   show: Oui, tout afficher
   hide: Non, les masquer
-  later: Tu pourras changer d’avis dans les réglages.
+  later: Ce choix peut changer dans les réglages.
 library:
   mythologies: Mythologies
   enter: Entrer
@@ -111,11 +113,11 @@ cycles:
   resume: Reprendre
   again: Recommencer
   new: Nouveau
-  locked: Finis d’abord le conte précédent
+  locked: Le conte précédent est à finir d’abord
   needed: Contes à finir pour l’ouvrir
   # Before a run that was left is replaced
   replace: Recommencer le conte ?
-  lost: Tu perdras le conte en cours, pas ton niveau ni tes cartes.
+  lost: Le conte en cours sera perdu, mais pas le niveau ni les cartes.
   keep: Garder le conte en cours
 collection:
   title: Collection
@@ -136,30 +138,30 @@ cards:
     short: Histoire
     name: Carte d’histoire
     done: Conte terminé
-    how: Termine le conte.
+    how: Terminer le conte
     won: Gagnée en terminant le conte
   scenario:
     short: Scénario
     name: Carte de scénario
-    how: Elle dépend d’un choix que tu fais dans l’histoire.
-    won: Gagnée par un de tes choix
+    how: Elle dépend d’un choix dans l’histoire
+    won: Gagnée par un choix
   medium:
     short: Moyen
     name: Carte de Moyen
     done: Fini en Moyen
-    how: Termine le conte en Moyen ou en Difficile.
+    how: Terminer le conte en Moyen ou en Difficile
     won: Gagnée en terminant le conte en Moyen
   hard:
     short: Difficile
     name: Carte de Difficile
     done: Fini en Difficile
-    how: Termine le conte en Difficile.
+    how: Terminer le conte en Difficile
     won: Gagnée en terminant le conte en Difficile
   cycle:
     short: Cycle
     name: Carte de cycle
     done: Cycle terminé
-    how: Termine tous les contes du cycle.
+    how: Terminer tous les contes du cycle
     won: Gagnée en terminant tous les contes du cycle
 rewards:
   xp: "+{xp} XP"
@@ -194,11 +196,11 @@ setup:
   add: "Ajouter un point en {stat}"
   remove: "Retirer un point en {stat}"
   # Shown until a first point is placed
-  slide: Glisse sur une case pour la remplir
+  slide: Glisser pour remplir
   explain: "Les caractéristiques, à quoi ça sert ?"
   slot-empty: Libre
-  choose-item: Choisis un objet
-  choose-consumable: Choisis un consommable
+  choose-item: Choisir un objet
+  choose-consumable: Choisir un consommable
   take: Prendre
   put-back: Laisser la place libre
   # Under a locked difficulty
@@ -216,7 +218,7 @@ setup:
   # What rare and unique items do, once in each duel
   item-effect:
     steady-trick: "Première ruse : un coup reçu ne l’affaiblit pas"
-    swift-guard: "Première protection : elle ne prend pas ton tour"
+    swift-guard: "Première protection : elle ne prend pas de tour"
   # What each stat changes. The screen adds how much, in percent, from the rules
   effect:
     health: Santé
@@ -227,12 +229,12 @@ setup:
     speed: Attente
   # Behind the « i », without numbers
   help:
-    health: "Ce que tu peux perdre en duel avant de tomber."
-    strength: "Plus elle est haute, plus tes coups blessent."
+    health: "Ce que le héros peut perdre en duel avant de tomber."
+    strength: "Plus elle est haute, plus les coups blessent."
     defense: "Réduit les dégâts de chaque coup reçu."
     cunning: "Renforce l’attaque qui suit une ruse, sauf contre une garde."
-    divine: "Renforce ton pouvoir : {ability}."
-    speed: "Ton tour revient plus vite."
+    divine: "Renforce le pouvoir : {ability}."
+    speed: "Le tour du héros revient plus vite."
 scene:
   part: Scène {part} sur {parts}
   continue: Continuer
@@ -264,15 +266,15 @@ duel:
   # The sheet of an object, opened by a tap
   use: Utiliser
   keep: Garder
-  once: Sert une seule fois et prend ton tour.
+  once: Sert une seule fois et prend un tour.
   fallen: Tu tombes.
   # The first duel introduces each action once, when it becomes useful
   first:
     attack: "Attaquer enlève de la vie tout de suite."
-    trick: "Ruser rend ton attaque suivante bien plus forte. Un coup reçu avant l’affaiblit."
+    trick: "Ruser rend l’attaque suivante bien plus forte. Un coup reçu avant l’affaiblit."
     protect: "Un grand coup se prépare. Se protéger en arrête presque tout."
     ability: "Nouvelle action : {ability}. {effect}."
-    aid: "{name} : sert une seule fois et prend ton tour. {effect}."
+    aid: "{name} : sert une seule fois et prend un tour. {effect}."
 pause:
   open: Pause
   title: Pause
@@ -280,8 +282,8 @@ pause:
   settings: Réglages
   report: Signaler un problème
   quit: Quitter le conte
-  back-to-scene: Tu reviendras à cette scène
-  back-to-duel: Tu reviendras au début de ce duel
+  back-to-scene: Le conte reprendra à cette scène
+  back-to-duel: Le conte reprendra au début de ce duel
 defeat:
   title: Tu tombes
   text: "Ce n’est pas ainsi que finit l’histoire de {hero}."

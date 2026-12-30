@@ -46,7 +46,7 @@ test('holding a tile adds many points, and stops at the limit', async ({ page })
 
 test('sliding on a tile fills it in one gesture, and empties it', async ({ page }) => {
   await openSetup(page, 9);
-  await expect(page.getByText('Glisse sur une case')).toBeVisible();
+  await expect(page.getByText('Glisser pour remplir')).toBeVisible();
   const add = button(page, 'Ajouter un point en Force');
   const box = await add.boundingBox();
   if (!box) throw new Error('No tile');
@@ -62,7 +62,7 @@ test('sliding on a tile fills it in one gesture, and empties it', async ({ page 
   // Half the width is half of the 25 points a stat can take at level 9
   await slide(0.1, 0.6);
   await expect(tile(page, 'Force').locator('.tile-placed')).toHaveText(/^1[23]$/);
-  await expect(page.getByText('Glisse sur une case')).toHaveCount(0);
+  await expect(page.getByText('Glisser pour remplir')).toHaveCount(0);
   await slide(0.1, 0.95);
   await expect(tile(page, 'Force').locator('.tile-placed')).toHaveText('25');
   await pointsLeft(page, 20);
@@ -85,7 +85,7 @@ test('the « i » describes every stat, without numbers', async ({ page }) => {
   await info.click();
   const help = page.locator('.stat-help');
   await expect(help.locator('dt')).toHaveCount(6);
-  await expect(help).toContainText('Plus elle est haute, plus tes coups blessent.');
+  await expect(help).toContainText('Plus elle est haute, plus les coups blessent.');
   expect(await help.innerText()).not.toMatch(/\d/);
   await expectGoodScreen(page);
   await info.click();
@@ -135,20 +135,20 @@ test('a difficulty that is not open yet is locked, and says what opens it', asyn
 test('items and consumables are taken, seen, and taken off', async ({ page }) => {
   await openSetup(page, 6);
   await button(page, 'Couronne d’Ariane').click();
-  const sheet = page.getByRole('dialog', { name: 'Choisis un objet' });
+  const sheet = page.getByRole('dialog', { name: 'Choisir un objet' });
   await expect(sheet).toContainText('Première ruse');
   await expect(sheet).toContainText('Rare');
   await expectGoodScreen(page);
   await button(page, 'Laisser la place libre').click();
   await expect(tile(page, 'Divin').locator('output')).toHaveText('145');
 
-  await button(page, 'Choisis un objet').click();
+  await button(page, 'Choisir un objet').click();
   await expect(sheet).toContainText('145 → 190');
   await button(page, 'Prendre').click();
   await expect(sheet).toHaveCount(0);
   await expect(tile(page, 'Divin').locator('output')).toHaveText('190');
 
-  await button(page, 'Choisis un consommable').click();
+  await button(page, 'Choisir un consommable').click();
   await expect(button(page, 'Moly')).toBeVisible();
   await expectGoodScreen(page);
   await button(page, 'Moly').click();
@@ -170,7 +170,7 @@ test('the collection opens from the setup, and comes back with nothing lost', as
   await button(page, 'Ajouter un point en Force').click();
   await button(page, 'Couronne d’Ariane').click();
   await button(page, 'Laisser la place libre').click();
-  await button(page, 'Choisis un consommable').click();
+  await button(page, 'Choisir un consommable').click();
   await button(page, 'Moly').click();
   await button(page, 'Prendre').click();
   await expect(page.getByRole('dialog')).toHaveCount(0);

@@ -79,7 +79,7 @@ test('a run that was left is offered again, or replaced after a warning', async 
   await expectGoodScreen(page);
 
   await button(page, 'Recommencer').click();
-  await expect(page.getByRole('dialog')).toContainText('Tu perdras le conte en cours');
+  await expect(page.getByRole('dialog')).toContainText('Le conte en cours sera perdu');
   await expectGoodScreen(page);
   await button(page, 'Garder le conte en cours').click();
   await button(page, 'Reprendre').click();

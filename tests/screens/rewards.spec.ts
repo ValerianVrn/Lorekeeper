@@ -100,7 +100,7 @@ test('a replay gives a consumable to choose', async ({ page }) => {
   await goOn.click();
 
   await page.getByRole('button', { name: 'Jouer' }).click();
-  await page.getByRole('button', { name: 'Choisis un consommable' }).click();
+  await page.getByRole('button', { name: 'Choisir un consommable' }).click();
   await expect(page.getByRole('button', { name: 'Moly' })).toContainText('×3');
 });
 
