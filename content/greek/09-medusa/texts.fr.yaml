@@ -1,0 +1,244 @@
+# French texts of Méduse, called by key from episode.yaml
+title: Méduse
+
+# `opening` is the black screen before a new place or moment: its name, a few words, and the link
+# that says how we got there. `announce` is the one before a duel
+
+feast:
+  opening: { name: Sériphos, detail: "Une petite île grecque, un soir de fête" }
+  title: Le festin du roi
+  picture: "Dans la salle du roi, Danaé baisse la tête, inquiète. Le roi Polydectès lui sourit."
+  text:
+    - "Tu t’appelles Persée. Quand tu étais bébé, la mer t’a déposé sur cette île avec ta mère, Danaé, enfermés dans un coffre. Un pêcheur, Dictys, vous a sauvés, et il t’a élevé."
+    - "Ce soir, son frère, le roi Polydectès, donne un festin. Il veut épouser ta mère. Elle ne veut pas."
+    - "Danaé ne mange rien. Elle parle du vieux coffre. Le roi, lui, ne sourit qu’à elle, et chaque fois qu’il te regarde, son sourire disparaît."
+  ask-chest:
+    choice: Demander à ta mère l’histoire du coffre
+  watch-king:
+    choice: Observer le roi
+
+boast:
+  title: La promesse
+  picture: "Le roi Polydectès se penche vers Persée, qui vient de trop parler."
+  text:
+    - "Le roi demande un cadeau à chaque invité : un cheval. Tu n’en as pas, et tout le monde le sait. On rit. Tu te lèves, rouge de colère."
+    - "« Demandez-moi ce que vous voulez. Même la tête de la Gorgone ! »"
+    - "La salle se tait. Personne n’est jamais revenu de chez les Gorgones. Polydectès lève sa coupe."
+    - "« Garde ton cheval. J’accepte la tête. »"
+    - "Voilà ce qu’il cherchait : t’envoyer très loin de ta mère."
+
+shore:
+  opening:
+    name: Le rivage
+    detail: "La même nuit"
+    link: "Tu as promis devant tous : tu ne peux plus reculer. Tu descends seul vers la plage, sans savoir où vivent les Gorgones."
+  title: Deux inconnus
+  picture: "La nuit, sur la plage, le dieu Hermès et la déesse Athéna. Le vieux coffre est là, dans le sable."
+  text:
+    - "Deux inconnus t’attendent près du vieux coffre. Lui porte un chapeau ailé, elle un casque. Ce sont Hermès et Athéna, un dieu et une déesse."
+    - "« Trois sœurs, dit Athéna. Deux sont immortelles. Seule Méduse peut mourir. Mais qui croise son regard devient pierre. Ne la regarde jamais, sauf là-dedans. »"
+    - "Elle te tend un bouclier de bronze, poli comme un miroir. Hermès te donne une lame courbe, la harpè, que rien n’émousse."
+
+graeae:
+  opening:
+    name: Le pays gris
+    detail: "Au bout du monde"
+    link: "Seules les Grées savent comment atteindre les Gorgones. Les deux dieux te guident jusqu’à elles, là où ni le soleil ni la lune ne brillent."
+  title: Un œil pour trois
+  picture: "Dans la brume, trois vieilles femmes aux yeux clos, en manteau de plumes blanches. L’une tient un œil dans sa main."
+  text:
+    - "Trois vieilles femmes sont assises au bord d’un lac sans reflet. Elles sont nées avec les cheveux gris. Ce sont les Grées, les sœurs des Gorgones."
+    - "À elles trois, elles n’ont qu’un œil et qu’une dent. Elles se les passent de main en main."
+    - "« À moi l’œil ! » « Non, à moi ! »"
+    - "Tu comprends vite. Pendant que l’œil change de main, aucune ne voit. Tu tends la tienne. L’œil tombe dedans, puis la dent."
+
+bargain:
+  title: Le marché
+  picture: "Persée tient l’œil des Grées. L’une d’elles tend une main vide."
+  text:
+    - "« Rends-nous l’œil ! Nous sommes dans le noir ! »"
+    - "« Où sont les Gorgones ? » Elles se disputent, elles pleurent, puis elles finissent par parler. Va d’abord chez les nymphes : elles gardent ce qu’il te faut pour approcher Méduse, et pour repartir vivant."
+    - "Tu sais tout, à présent. Leurs mains cherchent dans la brume. Dans la tienne, l’œil te regarde. Elles n’en ont pas d’autre."
+  keep-eye:
+    choice: Partir avec l’œil
+    chosen: "Tu as choisi : partir avec l’œil."
+    against: "Il avait promis. Dès qu’elles eurent parlé, il leur rendit leur œil et leur dent."
+  give-back:
+    choice: Rendre l’œil et la dent
+
+nymphs:
+  opening:
+    name: Chez les nymphes
+    link: "Les Grées ont dit vrai. Derrière la brume, tu trouves une grotte, et une source. Les nymphes t’attendaient, avec trois cadeaux posés sur une pierre."
+  title: Trois cadeaux
+  picture: "Dans une grotte pleine de lumière, une nymphe montre à Persée des sandales ailées, un sac et un casque."
+  text:
+    - "« Des sandales ailées, pour voler. La kibisis, un sac pour la tête, car son regard tue encore après. Et le casque d’Hadès, le roi des morts, qui rend invisible. »"
+    - "Les sandales tirent déjà sur leurs lacets. Tu touches le casque du bout des doigts : dans l’eau, ton reflet n’a plus de main."
+    - "La nymphe sourit. « Il te reste un peu de temps avant la nuit. »"
+  try-sandals:
+    choice: T’exercer avec les sandales
+    # What the duel recalls, one label for each effect in episode.yaml
+    labels: [Tu agis en premier]
+  try-cap:
+    choice: Essayer le casque d’Hadès
+    labels: [Serpents surpris]
+
+first-flight:
+  title: Le premier vol
+  picture: "Persée s’élève au-dessus de la source. La nymphe le regarde, la tête levée."
+  text:
+    - "Un pas, et le sol s’en va. Tu heurtes la voûte, tu frôles l’eau, tu recommences. Le soir, tu montes, tu plonges et tu t’arrêtes d’un seul battement d’ailes."
+    - "Devant Méduse, tu seras le plus rapide."
+
+unseen:
+  title: Personne
+  picture: "La nymphe, surprise, regarde l’endroit où se tenait Persée. Il n’y a plus personne."
+  text:
+    - "Tu mets le casque. La nymphe cherche autour d’elle : tu n’es plus là. Tu marches jusqu’à elle, et même les oiseaux ne s’envolent pas."
+    - "Tu pourras venir tout près de Méduse avant que ses serpents te sentent."
+
+statues:
+  opening:
+    name: Au bord de l’Océan
+    detail: "Le lendemain, au crépuscule"
+    link: "Tu remercies les nymphes, et tu t’envoles. Tu voles tout un jour vers l’ouest, jusqu’au grand fleuve qui entoure le monde."
+  title: Le champ de pierre
+  picture: "Au crépuscule, des hommes et un cerf changés en pierre regardent tous vers des rochers noirs."
+  text:
+    - "Tu te poses au milieu d’une foule immobile. Un berger, un chasseur, un cerf, des oiseaux tombés du ciel : tout est en pierre."
+    - "Ce ne sont pas des statues. Ce sont des vivants qui ont croisé le regard d’une Gorgone. Certains lèvent encore un bras, trop tard."
+    - "Ils sont tous tournés du même côté, vers des rochers noirs. Là-bas, quelque chose siffle, tout doucement."
+  look-there:
+    choice: Regarder du même côté qu’eux
+    chosen: "Tu as choisi : regarder du même côté qu’eux."
+    against: "Il ne leva pas la tête. Il avança les yeux fixés sur son bouclier, et ne vit que des reflets."
+  look-at-shield:
+    choice: Avancer les yeux sur le bouclier
+
+sleepers:
+  opening:
+    name: Les rochers des Gorgones
+    detail: "La nuit"
+    link: "La nuit tombe. Dans le bronze du bouclier, tu vois passer les pierres, l’une après l’autre, puis trois formes couchées."
+  title: Les trois sœurs
+  picture: "Entre les rochers, trois Gorgones endormies. Méduse est la plus proche. Quelques-uns de ses serpents veillent."
+  text:
+    - "Elles dorment. Leurs ailes d’or se soulèvent à chaque souffle. Athéna, invisible, pose une main sur ton épaule. « Celle du milieu. C’est Méduse. »"
+    - "Ses yeux sont fermés, mais ses cheveux sont des serpents. Les uns montent la garde. Les autres, un à un, laissent tomber la tête."
+    - "Dans le bouclier, tu vois ses paupières. Elles frémissent."
+  wait-snakes:
+    choice: Attendre que d’autres serpents s’endorment
+    labels: [Ils mordent en premier, "Moins de serpents − {health} %"]
+  watch-eyelids:
+    choice: Approcher en fixant ses paupières
+    labels: [Regard annoncé]
+
+fewer-snakes:
+  title: Un caillou
+  picture: "Les serpents encore éveillés de Méduse se dressent devant Persée."
+  text:
+    - "Tu attends, sans respirer. Une tête tombe, puis une autre. Presque tous dorment. Alors une des sœurs se retourne, et un caillou roule."
+    - "Les derniers serpents se dressent d’un coup. Ils mordent déjà."
+
+in-the-mirror:
+  title: Dans le miroir
+  picture: "Persée avance vers Méduse endormie, les yeux sur son bouclier."
+  text:
+    - "Tu avances à reculons, le bouclier levé. Avant de s’ouvrir, ses paupières tremblent toujours : tu auras le temps de te cacher derrière le bronze."
+    - "Un serpent tourne la tête. Il t’a senti."
+
+duel-medusa:
+  announce: "Elle dort. Ses serpents, non"
+  title: Méduse
+  picture: "Persée face à Méduse endormie. Ses serpents se dressent."
+  # What happens before her eyes open
+  hints:
+    - Ses paupières tremblent.
+    - Tous les serpents se tournent vers toi.
+    - Une lueur verte passe entre ses cils.
+    - Les serpents se taisent soudain.
+  attack: Un serpent mord.
+  attack-softened: Un serpent mord le bronze. Tu tiens bon.
+  second: Un autre mord aussitôt.
+  second-softened: Un autre mord aussitôt le bronze.
+  big: Ses yeux s’ouvrent !
+  big-softened: Ses yeux s’ouvrent ! Le bouclier te protège.
+  victory: "Les derniers serpents se couchent. Athéna guide ta main."
+
+winged-horse:
+  opening:
+    name: Le silence
+    link: "Un seul coup, sans un cri. Tu n’as vu qu’un éclair dans le bouclier. Méduse ne changera plus personne en pierre."
+  title: Le cheval ailé
+  picture: "Devant Persée stupéfait, un cheval blanc aux ailes déployées : Pégase."
+  text:
+    - "Sans regarder, tu glisses la tête dans le sac. Alors le sol tremble. Deux êtres surgissent, là où Méduse dormait : Chrysaor, un guerrier à l’épée d’or, et un cheval blanc aux ailes immenses."
+    - "Ce sont ses enfants, et ceux de Poséidon, le dieu de la mer."
+    - "Le cheval frappe le sol du sabot, ouvre ses ailes et regarde le ciel. Dans ta main, le sac bâille encore. Une lueur verte s’en échappe."
+  follow-horse:
+    choice: Suivre des yeux le cheval ailé
+  close-bag:
+    choice: Fermer aussitôt le sac
+
+lament:
+  opening:
+    name: Le réveil
+    link: "Le cheval disparaît dans le ciel. Tu noues le sac, tu mets le casque d’Hadès, et tu t’envoles, au moment où un cri monte des rochers."
+  title: La plainte
+  picture: "Au-dessus du champ de pierre, Sthéno et Euryale, les deux sœurs de Méduse, cherchent Persée sans le voir."
+  text:
+    - "Sthéno et Euryale ont trouvé leur sœur. Elles jaillissent des rochers, les mains de bronze tendues, et passent si près que tu sens leurs ailes. Elles ne te voient pas."
+    - "Euryale crie. On dirait des dizaines de voix à la fois, car ses serpents pleurent avec elle. Ce n’est plus de la colère. C’est du chagrin."
+    - "À côté de toi, Athéna s’est arrêtée. Elle écoute."
+  listen:
+    choice: Écouter la plainte avec elle
+  watch-sisters:
+    choice: Regarder les deux sœurs
+
+ending:
+  opening:
+    name: Au-dessus de la mer
+    detail: "À l’aube"
+    link: "Les cris s’éloignent. Tu montes encore, jusqu’à ce que les rochers noirs ne soient plus qu’un point derrière toi."
+  title: Le retour
+  picture: "À l’aube, Persée vole au-dessus de la mer, le sac fermé à son côté. Derrière lui, deux silhouettes ailées le cherchent."
+  text:
+    - "Le soleil se lève sur la mer. Pour la première fois, tu regardes droit devant toi. Le bouclier pend dans ton dos. Le sac pèse à ton côté, bien fermé."
+    - "Tu as tenu ta promesse, et personne, à Sériphos, ne t’attend vivant. Le roi doit déjà parler de mariage."
+    - "La route est encore longue. Mais tu rapportes à Polydectès le cadeau qu’il a demandé."
+
+# Facts only, each with its source
+cards:
+  medusa:
+    name: Méduse
+    text: "Des trois Gorgones, elle seule était mortelle. Persée lui coupa la tête pendant son sommeil, en regardant son reflet dans un bouclier de bronze. Le poète Pindare la dit pourtant belle. Les plus vieux vases montrent un visage aux crocs de sanglier."
+    source: "Apollodore, Bibliothèque, 2.4.2 ; Pindare, Pythiques, 12"
+  danae:
+    name: Danaé
+    text: "Un oracle avait prédit à son père, Acrisios, qu’un fils de Danaé le tuerait. Il l’enferma dans une chambre de bronze, mais Zeus y entra en pluie d’or, et Persée naquit. Acrisios jeta la mère et l’enfant à la mer, dans un coffre."
+    source: "Apollodore, Bibliothèque, 2.4.1"
+  hades-cap:
+    name: Le casque d’Hadès
+    text: "Celui qui le portait voyait tout le monde, et personne ne le voyait. Selon Apollodore, les nymphes le prêtèrent à Persée. Il le leur rendit ensuite, avec les sandales et le sac. Hésiode dit qu’il portait en lui l’obscurité de la nuit."
+    source: "Apollodore, Bibliothèque, 2.4.2 et 2.4.3 ; Hésiode, Le Bouclier, 226 et 227"
+  pegasus:
+    name: Pégase
+    text: "Ce cheval ailé naquit de Méduse et de Poséidon, avec son frère Chrysaor, quand Persée coupa la tête de la Gorgone. Selon Hésiode, il vit chez Zeus, et lui apporte le tonnerre et l’éclair."
+    source: "Apollodore, Bibliothèque, 2.4.2 ; Hésiode, Théogonie, 280 à 286"
+  many-headed-tune:
+    name: L’air aux nombreuses têtes
+    text: "Athéna entendit la plainte des Gorgones et le cri d’Euryale. Selon Pindare, elle inventa un air de flûte pour les imiter, et le donna aux hommes. Elle l’appela « l’air aux nombreuses têtes »."
+    source: "Pindare, Pythiques, 12"
+  graeae:
+    name: Les Grées
+    text: "Vieilles depuis leur naissance, ces sœurs des Gorgones partageaient un seul œil et une seule dent. Elles étaient trois selon Apollodore, deux selon Hésiode. Le poète Eschyle leur donne l’allure de cygnes."
+    source: "Apollodore, Bibliothèque, 2.4.2 ; Hésiode, Théogonie, 270 à 273 ; Eschyle, Prométhée enchaîné, 794 à 797"
+  gorgons:
+    name: Sthéno et Euryale
+    text: "Ces deux Gorgones étaient immortelles. Elles avaient des défenses de sanglier, des mains de bronze et des ailes d’or. Elles poursuivirent Persée, mais le casque d’Hadès le cachait."
+    source: "Apollodore, Bibliothèque, 2.4.2 et 2.4.3"
+  gorgon-blood:
+    name: Le sang de la Gorgone
+    text: "Selon Apollodore, Athéna le donna au médecin Asclépios. Le sang des veines de gauche tuait, celui des veines de droite guérissait. Asclépios s’en servit même pour ressusciter des morts."
+    source: "Apollodore, Bibliothèque, 3.10.3"

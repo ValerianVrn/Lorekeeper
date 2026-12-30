@@ -100,11 +100,11 @@ An opponent has Défense = Ref × *r*, Vie = Ref × *v* / *r* and Force = Ref ×
 | Couronne d'Ariane, rare | The first trick is not weakened by a blow | Divin 20%, unchanged | 69 · 37%, against 69 · 36% with the stat alone |
 | Corne du Kératon, unique | The first guard takes no time, and lasts one action longer | Force 10% instead of 30% | 87 · 64%, against 82 · 40% for a plain 30% |
 | Épée d'Égée, rare | The first use of the ability does not have to recharge | Ruse 20%, unchanged | 58 · 92%, against 51 · 88% with the stat alone |
-| Casque d'Hadès, rare | The first trick serves two attacks | Défense | Set with *Méduse* |
-| Harpè d'adamant, unique | An attack ends the duel when the opponent has 20% of their health or less | Divin | Set with *Méduse* |
 | Massue de Périphétès, unique | The first attack on an opponent preparing a big blow stops it | Force 10% instead of 30% | 66 · 91%, against 64 · 95% for a plain 30% |
+| Casque d'Hadès, rare | The first trick serves two attacks | Défense 10% instead of 20% | 48 · 64%, against 45 · 64% for a plain 20% |
+| Harpè d'adamant, unique | An attack ends the duel when the opponent has 20% of their health or less | Divin 30%, unchanged | 43 · 55%, against 35 · 52% with the stat alone |
 
-  Measured at level 9, wearing that item only: the first two on the Minotaur of lot 1a, after either answer (51 · 25% with nothing), the others on Périphétès, without an answer that helps, then acting first (42 · 80% with nothing). With the full 30%, the horn wins 95 · 77%: too much for one item.
+  Measured at level 9, wearing that item only: the first two on the Minotaur of lot 1a, after either answer (51 · 25% with nothing), the next two on Périphétès, without an answer that helps, then acting first (42 · 80% with nothing), the last two on Méduse at level 12, in the same way (31 · 48%). With the full 30%, the horn wins 95 · 77%: too much for one item.
 - Item slots: one at level 1, two at level 3, three at level 10. Two consumables per run, at most five of each owned.
 - The first win at a difficulty gives its item; later wins give one consumable, chosen among three.
 - In Easy, each retry has +10% health, up to +50%.

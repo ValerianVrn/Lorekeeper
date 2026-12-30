@@ -24,3 +24,10 @@ procrustes:
   style: guarded
   nature: human
   stand: { x: 356, y: 156, scale: 1.02 }
+# Asleep: her snakes strike, and her big blow is a look
+medusa:
+  style: swift
+  nature: monster
+  stand: { x: 326, y: 150, scale: 1.12 }
+  gaze: true
+  poster: perseus

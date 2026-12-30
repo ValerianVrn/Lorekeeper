@@ -291,26 +291,52 @@ function Gorgon({
         stroke-width="3"
         stroke-linecap="round"
       />
-      <path
-        d="M124 200 C140 206 180 206 196 200 C194 222 178 230 160 230 C142 230 126 222 124 200 Z"
-        fill="#5a1d16"
-        stroke={line}
-        stroke-width="3"
-        stroke-linejoin="round"
-      />
-      <path
-        d="M130 203 C146 208 174 208 190 203 L188 209 C172 213 148 213 132 209 Z"
-        fill="#f6ecd2"
-      />
-      <path
-        d="M134 204 l5 17 l6 -15 Z M186 204 l-5 17 l-6 -15 Z"
-        fill="#fffaf0"
-        stroke={line}
-        stroke-width="1.500"
-        stroke-linejoin="round"
-      />
-      {!asleep && (
-        <path d="M150 216 C148 236 152 244 160 244 C168 244 172 236 170 216 Z" fill="#c8452c" />
+      {expression === 'worried' ? (
+        <>
+          {/* She weeps for her sister */}
+          <path
+            d="M128 226 C138 200 182 200 192 226 C180 232 140 232 128 226 Z"
+            fill="#5a1d16"
+            stroke={line}
+            stroke-width="3"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M138 210 l3 -10 l8 5 Z M182 210 l-3 -10 l-8 5 Z M134 224 l4 -12 l6 13 Z M186 224 l-4 -12 l-6 13 Z"
+            fill="#fffaf0"
+            stroke={line}
+            stroke-width="1.500"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M122 166 c-7 12 -7 20 0 20 c7 0 7 -8 0 -20 Z M198 166 c-7 12 -7 20 0 20 c7 0 7 -8 0 -20 Z"
+            fill="#cfe6f2"
+          />
+        </>
+      ) : (
+        <>
+          <path
+            d="M124 200 C140 206 180 206 196 200 C194 222 178 230 160 230 C142 230 126 222 124 200 Z"
+            fill="#5a1d16"
+            stroke={line}
+            stroke-width="3"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M130 203 C146 208 174 208 190 203 L188 209 C172 213 148 213 132 209 Z"
+            fill="#f6ecd2"
+          />
+          <path
+            d="M134 204 l5 17 l6 -15 Z M186 204 l-5 17 l-6 -15 Z"
+            fill="#fffaf0"
+            stroke={line}
+            stroke-width="1.500"
+            stroke-linejoin="round"
+          />
+          {!asleep && (
+            <path d="M150 216 C148 236 152 244 160 244 C168 244 172 236 170 216 Z" fill="#c8452c" />
+          )}
+        </>
       )}
       <Snakes front watch={!asleep} colours={colours} />
     </g>
