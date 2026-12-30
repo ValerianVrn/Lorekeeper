@@ -93,7 +93,7 @@ Persée himself is kept for the card of the cycle, drawn with *Andromède*.
 
 ## Settled without the author
 
-- He acts first, starts against late snakes, or is struck first: the labels of the duel are « Tu agis en premier », « Serpents surpris », « Ils mordent en premier », « Moins de serpents − 20 % », « Regard annoncé », short enough to leave her snakes visible on a small phone.
+- He acts first, starts against late snakes, or is struck first: the labels of the duel are « Tu agis en premier », « Serpents surpris », « Ils mordent déjà », « Affaiblie − 20 % », « Regard annoncé », short enough to leave her snakes visible on a small phone.
 - He puts on the cap of Hadès to try it, then to flee. Apollodorus has him wear it since the nymphs.
 - The numbers: *v* 2.4, 1.7, 1.7 and *f* 0.39, 0.66, 0.84; in Hard the gaze is prepared a little more often than the style says. Results in `docs/roadmap.md`.
 - Asleep, with her snakes awake, rather than awake as on two vases (Munich 2312, Getty 86.AE.146): all the texts agree.

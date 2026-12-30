@@ -129,7 +129,7 @@ sleepers:
     - "Dans le bouclier, tu vois aussi ses paupières. De temps en temps, elles frémissent."
   wait-snakes:
     choice: Attendre que d’autres serpents s’endorment
-    labels: [Ils mordent en premier, "Moins de serpents − {health} %"]
+    labels: [Ils mordent déjà, "Affaiblie − {health} %"]
   watch-eyelids:
     choice: Approcher en fixant ses paupières
     labels: [Regard annoncé]

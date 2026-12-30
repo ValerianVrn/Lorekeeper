@@ -1,7 +1,7 @@
 # Méduse: fact check
 
 - Date: 2026-12-30
-- Fingerprint of the texts checked: `db2ae82617ef`
+- Fingerprint of the texts checked: `d3cb6f8945ab`
 - By a reviewer who did not write the episode. Every passage below was opened and read again on that day, in English translation, with the Greek of *Library* 2.4.2 and *Pythian* 12 on Perseus
 
 ## Sources
