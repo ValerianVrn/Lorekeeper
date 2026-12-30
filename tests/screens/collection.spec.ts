@@ -1,5 +1,5 @@
 import type { Page } from '@playwright/test';
-import { begin, expect, expectGoodScreen, test } from './helpers.ts';
+import { begin, expect, expectGoodScreen, poster, test } from './helpers.ts';
 
 const button = (page: Page, name: string | RegExp) => page.getByRole('button', { name });
 
@@ -43,7 +43,7 @@ test('items: what is owned, and where the others are won', async ({ page }) => {
   );
   await expectGoodScreen(page);
   await button(page, 'Grèce').click();
-  await expect(button(page, 'Jouer')).toBeVisible();
+  await expect(poster(page).getByRole('button', { name: 'Jouer' })).toBeVisible();
 });
 
 test('a card can be read from the rewards', async ({ page }) => {

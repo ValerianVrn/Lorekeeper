@@ -6,6 +6,7 @@ import {
   expectGoodScreen,
   heroTurn,
   leaveSetup,
+  poster,
   speedUp,
   test,
 } from './helpers.ts';
@@ -94,5 +95,5 @@ test('in Hard, the tale starts again', async ({ page }) => {
   await expectGoodScreen(page);
   await press(page, 'Quitter');
   // The run has ended: even closing the game would not bring it back
-  await expect(page.getByRole('button', { name: 'Jouer' })).toBeVisible();
+  await expect(poster(page).getByRole('button', { name: 'Jouer' })).toBeVisible();
 });

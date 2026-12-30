@@ -13,10 +13,13 @@ test('a lent player owns what the tales give up to that level', () => {
     consumables: { moly: 2 },
   });
   const strong = lent(9);
-  // Hard is open in both tales, and the hero wears as many items as the level allows
+  // Hard is open in every tale, and the hero wears as many items as the level allows
   expect(strong?.wins).toMatchObject({
     'road-to-athens': { easy: 1, medium: 1 },
     'theseus-minotaur': { easy: 1, medium: 1 },
+    medusa: { easy: 1, medium: 1 },
   });
-  expect(strong?.outfits.theseus?.items).toEqual(['aegeus-sandals', 'ariadne-crown']);
+  expect(strong?.outfits.theseus?.items).toEqual(['ariadne-crown', 'hades-cap']);
+  // Each hero only wears what works for them
+  expect(strong?.outfits.perseus?.items).toEqual(['kibisis', 'hades-cap']);
 });

@@ -118,6 +118,10 @@ export async function jump(page: Page, step: string) {
   await play(page, 'Reprendre');
 }
 
+/** The poster of the cycle that holds a tale. The posters beside it have their own « Jouer » */
+export const poster = (page: Page, tale = 'Le Minotaure') =>
+  page.locator('.shelf > div').filter({ hasText: tale });
+
 /** From the poster of the cycle */
 export async function play(
   page: Page,
@@ -133,9 +137,7 @@ export async function play(
     await expect(page.getByText(`${place + 1} sur ${cycles.length}`)).toBeAttached();
   }
   if (name === 'Jouer') await page.locator('.tale').filter({ hasText: tale }).click();
-  // The posters beside it have their own « Jouer »
-  const poster = page.locator('.shelf > div').filter({ hasText: tale });
-  await (name === 'Jouer' ? poster : page)
+  await (name === 'Jouer' ? poster(page, tale) : page)
     .getByRole('button', { name: new RegExp(`^${name}`) })
     .click();
 }
