@@ -119,7 +119,8 @@ test('a pause just after an answer holds the story, and keeps the answer', async
   await expect(sheet).toBeVisible();
   await expect(page.locator('.scene h1')).toHaveText('Le seuil');
   await button(page, 'Quitter le conte').click();
-  await expect(button(page, 'Reprendre')).toContainText('Dans le Labyrinthe');
+  await button(page, 'Reprendre').click();
+  await expect(curtain(page).getByRole('heading', { name: 'Le Labyrinthe' })).toBeVisible();
 });
 
 test('a duel is announced with both names, and time waits', async ({ page }) => {

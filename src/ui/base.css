@@ -564,6 +564,17 @@ h1:focus {
 .wreaths .faded {
   opacity: 0.28;
 }
+/* On « Reprendre »: only the laurels of the run that was left */
+.button.main > .laurels {
+  margin-left: 0.6rem;
+  vertical-align: -0.25rem;
+}
+.button.main > .laurels .icon {
+  color: inherit;
+}
+.button.main > .laurels .faded {
+  display: none;
+}
 
 .poster.dim .poster-low {
   text-align: center;
