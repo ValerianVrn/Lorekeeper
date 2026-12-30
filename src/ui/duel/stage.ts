@@ -1,6 +1,6 @@
 // The movements of a duel, ported from docs/art/mockups/full-path.html, « The duel, in motion ».
 // Everything runs on Web Animations, including the waits: pausing them all stops time.
-import type { AidEffect, BlowKind, Side } from '../../rules/duel.ts';
+import type { AidEffect, BlowKind, DuelEvent, Side } from '../../rules/duel.ts';
 
 export interface StageElements {
   /** Everything that shakes */
@@ -87,10 +87,10 @@ export class Stage {
     this.track(bar.animate([width(from), ...late, width(to)], { duration: milliseconds }));
   }
 
-  blow(from: Side, kind: BlowKind, damage: number, softened: boolean): Timing {
+  blow({ from, kind, damage, softened, broke }: Extract<DuelEvent, { type: 'blow' }>): Timing {
     if (this.calm) return this.still(from === 'hero' ? 'opponent' : 'hero', damage);
     if (from === 'hero')
-      return kind === 'ability' ? this.giveBack(damage) : this.strike(kind, damage);
+      return kind === 'ability' ? this.giveBack(damage) : this.strike(kind, damage, broke);
     return kind === 'big' ? this.charge(damage, softened) : this.hit(damage, softened);
   }
 
@@ -203,7 +203,7 @@ export class Stage {
   }
 
   /** The hero's blow: larger after a trick */
-  private strike(kind: BlowKind, damage: number): Timing {
+  private strike(kind: BlowKind, damage: number, broke = false): Timing {
     const { x, y } = this.anchors.opponent;
     const strong = kind === 'tricked';
     this.lunge(this.on.hero, 195);
@@ -213,6 +213,8 @@ export class Stage {
       this.slash(x - 20, y + 20, hit + 80, '#fff', 1.1);
       this.ring(x - 20, y, hit + 30, '#ffc65c', 9);
     }
+    // The big blow being prepared is stopped, as with the moly
+    if (broke) this.ring(x, y, hit + 60, '#f0f4ff', 14);
     this.struck('opponent', hit + 30, strong ? 44 : 26, strong ? 0.7 : 0.35);
     this.sparks(x - 20, y, hit + 30, GOLD, strong ? 22 : 14, strong ? 1.5 : 1);
     this.shake(hit + 30, strong ? 12 : 6);

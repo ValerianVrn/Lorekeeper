@@ -97,6 +97,8 @@ An opponent has Défense = Ref × *r*, Vie = Ref × *v* / *r* and Force = Ref ×
 |---|---|---|---|
 | Couronne d'Ariane, rare | The first trick is not weakened by a blow | Divin 20%, unchanged | 69 · 37%, against 69 · 36% with the stat alone |
 | Corne du Kératon, unique | The first guard takes no time, and lasts one action longer | Force 10% instead of 30% | 87 · 64%, against 82 · 40% for a plain 30% |
+| Épée d'Égée, rare | The first use of the ability does not have to recharge | Ruse | Set with *La route d'Athènes* |
+| Massue de Périphétès, unique | The first attack on an opponent preparing a big blow stops it | Force | Set with *La route d'Athènes* |
 
   Measured on the Minotaur of lot 1a at level 9, wearing that item only (51 · 25% with nothing). With the full 30%, the horn wins 95 · 77%: too much for one item.
 - Item slots: one at level 1, two at level 3, three at level 10. Two consumables per run, at most five of each owned.

@@ -35,7 +35,12 @@ export const RARITIES = ['common', 'rare', 'unique'] as const;
 export type Rarity = (typeof RARITIES)[number];
 export const ITEM_SHARE: Record<Rarity, number> = { common: 0.1, rare: 0.2, unique: 0.3 };
 /** Small effects of rare and unique items, once in each duel */
-export const ITEM_EFFECTS = ['steady-trick', 'swift-guard'] as const;
+export const ITEM_EFFECTS = [
+  'steady-trick',
+  'swift-guard',
+  'ready-ability',
+  'charge-breaker',
+] as const;
 export type ItemEffect = (typeof ITEM_EFFECTS)[number];
 export const ITEM_SPEED: Record<Rarity, number> = { common: 10, rare: 15, unique: 20 };
 export const SLOT_LEVELS = [1, 3, 10];
