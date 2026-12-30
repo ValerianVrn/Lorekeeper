@@ -6,7 +6,7 @@ const hurryStory = () => {
   const { animate } = Element.prototype;
   Element.prototype.animate = function (...values) {
     const animation = animate.apply(this, values);
-    if (this === document.body || this.closest('.scene, .curtain, .ending'))
+    if (this === document.body || this.closest('.scene, .curtain, .ending, .rewards'))
       animation.playbackRate = 40;
     return animation;
   };
