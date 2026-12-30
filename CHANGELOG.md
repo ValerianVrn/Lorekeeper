@@ -6,6 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- A « Collection » button at the top of every menu page and of the hero setup, which finds everything as it was. In the list of tales, the cards are larger and open
 - Just after an answer, a small sign over the picture shows what it gave: a card with its name, or an eye with the XP
 - In a duel, a gold sign shows that a trick is ready, half empty once a blow has weakened it, and « Attaquer » is lit
 - A duel is announced face to face: the screen cut in two, the hero above, the opponent below, and a red « Combattre » button
@@ -51,6 +52,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- On a phone, a poster fills the whole width
 - The chosen difficulty is filled with its colour, and the others step back; « Reprendre » shows the laurels of its run
 - Rewards say what earned them: the XP line by line, with the answer that looked closer, and each card with how it was won. After a replay, the three consumables stay in sight, the chosen one lights up, and it can be changed until « Continuer »
 - Pace of the story: scenes already read come word by word like new ones, every black screen waits for its button, and the first new word comes less than a second after an answer

@@ -129,6 +129,7 @@ collection:
 # How each kind of card is won: before it is, then after
 cards:
   missing: Carte à gagner
+  read: Lire la carte
   source: "D’après : {source}"
   report: "Signaler un problème, bientôt"
   story:

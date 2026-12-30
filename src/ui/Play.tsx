@@ -1,7 +1,7 @@
 import { useState } from 'preact/hooks';
 import type { Duel } from '../../content/schema.ts';
 import { duelSetup, type Preparation } from '../battle.ts';
-import { greece, type LoadedEpisode } from '../content.ts';
+import { greece, type LoadedEpisode, ui } from '../content.ts';
 import {
   dropRun,
   finishRun,
@@ -25,6 +25,7 @@ import {
   winDuel,
 } from '../run.ts';
 import { type Arrival, arrivalAt, Curtain } from './Curtain.tsx';
+import { CollectionScreen } from './collection/CollectionScreen.tsx';
 import { DefeatScreen } from './DefeatScreen.tsx';
 import { DuelScreen } from './duel/DuelScreen.tsx';
 import { duelLabels } from './duel/labels.ts';
@@ -40,12 +41,14 @@ import { useWide } from './use.ts';
 
 interface Props {
   episode: LoadedEpisode;
+  /** The one the player came from, for the collection */
+  cycle: string | undefined;
   /** `finished` after the rewards */
   onLeave: (finished?: true) => void;
 }
 
 /** One episode, from the hero setup to the rewards. A run that was left goes on where it was */
-export function Play({ episode, onLeave }: Props) {
+export function Play({ episode, cycle, onLeave }: Props) {
   const { save, update, covered } = useGame();
   /** Before the run begins. Once it has, the save holds it */
   const [draft, prepare] = useState<Preparation>(() => preparationFor(save, greece, episode));
@@ -72,6 +75,8 @@ export function Play({ episode, onLeave }: Props) {
   /** Behind a curtain, everything is new */
   const [visit, setVisit] = useState(0);
   const [gains, giveGains] = useGains();
+  /** The collection, opened from the hero setup, which waits as it was */
+  const [browsing, browse] = useState(false);
   const difficulty = (saved?.preparation ?? draft).difficulty;
 
   const readIds = save.read[episode.id] ?? [];
@@ -87,6 +92,15 @@ export function Play({ episode, onLeave }: Props) {
 
   if (rewards)
     return <RewardsScreen episode={episode} rewards={rewards} onContinue={() => onLeave(true)} />;
+  if (browsing)
+    return (
+      <CollectionScreen
+        back={ui('collection.back')}
+        content={greece}
+        cycle={cycle}
+        onBack={() => browse(false)}
+      />
+    );
   return (
     <>
       {screen()}
@@ -152,6 +166,7 @@ export function Play({ episode, onLeave }: Props) {
           preparation={saved?.preparation ?? draft}
           onChange={change}
           resuming={Boolean(shown)}
+          onCollection={() => browse(true)}
           onBack={() => (saved ? show('defeat') : onLeave())}
           onBegin={() => {
             if (saved) return show(undefined);

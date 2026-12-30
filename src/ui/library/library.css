@@ -1,4 +1,4 @@
-/* Posters side by side, with the edge of the next one */
+/* Posters side by side, each as wide as the window */
 .library {
   position: relative;
 }
@@ -15,12 +15,9 @@
   display: none;
 }
 .shelf > div {
-  flex: 0 0 calc(100% - 1rem);
+  flex: 0 0 100%;
   scroll-snap-align: start;
   scroll-snap-stop: always;
-}
-.shelf > div:last-child {
-  flex-basis: 100%;
 }
 .library .poster {
   height: 100%;
@@ -175,41 +172,80 @@
   height: 100%;
   background: #ffc65c;
 }
-/* The cards of the chosen tale, on one line */
+/* The cards of the chosen tale, large enough for a thumb */
 .tale-cards {
   display: grid;
-  grid-template-columns: repeat(9, 1fr);
-  gap: 0.3rem;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.45rem;
   margin: 0;
   padding: 0.5rem;
   border-radius: 8px;
   background: #0b0705d9;
   list-style: none;
 }
-.tale-cards li {
-  display: grid;
-  justify-items: center;
-  align-content: start;
-  gap: 0.2rem;
+.tale-cards button {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
 }
 .tale-cards .myth-card {
-  width: 100%;
   border-width: 1px;
-  border-radius: 3px;
+  border-radius: 4px;
 }
-.tale-cards .myth-card b {
-  min-height: 0.5rem;
-  padding: 0;
+/* How a missing card is won */
+.kind-badge {
+  position: absolute;
+  right: -0.2rem;
+  bottom: -0.2rem;
+  display: grid;
+  place-items: center;
+  width: 1.45rem;
+  height: 1.45rem;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  background: var(--ground);
 }
-.tale-cards .missing .myth-card {
+.kind-badge .icon {
+  width: 0.9rem;
+  height: 0.9rem;
+}
+.library .card-sheet,
+.library .card-sheet h2 {
+  text-align: center;
+}
+.library .card-sheet h2 {
+  font-size: 1.35rem;
+  color: var(--accent);
+}
+.card-sheet .myth-card {
+  width: min(9.5rem, 38dvh);
+  margin: 0.8rem auto;
+}
+.card-sheet .myth-card b {
+  min-height: 2.4rem;
+  font-size: 0.95rem;
+}
+.missing > button > .myth-card,
+.card-sheet.missing .myth-card {
   border-color: #8a7565;
 }
-.tale-cards .missing .vase {
-  filter: grayscale(1) brightness(0.5);
+.missing > button .vase,
+.card-sheet.missing .vase {
+  filter: grayscale(1) brightness(0.55);
 }
-.tale-cards .icon {
-  width: 0.95rem;
-  height: 0.95rem;
+.card-sheet .how {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  margin-bottom: 0.4rem;
+  line-height: 1.25;
+}
+.card-sheet .how .icon {
+  color: var(--accent);
 }
 .tale.shut {
   border-color: #6a3b24;
@@ -256,9 +292,6 @@
 }
 
 @media (min-width: 900px) {
-  .shelf > div {
-    flex-basis: 100%;
-  }
   .library .poster-low {
     width: 46rem;
     max-width: 60%;

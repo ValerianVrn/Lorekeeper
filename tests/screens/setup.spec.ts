@@ -162,3 +162,27 @@ test('items and consumables are taken, seen, and taken off', async ({ page }) =>
   await expect(button(page, 'Couronne d’Ariane')).toBeVisible();
   await expect(button(page, 'Moly')).toBeVisible();
 });
+
+test('the collection opens from the setup, and comes back with nothing lost', async ({ page }) => {
+  await openSetup(page, 6);
+  await button(page, 'Facile').click();
+  await button(page, 'Ajouter un point en Force').click();
+  await button(page, 'Ajouter un point en Force').click();
+  await button(page, 'Couronne d’Ariane').click();
+  await button(page, 'Laisser la place libre').click();
+  await button(page, 'Choisis un consommable').click();
+  await button(page, 'Moly').click();
+  await button(page, 'Prendre').click();
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+
+  await button(page, 'Collection').click();
+  await expect(page.getByRole('heading', { name: 'Collection' })).toBeFocused();
+  await button(page, 'Objets').click();
+  await button(page, 'Retour').click();
+
+  await expect(page.getByRole('heading', { name: 'Thésée' })).toBeFocused();
+  await expect(button(page, 'Facile')).toHaveAttribute('aria-pressed', 'true');
+  await expect(tile(page, 'Force').locator('.tile-placed')).toHaveText('2');
+  await expect(button(page, 'Couronne d’Ariane')).toHaveCount(0);
+  await expect(button(page, 'Moly')).toBeVisible();
+});

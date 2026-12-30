@@ -1,16 +1,17 @@
 import { useState } from 'preact/hooks';
 import { Icon } from '../../art/icons.tsx';
-import { type CardEntry, cardsOf, cardText } from '../../cards.ts';
+import { type CardEntry, cardsOf, cardText, howWon } from '../../cards.ts';
 import { type LoadedEpisode, type Mythology, type Shown, ui } from '../../content.ts';
 import { dropRun, winsOf } from '../../game.ts';
 import { bestWin } from '../../rules/progress.ts';
 import { type CycleState, cycleStates, finishedTales, type Tale } from '../../unlocks.ts';
+import { CardScreen } from '../collection/CardScreen.tsx';
 import { useGame } from '../game.tsx';
 import { Laurels } from '../Laurels.tsx';
 import { KIND_ICONS, MythCard } from '../MythCard.tsx';
 import { PosterPage } from '../Poster.tsx';
 import { Sheet } from '../Sheet.tsx';
-import { LayerButton } from '../Tools.tsx';
+import { CollectionButton, LayerButton } from '../Tools.tsx';
 import { useTitleFocus } from '../use.ts';
 import { Counters } from './Counters.tsx';
 import { Shelf } from './Shelf.tsx';
@@ -29,6 +30,14 @@ export function CyclesScreen({ mythology, content, at, onMove, onBack, onPlay, o
   const { save } = useGame();
   const title = useTitleFocus();
   const poster = mythology.poster ?? '';
+  /** A won card, read from the list of its tale */
+  const [reading, read] = useState<CardEntry>();
+  /** The tale chosen in each cycle, kept while a card is read */
+  const [picks, setPicks] = useState<Record<string, string>>({});
+  if (reading)
+    return (
+      <CardScreen card={reading} back={ui('collection.back')} onBack={() => read(undefined)} />
+    );
   // A cycle with nothing to show is left out: all its tales are hidden sensitive ones
   const states = cycleStates(save, content).filter(({ tales }) => tales.length > 0);
   return (
@@ -41,7 +50,10 @@ export function CyclesScreen({ mythology, content, at, onMove, onBack, onPlay, o
           <Icon name="left" />
           {mythology.name}
         </button>
-        <LayerButton layer="settings" />
+        <span class="bar-end">
+          <CollectionButton onOpen={onCards} />
+          <LayerButton layer="settings" />
+        </span>
       </header>
       <Shelf
         label={mythology.name}
@@ -53,7 +65,15 @@ export function CyclesScreen({ mythology, content, at, onMove, onBack, onPlay, o
             const art = state.cycle.poster ?? poster;
             return state.open ? (
               <PosterPage art={art} near={near}>
-                <OpenCycle state={state} content={content} onPlay={onPlay} onCards={onCards} />
+                <OpenCycle
+                  state={state}
+                  content={content}
+                  onPlay={onPlay}
+                  onCards={onCards}
+                  onRead={read}
+                  picked={picks[state.cycle.id]}
+                  onPick={(tale) => setPicks({ ...picks, [state.cycle.id]: tale })}
+                />
               </PosterPage>
             ) : (
               <PosterPage art={art} near={near} kind="shut">
@@ -72,26 +92,27 @@ interface CycleProps {
   content: Mythology;
 }
 
-function OpenCycle({
-  state,
-  content,
-  onPlay,
-  onCards,
-}: CycleProps & Pick<Props, 'onPlay' | 'onCards'>) {
+interface OpenProps extends CycleProps, Pick<Props, 'onPlay' | 'onCards'> {
+  picked: string | undefined;
+  onPick: (tale: string) => void;
+  onRead: (card: CardEntry) => void;
+}
+
+function OpenCycle(props: OpenProps) {
+  const { state, content, picked: chosen, onPick, onPlay, onCards, onRead } = props;
   const { cycle, tales, finished } = state;
   const { save, update } = useGame();
   const cards = cardsOf(cycle, content);
   // A tale left in the middle, or the first one still to finish
   const open = tales.filter((tale) => tale.state === 'open');
-  const [picked, pick] = useState(
-    () =>
-      (
-        open.find(({ id }) => save.runs[id]) ??
-        open.find(({ id }) => !bestWin(winsOf(save, id))) ??
-        open[0] ??
-        tales[0]
-      )?.id,
-  );
+  const picked =
+    chosen ??
+    (
+      open.find(({ id }) => save.runs[id]) ??
+      open.find(({ id }) => !bestWin(winsOf(save, id))) ??
+      open[0] ??
+      tales[0]
+    )?.id;
   const [replacing, replace] = useState<LoadedEpisode>();
   const episode = open.find(({ id }) => id === picked)?.episode;
   const run = episode && save.runs[episode.id];
@@ -111,12 +132,14 @@ function OpenCycle({
               content={content}
               cards={cards.filter((card) => card.episode === tale.id)}
               picked={tale.id === picked}
-              onPick={() => pick(tale.id)}
+              onPick={() => onPick(tale.id)}
             />
           </li>
         ))}
       </ul>
-      {episode && <TaleCards cards={cards.filter((card) => card.episode === episode.id)} />}
+      {episode && (
+        <TaleCards cards={cards.filter((card) => card.episode === episode.id)} onRead={onRead} />
+      )}
       {episode && (
         <button type="button" class="button main" onClick={() => onPlay(episode)}>
           {ui(run ? 'cycles.resume' : 'cycles.play')}
@@ -196,24 +219,60 @@ function TaleTile({ tale, content, cards, picked, onPick }: TileProps) {
   );
 }
 
-/** Every card of the chosen tale: in colour once won, otherwise grey with how it is won */
-function TaleCards({ cards }: { cards: CardEntry[] }) {
+/** Every card of the chosen tale, large enough for a thumb: in colour once won, otherwise grey */
+function TaleCards({ cards, onRead }: { cards: CardEntry[]; onRead: (card: CardEntry) => void }) {
   const { save } = useGame();
+  const [asked, ask] = useState<CardEntry>();
+  const has = ({ id }: CardEntry) => save.cards.includes(id);
   return (
-    <ul class="tale-cards" aria-label={ui('library.cards')}>
-      {cards.map(({ id, kind }) => {
-        const won = save.cards.includes(id);
-        return (
-          <li key={id} class={won ? undefined : 'missing'}>
-            <MythCard id={id} missing />
-            <span class="hidden">
-              {won ? cardText(id, 'name') : `${ui('cards.missing')}, ${ui(`cards.${kind}.short`)}`}
-            </span>
-            {!won && <Icon name={KIND_ICONS[kind]} />}
+    <>
+      <ul class="tale-cards" aria-label={ui('library.cards')}>
+        {cards.map((card) => (
+          <li key={card.id} class={has(card) ? undefined : 'missing'}>
+            <button type="button" aria-haspopup="dialog" onClick={() => ask(card)}>
+              <MythCard id={card.id} bare />
+              <span class="hidden">
+                {has(card)
+                  ? cardText(card.id, 'name')
+                  : `${ui('cards.missing')}, ${ui(`cards.${card.kind}.short`)}`}
+              </span>
+              {!has(card) && (
+                <span class="kind-badge">
+                  <Icon name={KIND_ICONS[card.kind]} />
+                </span>
+              )}
+            </button>
           </li>
-        );
-      })}
-    </ul>
+        ))}
+      </ul>
+      {asked && (
+        <Sheet
+          class={has(asked) ? 'card-sheet' : 'card-sheet missing'}
+          title={has(asked) ? cardText(asked.id, 'name') : ui('cards.missing')}
+          // Its name is read on the card
+          quiet={has(asked)}
+          onClose={() => ask(undefined)}
+        >
+          {(close) => (
+            <>
+              <MythCard id={asked.id} bare={!has(asked)} large />
+              <p class="how">
+                <Icon name={KIND_ICONS[asked.kind]} />
+                {has(asked) ? howWon(asked) : ui(`cards.${asked.kind}.how`)}
+              </p>
+              {has(asked) && (
+                <button type="button" class="button main" onClick={() => onRead(asked)}>
+                  {ui('cards.read')}
+                </button>
+              )}
+              <button type="button" class={has(asked) ? 'button' : 'button main'} onClick={close}>
+                {ui('close')}
+              </button>
+            </>
+          )}
+        </Sheet>
+      )}
+    </>
   );
 }
 
