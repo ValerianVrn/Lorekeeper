@@ -29,9 +29,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Drawings of the whole Minotaur tale: Égée, Minos, Taurus, Deucalion, Dionysos, the young Athenians, the pilot; the port, the deck, the games, the gate, Naxos and Délos
 - The whole Minotaur tale: every scene and answer, and two more duels, Taurus and Deucalion, tuned on every path
 - The Minotaur tale was checked against the ancient sources (`factcheck.md`): four cards reworded, and a test that asks for a new check when a text changes
-- Sound effects in duels, choices and rewards, which can be turned off
 - The game opens and plays without a connection, and offers to be installed after the first finished tale
-- Settings: sound, sensitive tales, fewer movements, text size, and erasing the progress
+- Settings: sensitive tales, fewer movements, text size, and erasing the progress
 - « Comment jouer »: every stat, action and icon, from the setup, a duel and the settings
 - Scenes already read can be skipped up to the next choice or duel
 - After some choices, the duel says « Un grand coup ! » in words
@@ -58,6 +57,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - The Minotaur tuned again on both answers: Hard is nearly out of reach at level 6 and fair at level 9
 - Hero setup: one tile per stat, tapped or held to place points, with what they change in percent; an « i » without numbers; a warning when points are left; a computer layout that fills the window
 - Duel screen: the scene fills the screen with the bars over it, buttons have no numbers, and a hint shows only while a big blow is being prepared
+
+### Removed
+
+- Sound effects and their setting: the game is silent until the audio lot. Older saves keep their progress
 
 ### Fixed
 

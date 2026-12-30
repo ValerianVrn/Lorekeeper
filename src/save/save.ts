@@ -6,13 +6,12 @@ import type { Progress, Wins } from '../rules/progress.ts';
 import type { Points } from '../rules/stats.ts';
 import type { Run } from '../run.ts';
 
-export const VERSION = 1;
+export const VERSION = 2;
 
 export const TEXT_SIZES = ['small', 'normal', 'large'] as const;
 export type TextSize = (typeof TEXT_SIZES)[number];
 
 export interface Settings {
-  sound: boolean;
   /** Show episodes about sensitive themes. Missing until the first screen is answered */
   sensitive?: boolean;
   /** Less movement, on top of the setting of the device */
@@ -65,7 +64,7 @@ export const newSave = (): Save => ({
   wins: {},
   read: {},
   lessons: [],
-  settings: { sound: true, calm: false, text: 'normal' },
+  settings: { calm: false, text: 'normal' },
   runs: {},
 });
 
@@ -76,10 +75,16 @@ export function parseSave(text: string): Save {
   return check(migrate(found as { version?: unknown }));
 }
 
-function migrate(found: { version?: unknown }): Partial<Save> {
-  // Version 1 is the first: older formats will be brought up to date here, one step at a time
-  if (found.version !== VERSION) throw new Error(`Unknown version: ${String(found.version)}`);
-  return found as Partial<Save>;
+/** Brings an older format up to date, one version at a time */
+function migrate(found: { version?: unknown; settings?: unknown }): Partial<Save> {
+  let save = found;
+  // 2: the game is silent until the audio lot, and no longer has a sound setting
+  if (save.version === 1) {
+    const { sound: _, ...settings } = (save.settings ?? {}) as Record<string, unknown>;
+    save = { ...save, version: 2, ...(save.settings !== undefined && { settings }) };
+  }
+  if (save.version !== VERSION) throw new Error(`Unknown version: ${String(save.version)}`);
+  return save as Partial<Save>;
 }
 
 /** Every part must be of the kind the game expects, or the whole save is set aside */

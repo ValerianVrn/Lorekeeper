@@ -11,8 +11,6 @@ import {
   opponentAct,
   type Side,
 } from '../../rules/duel.ts';
-import { play } from '../../sound.ts';
-import { soundsOf } from './sounds.ts';
 import type { Stage } from './stage.ts';
 
 export interface DuelView {
@@ -90,7 +88,6 @@ export function useDuel(setup: DuelSetup, connect: () => DuelParts, paused: bool
         let events: DuelEvent[];
         if (who === 'hero') {
           setView({ state, choosing: true, over: false });
-          play('turn');
           const action = await new Promise<HeroAction>((resolve) => {
             choose.current = resolve;
           });
@@ -101,10 +98,7 @@ export function useDuel(setup: DuelSetup, connect: () => DuelParts, paused: bool
         for (const [index, event] of events.entries()) {
           setView({ state: shown, event, choosing: false, over: false });
           const { impact, end } = movement(stage, event);
-          const { first, landing } = soundsOf(event);
-          if (first) play(first);
           await stage.wait(impact);
-          if (landing) play(landing);
           shown = index === events.length - 1 ? state : shownAfter(shown, event);
           setView({ state: shown, event, choosing: false, over: false });
           await stage.wait(end - impact);

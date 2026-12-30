@@ -29,7 +29,7 @@ test.each(Array.from({ length: VERSION }, (_, index) => index + 1))(
     expect(save.version).toBe(VERSION);
     expect(save).toMatchObject({ level: 6, xp: 120, cards: ['minotaur', 'taurus'] });
     expect(save.runs['theseus-minotaur']?.run.step).toBe('labyrinth');
-    expect(save.settings.text).toBe('large');
+    expect(save.settings).toEqual({ sensitive: true, calm: false, text: 'large' });
   },
 );
 
@@ -47,6 +47,7 @@ test.each([
   'not a save',
   '{"version":99}',
   '{"version":1,"level":2}',
+  '{"version":2,"level":2}',
   JSON.stringify({ ...newSave(), level: 'x' }),
 ])('an unreadable save is kept aside, and the player is told: %s', (text) => {
   const storage = device();

@@ -3,7 +3,6 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import type { Choice, Scene } from '../../content/schema.ts';
 import { greece, type LoadedEpisode, ui } from '../content.ts';
 import { contradicts, type Skip } from '../run.ts';
-import { play } from '../sound.ts';
 import { FADE_IN, FADE_OUT, useFlow, useTap } from './flow.ts';
 import { CROSSFADE, ScenePicture } from './ScenePicture.tsx';
 import { isCalm, useTitleFocus } from './use.ts';
@@ -93,7 +92,6 @@ export function SceneScreen(props: Props) {
 
   const pick = async (choice: Choice) => {
     if (chosen) return;
-    play('choice');
     choose(choice.id);
     flow.begin();
     const goOn = contradicts(choice)
