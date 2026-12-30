@@ -1,5 +1,17 @@
+import { globSync, readFileSync } from 'node:fs';
 import AxeBuilder from '@axe-core/playwright';
 import { test as base, expect, type Locator, type Page } from '@playwright/test';
+import { parse } from 'yaml';
+import type { Episode } from '../../content/schema.ts';
+
+/** Every tale that is made, with its title */
+export const TALES = globSync('content/*/*/episode.yaml')
+  .sort()
+  .map((path) => ({
+    ...(parse(readFileSync(path, 'utf8')) as Episode),
+    title: parse(readFileSync(path.replace('episode.yaml', 'texts.fr.yaml'), 'utf8'))
+      .title as string,
+  }));
 
 /** The black screens, fades and words of the story, forty times faster */
 const hurryStory = () => {
@@ -13,13 +25,52 @@ const hurryStory = () => {
 };
 
 /**
+ * A player who has finished the road to Athens, and owns what the Minotaur tale gives up to that
+ * level: most tests play that tale. The players lent by the game itself are in src/save/trial.ts
+ */
+const lendPlayer = () => {
+  const level = Number(new URLSearchParams(location.search).get('niveau'));
+  const key = `lorekeeper-trial-${level}`;
+  if (!level || localStorage.getItem(key)) return;
+  const [medium, hard] = [level >= 4, level >= 6];
+  const items = [...(medium ? ['aegeus-sandals'] : []), ...(hard ? ['ariadne-crown'] : [])];
+  const save = {
+    version: 2,
+    level,
+    xp: 0,
+    outfits: { theseus: { points: {}, items, consumables: [] } },
+    items,
+    consumables: medium ? { ambrosia: 2, 'maron-wine': 2, moly: 2 } : {},
+    gifts: 0,
+    cards: [...(medium ? ['minotaur'] : []), ...(hard ? ['taurus', 'dionysus'] : [])],
+    wins: {
+      'road-to-athens': { easy: 1 },
+      ...(medium && { 'theseus-minotaur': { easy: 1, ...(hard && { medium: 1 }) } }),
+    },
+    read: {},
+    lessons: [],
+    settings: { calm: false, text: 'normal', sensitive: true },
+    runs: {},
+  };
+  localStorage.setItem(key, JSON.stringify(save));
+};
+
+/**
  * Every test also fails on an error in the console, or a request to another site. The story goes
  * fast, unless a test asks for its real pace
  */
-export const test = base.extend<{ quiet: undefined; pace: 'fast' | 'real'; story: undefined }>({
+export const test = base.extend<{
+  quiet: undefined;
+  pace: 'fast' | 'real';
+  /** Whether the tests lend their own player, or leave that to the game */
+  player: 'tests' | 'game';
+  story: undefined;
+}>({
   pace: ['fast', { option: true }],
+  player: ['tests', { option: true }],
   story: [
-    async ({ page, pace }, use) => {
+    async ({ page, pace, player }, use) => {
+      if (player === 'tests') await page.addInitScript(lendPlayer);
       if (pace === 'fast') {
         await page.addInitScript(hurryStory);
         // Whatever comes next waits behind the link between two scenes
@@ -63,21 +114,27 @@ export async function jump(page: Page, step: string) {
   await play(page, 'Reprendre');
 }
 
-/** From the poster of the tale */
-export async function play(page: Page, name: 'Jouer' | 'Reprendre' = 'Jouer') {
+/** From the poster of the cycle */
+export async function play(
+  page: Page,
+  name: 'Jouer' | 'Reprendre' = 'Jouer',
+  tale = 'Le Minotaure',
+) {
   await page.getByRole('button', { name: 'Entrer' }).click();
+  // The tale left in the middle is already chosen
+  if (name === 'Jouer') await page.locator('.tale').filter({ hasText: tale }).click();
   await page.getByRole('button', { name: new RegExp(`^${name}`) }).click();
 }
 
 /** Opens the hero setup, with a player of that level (src/save/trial.ts) */
-export async function openSetup(page: Page, level: number) {
+export async function openSetup(page: Page, level: number, tale?: string) {
   await page.goto(`/?niveau=${level}`);
-  await play(page);
+  await play(page, 'Jouer', tale);
 }
 
 /** From the setup to the door of the Labyrinth, or to another step, with a player of that level */
-export async function begin(page: Page, level = 1, step = 'gate') {
-  await openSetup(page, level);
+export async function begin(page: Page, level = 1, step = 'gate', tale?: string) {
+  await openSetup(page, level, tale);
   await leaveSetup(page);
   await jump(page, step);
 }

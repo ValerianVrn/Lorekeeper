@@ -78,7 +78,7 @@ Trézène and its rock, on a mountain road · the road near Épidaure · the Ist
 | Sciron | A brigand | A good man, killed later in a war (the Megarians, in Plutarch 10) |
 | Procuste | Two beds, a hammer (Apollodorus) | One bed (Diodorus, Plutarch); anvils (Hyginus) |
 | The poison | As soon as he arrives (Plutarch) | After the bull of Marathon (Apollodorus) |
-| Médée | Expelled by the king (Apollodorus) | She flees in a whirlwind (Ovid) |
+| Médée | Expelled by Thésée (Apollodorus) | She flees in a whirlwind (Ovid) |
 
 ## Room to invent
 

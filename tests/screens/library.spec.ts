@@ -21,8 +21,8 @@ test('mythologies are turned with arrows and keys, and the last place is kept', 
   page,
 }) => {
   await page.goto('/?niveau=1');
-  await expect(page.getByText('Cartes 0/10')).toBeVisible();
-  await expect(page.getByText('Contes terminés 0/49')).toBeVisible();
+  await expect(page.getByText(/^Cartes 0\//)).toBeVisible();
+  await expect(page.getByText('Contes terminés 1/49')).toBeVisible();
   await expectGoodScreen(page);
   await button(page, 'Suivant').click();
   await expect(page.getByText('2 sur 4')).toBeAttached();
@@ -45,6 +45,7 @@ test('a cycle shows its tales, and a locked one what it needs', async ({ page })
   await page.goto('/?niveau=6');
   await button(page, 'Entrer').click();
   const tale = page.locator('.tale').filter({ hasText: 'Le Minotaure' });
+  await tale.click();
   await expect(tale).toHaveAttribute('aria-pressed', 'true');
   await expect(tale).toContainText('Moyen');
   await expect(tale).toContainText('Cartes 3/9');
@@ -56,15 +57,26 @@ test('a cycle shows its tales, and a locked one what it needs', async ({ page })
   await expect(cards.nth(1)).toHaveText('Carte à gagner, Scénario');
   await expect(cards.last()).toHaveText('Carte à gagner, Difficile');
   await expect(cards.last()).toBeInViewport({ ratio: 1 });
-  await expect(page.getByText('La route d’Athènes').locator('..')).toContainText('Bientôt');
-  await expect(page.getByText('Cartes 3/10')).toBeVisible();
+  await expect(page.getByText('Phèdre et Hippolyte').locator('..')).toContainText('Bientôt');
+  await expect(page.getByText('Cartes 3/19')).toBeVisible();
   await expectGoodScreen(page);
   for (let place = 2; place <= 4; place++) {
     await button(page, 'Suivant').click();
     await expect(page.getByText(`${place} sur 13`)).toBeAttached();
   }
-  await expect(page.getByText('Contes à finir pour l’ouvrir 1/3')).toBeInViewport();
+  await expect(page.getByText('Contes à finir pour l’ouvrir 2/3')).toBeInViewport();
   await expect(page.getByRole('heading', { name: 'Orgueil et châtiments' })).toBeVisible();
+  await expectGoodScreen(page);
+});
+
+test('a new player finds the road to Athens open, and the Minotaur behind it', async ({ page }) => {
+  await page.goto('/');
+  await button(page, 'Oui, tout afficher').click();
+  await button(page, 'Entrer').click();
+  const tale = (name: string) => page.locator('.tale').filter({ hasText: name });
+  await expect(tale('La route d’Athènes')).toHaveAttribute('aria-pressed', 'true');
+  await expect(tale('Le Minotaure')).toContainText('Le conte précédent est à finir d’abord');
+  await expect(page.locator('.tale-cards li')).toHaveCount(9);
   await expectGoodScreen(page);
 });
 
@@ -97,6 +109,7 @@ test('a card of the tale opens: a won one to be read, a missing one with how to 
 }) => {
   await page.goto('/?niveau=6');
   await button(page, 'Entrer').click();
+  await page.locator('.tale').filter({ hasText: 'Le Minotaure' }).click();
   const cards = page.locator('.tale-cards button');
   // Large enough for a thumb
   for (const box of await cards.evaluateAll((all) => all.map((one) => one.getBoundingClientRect())))

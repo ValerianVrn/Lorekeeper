@@ -12,7 +12,7 @@ Formulas, starting values and limits: `spec.md` section 3. An episode only sets 
 1. **Enter the starting values**: the hero's profile, each opponent's style and nature (human or monster, which sets their resistance), the style table, the tale level from 3.5.
 2. **New ability:** write its rule and tests first, then find its strength. It is right when the careful player wins clearly more often in Hard with it than without it, and using it every time it is ready is not always the best move.
 3. **Run the automated duels** (`npx vitest run tests/duels`, which covers every duel in `content/`) at the three difficulties, and read all three players: careful, distracted, only attacks.
-4. **Tune** *v* and *f* until all are within 3.7:
+4. **Tune.** `npm run tune -- greek/01-road-to-athens duel-sciron hard` searches *v*, *f* and `prepare` on every path in a few seconds, and prints the values with the most room. Pick one, then run the tests. To understand a result, or go further by hand:
 
 | What you see | Change |
 |---|---|
@@ -22,7 +22,7 @@ Formulas, starting values and limits: `spec.md` section 3. An episode only sets 
 | More than 16 turns | lower *v*, raise *f* |
 | Under 6 turns | raise *v*, lower *f* |
 
-   If no pair fits, change the style's move shares by 10 points at most (`prepare` beside *v* and *f* in `episode.yaml`), then try another style.
+   When nothing fits, look first at the two answers of the choice: if their results are more than about 25 points apart in Hard, change the effect of one of them (`spec.md` 3.7, "What lot 2 found"), and its outcome scene with it. Otherwise change the style's move shares by less than 10 points (`prepare` beside *v* and *f* in `episode.yaml`), then try another style.
 5. **Check around it:** two levels under and five above the recommended one; each choice; each consumable; each item that can be owned; points all in one stat.
 
 ## Done

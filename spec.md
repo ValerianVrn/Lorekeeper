@@ -98,10 +98,10 @@ An opponent has Défense = Ref × *r*, Vie = Ref × *v* / *r* and Force = Ref ×
 |---|---|---|---|
 | Couronne d'Ariane, rare | The first trick is not weakened by a blow | Divin 20%, unchanged | 69 · 37%, against 69 · 36% with the stat alone |
 | Corne du Kératon, unique | The first guard takes no time, and lasts one action longer | Force 10% instead of 30% | 87 · 64%, against 82 · 40% for a plain 30% |
-| Épée d'Égée, rare | The first use of the ability does not have to recharge | Ruse | Set with *La route d'Athènes* |
-| Massue de Périphétès, unique | The first attack on an opponent preparing a big blow stops it | Force | Set with *La route d'Athènes* |
+| Épée d'Égée, rare | The first use of the ability does not have to recharge | Ruse 20%, unchanged | 58 · 92%, against 51 · 88% with the stat alone |
+| Massue de Périphétès, unique | The first attack on an opponent preparing a big blow stops it | Force 10% instead of 30% | 66 · 91%, against 64 · 95% for a plain 30% |
 
-  Measured on the Minotaur of lot 1a at level 9, wearing that item only (51 · 25% with nothing). With the full 30%, the horn wins 95 · 77%: too much for one item.
+  Measured at level 9, wearing that item only: the first two on the Minotaur of lot 1a, after either answer (51 · 25% with nothing), the others on Périphétès, without an answer that helps, then acting first (42 · 80% with nothing). With the full 30%, the horn wins 95 · 77%: too much for one item.
 - Item slots: one at level 1, two at level 3, three at level 10. Two consumables per run, at most five of each owned.
 - The first win at a difficulty gives its item; later wins give one consumable, chosen among three.
 - In Easy, each retry has +10% health, up to +50%.
@@ -142,6 +142,12 @@ A careful duel lasts 6 to 16 player turns.
 - Win rates of Taurus and the Minotaur moved by one point at most, so resistance changes what the player sees, not the difficulty.
 - A guard that cancels a trick costs the careful player 3 to 5 points against Deucalion in Medium and Hard. Keeping the trick, under a guard of one's own, until the other is lowered is the best answer.
 
+**What lot 2 found**, with La route d'Athènes and Le Minotaure at its new levels:
+
+- `npm run tune` searches the values of a duel on every path in a few seconds. The six duels fit without leaving their style.
+- Two answers that help too differently cannot share a duel: an *enraged* Procuste against one surprised in his sleep (*full bar*) stayed 25 to 30 points apart in Hard, whatever *v* and *f*. With *less defense* instead, they are 15 apart. Change an effect before the numbers.
+- « Item expected at that point » is now the one the tale itself gives, so that a new tale never changes the tuning of an older one.
+
 Other abilities are not simulated yet.
 
 ## 4. Making an episode
@@ -161,7 +167,7 @@ The same steps for every episode, done by agents without the author. The list of
 - **Outcome scene:** each answer that changes a duel leads to its own short scene: one picture and 25 to 45 words, showing what the choice caused. When the duel comes next, the scene ends on its first move and says why it starts that way. When the duel comes later, the scene leads back to the story, and the label in the duel recalls it. It never says what the other answer would have given.
 - **Link:** each change of place or time, and each scene after a duel, begins with one or two sentences, 10 to 30 words, on the black screen that names the place. They answer: where are we, how much time has passed, why are we here, and what did the victory change. Example: « Minos a salué ta victoire. Mais le tribut reste dû : demain, vous entrerez tous dans le Labyrinthe. » Links may invent small moments, never an event of the myth, and are part of the fact check. When the scene before can end on two answers, the link must follow from both.
 - **Order:** 1 and 2 first; then 3, 4 and 5 can run together; then 6 and 7.
-- **Pull requests:** one for steps 1 and 2, then one per step, or several for drawings.
+- **Pull requests:** one for steps 1 and 2, one or several for drawings, one for anything the rules lack, then one that holds steps 3, 4, 6 and 7: the tale is playable as soon as its `episode.yaml` exists, and the checks ask for its texts, its numbers and its `factcheck.md` together.
 - **When stuck:** a doubtful fact is left out of cards. If the myth does not fit the rules, or needs a new rule or screen, that episode stops and the question goes to the author; the others continue.
 - **New hero:** the ability in the list is a direction. It becomes final at step 3, and is then the same in all of that hero's episodes.
 - **End of a cycle:** the author receives the address, what is new, what to judge, and the doubts that were settled.

@@ -18,13 +18,13 @@ Runs `spec.md` section 4 for one episode. The author has approved the list and i
 |---|---|---|---|
 | 1 | `myth-research` | `research.md` | with 2 |
 | 2 | `episode-design` | `episode.md` | 1 and 2 together, merged before the rest |
-| 3 | `duel-balance` (battle episodes) | hero and opponent data | own |
-| 4 | `episode-writer` | French texts and episode data | own |
-| 5 | `episode-art` | drawings | one or several |
-| 6 | `myth-fact-check`, in a fresh session | `factcheck.md` | own, with the corrections |
-| 7 | `episode-qa` | passing checks, screenshots | own |
+| 3 | `duel-balance` (battle episodes) | hero and opponent data | the playable one. A new ability or effect: its own, before |
+| 4 | `episode-writer` | French texts and episode data | the playable one |
+| 5 | `episode-art` | drawings | one or several, before the playable one |
+| 6 | `myth-fact-check`, in a fresh session or a subagent that did not write | `factcheck.md` | the playable one, with the corrections |
+| 7 | `episode-qa` | passing checks, screenshots | the playable one |
 
-3, 4 and 5 can run together once 2 is merged. For a cycle, make its episodes in the order of the list; several can be in progress if they do not share a new hero.
+3, 4 and 5 can run together once 2 is written. The tale is playable as soon as its `episode.yaml` is on `develop`: until then it shows « Bientôt », so steps 3, 4, 6 and 7 arrive in one pull request. When the tale is not the last of the list, the `episodesBefore` of those after it, and their duels, change in that same pull request. For a cycle, make its episodes in the order of the list; several can be in progress if they do not share a new hero.
 
 ## When something does not fit
 

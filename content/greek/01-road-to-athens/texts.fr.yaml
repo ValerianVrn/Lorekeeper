@@ -1,0 +1,313 @@
+# French texts of La route d'Athènes, called by key from episode.yaml
+title: La route d’Athènes
+
+# `opening` is the black screen before a new place or moment: its name, a few words, and the link
+# that says how we got there. `announce` is the one before a duel
+
+rock:
+  opening: { name: Trézène, detail: "Dans la montagne, au petit matin" }
+  title: Le rocher
+  picture: "Au soleil levant, Thésée a poussé un énorme rocher. Dessous, une épée et des sandales. Sa mère Éthra le regarde."
+  text:
+    - "Tu t’appelles Thésée, tu as seize ans, et tu ne sais pas qui est ton père. Ce matin, ta mère Éthra t’a mené devant un énorme rocher : « Pousse. »"
+    - "Tu poses l’épaule contre la pierre. Elle bascule. Dessous, une épée et des sandales t’attendent. Un signe est gravé sur la poignée d’ivoire."
+    - "Éthra tremble un peu. Elle garde un secret depuis seize ans."
+  ask-father:
+    choice: Demander à ta mère qui est ton père
+  look-sword:
+    choice: Regarder l’épée de plus près
+
+crossing:
+  title: Deux chemins
+  picture: "Devant le rocher, Éthra montre la mer à Thésée."
+  text:
+    - "« Ton père est Égée, le roi d’Athènes. Il a caché ces objets avant ta naissance. Si tu soulevais le rocher, tu devais les lui porter. »"
+    - "Elle montre la mer. En bateau, le voyage est sûr. Sur la route, des brigands guettent les passants."
+    - "Mais toi, chaque nuit, tu rêves d’Héraclès, le héros qui n’évite aucun monstre. Et cette épée, entre tes mains, n’a encore rien prouvé."
+  take-sea:
+    choice: Prendre la mer
+    chosen: "Tu as choisi : prendre la mer."
+    against: "Il refusa le bateau, malgré les prières de sa mère. Il partit par la route, vers les brigands."
+  take-road:
+    choice: Partir par la route
+
+wood:
+  opening:
+    name: La route d’Épidaure
+    link: "Tu embrasses ta mère, et tu pars à pied, l’épée au côté. Deux jours plus tard, près d’Épidaure, la route entre dans un bois."
+  title: Le colosse assis
+  picture: "Dans un bois sombre, Périphétès, un colosse roux, barre la route à Thésée. Il tient une massue de fer."
+  text:
+    - "Le bois est sombre, et les oiseaux se taisent. Au bord du chemin, un colosse roux est assis, une massue de fer sur les genoux. C’est Périphétès. Il assomme tous ceux qui passent."
+    - "« Cette route est à moi, petit. »"
+    - "Ses bras sont énormes, mais ses jambes le portent mal. Pour se lever, il s’appuie sur sa massue, et il lui faut du temps."
+  watch-legs:
+    choice: Observer comment il se lève
+    # What the duel recalls, one label for each effect in episode.yaml
+    labels: [Grands coups annoncés]
+  walk-fast:
+    choice: Passer d’un pas rapide
+    labels: [Il démarre en retard]
+
+bad-leg:
+  title: La mauvaise jambe
+  picture: "Périphétès s’est levé. Thésée surveille ses jambes."
+  text:
+    - "Tu t’arrêtes, les yeux sur ses genoux. Il se redresse, grogne, avance. Avant de lever sa massue, il plante toujours sa mauvaise jambe."
+    - "Maintenant, tu sais quand viendra le grand coup. Une main énorme attrape ton manteau."
+
+in-haste:
+  title: Trop lent
+  picture: "Thésée passe. Derrière lui, Périphétès se lève en hâte, surpris."
+  text:
+    - "Tu allonges le pas, sans un mot. Le colosse jure, cherche son appui, glisse, se relève enfin. Sa main attrape ton manteau, mais il est déjà essoufflé."
+    - "Tu te retournes avant qu’il lève sa massue."
+
+duel-periphetes:
+  announce: "Le brigand à la massue de fer"
+  title: Périphétès
+  picture: "Thésée face à Périphétès, un colosse roux armé d’une massue de fer, dans un bois."
+  # What his body does while he prepares a big blow
+  hints:
+    - Il plante sa mauvaise jambe.
+    - Sa massue monte lentement.
+    - Ses deux mains serrent le manche.
+    - Il se dresse de toute sa hauteur.
+  # The same, when another blow follows the first
+  again:
+    - La massue repart déjà en arrière.
+    - Il tourne sur lui-même.
+    - Le fer siffle encore.
+  attack: Il frappe.
+  attack-softened: Il frappe. Tu tiens bon.
+  big: La massue s’abat !
+  big-softened: La massue s’abat ! Tu tiens bon.
+  victory: "Périphétès s’écroule. Sa massue roule jusqu’à tes pieds."
+
+isthmus:
+  opening:
+    name: L’Isthme
+    link: "Tu gardes la massue de Périphétès : elle sera ton arme. Quelques jours plus tard, la route passe sur une étroite bande de terre, entre deux mers."
+  title: Les pins de Sinis
+  picture: "Entre deux mers, un pin plié jusqu’au sol, sa corde coupée. Une paysanne parle à Thésée."
+  text:
+    - "Ici, le brigand Sinis forçait les voyageurs à plier un pin avec lui. Puis il lâchait tout, et l’arbre les lançait en l’air. Ce matin, il t’a arrêté. Tu lui as rendu son propre piège, et la route est libre."
+    - "Des voyageurs sortent de leurs cachettes, pressés de raconter. Une paysanne, elle, te montre ses champs retournés : une bête énorme les ravage."
+  hear-travellers:
+    choice: Écouter les voyageurs
+  follow-peasants:
+    choice: Suivre la paysanne jusqu’aux champs
+
+cliff:
+  opening:
+    name: Les roches de Sciron
+    link: "Près du village de Crommyon, tu tues la bête : une énorme laie, la femelle du sanglier. Puis la route monte et se resserre, entre la falaise et la mer."
+  title: Au bord du vide
+  picture: "Au bord d’une falaise, Sciron est assis devant une bassine d’eau. En bas, une tortue géante nage."
+  text:
+    - "Un homme est assis sur un rocher, tout au bord du vide. Une bassine d’eau attend à ses pieds. C’est Sciron."
+    - "« Personne ne passe sans me laver les pieds. »"
+    - "En bas, une tortue géante tourne en rond. Elle a l’habitude d’être nourrie. Tu comprends ce qui arrive à ceux qui se penchent."
+    - "La pierre est mouillée. Quand il tend la jambe, il s’adosse d’abord à son rocher."
+  kneel:
+    choice: T’agenouiller, l’œil sur son pied
+    labels: [Tu agis en premier]
+  step-back:
+    choice: Refuser, et t’écarter du bord
+    labels: ["Sans appui, mal protégé"]
+
+caught-foot:
+  title: Le pied de Sciron
+  picture: "Thésée a saisi le pied de Sciron, qui ouvre de grands yeux."
+  text:
+    - "Tu te penches sur la bassine. Son dos touche le rocher, sa jambe se raidit : c’est maintenant. Tu saisis son pied avant le coup."
+    - "Sciron ouvre de grands yeux. D’habitude, les gens regardent la mer. À toi de frapper."
+
+from-his-rock:
+  title: Loin du bord
+  picture: "Sciron a quitté son rocher et marche vers Thésée, adossé à la falaise."
+  text:
+    - "« Lave-les toi-même. » Tu recules jusqu’à la paroi, loin de la pierre mouillée. Pour t’atteindre, Sciron doit quitter son rocher."
+    - "Sans rien derrière lui, il tient moins bien debout. Il lance quand même son premier coup de pied."
+
+duel-sciron:
+  announce: "Il jette les voyageurs du haut de la falaise"
+  title: Sciron
+  picture: "Thésée face à Sciron, au bord de la falaise."
+  hints:
+    - Il cherche un appui derrière lui.
+    - Sa jambe se replie.
+    - Il regarde vers le vide.
+    - Son talon cherche la pierre.
+  attack: Un coup de pied part.
+  attack-softened: Un coup de pied part. Tu tiens bon.
+  second: Un deuxième suit aussitôt.
+  second-softened: Un deuxième suit aussitôt. Tu tiens bon.
+  big: Il te pousse vers le vide !
+  big-softened: Il te pousse vers le vide ! Tu tiens bon.
+  victory: "Sciron tombe dans la mer, comme tous ceux qu’il y a jetés."
+
+eleusis:
+  opening:
+    name: Éleusis
+    link: "La falaise est derrière toi, et plus personne n’y tombera. Le lendemain soir, la route descend dans une plaine couverte de blé, vers Éleusis."
+  title: Le lutteur
+  picture: "Au soleil couchant, dans les blés, une foule entoure un cercle de terre. Cercyon, un lutteur au crâne rasé, y attend Thésée."
+  text:
+    - "Au milieu des blés, des gens entourent un cercle de terre battue. Personne ne parle. Cercyon te fait signe d’entrer. Il oblige chaque passant à lutter contre lui, et aucun n’a survécu."
+    - "« Pose ta massue. Tes bras contre les miens. »"
+    - "Il est bien plus lourd que toi. Il fonce de tout son poids, encore et encore, sans jamais reprendre son souffle."
+  tire-him:
+    choice: Le laisser s’épuiser
+    labels: ["Vie + {health} %"]
+  lift-him:
+    choice: Le soulever de terre
+    labels: [Il démarre en retard]
+
+out-of-breath:
+  title: À bout de souffle
+  picture: "Cercyon est épuisé. Thésée, lui, est encore frais."
+  text:
+    - "Tu esquives, tu tournes, tu esquives encore. Cercyon pousse dans le vide et s’essouffle. Alors tu le soulèves, et tu le jettes au sol."
+    - "C’est fini. Tu es à peine fatigué. Tu bois l’eau d’un puits, et tu gardes tes forces pour la route."
+
+off-the-ground:
+  title: D’un seul coup
+  picture: "Thésée soulève Cercyon au-dessus du sol."
+  text:
+    - "Il fonce. Tu le saisis à la taille, tu le soulèves très haut, et tu le jettes au sol. C’est fini."
+    - "La foule crie. Des enfants courent déjà sur la route pour tout raconter. Le prochain brigand saura qui arrive, et il hésitera."
+
+host:
+  opening:
+    name: La nuit
+    detail: "Un peu après Éleusis"
+    link: "Tu repars, mais la nuit tombe vite. Au bord de la route, une porte s’ouvre sur un bon feu, et un homme t’invite à entrer."
+  title: Les deux lits
+  picture: "Une chambre éclairée par un feu. Procuste, souriant, un marteau à la main, montre un lit trop petit et un lit trop grand."
+  text:
+    - "« Un lit, un feu, rien à payer ! On m’appelle Procuste. » Il sourit beaucoup. Ses yeux te mesurent, de la tête aux pieds."
+    - "Il y a deux lits, un tout petit et un immense, avec des sangles. Aucun n’est à ta taille. Au mur pendent des chapeaux, un sac, un bâton. Bien des voyageurs sont entrés ici. Pourtant, la maison est vide."
+    - "Il ne lâche pas son marteau."
+  ask-others:
+    choice: Demander où dorment les autres
+    labels: [Loin de son abri]
+  pretend-sleep:
+    choice: Faire semblant de dormir
+    labels: [Tu agis en premier]
+
+unmasked:
+  title: Le sourire tombe
+  picture: "Procuste, furieux, se jette sur Thésée, le marteau levé."
+  text:
+    - "Son sourire tombe. « Trop grands. Ou trop petits. Il faut bien qu’on entre dans mon lit ! »"
+    - "Voilà donc à quoi sert le marteau. Il se jette sur toi, loin du petit lit derrière lequel il s’abrite d’habitude."
+
+awake:
+  title: Dans le noir
+  picture: "Dans la chambre sombre, Thésée se redresse. Procuste recule, surpris."
+  text:
+    - "Tu fermes les yeux, tu respires lentement. Le plancher craque. Une sangle glisse sur ton bras. Il veut t’attacher, pour te mettre de force à la taille du lit."
+    - "Tu bondis avant qu’il serre le nœud. À toi de frapper."
+
+duel-procrustes:
+  announce: "Ses invités doivent entrer dans son lit"
+  title: Procuste
+  picture: "Thésée face à Procuste, son marteau à la main, dans la chambre aux deux lits."
+  hints:
+    - Il lève son marteau.
+    - Ses yeux te mesurent.
+    - Le marteau passe derrière son dos.
+    - Il fait un pas de côté.
+  attack: Il frappe.
+  attack-softened: Il frappe. Tu tiens bon.
+  big: Le marteau s’abat !
+  big-softened: Le marteau s’abat ! Tu tiens bon.
+  protect: Il se cache derrière le petit lit.
+  answer: "Ton coup heurte le bois, et il te le rend."
+  answer-softened: Ton coup heurte le bois. Tu pares le sien.
+  victory: "Procuste tombe sur son propre lit. Il n’était pas à la bonne taille."
+
+river:
+  opening:
+    name: Le Céphise
+    detail: "À l’aube"
+    link: "Plus un brigand entre Trézène et Athènes. Tu marches le reste de la nuit. À l’aube, un fleuve te sépare encore de la ville."
+  title: La première main tendue
+  picture: "À l’aube, au bord du fleuve, un vieil homme couronné de feuilles de figuier tend un bol d’eau à Thésée. Au loin, Athènes sur son rocher."
+  text:
+    - "Sous un figuier, un vieil homme te tend un bol d’eau claire. Il est de la famille des Phytalides. Tu as tué, même si c’étaient des brigands : avant d’entrer dans la ville, tu demandes à être purifié."
+    - "L’eau coule sur tes mains. Depuis ton départ, personne ne t’avait accueilli sans mentir."
+    - "Près du feu, on t’a gardé une place. Un fils de la maison revient d’Athènes, l’air inquiet."
+  share-meal:
+    choice: Partager leur repas
+  ask-news:
+    choice: Demander des nouvelles d’Athènes
+
+banquet:
+  opening:
+    name: Athènes
+    detail: "Au palais, le soir"
+    link: "Toute la ville parle de l’étranger qui a libéré la route. Le roi Égée t’invite au palais. Il ne sait pas encore qui tu es."
+  title: La coupe
+  picture: "Dans la salle du palais, le roi Égée regarde l’étranger avec crainte. Médée tend une coupe d’or."
+  text:
+    - "Égée est vieux, et il craint chaque inconnu. Sa femme, la magicienne Médée, a deviné ton nom. Elle lui a dit : « Cet étranger veut ton trône. Offre-lui du poison. »"
+    - "Elle te tend une coupe. Le vin a une odeur amère."
+    - "On apporte la viande. Le roi ne t’écoute pas. Il fixe la poignée d’ivoire à ta ceinture, comme s’il cherchait un souvenir."
+  say-name:
+    choice: Dire ton nom devant tous
+    chosen: "Tu as choisi : dire ton nom devant tous."
+    against: "Il ne dit pas son nom. Il voulut laisser son père le découvrir, et il tira son épée."
+  carve:
+    choice: Couper la viande avec ton épée
+
+ending:
+  opening:
+    name: L’épée
+    link: "Tu tires l’épée, comme pour couper ta part de viande. La lumière des lampes tombe sur la poignée. Le roi se lève d’un bond."
+  title: Le roi et son fils
+  picture: "Thésée lève l’épée. Le roi Égée vient de jeter à terre la coupe de poison."
+  text:
+    - "Égée connaît ce signe : c’est celui de sa famille. Cette épée, il l’a cachée lui-même sous le rocher. D’un geste, il jette la coupe à terre, et le poison se répand sur les dalles. Puis il te serre dans ses bras."
+    - "Médée est chassée. Devant toute la ville, le roi te présente : Thésée, son fils."
+    - "La route est libre, et tu as un père. Mais au port, on parle tout bas d’un navire à la voile noire. Il revient bientôt."
+
+# Facts only, each with its source
+cards:
+  procrustes:
+    name: Procuste
+    text: "Procuste est un surnom : selon Plutarque, il s’appelait Damastès. Il invitait les passants, puis les forçait à entrer dans un lit qui n’était jamais à leur taille. Selon Diodore, ce surnom vient d’un mot grec qui veut dire « étirer ». Thésée le fit entrer de force dans son propre lit."
+    source: "Apollodore, Épitomé, 1.4 ; Plutarque, Vie de Thésée, 11 ; Diodore de Sicile, 4.59.5"
+  aethra:
+    name: Éthra
+    text: "Fille de Pitthée, roi de Trézène, elle eut un fils d’Égée, roi d’Athènes. Son père répandit le bruit que l’enfant était celui du dieu Poséidon. Quand Thésée fut assez fort, elle lui montra le rocher, et lui dit la vérité."
+    source: "Plutarque, Vie de Thésée, 3 et 6"
+  sinis:
+    name: Sinis
+    text: "On l’appelait « le courbeur de pins ». Selon Apollodore, il obligeait les passants à tenir des pins pliés, qui les projetaient en l’air. Selon Pausanias, il les attachait entre deux arbres. Thésée le tua de la même façon."
+    source: "Apollodore, Bibliothèque, 3.16.2 ; Pausanias, Description de la Grèce, 2.1.4 ; Plutarque, Vie de Thésée, 8"
+  phaea:
+    name: La laie de Crommyon
+    text: "Cette laie, un sanglier femelle, s’appelait Phaïa, comme la vieille femme qui l’avait élevée. Thésée fit un détour pour l’affronter. Selon certains, Phaïa n’était pas un animal, mais une femme brigand, surnommée « la laie »."
+    source: "Apollodore, Épitomé, 1.1 ; Plutarque, Vie de Thésée, 9"
+  cercyon:
+    name: Cercyon
+    text: "À Éleusis, il forçait les passants à lutter, et tuait ceux qu’il battait. Thésée le souleva en l’air et le jeta au sol. Il était le cinquième des six adversaires de la route, selon Apollodore."
+    source: "Apollodore, Épitomé, 1.3 ; Diodore de Sicile, 4.59.5 ; Plutarque, Vie de Thésée, 11"
+  phytalids:
+    name: Les Phytalides
+    text: "Leur ancêtre Phytalos avait accueilli la déesse Déméter, qui lui donna le figuier. Au bord du Céphise, ils purifièrent Thésée du sang versé, et l’invitèrent à leur table. Selon Plutarque, c’était la première marque d’amitié de tout son voyage."
+    source: "Pausanias, Description de la Grèce, 1.37.2 et 1.37.4 ; Plutarque, Vie de Thésée, 12"
+  periphetes:
+    name: Périphétès
+    text: "Fils du dieu forgeron Héphaïstos, il avait les jambes faibles et une massue de fer. Thésée prit cette massue et la garda, comme Héraclès garda la peau du lion. Selon Pausanias, elle était de bronze."
+    source: "Apollodore, Bibliothèque, 3.16.1 ; Plutarque, Vie de Thésée, 8 ; Pausanias, Description de la Grèce, 2.1.4"
+  sciron:
+    name: Sciron
+    text: "Il forçait les passants à lui laver les pieds, puis les poussait dans la mer, où une énorme tortue les dévorait. À Mégare, on disait le contraire : Sciron punissait les voleurs, et il était l’ami des hommes justes."
+    source: "Apollodore, Épitomé, 1.2 ; Plutarque, Vie de Thésée, 10"
+  medea:
+    name: Médée
+    text: "Magicienne, elle avait fui Corinthe et vivait auprès d’Égée. Elle devina qui était Thésée, et persuada le roi de l’empoisonner. Selon Apollodore, Thésée la chassa. Selon Ovide, elle disparut dans un tourbillon."
+    source: "Plutarque, Vie de Thésée, 12 ; Apollodore, Épitomé, 1.5 et 1.6 ; Ovide, Métamorphoses, 7"

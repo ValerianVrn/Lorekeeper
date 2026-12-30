@@ -35,12 +35,12 @@ What happens, what the player chooses and what they win. The script is `texts.fr
 | 2 | Périphétès sits because his legs carry him badly, and he leans on his club to stand | « Observer comment il se lève » | He plants his bad leg before each great blow: they are announced plainly |
 | | | « Passer d'un pas rapide » | He has to get up in haste: he starts with less energy |
 | 3 | The freed travellers want to talk; farmers point at ruined fields | « Écouter les voyageurs » | Card: Sinis |
-| | | « Suivre les paysans » | Card: Phaïa |
+| | | « Suivre la paysanne jusqu'aux champs » | Card: Phaïa |
 | 4 | The stone is wet, and he braces himself on the rock behind him before he kicks | « T'agenouiller, l'œil sur son pied » | Thésée catches his foot: he acts first |
 | | | « Refuser, et t'écarter du bord » | Sciron has to leave his rock: he has less defense |
 | 5 | Cercyon pushes with all his weight, and never saves his breath | « Le laisser s'épuiser » | Thésée stays fresh: more health for Procuste. Card: Cercyon |
 | | | « Le soulever de terre » | People run ahead to tell it: Procuste hesitates, and starts with less energy |
-| 6 | Two beds, neither for a guest of his size; a hammer behind the door | « Demander où dorment les autres » | He drops the mask: enraged |
+| 6 | Two beds, neither for a guest of his size; a hammer he never puts down | « Demander où dorment les autres » | He drops the mask and rushes out, away from the bed that shelters him: less defense |
 | | | « Faire semblant de dormir » | Thésée strikes first |
 | 7 | One place is kept for the guest by the fire; the hosts come back from the city | « Partager leur repas » | Card: Les Phytalides |
 | | | « Demander des nouvelles d'Athènes » | Extra XP |
@@ -56,7 +56,7 @@ The first choice of the game teaches what answers give: a card, or XP. The secon
 | Style | Heavy, human | Swift, human | Guarded, human |
 | What it teaches | Each action, one at a time; read the hint, then protect | Blows come fast and spoil tricks: attack, and protect at the right time | Prepare a trick, and keep it until he lowers his guard |
 | Best use of Juste retour | On a great blow the player survived | On his regular kicks | While he hides: it ignores his guard |
-| Hints | « Il plante sa mauvaise jambe » | « Il s'adosse à son rocher » | « Il lève son marteau » |
+| Hints | « Il plante sa mauvaise jambe » | « Il cherche un appui derrière lui » | « Il lève son marteau » |
 | Guard | None | None | He pulls the small bed in front of him |
 | Added in Hard | The club comes back at once | A second kick | He strikes back over the bed |
 | How it ends | Killed; Thésée keeps the club | Thrown into the sea | Falls on his own bed; one sentence |

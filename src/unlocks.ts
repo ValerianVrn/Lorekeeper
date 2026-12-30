@@ -3,7 +3,7 @@ import type { Cycle } from '../content/schema.ts';
 import type { LoadedEpisode, Mythology } from './content.ts';
 import type { Save } from './save/save.ts';
 
-type Progress = Pick<Save, 'wins' | 'settings'>;
+type Progress = Pick<Save, 'wins' | 'settings'> & Partial<Pick<Save, 'runs'>>;
 type Tales = Pick<Mythology, 'cycles' | 'episodes'>;
 
 export type TaleState = 'soon' | 'locked' | 'open';
@@ -39,7 +39,8 @@ export function talesOf(cycle: Cycle, save: Progress, { episodes }: Tales): Tale
   return visible(cycle, save).map(({ id }) => {
     const episode = episodes.find((each) => each.id === id);
     if (!episode) return { id, state: 'soon' };
-    const state = open || isFinished(save, id) ? 'open' : 'locked';
+    // Once finished, or begun, a tale never closes again, even when another comes before it later
+    const state = open || isFinished(save, id) || save.runs?.[id] ? 'open' : 'locked';
     open &&= isFinished(save, id);
     return { id, state, episode };
   });

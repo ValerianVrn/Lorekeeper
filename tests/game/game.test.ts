@@ -14,7 +14,7 @@ import type { Difficulty } from '../../src/rules/constants.ts';
 import { startRun } from '../../src/run.ts';
 import { newSave, type Save, type SavedRun } from '../../src/save/save.ts';
 
-const [episode] = greece.episodes;
+const episode = greece.episodes.find(({ id }) => id === 'theseus-minotaur');
 if (!episode) throw new Error('No episode');
 const saved = (difficulty: Difficulty, save: Save, answers: [string, string][] = []): SavedRun => ({
   run: {
@@ -63,7 +63,7 @@ test('Easy then Medium leads to level 6, with the cards of Medium and no card tw
 test('a replay gives less XP and a consumable to choose, five of each at most', () => {
   const [first] = finish('easy', newSave());
   const [again, rewards] = finish('easy', first);
-  expect(rewards).toMatchObject({ reasons: [{ xp: 150 }], cards: [], gift: true });
+  expect(rewards).toMatchObject({ reasons: [{ xp: 240 }], cards: [], gift: true });
   expect(rewards.item).toBeUndefined();
   const taken = takeGift(again, 'moly');
   expect(taken).toMatchObject({ gifts: 0, consumables: { moly: 1 } });
@@ -89,9 +89,9 @@ test('the reasons add up to the XP won, whatever the replays, the level and the 
   );
   expect(closer.length).toBeGreaterThan(0);
   for (const [difficulty, base, recommended] of [
-    ['easy', 600, 1],
-    ['medium', 900, 4],
-    ['hard', 1200, 9],
+    ['easy', 600, 3],
+    ['medium', 900, 6],
+    ['hard', 1200, 11],
   ] as const)
     for (let level = 1; level <= 30; level++)
       for (const earlier of [0, 1, 2, 7])

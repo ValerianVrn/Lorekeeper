@@ -1,80 +1,14 @@
 // The build fails when a duel leaves the limits of spec.md, section 3.7. Every duel in `content/` is covered.
 import { describe, expect, test } from 'vitest';
-import type { Duel, Episode } from '../../content/schema.ts';
+import type { Duel } from '../../content/schema.ts';
 import { duelSetup, type Preparation } from '../../src/battle.ts';
 import { greece, type LoadedEpisode } from '../../src/content.ts';
-import {
-  DIFFICULTIES,
-  type Difficulty,
-  STATS,
-  STYLES,
-  type Stat,
-} from '../../src/rules/constants.ts';
+import { suits } from '../../src/game.ts';
+import { DIFFICULTIES, type Difficulty, STATS, STYLES } from '../../src/rules/constants.ts';
 import type { DuelEffect } from '../../src/rules/duel.ts';
-import {
-  mostPoints,
-  type Points,
-  pointsAt,
-  recommendedLevel,
-  taleLevel,
-} from '../../src/rules/stats.ts';
-import { attackOnly, careful, distracted, type Player, playMany } from './players.ts';
-
-const LIMITS = {
-  easy: { careful: [95, 100], distracted: [60, 95], attackOnly: [0, 80] },
-  medium: { careful: [80, 97], distracted: [25, 65], attackOnly: [0, 35] },
-  hard: { careful: [55, 85], distracted: [5, 50], attackOnly: [0, 10] },
-} as const;
-const PLAYERS = { careful, distracted, attackOnly };
-/** None in Easy, one common in Medium, a common and a rare in Hard */
-const EXPECTED_ITEMS: Record<Difficulty, string[]> = {
-  easy: [],
-  medium: ['aegeus-sandals'],
-  hard: ['aegeus-sandals', 'ariadne-crown'],
-};
-const ORDER: Stat[] = [
-  'strength',
-  'defense',
-  ...STATS.filter((stat) => stat !== 'strength' && stat !== 'defense'),
-];
-
-/** One point in each stat in turn, starting with the most obvious */
-function spreadPoints(count: number, among: readonly Stat[] = ORDER): Points {
-  const points: Points = {};
-  for (let index = 0; index < count; index++) {
-    const stat = among[index % among.length] as Stat;
-    points[stat] = (points[stat] ?? 0) + 1;
-  }
-  return points;
-}
-
-/** As many points as allowed in one stat, the others spread out */
-function oneStat(level: number, stat: Stat): Points {
-  const most = Math.min(pointsAt(level), mostPoints(level, stat));
-  const others = ORDER.filter((other) => other !== stat);
-  return { ...spreadPoints(pointsAt(level) - most, others), [stat]: most };
-}
-
-/** What the player may have answered since the last duel, one entry for each path */
-function pathsTo(episode: Episode, duel: Duel): { name: string; effects: DuelEffect[] }[] {
-  const paths: { name: string; effects: DuelEffect[] }[] = [];
-  const follow = (step: string, names: string[], effects: DuelEffect[]) => {
-    if (step === duel.id) {
-      paths.push({ name: names.join(', '), effects });
-      return;
-    }
-    const scene = episode.scenes.find(({ id }) => id === step);
-    if (scene?.next) follow(scene.next, names, effects);
-    for (const choice of scene?.choices ?? [])
-      if ('next' in choice)
-        follow(choice.next, [...names, choice.id], [...effects, ...(choice.effects ?? [])]);
-    const other = episode.duels.find(({ id }) => id === step);
-    if (other) follow(other.next, [], []);
-  };
-  follow(episode.start, [], []);
-  // Answers given before an earlier duel lead to the same path several times
-  return [...new Map(paths.map((path) => [path.name, path])).values()];
-}
+import { pointsAt, recommendedLevel, taleLevel } from '../../src/rules/stats.ts';
+import { expectedItems, LIMITS, oneStat, PLAYERS, pathsTo, spreadPoints } from './limits.ts';
+import { careful, distracted, type Player, playMany } from './players.ts';
 
 const duels = greece.episodes.flatMap((episode) =>
   episode.duels.map((duel) => ({ name: `${episode.id}, ${duel.id}`, episode, duel })),
@@ -112,7 +46,8 @@ describe.each(duels)('$name', ({ episode, duel }) => {
       expect(wins).toBeLessThanOrEqual(95);
     });
 
-    test.each(Object.keys(greece.items))('%s wins at most 95%% in Hard', (id) => {
+    const worn = Object.keys(greece.items).filter((id) => suits(greece, id, episode.hero));
+    test.each(worn)('%s wins at most 95%% in Hard', (id) => {
       expect(playDuel('hard', careful, { effects, items: [id] }).wins).toBeLessThanOrEqual(95);
     });
 
@@ -166,7 +101,7 @@ function duelPlayer(
       level,
       difficulty,
       points: spreadPoints(pointsAt(level)),
-      items: EXPECTED_ITEMS[difficulty],
+      items: expectedItems(episode)[difficulty],
       consumables: [],
       ...rest,
     };

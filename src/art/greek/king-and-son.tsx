@@ -152,7 +152,7 @@ export function KingAndSon() {
         <path d="M235 239 H245 V262 H235 Z" fill="#fff0d6" />
         <circle cx="240" cy="266" r="6" fill="#ffd35c" />
         <path
-          d="M240 96 V74 M212 118 L196 104 M268 118 L284 104 M214 152 H194 M266 152 H286"
+          d="M212 118 L196 104 M268 118 L284 104 M214 152 H194 M266 152 H286"
           stroke="#fff0d6"
           stroke-width="3"
           stroke-linecap="round"

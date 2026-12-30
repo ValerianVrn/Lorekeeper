@@ -66,7 +66,34 @@ Save codes and reports have their own lot, just before the public release.
 
 ### Results of the balance
 
-**Lot 1b.** Share of 1,000 automated duels won, from the worst to the best path of answers, at levels 1, 4 and 9, with points spread out and the items of `spec.md`, section 3.7:
+**Lot 2, the Thésée cycle.** Share of 1,000 automated duels won, from the worst to the best path of answers, at the recommended level, with the items the tale itself gives. La route d'Athènes is played at levels 1, 4 and 9, Le Minotaure, now the second tale, at 3, 6 and 11:
+
+| Player | Duel | Easy | Medium | Hard |
+|---|---|---|---|---|
+| Careful (limits 95 to 100, 80 to 97, 55 to 85) | Périphétès | 99 | 87 to 91 | 64 to 78 |
+| | Sciron | 100 | 85 to 91 | 71 to 73 |
+| | Procuste | 99 to 100 | 88 to 91 | 59 to 80 |
+| | Taurus | 98 to 100 | 81 to 96 | 58 to 82 |
+| | The Minotaur | 100 | 82 to 95 | 64 to 79 |
+| | Deucalion | 100 | 88 to 89 | 75 to 76 |
+| Distracted (60 to 95, 25 to 65, 5 to 50) | Périphétès | 76 to 92 | 47 to 61 | 19 to 31 |
+| | Sciron | 65 to 72 | 34 to 37 | 16 to 17 |
+| | Procuste | 80 to 85 | 41 to 50 | 7 to 10 |
+| | Taurus | 73 to 78 | 38 to 57 | 27 to 43 |
+| | The Minotaur | 69 to 89 | 29 to 55 | 11 to 27 |
+| | Deucalion | 88 to 90 | 39 to 44 | 12 to 13 |
+| Only attacks (at most 80, 35, 10) | Périphétès | 46 to 57 | 0 to 5 | 0 |
+| | Sciron | 61 to 73 | 15 to 20 | 0 to 1 |
+| | Procuste | 63 to 73 | 7 to 16 | 0 |
+| | Taurus | 24 to 75 | 0 to 8 | 0 to 4 |
+| | The Minotaur | 13 to 41 | 0 to 2 | 0 |
+| | Deucalion | 70 | 3 to 6 | 0 |
+| Careful, turns (6 to 16) | All six | 9.9 to 13.9 | 7.7 to 12.8 | 7.2 to 11.4 |
+| Careful, three levels under in Hard | Road · Minotaur | | | 0 to 10 · 0 to 17 |
+
+Every one-stat build wins at least 30% in Medium on every path; the weakest is Divin against Taurus, 48%.
+
+**Lot 1b**, when Le Minotaure was the first tale. Share of 1,000 automated duels won, from the worst to the best path of answers, at levels 1, 4 and 9, with points spread out and the items of `spec.md`, section 3.7:
 
 | Player | Duel | Easy | Medium | Hard |
 |---|---|---|---|---|

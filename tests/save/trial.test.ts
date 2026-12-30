@@ -1,0 +1,22 @@
+import { expect, test } from 'vitest';
+import { trialFrom } from '../../src/save/trial.ts';
+
+const lent = (level: number) => trialFrom(`?niveau=${level}`)?.save;
+
+test('a lent player owns what the tales give up to that level', () => {
+  expect(trialFrom('')).toBeUndefined();
+  expect(lent(1)).toMatchObject({ level: 1, wins: {}, items: [], cards: [], consumables: {} });
+  expect(lent(4)).toMatchObject({
+    wins: { 'road-to-athens': { easy: 1 } },
+    items: ['turtle-shell'],
+    cards: ['procrustes'],
+    consumables: { moly: 2 },
+  });
+  const strong = lent(9);
+  // Hard is open in both tales, and the hero wears as many items as the level allows
+  expect(strong?.wins).toMatchObject({
+    'road-to-athens': { easy: 1, medium: 1 },
+    'theseus-minotaur': { easy: 1, medium: 1 },
+  });
+  expect(strong?.outfits.theseus?.items).toEqual(['aegeus-sandals', 'ariadne-crown']);
+});

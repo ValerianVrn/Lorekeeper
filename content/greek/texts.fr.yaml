@@ -84,10 +84,19 @@ opponents:
     name: Taurus
   deucalion:
     name: Deucalion
+  periphetes:
+    name: Périphétès
+  sciron:
+    name: Sciron
+  procrustes:
+    name: Procuste
 items:
   aegeus-sandals: { name: Sandales d’Égée, short: Sandales }
   ariadne-crown: { name: Couronne d’Ariane, short: Couronne }
   keraton-horn: { name: Corne du Kératon, short: Corne }
+  turtle-shell: { name: Carapace de la tortue, short: Carapace }
+  aegeus-sword: { name: Épée d’Égée, short: Épée }
+  periphetes-club: { name: Massue de Périphétès, short: Massue }
 aids:
   ambrosia: { name: Ambroisie, effect: Rend de la vie, used: "L’ambroisie te rend des forces." }
   maron-wine:
