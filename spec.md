@@ -14,10 +14,11 @@ A game where adding an episode, a cycle or a mythology is **content work only**:
 |---|---|---|
 | 1a | The Minotaur duel, three difficulties, with the gate scene and the hero setup. Example players at levels 1, 4, 6 and 9 | Are duels fun? |
 | 1b | The whole Minotaur episode, all screens except My save and Report, XP, items, consumables, cards, save on the device, offline | Does it work for someone who knows nothing about the game? |
-| 2 | La route d'Athènes, Méduse, Orphée aux Enfers, made with section 4 exactly as written. Save codes, reports | Progression, story episodes, and the quality of the recipe |
+| 2 | La route d'Athènes, Méduse, Orphée aux Enfers, made with section 4 exactly as written | Progression, story episodes, and the quality of the recipe |
 | Audio | After lot 2: music for each mythology, places and duels, and sound effects, from real recordings with a free licence. Until then the game is silent, without sound settings | Does sound add something? |
 | 3 | The rest of Greece, one cycle after another | Each cycle, by playing it |
 | 4 | Norse, Egyptian, Celtic: for each, the list of cycles first, then one episode, then its cycles | The list, the look, then each cycle |
+| Online | Just before the public release: save codes, reports. They need storage paid by use, and until then only the author plays | Do they work, and are they worth it? |
 
 What does not exist yet shows « Bientôt ». From lot 3, work on the next cycle may start while the author plays the last one; feedback on a finished cycle comes first.
 
@@ -89,7 +90,7 @@ An opponent has Défense = Ref × *r*, Vie = Ref × *v* / *r* and Force = Ref ×
 
 - Going from level L to the next costs 100 × L XP.
 - First win: Easy 600, Medium 900, Hard 1,200. Then 50%, and 25% for every later win at the same difficulty. 20% less per level above the recommended one. Never under 25% of the first win, whatever the replays and the level: training always pays. An answer that only looks closer, without changing a duel, adds 10% of the first win.
-- Story episode: 200 XP, and up to 100 more for the clues noticed.
+- Story episode: 200 XP the first time, and 20 for each of its five clues, once each. Consumables: one for finishing it the first time, one at two clues, one at four. Played again, it only pays for the clues, and the steps, not reached before.
 - **Items** give a share of Base(L), rounded to 5: common 10%, rare 20%, unique 30%, so +20, +40, +60 at level 4. On Vitesse: +10, +15, +20. A second item on the same stat counts half.
 - Rare and unique items also have one small effect in duels, taken from their myth, such as a first protection that takes no time. It must change a decision, not only add damage. The stat is lowered if needed, so that the whole stays worth its rarity in automated duels. Common items only add to a stat. Each effect works once in a duel:
 
@@ -173,7 +174,7 @@ The same steps for every episode, done by agents without the author. The list of
 | Game | TypeScript, Vite, Preact. SVG and CSS drawings, Web Animations API. No game engine | ADR 0008 |
 | Episodes | Structured data files checked against a schema. No ink | ADR 0008 |
 | Platform | A website that can be installed and works offline once loaded | ADR 0009 |
-| Saves | On the device; save codes in lot 2 | ADR 0009 |
+| Saves | On the device; save codes just before the public release | ADR 0009 |
 | Hosting | Azure Static Web Apps, free plan. Lot 1 needs hosting only: no function, no storage | ADR 0010 |
 | Merging | GitHub merges into `develop` when every check passes | ADR 0007 |
 
@@ -185,7 +186,7 @@ src/ui/         screens and components
 src/art/        SVG drawings and animations
 src/save/       save format and versions
 content/        episodes, heroes, opponents, items, cards, consumables; French texts in separate files
-api/            functions: save codes and reports (lot 2)
+api/            functions: save codes and reports (online lot)
 tests/          rules, automated duels, content, screens
 ```
 
@@ -215,7 +216,7 @@ scenes:
 
 One versioned document: level, XP, points, items, consumables, cards, finished episodes by difficulty, scenes read, settings, unfinished runs. A newer game must read every older version; each change of format comes with a test on a saved example. The game asks the browser to keep the data and suggests installing after the first finished episode. An unreadable save is never erased silently: it is kept aside and the player is told.
 
-### Online part, lot 2
+### Online part, just before the public release
 
 Save codes and reports share the same small function and storage. A report holds a reason, a place (episode, scene or card), the game version and an optional detail of 500 characters at most: no name, email or stored network address. Sending is limited per minute; without a connection, it is sent later. If reports turn out to need more than this, they are postponed.
 
@@ -246,6 +247,14 @@ They come one after the other, and a tap shows them all: the XP, line by line; t
 - **Each XP line has its reason**, and the bar fills at each one, stopping at each level, which rings: laurels and « Conte fini en Moyen +900 XP », an eye and the answer that looked closer, « Regarder la danse +90 XP ». A replay says « Rejoué en Moyen », never how many times. The lines add up to the XP won.
 - **Each card says how it was won**, beside it: the icon of its kind, then « Conte terminé », « Fini en Moyen », or the answer that gave it, in its own words. Cards give no XP, so the two lists stay apart.
 - **Choosing a consumable:** all of them stay visible with their number. The chosen one lights up, ticked, its number goes up by one and the others step back. It can be changed until « Continuer », which saves it; closing the game before keeps the choice for later, as today.
+
+### Story episodes
+
+Playable drawing: `docs/art/mockups/orpheus.html`, approved.
+
+- **A clue noticed** shows the eye sign with « +20 XP » just after the answer. The text and, when it can, the picture hold the detail that leads to it.
+- **Rewards:** a row of five eyes, lit one by one, with what they earn above the second, the fourth and the fifth. Clues noticed in an earlier run are there from the start, darker. The consumables won are then chosen freely among the three kinds, the same one several times if wanted: a tap takes one, a tap on its circle gives it back. The limit of five and the choice kept for later work as after a battle.
+- **Strong moment:** one button fills while it is held, and the picture and the words move with it, for about 20 s. Let go, and everything waits. A tap shorter than 0.25 s goes on alone until the next tap; Space and Enter do the same. With reduced motion, the picture changes without swaying. The engine offers it to every story episode; only the drawing and the words belong to one.
 
 ### Explaining the game
 
@@ -280,7 +289,8 @@ Every lot, and every cycle, is done when the checks pass and the author can play
 
 - **1a:** on a phone, choose a difficulty, place points, play the gate scene, win and lose against the Minotaur at each difficulty, pause.
 - **1b:** play from first launch to rewards in each difficulty, win every card except the cycle card, understand every stat and icon without outside help, close and resume, play offline.
-- **2:** make three episodes with section 4 without changing the engine for them; continue a game on another device with a code; send a report.
+- **2:** make three episodes with section 4 without changing the engine for them.
+- **Online:** continue a game on another device with a code; send a report.
 - **3 and 4:** a cycle is playable from its first to its last episode, and its cycle card can be won.
 
 ## 9. Order of work in lot 1

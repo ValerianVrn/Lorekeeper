@@ -88,6 +88,8 @@ One protagonist, one ability, valid in all their episodes. It comes from their m
 - Psyché comes from a Roman author, Apuleius, with Greek gods: the cards must say so.
 - The Deucalion of the Minotaur episode is a son of Minos, not the better known Deucalion of the flood.
 
+- Orphée aux Enfers follows Ovid: Eurydice is bitten while walking with her friends, and he turns round because he fears losing her and longs to see her, just after her footsteps go silent. Virgil's version (Aristée chasing her, a sudden madness) is for a card, told gently. The tale ends once he has lost her; his death by the Maenads is for a card too.
+
 ## Left out on purpose
 
 Smaller, or close to an episode above; they can be added later or appear as cards: Hermès et les vaches d'Apollon, Pygmalion, Tantale, Actéon.
