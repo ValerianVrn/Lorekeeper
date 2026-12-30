@@ -11,7 +11,7 @@ content/
   glossary.md                 # EN/FR names of all figures, places, objects
   <mythology>/                # greek | norse | egyptian | celtic
     storyteller.md            # who tells this mythology's tales, voice, EN/FR
-    <NN-episode-id>/          # e.g. 01-theseus-minotaur
+    <NN-episode-id>/          # e.g. 02-theseus-minotaur
       research.md             # myth-research
       episode.en.ink          # episode-writer
       episode.fr.ink          # episode-translator

@@ -62,7 +62,7 @@ Writing style: clear, warm, precise; short paragraphs for phone reading; dates w
   {
     "id": "ariadne-thread",
     "name": { "en": "Ariadne's Thread", "fr": "" },
-    "episode": "01-theseus-minotaur",
+    "episode": "02-theseus-minotaur",
     "art": "ariadne-thread",
     "description": { "en": "<1–2 sourced sentences on its role in the myth>", "fr": "" },
     "bonus": { "stat": "cunning", "value": 1 }

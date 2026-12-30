@@ -5,7 +5,7 @@ description: Design an episode from its research - scenes, choices, duels, rewar
 
 # Episode design
 
-Writes `content/<mythology>/<episode-id>/episode.md` from `research.md`. Model, already approved: `content/greek/01-theseus-minotaur/episode.md`. Rules: `intent.md`. Effects available: `spec.md` 3.6.
+Writes `content/<mythology>/<episode-id>/episode.md` from `research.md`. Model, already approved: `content/greek/02-theseus-minotaur/episode.md`. Rules: `intent.md`. Effects available: `spec.md` 3.6.
 
 ## Steps
 

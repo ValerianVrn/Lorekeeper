@@ -8,7 +8,7 @@ import { begin, expect, expectGoodScreen, heroTurn, jump, openSetup, test } from
 test.use({ pace: 'real' });
 
 const { duels } = parse(
-  readFileSync('content/greek/01-theseus-minotaur/episode.yaml', 'utf8'),
+  readFileSync('content/greek/02-theseus-minotaur/episode.yaml', 'utf8'),
 ) as Episode;
 
 const curtain = (page: Page) => page.locator('.curtain');

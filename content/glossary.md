@@ -28,6 +28,25 @@ Names of figures, places and objects. Player texts use the French form, document
 | acropolis | Acropolis | Acropole | Place |
 | keraton | Keraton | Kératon | Altar of horns on Delos |
 | crane-dance | the Crane | la Grue | The dance on Delos (Greek *geranos*) |
+| aethra | Aethra | Éthra | Mother of Theseus, daughter of Pittheus |
+| pittheus | Pittheus | Pitthée | King of Troezen, grandfather of Theseus |
+| periphetes | Periphetes | Périphétès | Brigand with an iron club, son of Hephaestus |
+| sinis | Sinis | Sinis | Brigand of the Isthmus, the pine-bender |
+| phaea | Phaea | Phaïa | The sow of Crommyon: « la laie de Crommyon » |
+| sciron | Sciron | Sciron | Brigand of the cliffs near Megara |
+| cercyon | Cercyon | Cercyon | Wrestler of Eleusis |
+| procrustes | Procrustes | Procuste | Also Damastes, or Polypemon / Polypémon |
+| phytalid | the Phytalids | les Phytalides | Family who purified Theseus by the Cephisus |
+| medea | Medea | Médée | Sorceress from Colchis, then with Aegeus |
+| heracles | Heracles | Héraclès | Hero; Latin name Hercules / Hercule |
+| hephaestus | Hephaestus | Héphaïstos | God of the forge |
+| troezen | Troezen | Trézène | Place: city of Aethra and Pittheus |
+| epidaurus | Epidaurus | Épidaure | Place |
+| isthmus | Isthmus | l’Isthme | Place: strip of land between two seas, near Corinth |
+| crommyon | Crommyon | Crommyon | Place |
+| megara | Megara | Mégare | Place |
+| eleusis | Eleusis | Éleusis | Place |
+| cephisus | Cephisus | le Céphise | Place: river near Athens |
 
 ## Address (tu / vous) in French
 
@@ -39,5 +58,8 @@ Names of figures, places and objects. Player texts use the French form, document
 | Mortals to gods | tu (ritual Greek usage) |
 | Theseus and Aegeus (father and son) | tu |
 | Theseus to Minos | vous |
+| Theseus and Aethra (son and mother) | tu |
+| The brigands to Theseus, and Theseus to them | tu |
+| Aegeus, Medea and the Phytalids to Theseus, still a stranger | tu; he says vous to the king |
 | Theseus and Ariadne | vous at first, tu after the oath |
 | The game to the player: menus, settings, rewards, hints of the first duel | neutral, vous where a person is needed |

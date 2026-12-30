@@ -5,7 +5,7 @@ description: Research a myth in its ancient or medieval sources and write resear
 
 # Myth research
 
-Writes `content/<mythology>/<episode-id>/research.md`, which every later step trusts. Model: `content/greek/01-theseus-minotaur/research.md`.
+Writes `content/<mythology>/<episode-id>/research.md`, which every later step trusts. Model: `content/greek/02-theseus-minotaur/research.md`.
 
 **A source counts only when its text was opened and read in this session.** Memory, encyclopedias and page summaries help to find a passage; they are never the reference.
 

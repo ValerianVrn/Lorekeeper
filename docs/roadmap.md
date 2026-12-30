@@ -18,7 +18,7 @@ Then, in order:
 1. ~~The list of Greek cycles and episodes~~: `docs/greek-cycles.md`
 2. ~~Locked content~~: rule in `intent.md`, numbers per cycle in `docs/greek-cycles.md`
 3. ~~The abilities of the protagonists~~: in `docs/greek-cycles.md`; only Thésée's and Persée's are final
-4. ~~The Theseus episode in detail~~: `content/greek/01-theseus-minotaur/episode.md`
+4. ~~The Theseus episode in detail~~: `content/greek/02-theseus-minotaur/episode.md`
 5. ~~The technical choices~~: ADR 0007 to 0010
 6. ~~`spec.md`~~
 7. ~~The update of the outdated documents and skills~~: the first design is in `docs/archive/first-design/`
@@ -57,8 +57,10 @@ In this order, made with the recipe of `spec.md`, section 4:
 1. Consumables after a replay: a full kind says « 5/5 », and what cannot be taken is kept for later
 2. **La route d'Athènes**, the first tale of the Thésée cycle, which now teaches the game. Le Minotaure becomes the second one, with its duels tuned again
 3. **Méduse**, with a new hero, Persée, and his ability
-4. **Orphée aux Enfers**: the research only, while the author decides how story episodes are played
-5. Save codes and reports: later, not in the present work
+4. **Orphée aux Enfers**: the research
+5. Making Orphée aux Enfers, whose way of playing is now decided (`spec.md`, section 5, "Story episodes")
+
+Save codes and reports have their own lot, just before the public release.
 
 **Questions for the author:** none yet.
 
