@@ -1,7 +1,11 @@
 # French texts of the Minotaur episode, called by key from episode.yaml
 title: Le Minotaure
 
+# `opening` is the black screen before a new place or moment: its name, a few words, and the link
+# that says how we got there. `announce` is the one before a duel
+
 tribute:
+  opening: { name: Athènes, detail: "Le port, au couchant" }
   title: Le tribut
   picture: "Le port d’Athènes au couchant. Thésée s’avance, son père Égée le regarde avec inquiétude. Un navire à la voile noire attend."
   text:
@@ -38,6 +42,7 @@ deck-training:
     - "Un compagnon te saisit par la taille. Le pont roule, vous tombez, vous recommencez. Quand les montagnes de la Crète sortent de la mer, tes bras sont chauds et tes appuis sûrs. Tu sauras frapper le premier."
 
 knossos:
+  opening: { name: Cnossos, detail: "Le palais de Minos, en Crète" }
   title: Les jeux de Cnossos
   picture: "La cour du palais de Cnossos, aux colonnes rouges. Le roi Minos préside les jeux. Une jeune captive attend."
   text:
@@ -73,6 +78,7 @@ taurus-enraged:
     - "La cour retient son souffle. Taurus rugit. Il ne songe plus à se garder, il ne songe qu’à t’écraser. Ses poings sont lourds, ses flancs sont ouverts. Le voilà sur toi."
 
 duel-taurus:
+  announce: "Général de Minos, jamais vaincu à la lutte"
   title: Taurus
   picture: "Thésée face à Taurus, le général de Minos, dans la cour du palais."
   # What his body does while he prepares a big blow
@@ -160,6 +166,7 @@ heard:
     - "Il surgit du tournant, essoufflé par sa course. Il est déjà sur toi."
 
 duel-minotaur:
+  announce: "Un corps d’homme, une tête de taureau"
   title: Le Minotaure
   picture: Thésée face au Minotaure, deux fois plus large que lui.
   hints:
@@ -215,6 +222,7 @@ captives:
     - "Les torches sont là. Deucalion aussi."
 
 duel-deucalion:
+  announce: "Fils de Minos, à la tête de ses gardes"
   title: Deucalion
   picture: "Thésée face à Deucalion, le fils de Minos, casqué et abrité derrière un haut bouclier."
   hints:
@@ -232,6 +240,7 @@ duel-deucalion:
   victory: Deucalion tombe devant la porte. La mer est à vous.
 
 naxos:
+  opening: { name: Naxos, detail: "Une île, loin de la Crète" }
   title: Naxos
   picture: "Sur le navire couvert de vigne, Dionysos, couronné de lierre, se tient près d’Ariane."
   text:
@@ -246,6 +255,7 @@ naxos:
     choice: Reprendre la mer sans elle
 
 delos:
+  opening: { name: Délos, detail: "L’île d’Apollon" }
   title: Délos
   picture: "Au couchant, de jeunes Athéniens dansent en file autour d’un autel fait de cornes."
   text:
@@ -258,6 +268,7 @@ delos:
     choice: Les regarder, puis danser avec eux
 
 ending:
+  opening: { name: Athènes, detail: "En vue du port, au couchant" }
   title: La voile noire
   picture: "Le navire rentre au couchant, sous sa voile noire. Du haut du rocher, Égée le regarde venir."
   text:

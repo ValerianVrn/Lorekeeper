@@ -1,8 +1,30 @@
 import AxeBuilder from '@axe-core/playwright';
 import { test as base, expect, type Page } from '@playwright/test';
 
-/** Every test also fails on an error in the console, or a request to another site */
-export const test = base.extend<{ quiet: undefined }>({
+/** The black screens, fades and words of the story, forty times faster */
+const hurryStory = () => {
+  const { animate } = Element.prototype;
+  Element.prototype.animate = function (...values) {
+    const animation = animate.apply(this, values);
+    if (this === document.body || this.closest('.scene, .curtain, .ending'))
+      animation.playbackRate = 40;
+    return animation;
+  };
+};
+
+/**
+ * Every test also fails on an error in the console, or a request to another site. The story goes
+ * fast, unless a test asks for its real pace
+ */
+export const test = base.extend<{ quiet: undefined; pace: 'fast' | 'real'; story: undefined }>({
+  pace: ['fast', { option: true }],
+  story: [
+    async ({ page, pace }, use) => {
+      if (pace === 'fast') await page.addInitScript(hurryStory);
+      await use(undefined);
+    },
+    { auto: true },
+  ],
   quiet: [
     async ({ page, baseURL }, use) => {
       const problems: string[] = [];
@@ -69,23 +91,26 @@ export const speedUp = (page: Page, rate = 40) =>
 
 /** Accessible, nothing wider than the screen, every button at least 44 px high */
 export async function expectGoodScreen(page: Page) {
-  // Safari's engine starts the animations of a new screen only once it is drawn
-  await page.evaluate(
-    () => new Promise((drawn) => requestAnimationFrame(() => requestAnimationFrame(drawn))),
-  );
-  await page.evaluate(() =>
-    Promise.all(
+  await page.evaluate(async () => {
+    // Safari's engine starts the animations of a new screen only once it is drawn
+    const drawn = () =>
+      new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+    // Neither the endless ones nor those a pause has stopped
+    const moving = () =>
       document
         .getAnimations()
-        // Neither the endless ones nor those a pause has stopped
         .filter(
           (animation) =>
             animation.playState === 'running' &&
             animation.effect?.getComputedTiming().iterations !== Infinity,
-        )
-        .map((animation) => animation.finished.catch(() => undefined)),
-    ),
-  );
+        );
+    await drawn();
+    // One movement leads to the next: the figures, then the words, then the buttons
+    while (moving().length > 0) {
+      await Promise.all(moving().map((animation) => animation.finished.catch(() => undefined)));
+      await drawn();
+    }
+  });
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
   const layout = await page.evaluate(() => ({
     overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,

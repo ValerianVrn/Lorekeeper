@@ -23,6 +23,7 @@ import {
   startRun,
   winDuel,
 } from '../run.ts';
+import { type Arrival, arrivalAt, Curtain } from './Curtain.tsx';
 import { DefeatScreen } from './DefeatScreen.tsx';
 import { DuelScreen } from './duel/DuelScreen.tsx';
 import { duelLabels } from './duel/labels.ts';
@@ -57,154 +58,213 @@ export function Play({ episode, onLeave }: Props) {
   const wide = useWide();
 
   const saved = save.runs[episode.id];
+  /** What is on the screen. The save goes first: the screen follows behind the curtain */
+  const [shown, setShown] = useState<Run | undefined>(saved?.run);
+  /** Black screen that names the next place or duel, then opens on it */
+  const [curtain, draw] = useState<{ arrival: Arrival; to: Run; black: boolean } | undefined>(
+    () => {
+      const arrival = saved && arrivalAt(episode, saved.run.step);
+      return arrival && { arrival, to: saved.run, black: true };
+    },
+  );
+  /** Behind a curtain, everything is new */
+  const [visit, setVisit] = useState(0);
   const difficulty = (saved?.preparation ?? draft).difficulty;
+
+  const readIds = save.read[episode.id] ?? [];
+  const isRead = (step: string) =>
+    step === 'end' ? Boolean(save.wins[episode.id]) : readIds.includes(step);
+  /** The story never closes a pause opened just before it moved on */
+  const uncover = () => show((what) => (what === 'pause' ? what : undefined));
+  /** Shows the next step, after its black screen if it has one */
+  const moveTo = (next: Run) => {
+    const arrival = arrivalAt(episode, next.step);
+    if (arrival) return draw({ arrival, to: next, black: false });
+    setShown(next);
+    uncover();
+  };
 
   if (rewards)
     return <RewardsScreen episode={episode} rewards={rewards} onContinue={() => onLeave(true)} />;
-
-  const restart = () => {
-    update((last) => {
-      const next = dropRun(last, episode.id);
-      prepare({ ...preparationFor(next, greece, episode), difficulty });
-      return next;
-    });
-    show(undefined);
-  };
-  if (over === 'defeat' && lost)
-    return (
-      <DefeatScreen
-        episode={episode}
-        duel={lost}
-        difficulty={difficulty}
-        lastChoice={saved && lastChoice(saved.run)}
-        onRetry={() => show(undefined)}
-        onChangeSetup={() => show('setup')}
-        onLastChoice={() => {
-          if (saved) goTo(backToLastChoice(saved.run));
-        }}
-        onRestart={restart}
-        onQuit={() => onLeave()}
-      />
-    );
-
-  if (!saved || over === 'setup') {
-    const change = (next: Preparation) => {
-      if (!saved) prepare(next);
-      update((last) => {
-        const dressed = keepOutfit(last, episode.hero, next);
-        return saved ? keepRun(dressed, episode.id, { ...saved, preparation: next }) : dressed;
-      });
-    };
-    return (
-      <SetupScreen
-        episode={episode}
-        preparation={saved?.preparation ?? draft}
-        onChange={change}
-        resuming={Boolean(saved)}
-        onBack={() => (saved ? show('defeat') : onLeave())}
-        onBegin={() => {
-          if (!saved)
-            update((last) =>
-              keepRun(last, episode.id, { run: startRun(episode), preparation: draft }),
-            );
-          show(undefined);
-        }}
-      />
-    );
-  }
-
-  const { run, preparation } = saved;
-  const read = save.read[episode.id] ?? [];
-  function goTo(next: Run) {
-    update((last) => {
-      const current = last.runs[episode.id];
-      if (!current) return last;
-      const seen = markRead(last, episode.id, current.run.step);
-      return keepRun(seen, episode.id, { ...current, run: next });
-    });
-    show(undefined);
-  }
-
-  const step = currentStep(episode, run);
-  if (step.type === 'end')
-    return (
-      <EndingScreen
-        episode={episode}
-        onContinue={() =>
-          update((last) => {
-            const [next, earned] = finishRun(last, greece, episode, saved);
-            reward(earned);
-            return next;
-          })
-        }
-      />
-    );
-
-  const tools = (
+  return (
     <>
-      {wide && <FullScreenButton />}
-      {wide && step.type === 'duel' && <LayerButton layer="guide" tab="duel" />}
-      <PauseButton onPause={() => show('pause')} />
+      {screen()}
+      {curtain && (
+        <Curtain
+          key={curtain.to.step}
+          {...curtain.arrival}
+          known={isRead(curtain.to.step)}
+          black={curtain.black}
+          onBlack={() => {
+            if (curtain.black) return;
+            setShown(curtain.to);
+            setVisit((count) => count + 1);
+            uncover();
+          }}
+          onDone={() => draw(undefined)}
+        />
+      )}
     </>
   );
-  const pause = over === 'pause' && (
-    <PauseSheet within={step.type} onResume={() => show(undefined)} onQuit={() => onLeave()} />
-  );
 
-  if (step.type === 'scene') {
-    const { scene } = step;
+  function screen() {
+    const restart = () => {
+      update((last) => {
+        const next = dropRun(last, episode.id);
+        prepare({ ...preparationFor(next, greece, episode), difficulty });
+        return next;
+      });
+      setShown(undefined);
+      show(undefined);
+    };
+    if (over === 'defeat' && lost)
+      return (
+        <DefeatScreen
+          episode={episode}
+          duel={lost}
+          difficulty={difficulty}
+          lastChoice={saved && lastChoice(saved.run)}
+          onRetry={() => show(undefined)}
+          onChangeSetup={() => show('setup')}
+          onLastChoice={() => {
+            if (saved) goTo(backToLastChoice(saved.run))();
+          }}
+          onRestart={restart}
+          onQuit={() => onLeave()}
+        />
+      );
+
+    if (!shown || over === 'setup') {
+      const change = (next: Preparation) => {
+        if (!saved) prepare(next);
+        update((last) => {
+          const dressed = keepOutfit(last, episode.hero, next);
+          return saved ? keepRun(dressed, episode.id, { ...saved, preparation: next }) : dressed;
+        });
+      };
+      return (
+        <SetupScreen
+          episode={episode}
+          preparation={saved?.preparation ?? draft}
+          onChange={change}
+          resuming={Boolean(shown)}
+          onBack={() => (saved ? show('defeat') : onLeave())}
+          onBegin={() => {
+            if (saved) return show(undefined);
+            const run = startRun(episode);
+            update((last) => keepRun(last, episode.id, { run, preparation: draft }));
+            moveTo(run);
+          }}
+        />
+      );
+    }
+
+    if (!saved) return null;
+    const run = shown;
+    const { preparation } = saved;
+    /** Saved at once. What it gives moves the screen on, when it is time */
+    function goTo(next: Run) {
+      update((last) => {
+        const current = last.runs[episode.id];
+        if (!current) return last;
+        const seen = markRead(last, episode.id, current.run.step);
+        return keepRun(seen, episode.id, { ...current, run: next });
+      });
+      return () => moveTo(next);
+    }
+
+    const step = currentStep(episode, run);
+    if (step.type === 'end')
+      return (
+        <EndingScreen
+          key={visit}
+          episode={episode}
+          known={isRead('end')}
+          covered={Boolean(curtain)}
+          onContinue={() =>
+            update((last) => {
+              const [next, earned] = finishRun(last, greece, episode, saved);
+              reward(earned);
+              return next;
+            })
+          }
+        />
+      );
+
+    const tools = (
+      <>
+        {wide && <FullScreenButton />}
+        {wide && step.type === 'duel' && <LayerButton layer="guide" tab="duel" />}
+        <PauseButton onPause={() => show('pause')} />
+      </>
+    );
+    const pause = over === 'pause' && (
+      <PauseSheet within={step.type} onResume={() => show(undefined)} onQuit={() => onLeave()} />
+    );
+
+    if (step.type === 'scene') {
+      const { scene } = step;
+      return (
+        <>
+          <SceneScreen
+            key={visit}
+            episode={episode}
+            scene={scene}
+            known={isRead(scene.id)}
+            covered={Boolean(curtain)}
+            paused={over === 'pause' || covered}
+            tools={tools}
+            onAnswer={(choice) => goTo(answer(run, choice))}
+            onContinue={() => scene.next && goTo({ ...run, step: scene.next })()}
+            skip={skipFrom(episode, scene, readIds)}
+            onSkip={(step) => goTo({ ...run, step })()}
+          />
+          {pause}
+        </>
+      );
+    }
+
+    const { duel } = step;
+    const extra = { seed: Date.now(), effects: duelEffects(episode, run), defeats: run.defeats };
+    const finish = (winner: 'hero' | 'opponent', left: string[]) => {
+      if (winner === 'hero') {
+        const won = winDuel(run, duel);
+        update((last) => {
+          const [next, rest] = spend(last, saved, left);
+          return keepRun(next, episode.id, { ...rest, run: won });
+        });
+        moveTo(won);
+        return;
+      }
+      const beaten = { ...run, defeats: run.defeats + 1 };
+      update((last) => {
+        // In Hard, one defeat ends the run, and what was used is lost
+        if (difficulty === 'hard') return dropRun(spend(last, saved, left)[0], episode.id);
+        return keepRun(last, episode.id, { ...saved, run: beaten });
+      });
+      setShown(beaten);
+      prepare(preparation);
+      lose(duel);
+      setTries(tries + 1);
+      show('defeat');
+    };
     return (
       <>
-        <SceneScreen
-          key={scene.id}
+        <DuelScreen
+          key={`${duel.id}-${visit}-${tries}`}
+          covered={Boolean(curtain)}
           episode={episode}
-          scene={scene}
+          duel={duel}
+          setup={duelSetup(greece, episode, duel, preparation, extra)}
+          labels={duelLabels(episode, run)}
+          paused={over === 'pause' || covered}
           tools={tools}
-          onAnswer={(choice) => goTo(answer(run, choice))}
-          onContinue={() => scene.next && goTo({ ...run, step: scene.next })}
-          skip={skipFrom(episode, scene, read)}
-          onSkip={(step) => goTo({ ...run, step })}
+          known={save.lessons}
+          onLearn={(lesson) => update((last) => ({ ...last, lessons: [...last.lessons, lesson] }))}
+          onEnd={finish}
         />
         {pause}
       </>
     );
   }
-
-  const { duel } = step;
-  const extra = { seed: Date.now(), effects: duelEffects(episode, run), defeats: run.defeats };
-  const finish = (winner: 'hero' | 'opponent', left: string[]) => {
-    if (winner === 'hero') {
-      update((last) => {
-        const [next, rest] = spend(last, saved, left);
-        return keepRun(next, episode.id, { ...rest, run: winDuel(run, duel) });
-      });
-      return;
-    }
-    update((last) => {
-      // In Hard, one defeat ends the run, and what was used is lost
-      if (difficulty === 'hard') return dropRun(spend(last, saved, left)[0], episode.id);
-      return keepRun(last, episode.id, { ...saved, run: { ...run, defeats: run.defeats + 1 } });
-    });
-    prepare(preparation);
-    lose(duel);
-    setTries(tries + 1);
-    show('defeat');
-  };
-  return (
-    <>
-      <DuelScreen
-        key={`${duel.id}-${tries}`}
-        episode={episode}
-        duel={duel}
-        setup={duelSetup(greece, episode, duel, preparation, extra)}
-        labels={duelLabels(episode, run)}
-        paused={over === 'pause' || covered}
-        tools={tools}
-        known={save.lessons}
-        onLearn={(lesson) => update((last) => ({ ...last, lessons: [...last.lessons, lesson] }))}
-        onEnd={finish}
-      />
-      {pause}
-    </>
-  );
 }

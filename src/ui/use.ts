@@ -16,13 +16,17 @@ export function useMedia(query: string): boolean {
 /** Picture on the left, text on the right (spec.md, section 6) */
 export const useWide = () => useMedia('(min-width: 900px)');
 
-/** A new screen opens at its top, with the keyboard and the screen reader on its title */
-export function useTitleFocus() {
+/**
+ * A new screen opens at its top, with the keyboard and the screen reader on its title. `on` changes
+ * with what the screen shows, and is left out while something covers it
+ */
+export function useTitleFocus(on: string | undefined = 'screen') {
   const title = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
+    if (on === undefined) return;
     window.scrollTo(0, 0);
     title.current?.focus({ preventScroll: true });
-  }, []);
+  }, [on]);
   return title;
 }
 

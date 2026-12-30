@@ -38,7 +38,13 @@ interface Way {
 export async function playTale(page: Page, { answers = {}, look }: Way = {}) {
   const seen: string[] = [];
   let defeats = 0;
+  /** Behind no black screen, with its buttons */
+  const settled = async () => {
+    await expect(page.locator('.curtain')).toHaveCount(0);
+    await page.locator('.choices:not(.unseen), .duel, .poster.ending').first().waitFor();
+  };
   for (let step = 0; step < 60; step++) {
+    await settled();
     const title = (await page.locator('h1').first().innerText()).trim();
     if (await page.locator('.poster.ending').count()) return { seen, defeats };
     seen.push(title);
@@ -60,9 +66,12 @@ export async function playTale(page: Page, { answers = {}, look }: Way = {}) {
       const count = await choices.count();
       await choices.nth(Math.min(answers[title] ?? 0, count - 1)).click();
       const back = page.getByRole('button', { name: 'Revenir au choix' });
+      const next = page.locator('h1').first().filter({ hasNotText: title });
+      await back.or(next).first().waitFor();
       if (await back.count()) {
         await look?.(`${title}, contre le mythe`);
         await back.click();
+        await back.waitFor({ state: 'detached' });
         answers[title] = (answers[title] ?? 0) + 1;
         continue;
       }
