@@ -1,10 +1,10 @@
 # Orphée aux Enfers: research
 
-Episode `orpheus`, a story episode played as Orphée. Sources read on 2026-12-30. Research only: the design waits until the author has decided how story episodes are played. Quotes are from the English translations named in the table.
+Episode `orpheus`, a story episode played as Orphée. Sources read on 2026-12-30. Research only: the design comes next, with the rules of story episodes (`intent.md`, `spec.md` section 5). Quotes are from the English translations named in the table.
 
 ## The myth as we play it
 
-A proposal, mostly Ovid, with Virgil's Underworld. The author chooses where the tale ends (see "Still open").
+Mostly Ovid, with Virgil's Underworld. The tale itself ends once Eurydice is lost; what comes after is here for the cards.
 
 Orphée of Thrace was the son of the Muse Calliope and of Œagre [3, 9]. With his songs he moved stones and trees [3], and charmed wild beasts [9]. Hermès had made the first lyre from a tortoise shell [12]; Apollon, who received it, gave it to Orphée [9].
 
@@ -140,11 +140,11 @@ Against the list in `intent.md` (suicide, sexual violence, incest, killing or sa
 
 ## Still open
 
-Nothing that would appear on a card. For the author:
+Nothing that would appear on a card. Two choices of the design:
 
-1. **Where the tale ends.** At the second loss and the refusal of the ferryman (short, and no death to soften); or with Orphée's death, the reunion of the shades and the lyre in the sky (complete, and Ovid's ending is gentle).
-2. **Aristée or not.** We propose Ovid's version, without him. Virgil's gives a guilty man and a chase.
-3. **How Orphée looks:** Greek, as Polygnotus painted him, or with the eastern tiara.
-4. **Name of the king below:** « Hadès » is proposed for the god, « les Enfers » for the place.
+Settled by the author on 2026-12-30 (`docs/greek-cycles.md`): Ovid's version, without Aristée, who is for a card; the tale ends once Eurydice is lost, and the death of Orphée is for a card too.
+
+1. **How Orphée looks:** Greek, as Polygnotus painted him, or with the eastern tiara.
+2. **Name of the king below:** « Hadès » is proposed for the god, « les Enfers » for the place.
 
 Not read, not used: Conon, Phanocles, Seneca, Pindar, and vases or reliefs of Orphée (the museum pages did not open). The well-known relief with Hermès between Orphée and Eurydice is therefore not a source here: in the texts read, Hermès does not guide them.
