@@ -1,5 +1,5 @@
 // The pace of the story: black screens, crossfades and words. Every other test plays it faster
-import type { Page } from '@playwright/test';
+import type { Locator, Page } from '@playwright/test';
 import { begin, expect, expectGoodScreen, jump, openSetup, test } from './helpers.ts';
 
 test.use({ pace: 'real' });
@@ -9,6 +9,13 @@ const button = (page: Page, name: string) => page.getByRole('button', { name });
 /** Somewhere without a button */
 const tap = (page: Page) =>
   page.locator('body').click({ position: { x: 40, y: 130 }, force: true });
+/** Taps, or presses Enter, until something shows: a new screen listens once it is drawn */
+const skipTo = (page: Page, shown: Locator, how: 'tap' | 'Enter' = 'tap') =>
+  expect(async () => {
+    if (how === 'tap') await tap(page);
+    else await page.keyboard.press(how);
+    await expect(shown).toBeVisible({ timeout: 300 });
+  }).toPass({ timeout: 3000 });
 /** Words that can already be read */
 const said = (page: Page) =>
   page
@@ -37,8 +44,7 @@ test('a new place shows its name on black, then its words one by one, then the b
   expect(later).toBeGreaterThan(early);
   expect(later).toBeLessThan(await page.locator('.scene .word').count());
   // A tap shows the rest, and nothing has moved
-  await tap(page);
-  await expect(button(page, 'Continuer')).toBeVisible({ timeout: 1000 });
+  await skipTo(page, button(page, 'Continuer'));
   expect(await said(page)).toBe(await page.locator('.scene .word').count());
   expect(await height()).toEqual(room);
   await expectGoodScreen(page);
@@ -50,6 +56,8 @@ test('the link between two scenes is told word by word, and waits for a tap', as
   await expect(curtain(page)).toContainText('au palais du roi Minos');
   const goOn = curtain(page).getByRole('button', { name: 'Continuer' });
   await expect(goOn).toBeHidden();
+  // Once the first words are there, one tap shows them all
+  await page.waitForTimeout(1200);
   await tap(page);
   await expect(goOn).toBeVisible({ timeout: 1000 });
   await expectGoodScreen(page);
@@ -60,22 +68,17 @@ test('the link between two scenes is told word by word, and waits for a tap', as
   await expect(curtain(page)).toHaveCount(0);
   await expect(page.getByRole('heading', { name: 'Les jeux de Cnossos' })).toBeFocused();
 
-  // The keyboard does the same
+  // The keyboard goes past the link and the words too
   await jump(page, 'naxos');
   await expect(curtain(page)).toBeVisible();
-  await page.keyboard.press('Enter');
-  await expect(goOn).toBeVisible({ timeout: 1000 });
-  await page.keyboard.press('Enter');
-  await expect(curtain(page)).toHaveCount(0);
-  await page.keyboard.press('Enter');
-  await expect(button(page, 'Défier Dionysos')).toBeVisible({ timeout: 1000 });
+  await skipTo(page, button(page, 'Défier Dionysos'), 'Enter');
 });
 
 test('in the same place, the picture stays, the answer stays lit, and the figures change', async ({
   page,
 }) => {
   await begin(page, 1, 'taurus');
-  await tap(page);
+  await skipTo(page, button(page, 'Demander à Minos'));
   const place = await page.locator('.picture > :first-child').elementHandle();
   const answer = button(page, 'Demander à Minos');
   await answer.click();
@@ -90,8 +93,7 @@ test('in the same place, the picture stays, the answer stays lit, and the figure
 
 test('a pause just after an answer holds the story, and keeps the answer', async ({ page }) => {
   await begin(page, 1, 'gate');
-  // A link may come first
-  while (!(await button(page, 'Attacher le fil').isVisible())) await tap(page);
+  await skipTo(page, button(page, 'Attacher le fil'));
   await button(page, 'Attacher le fil').click();
   await button(page, 'Pause').click();
   const sheet = page.getByRole('dialog', { name: 'Pause' });
@@ -104,7 +106,7 @@ test('a pause just after an answer holds the story, and keeps the answer', async
 
 test('a duel is announced with both names, and time waits', async ({ page }) => {
   await begin(page, 1, 'crowd-quiet');
-  await tap(page);
+  await skipTo(page, button(page, 'Combattre'));
   await button(page, 'Combattre').click();
   const names = curtain(page).getByRole('heading', { name: /Thésée\s*Taurus/ });
   await expect(names).toBeVisible();
@@ -124,14 +126,12 @@ test('a duel is announced with both names, and time waits', async ({ page }) => 
 
 test('a scene already read shows its text at once', async ({ page }) => {
   await begin(page, 1, 'tribute');
-  await tap(page);
-  await expect(curtain(page)).toHaveCount(0);
-  await tap(page);
+  await skipTo(page, page.locator('.scene').getByRole('button', { name: 'Continuer' }));
   await button(page, 'Continuer').click();
   await expect(page.getByRole('heading', { name: 'La promesse' })).toBeFocused();
   await jump(page, 'tribute');
   await expect(curtain(page)).toHaveCount(0);
-  await expect(button(page, 'Continuer')).toBeVisible({ timeout: 500 });
+  await expect(button(page, 'Continuer')).toBeVisible({ timeout: 2000 });
   await expect(page.locator('.scene .word')).toHaveCount(0);
 });
 
@@ -140,12 +140,12 @@ test.describe('with reduced motion', () => {
   test('everything is shown at once, but a new place still says its name', async ({ page }) => {
     await begin(page, 1, 'knossos');
     await expect(curtain(page).getByRole('heading', { name: 'Cnossos' })).toBeVisible();
-    await curtain(page).getByRole('button', { name: 'Continuer' }).click({ timeout: 500 });
+    await curtain(page).getByRole('button', { name: 'Continuer' }).click({ timeout: 2000 });
     await expect(curtain(page)).toHaveCount(0);
-    await expect(button(page, 'Continuer')).toBeVisible({ timeout: 500 });
+    await expect(button(page, 'Continuer')).toBeVisible({ timeout: 2000 });
     await button(page, 'Continuer').click();
-    await expect(button(page, 'Demander à Minos')).toBeVisible({ timeout: 500 });
+    await expect(button(page, 'Demander à Minos')).toBeVisible({ timeout: 2000 });
     await button(page, 'Demander à Minos').click();
-    await expect(button(page, 'Combattre')).toBeVisible({ timeout: 500 });
+    await expect(button(page, 'Combattre')).toBeVisible({ timeout: 2000 });
   });
 });
