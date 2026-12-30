@@ -140,9 +140,11 @@ Against the list in `intent.md` (suicide, sexual violence, incest, killing or sa
 
 ## Still open
 
-Nothing that would appear on a card. Two choices of the design:
+Nothing that would appear on a card.
 
 Settled by the author on 2026-12-30 (`docs/greek-cycles.md`): Ovid's version, without Aristée, who is for a card; the tale ends once Eurydice is lost, and the death of Orphée is for a card too.
+
+Left to the design:
 
 1. **How Orphée looks:** Greek, as Polygnotus painted him, or with the eastern tiara.
 2. **Name of the king below:** « Hadès » is proposed for the god, « les Enfers » for the place.
