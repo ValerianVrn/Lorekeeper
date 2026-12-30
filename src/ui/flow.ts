@@ -5,6 +5,7 @@ import { isCalm } from './use.ts';
 export class Flow {
   private readonly running = new Set<Animation>();
   private skipped = false;
+  private held = false;
 
   /** A new movement: a tap on the one before no longer counts */
   begin() {
@@ -15,6 +16,15 @@ export class Flow {
   skip() {
     this.skipped = true;
     for (const animation of this.running) animation.finish();
+  }
+
+  /** The game is paused, or resumes */
+  hold(held: boolean) {
+    this.held = held;
+    for (const animation of this.running) {
+      if (held) animation.pause();
+      else if (animation.playState === 'paused') animation.play();
+    }
   }
 
   /** Never ends once the flow is stopped */
@@ -57,6 +67,7 @@ export class Flow {
         resolve();
       });
       if (this.skipped) animation.finish();
+      else if (this.held) animation.pause();
     });
   }
 }
