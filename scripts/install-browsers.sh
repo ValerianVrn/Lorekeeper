@@ -1,9 +1,11 @@
 #!/usr/bin/env bash
-# Installs the test browsers on the GitHub machine. A download there sometimes hangs, or takes up to
+# Installs the test browsers named after the command, or all of them, on the GitHub machine. A download there sometimes hangs, or takes up to
 # eight minutes instead of one: each part gets four minutes, and is tried three times.
 # Packages already downloaded are kept, so the next attempt goes on from there.
 set -u
 limit="${LIMIT:-240}"
+[ "$#" -gt 0 ] || set -- chromium webkit
+browsers=("$@")
 
 try() {
   local name="$1"
@@ -22,6 +24,6 @@ try() {
 
 # As root, so that the time limit can also stop apt
 try 'System packages' \
-  sudo env "PATH=$PATH" timeout -k 10 "$limit" npx playwright install-deps chromium webkit || exit 1
+  sudo env "PATH=$PATH" timeout -k 10 "$limit" npx playwright install-deps "${browsers[@]}" || exit 1
 try 'Browsers' \
-  timeout -k 10 "$limit" npx playwright install chromium webkit || exit 1
+  timeout -k 10 "$limit" npx playwright install "${browsers[@]}" || exit 1

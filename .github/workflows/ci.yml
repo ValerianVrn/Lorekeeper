@@ -14,11 +14,9 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  # Required before any merge into develop or main (spec.md, section 7)
-  build:
+  code:
     runs-on: ubuntu-latest
-    # The slowest browser download, then the slowest screens
-    timeout-minutes: 30
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
         with:
@@ -36,7 +34,54 @@ jobs:
         run: npm test
       - name: Build and weigh
         run: npm run build && npm run weight
-      - name: Install browsers
-        run: bash scripts/install-browsers.sh
+
+  # The same tests as `npm run screens`, shared between machines: one alone takes 13 minutes
+  screens:
+    runs-on: ubuntu-latest
+    # The slowest browser download, then the slowest screens
+    timeout-minutes: 30
+    strategy:
+      # The others still tell what fails
+      fail-fast: false
+      matrix:
+        include:
+          - { project: small phone, browser: chromium, part: 1/1 }
+          - { project: phone, browser: chromium, part: 1/1 }
+          - { project: computer, browser: chromium, part: 1/1 }
+          # Safari's engine is the slowest
+          - { project: iphone, browser: webkit, part: 1/2 }
+          - { project: iphone, browser: webkit, part: 2/2 }
+    name: screens, ${{ matrix.project }} ${{ matrix.part }}
+    env:
+      PROJECT: ${{ matrix.project }}
+      BROWSER: ${{ matrix.browser }}
+      PART: ${{ matrix.part }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Install browser
+        run: bash scripts/install-browsers.sh "$BROWSER"
       - name: Screens
-        run: npm run screens
+        run: npm run screens -- --project="$PROJECT" --shard="$PART"
+
+  # Required before any merge into develop or main (spec.md, section 7): passes only when all the others do
+  build:
+    needs: [code, screens]
+    # Even after a failure: GitHub counts a skipped check as passed
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      CODE: ${{ needs.code.result }}
+      SCREENS: ${{ needs.screens.result }}
+    steps:
+      - run: |
+          echo "code: $CODE, screens: $SCREENS"
+          [ "$CODE" = success ] && [ "$SCREENS" = success ]
