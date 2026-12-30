@@ -306,30 +306,30 @@ function CraneDance() {
 function Dionysus() {
   return (
     <>
-      {/* The vine that grew over the ship */}
-      <Limb d="M30 262C22 200 40 150 26 100C22 74 60 48 110 50C160 46 206 58 208 92" width={5} />
+      {/* Ariane's crown, set among the stars */}
+      <path
+        d="M34 128C30 92 48 64 78 52C112 40 148 44 172 62C190 76 200 92 202 108"
+        fill="none"
+        stroke={BLACK}
+        stroke-width="2"
+        stroke-dasharray="2 7"
+        stroke-linecap="round"
+      />
       <g fill={BLACK}>
         {[
-          [34, 128],
-          [62, 58],
-          [150, 48],
-          [36, 206],
-        ].map(([x, y]) => (
+          [34, 128, 1],
+          [40, 86, 1.1],
+          [78, 52, 1.2],
+          [124, 43, 1.7],
+          [172, 62, 1.2],
+          [198, 90, 1.1],
+          [206, 122, 1],
+        ].map(([x, y, size]) => (
           <path
-            key={y}
-            transform={`translate(${x} ${y})`}
-            d="M0 0L-14 -6L-10 -16L-2 -12L4 -22L10 -12L20 -14L18 -2L6 4Z"
+            key={x}
+            transform={`translate(${x} ${y}) scale(${size})`}
+            d="M0 -10L2.600 -2.600L10 0L2.600 2.600L0 10L-2.600 2.600L-10 0L-2.600 -2.600Z"
           />
-        ))}
-        {[
-          [196, 100],
-          [208, 100],
-          [220, 100],
-          [202, 111],
-          [214, 111],
-          [208, 122],
-        ].map(([x, y]) => (
-          <circle key={`${x} ${y}`} cx={x} cy={y} r="6.5" fill={RED} />
         ))}
       </g>
       <path

@@ -1,63 +1,6 @@
-import { Leaf } from './dionysus.tsx';
 import { Grain, VaseBand, Waves } from './frame.tsx';
 
-function Grapes({ x, y, scale = 1 }: { x: number; y: number; scale?: number }) {
-  return (
-    <g transform={`translate(${x} ${y}) scale(${scale})`} fill="#7b3f9c">
-      {[
-        [-14, 0],
-        [0, -3],
-        [14, 0],
-        [-8, 13],
-        [7, 13],
-        [0, 26],
-      ].map(([cx, cy]) => (
-        <circle key={`${cx} ${cy}`} cx={cx} cy={cy} r="9" stroke="#4f2368" stroke-width="1.5" />
-      ))}
-      <g fill="#cfa3e6">
-        <circle cx="-17" cy="-3" r="2.4" />
-        <circle cx="-3" cy="-6" r="2.4" />
-        <circle cx="11" cy="-3" r="2.4" />
-      </g>
-    </g>
-  );
-}
-
-/** Leaves along the mast and the ropes: x, y, turn, size */
-const LEAVES = [
-  [404, 120, 20, 1.7],
-  [430, 160, -30, 1.5],
-  [388, 204, 40, 1.8],
-  [432, 246, -20, 1.6],
-  [390, 292, 30, 1.7],
-  [434, 336, -40, 1.6],
-  [388, 380, 20, 1.9],
-  [432, 424, -20, 1.7],
-  [300, 88, -10, 1.4],
-  [240, 106, 30, 1.5],
-  [180, 132, -30, 1.6],
-  [120, 164, 20, 1.5],
-  [66, 200, -10, 1.7],
-  [10, 240, 25, 1.6],
-  [520, 88, 10, 1.4],
-  [580, 108, -30, 1.5],
-  [640, 134, 30, 1.6],
-  [700, 168, -20, 1.6],
-  [760, 206, 10, 1.7],
-  [-60, 290, -20, 1.7],
-  [-130, 340, 20, 1.6],
-  [830, 256, 24, 1.7],
-  [900, 304, -14, 1.6],
-  [40, 470, 60, 1.8],
-  [150, 482, -50, 1.6],
-  [260, 488, 40, 1.8],
-  [560, 488, -40, 1.7],
-  [680, 482, 50, 1.8],
-  [800, 472, -30, 1.7],
-  [-80, 460, 10, 1.7],
-] as const;
-
-/** The deck off Naxos, one night, when vines grew over it. Drawn in 760 by 600, and wider for computers */
+/** The deck off Naxos, one night, lit by a god. Drawn in 760 by 600, and wider for computers */
 export function Naxos() {
   return (
     <g>
@@ -78,9 +21,26 @@ export function Naxos() {
           <circle key={x} cx={x} cy={70 + ((index * 53) % 130)} r={index % 3 ? 1.8 : 3} />
         ))}
       </g>
+      {/* The island, close, with its pale shore */}
       <path
-        d="M-600 356 V320 C-420 270 -300 300 -190 268 C-60 220 40 250 130 300 C220 330 300 340 380 344 L1500 350 V356 Z"
-        fill="#291a38"
+        d="M-600 356 V250 C-480 214 -380 226 -300 196 C-210 160 -120 170 -40 214 C40 180 120 188 200 236 C270 268 330 262 400 290 C480 318 560 330 660 340 L1500 350 V356 Z"
+        fill="#120a1c"
+      />
+      <path
+        d="M-600 356 V292 C-440 262 -300 280 -180 258 C-60 240 60 262 160 288 C260 312 360 320 470 334 L700 348 V356 Z"
+        fill="#1f1230"
+      />
+      <path
+        d="M-600 338 C-360 326 -120 330 120 334 C300 338 460 342 640 350 V358 H-600 Z"
+        fill="#b79ab8"
+        opacity=".55"
+      />
+      <path
+        d="M-40 214 C40 180 120 188 200 236 C270 268 330 262 400 290 C480 318 560 330 660 340"
+        fill="none"
+        stroke="#d9a6ff"
+        stroke-width="3"
+        opacity=".5"
       />
       <rect x="-600" y="344" width="2100" height="150" fill="#1d1a36" />
       <Waves
@@ -91,15 +51,27 @@ export function Naxos() {
           [452, 13, '#332c52'],
         ]}
       />
+      <path
+        d="M330 364 H470 M300 380 H440 M350 398 H520 M310 418 H470 M360 440 H500"
+        stroke="#e2b3ff"
+        stroke-width="4"
+        stroke-linecap="round"
+        opacity=".55"
+      />
       <rect class="glow" x="-600" width="2100" height="600" fill="url(#naxos-light)" />
       <path d="M396 0 H422 L428 600 H390 Z" fill="#51302b" />
       <path d="M412 0 H422 L428 600 H412 Z" fill="#331b1c" />
       <path d="M404 30 L-240 420 M414 30 L1060 420" stroke="#6b5148" stroke-width="4" />
+      {/* At rest: the black sail is rolled up on its yard */}
+      <path d="M120 76 L700 60 L702 72 L122 88 Z" fill="#6b4336" />
       <path
-        d="M398 600 C440 540 374 500 420 450 C458 400 366 366 412 312 C452 262 370 226 412 172 C440 130 392 96 408 40 M404 40 C300 60 170 130 60 210 C-20 268 -120 330 -220 402 M414 40 C520 60 650 130 760 210 C850 272 930 330 1040 402 M-160 474 C20 440 100 510 240 480 C340 458 480 510 600 480 C740 450 820 506 980 464"
-        fill="none"
-        stroke="#5e4a2c"
-        stroke-width="8"
+        d="M140 84 C220 74 300 96 400 82 C500 70 600 92 684 70 C692 92 676 104 640 104 C560 116 500 100 410 112 C320 122 230 108 170 114 C142 114 132 100 140 84 Z"
+        fill="#1a1016"
+      />
+      <path
+        d="M176 82 V114 M250 84 V114 M330 88 V118 M490 78 V108 M566 80 V110 M640 76 V104"
+        stroke="#a98a5e"
+        stroke-width="5"
         stroke-linecap="round"
       />
       <path d="M-600 462 C-200 496 960 496 1500 462 V600 H-600 Z" fill="#4a2a28" />
@@ -115,17 +87,6 @@ export function Naxos() {
         stroke="#2a1518"
         stroke-width="3"
       />
-      {LEAVES.map(([x, y, turn, size]) => (
-        <Leaf key={`${x} ${y}`} x={x} y={y} turn={turn} size={size} />
-      ))}
-      <Grapes x={352} y={222} />
-      <Grapes x={456} y={286} scale={1.1} />
-      <Grapes x={150} y={182} scale={0.9} />
-      <Grapes x={672} y={186} scale={0.95} />
-      <Grapes x={-20} y={286} />
-      <Grapes x={824} y={292} />
-      <Grapes x={210} y={510} scale={1.1} />
-      <Grapes x={620} y={512} />
       <VaseBand id="naxos" />
       <Grain id="naxos" />
     </g>

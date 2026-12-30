@@ -270,9 +270,9 @@ naxos:
     name: Naxos
     link: "Les gardes s’enfuient. Vous courez à votre navire avec Ariane, et le vent vous emporte avant qu’on vous poursuive. Quelques jours plus tard, vous faites halte devant une île."
   title: Naxos
-  picture: "Sur le navire couvert de vigne, Dionysos, couronné de lierre, se tient près d’Ariane."
+  picture: "La nuit, sur le pont du navire, devant l’île de Naxos. Dionysos, couronné de lierre, se tient près d’Ariane."
   text:
-    - "C’est la nuit, à bord du navire. Un parfum de raisin te réveille. En une seule nuit, la vigne a couvert le pont, le mât, les cordages. Aucune main humaine ne fait cela."
+    - "C’est la nuit, à bord du navire. Un parfum de raisin te réveille, venu de l’île avec le vent. Une lumière glisse sur le pont, et ce n’est pas celle de la lune. Personne n’a allumé de lampe."
     - "Un inconnu couronné de lierre se tient près d’Ariane. C’est Dionysos, le dieu du vin. Tes compagnons baissent les yeux."
     - "« J’aime Ariane. Elle reste ici. Toi, reprends la mer. »"
   defy-dionysus:

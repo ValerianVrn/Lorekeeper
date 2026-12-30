@@ -19,17 +19,7 @@ const LEAVES = [
   [222, 124, 62],
 ] as const;
 
-export function Leaf({
-  x,
-  y,
-  turn,
-  size = 1,
-}: {
-  x: number;
-  y: number;
-  turn: number;
-  size?: number;
-}) {
+function Leaf({ x, y, turn, size = 1 }: { x: number; y: number; turn: number; size?: number }) {
   return (
     <g transform={`translate(${x} ${y}) rotate(${turn}) scale(${size})`}>
       <path
