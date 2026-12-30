@@ -74,12 +74,14 @@ export function Play({ episode, onLeave }: Props) {
   const readIds = save.read[episode.id] ?? [];
   const isRead = (step: string) =>
     step === 'end' ? Boolean(save.wins[episode.id]) : readIds.includes(step);
+  /** The story never closes a pause opened just before it moved on */
+  const uncover = () => show((what) => (what === 'pause' ? what : undefined));
   /** Shows the next step, after its black screen if it has one */
   const moveTo = (next: Run) => {
     const arrival = arrivalAt(episode, next.step);
     if (arrival) return draw({ arrival, to: next, black: false });
     setShown(next);
-    show(undefined);
+    uncover();
   };
 
   if (rewards)
@@ -97,7 +99,7 @@ export function Play({ episode, onLeave }: Props) {
             if (curtain.black) return;
             setShown(curtain.to);
             setVisit((count) => count + 1);
-            show(undefined);
+            uncover();
           }}
           onDone={() => draw(undefined)}
         />
