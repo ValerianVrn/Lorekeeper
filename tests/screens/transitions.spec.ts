@@ -88,6 +88,20 @@ test('in the same place, the picture stays, the answer stays lit, and the figure
   await expect(page.locator('.picture .entering, .picture > g > .rush')).toHaveCount(0);
 });
 
+test('a pause just after an answer holds the story, and keeps the answer', async ({ page }) => {
+  await begin(page, 1, 'gate');
+  // A link may come first
+  while (!(await button(page, 'Attacher le fil').isVisible())) await tap(page);
+  await button(page, 'Attacher le fil').click();
+  await button(page, 'Pause').click();
+  const sheet = page.getByRole('dialog', { name: 'Pause' });
+  await page.waitForTimeout(1500);
+  await expect(sheet).toBeVisible();
+  await expect(page.locator('.scene h1')).toHaveText('Le seuil');
+  await button(page, 'Quitter le conte').click();
+  await expect(button(page, 'Reprendre')).toContainText('Dans le Labyrinthe');
+});
+
 test('a duel is announced with both names, and time waits', async ({ page }) => {
   await begin(page, 1, 'crowd-quiet');
   await tap(page);
