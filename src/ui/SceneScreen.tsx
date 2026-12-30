@@ -3,14 +3,10 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import type { Choice, Scene } from '../../content/schema.ts';
 import { greece, type LoadedEpisode, ui } from '../content.ts';
 import { contradicts, type Skip } from '../run.ts';
-import { FADE_IN, FADE_OUT, useFlow, useTap } from './flow.ts';
-import { CROSSFADE, ScenePicture } from './ScenePicture.tsx';
+import { FADE_IN, FADE_OUT, LEAVING, LIT, useFlow, useTap } from './flow.ts';
+import { ScenePicture } from './ScenePicture.tsx';
 import { isCalm, useTitleFocus } from './use.ts';
 import { Words } from './Words.tsx';
-
-/** Milliseconds the chosen answer stays lit, and the old text takes to leave */
-const LIT = 800;
-const LEAVING = 480;
 
 type Refused = Extract<Choice, { against: true }>;
 
@@ -18,15 +14,13 @@ type Refused = Extract<Choice, { against: true }>;
 interface Page {
   scene: Scene;
   refused?: Refused;
-  /** Already read: its text comes at once */
-  known: boolean;
+  /** Back from an answer that contradicts the myth: this text was there a moment ago */
+  again?: true;
 }
 
 interface Props {
   episode: LoadedEpisode;
   scene: Scene;
-  /** This scene was already read */
-  known: boolean;
   /** Something is over the screen: the text waits */
   covered: boolean;
   /** The game is paused: the story holds its breath */
@@ -56,17 +50,17 @@ export function SceneScreen(props: Props) {
   } = props;
   const { text } = episode;
   const flow = useFlow();
-  const [page, turn] = useState<Page>({ scene: next, known: props.known });
+  const [page, turn] = useState<Page>({ scene: next });
   const [phase, setPhase] = useState<'silent' | 'saying' | 'ready'>('silent');
   const [chosen, choose] = useState<string>();
   const talk = useRef<HTMLDivElement>(null);
   const buttons = useRef<HTMLDivElement>(null);
-  const { scene, refused } = page;
+  const { scene, refused, again } = page;
   const key = `${scene.id} ${refused?.id ?? ''}`;
   const title = useTitleFocus(covered ? undefined : key);
 
-  const speak = ({ known }: Page) => setPhase(known || isCalm() ? 'ready' : 'saying');
-  /** The old text leaves completely, then the figures change, then the new text comes */
+  const speak = (told: Page) => setPhase(told.again || isCalm() ? 'ready' : 'saying');
+  /** The old text leaves completely, then the new one comes while the figures change */
   const goTo = async (following: Page) => {
     if (!talk.current) return;
     flow.begin();
@@ -74,7 +68,6 @@ export function SceneScreen(props: Props) {
     await flow.play(talk.current, FADE_OUT, LEAVING, { fill: 'forwards' });
     choose(undefined);
     turn(following);
-    if (!following.known) await flow.wait(document.body, CROSSFADE);
     speak(following);
   };
   useEffect(() => flow.hold(paused), [paused]);
@@ -82,11 +75,10 @@ export function SceneScreen(props: Props) {
     if (!covered && phase === 'silent') speak(page);
   }, [covered]);
   useEffect(() => {
-    if (next !== scene) goTo({ scene: next, known: props.known });
+    if (next !== scene) goTo({ scene: next });
   }, [next]);
   useLayoutEffect(() => {
-    if (phase === 'ready' && !page.known && buttons.current)
-      flow.play(buttons.current, FADE_IN, 600);
+    if (phase === 'ready' && !again && buttons.current) flow.play(buttons.current, FADE_IN, 600);
   }, [phase]);
   useTap(!covered && (phase !== 'ready' || chosen !== undefined), () => flow.skip());
 
@@ -94,15 +86,13 @@ export function SceneScreen(props: Props) {
     if (chosen) return;
     choose(choice.id);
     flow.begin();
-    const goOn = contradicts(choice)
-      ? () => goTo({ scene, refused: choice, known: false })
-      : onAnswer(choice);
+    const goOn = contradicts(choice) ? () => goTo({ scene, refused: choice }) : onAnswer(choice);
     await flow.wait(document.body, LIT);
     goOn();
   };
 
   const leadsToDuel = episode.duels.some(({ id }) => id === scene.next);
-  const when = phase === 'silent' && !page.known ? 'later' : page.known ? 'at-once' : 'now';
+  const when = again ? 'at-once' : phase === 'silent' ? 'later' : 'now';
   const choices = phase === 'ready' ? 'choices' : 'choices unseen';
   return (
     <main class={scene.outcome ? 'split scene outcome' : 'split scene'}>
@@ -133,7 +123,7 @@ export function SceneScreen(props: Props) {
             />
           </section>
           <div class={choices} ref={buttons}>
-            <button type="button" class="choice main" onClick={() => goTo({ scene, known: true })}>
+            <button type="button" class="choice main" onClick={() => goTo({ scene, again: true })}>
               {ui('scene.back')}
             </button>
           </div>

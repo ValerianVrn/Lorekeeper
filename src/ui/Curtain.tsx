@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { greece, type LoadedEpisode, ui } from '../content.ts';
-import { FADE_IN, FADE_OUT, useFlow, useTap } from './flow.ts';
+import { FADE_IN, FADE_OUT, LEAVING, useFlow, useTap } from './flow.ts';
 import { Words } from './Words.tsx';
 
 /** What the black screen says before a step of the tale */
@@ -29,13 +29,7 @@ export function arrivalAt(episode: LoadedEpisode, step: string): Arrival | undef
   return { names: [text(`${opening}.name`)], ...optional('detail'), ...optional('link') };
 }
 
-/** Milliseconds to read a name, or both names of a duel */
-const NAME = 2000;
-const NAMES = 2600;
-
 interface Props extends Arrival {
-  /** Already read: everything at once, and no tap to wait for */
-  known: boolean;
   /** Nothing to hide: black from the start */
   black: boolean;
   /** The screen under it can change */
@@ -43,8 +37,8 @@ interface Props extends Arrival {
   onDone: () => void;
 }
 
-/** Fades to black, says where we are and how we got there, then opens on the next step */
-export function Curtain({ names, detail, link, known, black, onBlack, onDone }: Props) {
+/** Fades to black, says where we are and how we got there, and waits for the player */
+export function Curtain({ names, detail, link, black, onBlack, onDone }: Props) {
   const curtain = useRef<HTMLDialogElement>(null);
   const said = useRef<HTMLDivElement>(null);
   const title = useRef<HTMLHeadingElement>(null);
@@ -52,7 +46,6 @@ export function Curtain({ names, detail, link, known, black, onBlack, onDone }: 
   const [phase, setPhase] = useState<'closing' | 'name' | 'link' | 'waiting' | 'opening'>(
     'closing',
   );
-  const waits = Boolean(link) && !known;
 
   useLayoutEffect(() => {
     const dialog = curtain.current;
@@ -60,26 +53,21 @@ export function Curtain({ names, detail, link, known, black, onBlack, onDone }: 
     dialog.showModal();
     title.current?.focus();
     (async () => {
-      if (!black) await flow.play(dialog, FADE_IN, 500);
+      if (!black) await flow.play(dialog, FADE_IN, LEAVING);
       onBlack();
       setPhase('name');
       if (said.current) await flow.play(said.current, FADE_IN, 500);
-      if (waits) return setPhase('link');
-      await flow.wait(dialog, names.length > 1 ? NAMES : NAME, true);
-      open();
+      setPhase(link ? 'link' : 'waiting');
     })();
   }, []);
 
-  const open = async () => {
+  const goOn = async () => {
+    flow.begin();
     setPhase('opening');
     if (!curtain.current || !said.current) return;
     await flow.play(said.current, FADE_OUT, 350, { fill: 'forwards' });
     await flow.play(curtain.current, FADE_OUT, 700, { fill: 'forwards' });
     onDone();
-  };
-  const goOn = () => {
-    flow.begin();
-    open();
   };
   useTap(true, () => (phase === 'waiting' ? goOn() : flow.skip()));
 
@@ -106,20 +94,18 @@ export function Curtain({ names, detail, link, known, black, onBlack, onDone }: 
         {link && (
           <Words
             paragraphs={[link]}
-            when={known ? 'at-once' : phase === 'closing' || phase === 'name' ? 'later' : 'now'}
+            when={phase === 'closing' || phase === 'name' ? 'later' : 'now'}
             flow={flow}
             onSaid={() => setPhase('waiting')}
           />
         )}
-        {waits && (
-          <button
-            type="button"
-            class={phase === 'waiting' ? 'choice main' : 'choice main unseen'}
-            onClick={goOn}
-          >
-            {ui('scene.continue')}
-          </button>
-        )}
+        <button
+          type="button"
+          class={phase === 'waiting' ? 'choice main' : 'choice main unseen'}
+          onClick={goOn}
+        >
+          {ui('scene.continue')}
+        </button>
       </div>
     </dialog>
   );

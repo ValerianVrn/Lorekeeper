@@ -256,9 +256,6 @@ h1:focus {
 .outcome .talk {
   font-size: 1.2rem;
 }
-.speech {
-  font-size: 1.2rem;
-}
 .choices {
   display: grid;
   gap: 0.5rem;

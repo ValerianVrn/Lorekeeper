@@ -5,7 +5,7 @@ import { FADE_IN, FADE_OUT, type Flow } from './flow.ts';
 import { useWide } from './use.ts';
 
 /** Milliseconds for the figures of the next scene to replace the others */
-export const CROSSFADE = 700;
+const CROSSFADE = 700;
 
 type Drawn = Picture['figures'][number];
 /** Where and how large, then with which face */
