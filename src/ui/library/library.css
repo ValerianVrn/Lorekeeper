@@ -150,6 +150,67 @@
   width: 1.1rem;
   height: 1.1rem;
 }
+.tale-count {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 0.2rem 0.3rem;
+  font-weight: 400;
+}
+.tale-count.all {
+  color: #ffd35c;
+}
+.tale-count .icon {
+  color: inherit;
+}
+.tale-bar {
+  grid-column: 1 / -1;
+  height: 5px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #ffffff2e;
+}
+.tale-bar i {
+  display: block;
+  height: 100%;
+  background: #ffc65c;
+}
+/* The cards of the chosen tale, on one line */
+.tale-cards {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0.5rem;
+  border-radius: 8px;
+  background: #0b0705d9;
+  list-style: none;
+}
+.tale-cards li {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 0.2rem;
+}
+.tale-cards .myth-card {
+  width: 100%;
+  border-width: 1px;
+  border-radius: 3px;
+}
+.tale-cards .myth-card b {
+  min-height: 0.5rem;
+  padding: 0;
+}
+.tale-cards .missing .myth-card {
+  border-color: #8a7565;
+}
+.tale-cards .missing .vase {
+  filter: grayscale(1) brightness(0.5);
+}
+.tale-cards .icon {
+  width: 0.95rem;
+  height: 0.95rem;
+}
 .tale.shut {
   border-color: #6a3b24;
   color: var(--muted);

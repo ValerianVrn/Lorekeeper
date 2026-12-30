@@ -6,6 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- Each tale shows how many of its cards are won, and the chosen one shows them all, the missing ones in grey with how to win them
 - One or two sentences before each new place, and after each duel, that say how we got there
 - Transitions: a black screen that names each new place and each duel, figures that change in the same picture, words that appear one by one, and the chosen answer that stays lit. A tap skips any wait
 - Design of the game: rules, screens, formulas, Greek tales, the Minotaur episode, and the skills to make episodes
