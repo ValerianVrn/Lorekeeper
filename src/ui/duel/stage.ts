@@ -354,6 +354,9 @@ export class Stage {
     const { x, y } = this.anchors.hero;
     const from = this.anchors.opponent;
     const [eyeX, eyeY, half] = [from.x - 10, from.y - 26, wide ? 74 : 26];
+    const eyes = this.on.opponent.querySelector('.open-eyes');
+    if (eyes && wide)
+      this.go(eyes, [{ opacity: 1 }, { opacity: 1, offset: 0.8 }, { opacity: 0 }], at, 900);
     this.draw(
       `<path d="M${eyeX} ${eyeY - 7}L${x - 30} ${y - half}V${y + half}L${eyeX} ${eyeY + 7}Z" fill="#e6f2b8" opacity=".55"/><path d="M${eyeX} ${eyeY - 3}L${x - 10} ${y - half * 0.4}V${y + half * 0.4}L${eyeX} ${eyeY + 3}Z" fill="#fffbe0"/>`,
       at,

@@ -24,7 +24,7 @@ boast:
     - "Le roi demande un cadeau à chaque invité : un cheval. Tu n’en as pas, et tout le monde le sait. On rit. Tu te lèves, rouge de colère."
     - "« Demandez-moi ce que vous voulez. Même la tête de la Gorgone ! »"
     - "La salle se tait. Personne n’est jamais revenu de chez les Gorgones. Polydectès lève sa coupe."
-    - "« Garde ton cheval. J’accepte la tête. »"
+    - "« Oublie le cheval. J’accepte la tête. »"
     - "Voilà ce qu’il cherchait : t’envoyer très loin de ta mère."
 
 shore:
@@ -43,7 +43,7 @@ graeae:
   opening:
     name: Le pays gris
     detail: "Au bout du monde"
-    link: "Seules les Grées savent comment atteindre les Gorgones. Les deux dieux te guident jusqu’à elles, là où ni le soleil ni la lune ne brillent."
+    link: "Pour vaincre Méduse, il te faut les trésors des nymphes. Seules les Grées savent où elles vivent. Les dieux te guident vers un pays sans soleil ni lune."
   title: Un œil pour trois
   picture: "Dans la brume, trois vieilles femmes aux yeux clos, en manteau de plumes blanches. L’une tient un œil dans sa main."
   text:
@@ -57,7 +57,7 @@ bargain:
   picture: "Persée tient l’œil des Grées. L’une d’elles tend une main vide."
   text:
     - "« Rends-nous l’œil ! Nous sommes dans le noir ! »"
-    - "« Où sont les Gorgones ? » Elles se disputent, elles pleurent, puis elles finissent par parler. Va d’abord chez les nymphes : elles gardent ce qu’il te faut pour approcher Méduse, et pour repartir vivant."
+    - "« Montrez-moi le chemin des nymphes, et je vous rends tout. » Elles se disputent, elles pleurent, puis elles parlent. Les nymphes gardent ce qu’il te faut pour approcher Méduse, et pour repartir vivant."
     - "Tu sais tout, à présent. Leurs mains cherchent dans la brume. Dans la tienne, l’œil te regarde. Elles n’en ont pas d’autre."
   keep-eye:
     choice: Partir avec l’œil
@@ -102,7 +102,7 @@ statues:
   opening:
     name: Au bord de l’Océan
     detail: "Le lendemain, au crépuscule"
-    link: "Tu remercies les nymphes, et tu t’envoles. Tu voles tout un jour vers l’ouest, jusqu’au grand fleuve qui entoure le monde."
+    link: "Tu remercies les nymphes, et tu t’envoles. Athéna te guide tout un jour vers l’ouest, jusqu’au grand fleuve qui entoure le monde."
   title: Le champ de pierre
   picture: "Au crépuscule, des hommes et un cerf changés en pierre regardent tous vers des rochers noirs."
   text:
@@ -124,9 +124,9 @@ sleepers:
   title: Les trois sœurs
   picture: "Entre les rochers, trois Gorgones endormies. Méduse est la plus proche. Quelques-uns de ses serpents veillent."
   text:
-    - "Elles dorment. Leurs ailes d’or se soulèvent à chaque souffle. Athéna, invisible, pose une main sur ton épaule. « Celle du milieu. C’est Méduse. »"
+    - "Elles dorment. Leurs ailes d’or se soulèvent à chaque souffle. Athéna, invisible, pose une main sur ton épaule. « La plus proche. C’est Méduse. »"
     - "Ses yeux sont fermés, mais ses cheveux sont des serpents. Les uns montent la garde. Les autres, un à un, laissent tomber la tête."
-    - "Dans le bouclier, tu vois ses paupières. Elles frémissent."
+    - "Dans le bouclier, tu vois aussi ses paupières. De temps en temps, elles frémissent."
   wait-snakes:
     choice: Attendre que d’autres serpents s’endorment
     labels: [Ils mordent en premier, "Moins de serpents − {health} %"]
@@ -169,13 +169,13 @@ duel-medusa:
 winged-horse:
   opening:
     name: Le silence
-    link: "Un seul coup, sans un cri. Tu n’as vu qu’un éclair dans le bouclier. Méduse ne changera plus personne en pierre."
+    link: "Un seul coup, sans un cri. Tu n’as vu qu’un éclair dans le bouclier. Méduse ne se réveillera plus."
   title: Le cheval ailé
   picture: "Devant Persée stupéfait, un cheval blanc aux ailes déployées : Pégase."
   text:
-    - "Sans regarder, tu glisses la tête dans le sac. Alors le sol tremble. Deux êtres surgissent, là où Méduse dormait : Chrysaor, un guerrier à l’épée d’or, et un cheval blanc aux ailes immenses."
+    - "Le sol tremble. Deux êtres surgissent, là où Méduse dormait : Chrysaor, un guerrier à l’épée d’or, et un cheval blanc aux ailes immenses."
     - "Ce sont ses enfants, et ceux de Poséidon, le dieu de la mer."
-    - "Le cheval frappe le sol du sabot, ouvre ses ailes et regarde le ciel. Dans ta main, le sac bâille encore. Une lueur verte s’en échappe."
+    - "Sans regarder, tu glisses la tête dans le sac. Le cheval frappe le sol du sabot, ouvre ses ailes et regarde le ciel. Dans ta main, le sac bâille encore. Une lueur verte s’en échappe."
   follow-horse:
     choice: Suivre des yeux le cheval ailé
   close-bag:
@@ -212,15 +212,15 @@ ending:
 cards:
   medusa:
     name: Méduse
-    text: "Des trois Gorgones, elle seule était mortelle. Persée lui coupa la tête pendant son sommeil, en regardant son reflet dans un bouclier de bronze. Le poète Pindare la dit pourtant belle. Les plus vieux vases montrent un visage aux crocs de sanglier."
+    text: "Des trois Gorgones, elle seule était mortelle. Persée lui coupa la tête pendant son sommeil, en regardant son reflet dans un bouclier de bronze. Apollodore donne aux Gorgones des défenses de sanglier, mais le poète Pindare dit que Méduse était belle."
     source: "Apollodore, Bibliothèque, 2.4.2 ; Pindare, Pythiques, 12"
   danae:
     name: Danaé
-    text: "Un oracle avait prédit à son père, Acrisios, qu’un fils de Danaé le tuerait. Il l’enferma dans une chambre de bronze, mais Zeus y entra en pluie d’or, et Persée naquit. Acrisios jeta la mère et l’enfant à la mer, dans un coffre."
+    text: "Un oracle avait prédit à son père, Acrisios, qu’un fils de Danaé le tuerait. Il l’enferma dans une chambre de bronze, mais Zeus, dit-on, y entra en pluie d’or, et Persée naquit. Acrisios jeta la mère et l’enfant à la mer, dans un coffre."
     source: "Apollodore, Bibliothèque, 2.4.1"
   hades-cap:
     name: Le casque d’Hadès
-    text: "Celui qui le portait voyait tout le monde, et personne ne le voyait. Selon Apollodore, les nymphes le prêtèrent à Persée. Il le leur rendit ensuite, avec les sandales et le sac. Hésiode dit qu’il portait en lui l’obscurité de la nuit."
+    text: "Celui qui le portait voyait qui il voulait, et personne ne le voyait. Selon Apollodore, Persée le reçut des nymphes, et Hermès le leur rapporta plus tard. Un poème attribué à Hésiode dit qu’il portait en lui l’obscurité de la nuit."
     source: "Apollodore, Bibliothèque, 2.4.2 et 2.4.3 ; Hésiode, Le Bouclier, 226 et 227"
   pegasus:
     name: Pégase
@@ -228,7 +228,7 @@ cards:
     source: "Apollodore, Bibliothèque, 2.4.2 ; Hésiode, Théogonie, 280 à 286"
   many-headed-tune:
     name: L’air aux nombreuses têtes
-    text: "Athéna entendit la plainte des Gorgones et le cri d’Euryale. Selon Pindare, elle inventa un air de flûte pour les imiter, et le donna aux hommes. Elle l’appela « l’air aux nombreuses têtes »."
+    text: "Selon Pindare, Athéna entendit le cri d’Euryale, la sœur de Méduse. Elle inventa un air de flûte pour l’imiter, et le donna aux hommes. Elle l’appela « l’air aux nombreuses têtes »."
     source: "Pindare, Pythiques, 12"
   graeae:
     name: Les Grées
@@ -240,5 +240,5 @@ cards:
     source: "Apollodore, Bibliothèque, 2.4.2 et 2.4.3"
   gorgon-blood:
     name: Le sang de la Gorgone
-    text: "Selon Apollodore, Athéna le donna au médecin Asclépios. Le sang des veines de gauche tuait, celui des veines de droite guérissait. Asclépios s’en servit même pour ressusciter des morts."
+    text: "Selon Apollodore, Athéna le donna au médecin Asclépios. Le sang des veines de gauche tuait, celui des veines de droite sauvait. Asclépios s’en servit même pour ressusciter des morts."
     source: "Apollodore, Bibliothèque, 3.10.3"

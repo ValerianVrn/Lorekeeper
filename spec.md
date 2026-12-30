@@ -149,6 +149,7 @@ A careful duel lasts 6 to 16 player turns.
 
 - `npm run tune` searches the values of a duel on every path in a few seconds. The six duels fit without leaving their style.
 - Two answers that help too differently cannot share a duel: an *enraged* Procuste against one surprised in his sleep (*full bar*) stayed 25 to 30 points apart in Hard, whatever *v* and *f*. With *less defense* instead, they are 15 apart. Change an effect before the numbers.
+- A figure who cannot be awake, or must not be fought hand to hand, can still give a duel: in Méduse, the snakes strike and the big blow is a look, with the same rules. The opponent has a `gaze` flag, for the drawing only.
 - « Item expected at that point » is now the one the tale itself gives, so that a new tale never changes the tuning of an older one.
 
 **Les sandales ailées**, against three opponents of level 12 in Hard, in automated duels. The careful player wins 22% against a swift one without the ability, and 55% by keeping it for the big blows. Used every time it is ready, it falls to 8%. A dodge that waited for the next blow, however late, was always worth using (71% and more), so it only lasts until the next turn. Without the energy given back, Divin changed nothing.

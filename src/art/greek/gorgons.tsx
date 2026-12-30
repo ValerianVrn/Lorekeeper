@@ -132,7 +132,7 @@ const EYES: Record<Expression, Pick<Look, 'eye' | 'dx'>> = {
   surprised: { eye: 13, dx: 0 },
 };
 
-/** `asleep`: her eyes only open behind the light of her anger */
+/** `asleep`: her eyes only open for her look, which `stage.ts` plays */
 function Gorgon({
   expression,
   asleep,
@@ -244,7 +244,27 @@ function Gorgon({
               />
             </g>
           ))}
+          {/* The lids part a little while the look is coming, and open with it */}
           <g class="rage">
+            {[134, 186].map((x) => (
+              <g key={x}>
+                <circle cx={x} cy="152" r="28" fill="#e8ffb0" opacity=".4" />
+                <path
+                  d={`M${x - 19} 151 Q${x} 145 ${x + 19} 151 Q${x} 166 ${x - 19} 151 Z`}
+                  fill="#fdffe6"
+                  stroke={line}
+                  stroke-width="3"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d={`M${x - 7} 149 Q${x} 147 ${x + 7} 149 Q${x + 6} 157 ${x} 158 Q${x - 6} 157 ${x - 7} 149 Z`}
+                  fill="#7fae3a"
+                />
+                <path d={`M${x} 148 v9`} stroke="#140a06" stroke-width="3.500" />
+              </g>
+            ))}
+          </g>
+          <g class="open-eyes" opacity="0">
             {[134, 186].map((x) => (
               <g key={x}>
                 <circle cx={x} cy="150" r="32" fill="#e8ffb0" opacity=".5" />

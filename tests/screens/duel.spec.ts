@@ -44,6 +44,24 @@ test('a duel goes on until one side falls', async ({ page }) => {
   await expect(over).toBeVisible();
 });
 
+test('against Medusa, the winged sandals are kept for the blow that comes', async ({ page }) => {
+  await speedUp(page);
+  await begin(page, 4, 'duel-medusa', 'Méduse');
+  await heroTurn(page);
+  const sandals = button(page, 'Les sandales ailées');
+  await expect(sandals).toBeInViewport({ ratio: 1 });
+  await expect(button(page, 'Bouclier-miroir')).toBeVisible();
+  await expectGoodScreen(page);
+  const over = page.locator('.duel-panel.won').or(page.getByRole('heading', { name: 'Tu tombes' }));
+  for (let turn = 0; turn < 60 && (await sandals.getAttribute('data-off')); turn++) {
+    await button(page, 'Attaquer').click();
+    await acted(page, over);
+    await over.or(page.locator('.duel.choosing')).waitFor();
+  }
+  await sandals.click();
+  await expect(sandals).toContainText('se recharge');
+});
+
 test('an object says its name, then what it does, before it is used', async ({ page }) => {
   await speedUp(page);
   await openDuel(page);
