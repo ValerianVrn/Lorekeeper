@@ -14,9 +14,12 @@ import { Deck } from './greek/deck.tsx';
 import { Delos } from './greek/delos.tsx';
 import { Deucalion } from './greek/deucalion.tsx';
 import { Dionysus } from './greek/dionysus.tsx';
+import { Graea, Nymph, Pegasus } from './greek/edge-of-the-world.tsx';
 import { Eleusis } from './greek/eleusis.tsx';
 import { Games } from './greek/games.tsx';
 import { Gate } from './greek/gate.tsx';
+import { Athena, Hermes } from './greek/gods.tsx';
+import { GorgonSister, Medusa } from './greek/gorgons.tsx';
 import { GuestRoom } from './greek/guest-room.tsx';
 import { Harbour } from './greek/harbour.tsx';
 import { Isthmus } from './greek/isthmus.tsx';
@@ -29,9 +32,11 @@ import { Naxos } from './greek/naxos.tsx';
 import { Palace } from './greek/palace.tsx';
 import { AthenianBoy, AthenianGirl, Pilot } from './greek/people.tsx';
 import { Periphetes } from './greek/periphetes.tsx';
+import { Perseus } from './greek/perseus.tsx';
 import { Procrustes } from './greek/procrustes.tsx';
 import { Phytalid, Villager } from './greek/road-people.tsx';
 import { Sciron } from './greek/sciron.tsx';
+import { Danae, Polydectes } from './greek/seriphos-people.tsx';
 import { Taurus } from './greek/taurus.tsx';
 import { Theseus } from './greek/theseus.tsx';
 import { TheseusPoster } from './greek/theseus-poster.tsx';
@@ -44,17 +49,27 @@ export const FIGURES: Record<string, Figure> = {
   aegeus: Aegeus,
   aethra: Aethra,
   ariadne: Ariadne,
+  athena: Athena,
   'athenian-boy': AthenianBoy,
   'athenian-girl': AthenianGirl,
   cercyon: Cercyon,
+  danae: Danae,
   deucalion: Deucalion,
   dionysus: Dionysus,
+  'gorgon-sister': GorgonSister,
+  graea: Graea,
+  hermes: Hermes,
   medea: Medea,
+  medusa: Medusa,
   minos: Minos,
   minotaur: Minotaur,
+  nymph: Nymph,
+  pegasus: Pegasus,
   periphetes: Periphetes,
+  perseus: Perseus,
   phytalid: Phytalid,
   pilot: Pilot,
+  polydectes: Polydectes,
   procrustes: Procrustes,
   sciron: Sciron,
   taurus: Taurus,
