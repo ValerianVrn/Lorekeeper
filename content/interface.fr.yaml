@@ -57,7 +57,11 @@ guide:
     undo: { name: Retirer, text: Reprend tous les points placés }
   duel:
     tab: Duel
-    life: { name: Barre de vie, text: "À zéro, le duel est perdu. ×3 : il reste trois barres" }
+    life:
+      {
+        name: Barre de vie,
+        text: "À zéro, le duel est perdu. Chaque petit carré est une barre pleine en plus",
+      }
     energy: { name: Barre d’énergie, text: "Pleine, c’est à toi. Le temps s’arrête" }
     attack: { name: Attaquer, text: Frappe tout de suite }
     trick:

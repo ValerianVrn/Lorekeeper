@@ -62,7 +62,13 @@ function words(tab: GuideTab, { id, object }: Entry): [string, string] {
 
 const SHAPES: Record<NonNullable<Entry['shape']>, () => ComponentChildren> = {
   gem: () => <span class="gem" />,
-  health: () => <i class="sample life-sample" />,
+  health: () => (
+    <span class="life-sample">
+      <i class="sample" />
+      <i />
+      <i />
+    </span>
+  ),
   energy: () => <i class="sample energy-sample" />,
   words: () => '« »',
   laurels: () => <Laurels difficulty="medium" silent />,

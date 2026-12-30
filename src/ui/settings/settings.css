@@ -122,6 +122,26 @@
   border-radius: 0.3rem;
   background: #ffc65c;
 }
+.life-sample {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  width: 100%;
+}
+.life-sample i {
+  width: 0.8rem;
+  height: 0.35rem;
+  border-radius: 2px;
+  background: #c93a2b;
+}
+.life-sample .sample {
+  width: 100%;
+  height: 0.6rem;
+  background: linear-gradient(90deg, #4f9a55 45%, #e0a52e 45%);
+}
+.life-sample i:last-child {
+  background: #e0a52e;
+}
 .energy-sample {
   height: 0.35rem;
   background: #bfe6ff;
