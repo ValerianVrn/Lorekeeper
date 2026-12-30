@@ -6,6 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- One or two sentences before each new place, and after each duel, that say how we got there
 - Transitions: a black screen that names each new place and each duel, figures that change in the same picture, words that appear one by one, and the chosen answer that stays lit. A tap skips any wait
 - Design of the game: rules, screens, formulas, Greek tales, the Minotaur episode, and the skills to make episodes
 - Document check, required `build` check, automatic merging into `develop`, Dependabot for GitHub Actions
@@ -58,6 +59,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Fixed
 
 - A screen reader hears the opponent's health in a duel
+- Contradictions of the Minotaur tale: the night before the Labyrinth, where the companions wait, where Deucalion falls, and the crossing
 - After a victory, closing the pause sheet no longer makes the beaten opponent fall again
 - Many points are placed in one gesture, by sliding on a stat
 - An object in a duel shows its name, and says what it does before it is used

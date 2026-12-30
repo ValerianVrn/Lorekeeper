@@ -1,6 +1,6 @@
 // The pace of the story: black screens, crossfades and words. Every other test plays it faster
 import type { Locator, Page } from '@playwright/test';
-import { begin, expect, expectGoodScreen, jump, openSetup, test } from './helpers.ts';
+import { begin, expect, expectGoodScreen, heroTurn, jump, openSetup, test } from './helpers.ts';
 
 test.use({ pace: 'real' });
 
@@ -50,11 +50,25 @@ test('a new place shows its name on black, then its words one by one, then the b
   await expectGoodScreen(page);
 });
 
-test('a tap skips the black screen, and the keyboard does too', async ({ page }) => {
+test('the link between two scenes is told word by word, and waits for a tap', async ({ page }) => {
   await begin(page, 1, 'knossos');
-  await expect(curtain(page)).toBeVisible();
-  // Alone, the name and the words would take more than 6 seconds
-  await skipTo(page, page.locator('.scene').getByRole('button', { name: 'Continuer' }));
+  await expect(curtain(page).getByRole('heading', { name: 'Cnossos' })).toBeFocused();
+  await expect(curtain(page)).toContainText('au palais du roi Minos');
+  const goOn = curtain(page).getByRole('button', { name: 'Continuer' });
+  await expect(goOn).toBeHidden();
+  // Once the first words are there, one tap shows them all
+  await page.waitForTimeout(1200);
+  await tap(page);
+  await expect(goOn).toBeVisible({ timeout: 1000 });
+  await expectGoodScreen(page);
+  // Longer than a name alone would last
+  await page.waitForTimeout(2500);
+  await expect(goOn).toBeVisible();
+  await tap(page);
+  await expect(curtain(page)).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: 'Les jeux de Cnossos' })).toBeFocused();
+
+  // The keyboard goes past the link and the words too
   await jump(page, 'naxos');
   await expect(curtain(page)).toBeVisible();
   await skipTo(page, button(page, 'Défier Dionysos'), 'Enter');
@@ -107,7 +121,7 @@ test('a duel is announced with both names, and time waits', async ({ page }) => 
   if (await curtain(page).count()) expect(await energy()).toEqual(before);
   await expect(curtain(page)).toHaveCount(0);
   await expect(page.getByRole('heading', { name: 'Taurus' })).toBeFocused();
-  await expect(page.getByText('À toi, Thésée')).toBeAttached();
+  await heroTurn(page);
 });
 
 test('a scene already read shows its text at once', async ({ page }) => {
@@ -126,6 +140,7 @@ test.describe('with reduced motion', () => {
   test('everything is shown at once, but a new place still says its name', async ({ page }) => {
     await begin(page, 1, 'knossos');
     await expect(curtain(page).getByRole('heading', { name: 'Cnossos' })).toBeVisible();
+    await curtain(page).getByRole('button', { name: 'Continuer' }).click({ timeout: 2000 });
     await expect(curtain(page)).toHaveCount(0);
     await expect(button(page, 'Continuer')).toBeVisible({ timeout: 2000 });
     await button(page, 'Continuer').click();

@@ -66,8 +66,9 @@ export async function playTale(page: Page, { answers = {}, look }: Way = {}) {
       const count = await choices.count();
       await choices.nth(Math.min(answers[title] ?? 0, count - 1)).click();
       const back = page.getByRole('button', { name: 'Revenir au choix' });
-      const next = page.locator('h1').first().filter({ hasNotText: title });
-      await back.or(next).first().waitFor();
+      const moved = async () =>
+        (await back.count()) > 0 || (await page.locator('h1').first().innerText()) !== title;
+      await expect.poll(moved).toBe(true);
       if (await back.count()) {
         await look?.(`${title}, contre le mythe`);
         await back.click();

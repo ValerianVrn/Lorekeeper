@@ -150,9 +150,25 @@ describe.each(MYTHOLOGIES)('%s', (name, mythology) => {
         });
       });
 
-      test('the story opens and ends on a black screen that names the place', () => {
-        text(`${episode.start}.opening.name`);
-        text('ending.opening.name');
+      test('a new place, and what follows a duel, say how we got there in 10 to 30 words', () => {
+        const places = new Map(episode.scenes.map((scene) => [scene.id, scene.picture.place]));
+        const steps = [...episode.scenes, ...episode.duels];
+        for (const step of [...episode.scenes.map((scene) => scene.id), 'end']) {
+          const key = `${step === 'end' ? 'ending' : step}.opening`;
+          if (step === episode.start) {
+            text(`${key}.name`);
+            continue;
+          }
+          const before = steps.filter(({ id: other }) => nextSteps(episode, other).includes(step));
+          const place = places.get(step);
+          const moves = before.some(({ id: other }) => places.get(other) !== place);
+          if (moves || step === 'end') text(`${key}.link`);
+          if (!text.has(key)) continue;
+          expect(words(text(`${key}.name`)), step).toBeLessThan(6);
+          const length = words(text(`${key}.link`));
+          expect(length, step).toBeGreaterThanOrEqual(10);
+          expect(length, step).toBeLessThanOrEqual(30);
+        }
       });
 
       test('the story ends with 60 to 100 words', () => {

@@ -19,7 +19,7 @@ promise:
   text:
     - "Égée te serre contre lui. Puis il tend au pilote une seconde voile, toute blanche."
     - "« Si mon fils revient vivant, hisse-la. Je guetterai du haut de l’Acropole. »"
-    - "Le navire s’éloigne. Le pilote, lui, connaît la Crète. Là-bas, personne n’a jamais renversé Taurus, le général qui gagne tous les jeux. Il l’a vu lutter dix fois. Il en parle volontiers, quand on lui parle aussi."
+    - "Le pilote connaît la Crète. Là-bas, personne n’a jamais renversé Taurus, le général qui gagne tous les jeux. Il l’a vu lutter dix fois. Il en parle volontiers, quand on lui parle aussi. La traversée sera longue."
   repeat-promise:
     choice: Répéter la promesse devant le pilote
     # What the duel recalls, one label for each effect in episode.yaml
@@ -29,6 +29,9 @@ promise:
     labels: [Tu agis en premier]
 
 pilot-talks:
+  opening:
+    name: En mer
+    link: "Le soir même, le navire quitte Athènes. Tu rejoins le pilote à la barre, et tu lui répètes les mots de ton père."
   title: Ce que sait le pilote
   picture: "Sur le pont, le pilote raconte ses voyages à Thésée."
   text:
@@ -36,24 +39,29 @@ pilot-talks:
     - "Le pilote sourit, et parle jusqu’à l’aube. « Taurus ? Avant son grand coup, il baisse les épaules. Toujours. » Il te montre le geste, une main sur la barre."
 
 deck-training:
+  opening:
+    name: En mer
+    link: "Le navire quitte Athènes. La traversée dure plusieurs jours, et tu veux arriver prêt."
   title: Sur le pont
   picture: "Sur le pont du navire, Thésée s’entraîne à la lutte avec un jeune Athénien."
   text:
     - "Un compagnon te saisit par la taille. Le pont roule, vous tombez, vous recommencez. Quand les montagnes de la Crète sortent de la mer, tes bras sont chauds et tes appuis sûrs. Tu sauras frapper le premier."
 
 knossos:
-  opening: { name: Cnossos, detail: "Le palais de Minos, en Crète" }
+  opening:
+    name: Cnossos
+    link: "Après plusieurs jours de mer, des gardes vous attendent sur le rivage de Crète. Ils vous conduisent au palais du roi Minos, où l’on donne des jeux."
   title: Les jeux de Cnossos
   picture: "La cour du palais de Cnossos, aux colonnes rouges. Le roi Minos préside les jeux. Une jeune captive attend."
   text:
-    - "Cnossos, le palais de Minos. Des colonnes rouges, une cour immense, une foule qui crie. Le roi donne des jeux en mémoire de son fils Androgée, mort sur la terre d’Athènes."
+    - "Des colonnes rouges, une cour immense, une foule qui crie. Minos donne ces jeux en mémoire de son fils Androgée, mort sur la terre d’Athènes."
     - "Les gardes vous poussent contre un mur. Un vieux Crétois hausse les épaules. Pour lui, il n’y a pas de monstre : le Labyrinthe est une prison, et les captifs sont le prix du vainqueur. À côté de toi, une fille serre les poings."
 
 taurus:
   title: Taurus
   picture: "Taurus, le général de Minos, s’avance pour lutter. Derrière lui, le roi regarde ailleurs."
   text:
-    - "Taurus a encore gagné. La foule hurle son nom, et chaque cri le rend plus vif. Tu t’avances sur le sable. Tu demandes à combattre."
+    - "Taurus a encore gagné. La foule hurle son nom, et chaque cri le rend plus vif. Les captifs sont le prix ? Tu demandes à combattre."
     - "« Un enfant d’Athènes ! Je vais te casser en deux. »"
     - "Il rit en montrant les captifs. Minos, lui, ne rit pas. Il n’a pas regardé la lutte. Il tient un vase, et son doigt suit un nom peint : Androgée. S’il levait la main, tous se tairaient."
   ask-androgeus:
@@ -96,10 +104,14 @@ duel-taurus:
   victory: "Taurus roule dans le sable, devant toute la Crète."
 
 ariadne:
+  opening:
+    name: La nuit
+    detail: "Au palais de Cnossos"
+    link: "Minos a salué ta victoire, mais il garde les captifs. Le tribut reste dû : demain, vous entrerez tous dans le Labyrinthe."
   title: Ariane
   picture: "La nuit, dans le palais, Ariane vient trouver Thésée. Elle tient une pelote de fil."
   text:
-    - "La nuit est tombée sur Cnossos. Demain, le Labyrinthe. Une lampe approche. C’est Ariane, la fille du roi. Elle t’a vu renverser Taurus."
+    - "Tes compagnons ont fini par s’endormir. Toi, tu veilles. Une lampe approche. C’est Ariane, la fille du roi. Elle t’a vu renverser Taurus, et elle t’aime."
     - "Sa main tremble un peu. Dédale, qui a bâti le Labyrinthe, vient de lui en livrer les secrets. Dans son voile, elle cache une pelote de fil."
     - "« Jurez de m’emmener à Athènes et de m’épouser. Alors, vous vivrez. »"
   ask-daedalus:
@@ -118,17 +130,21 @@ daedalus-secret:
     - "Du bout du pied, elle imite le bruit. Une fois, deux fois. Tu le retiens."
 
 dawn-together:
-  title: Jusqu’à l’aube
-  picture: "Thésée et Ariane, côte à côte, attendent le jour."
+  title: La veillée
+  picture: "La nuit, Thésée et Ariane veillent côte à côte."
   text:
-    - "Tu jures, d’une voix calme. Ariane respire enfin. Elle apporte du pain, du miel, de l’eau fraîche, et veille avec toi. Tu dors un peu. Au matin, tu te sens plus fort qu’en arrivant."
+    - "Tu jures, d’une voix calme. Ariane respire enfin. Elle apporte du pain, du miel, de l’eau fraîche, et veille avec toi. Tu dors un peu. Quand elle te réveille, il fait encore nuit, et tu te sens plus fort qu’en arrivant."
 
 gate:
+  opening:
+    name: En pleine nuit
+    detail: "Devant la porte du Labyrinthe"
+    link: "Sans attendre le matin, Ariane vous mène au Labyrinthe pendant que les gardes dorment. Devant eux, tu ne pourrais pas emporter le fil."
   title: Le seuil
   picture: "Thésée et Ariane, de nuit, devant la porte du Labyrinthe. Ariane tient une pelote de fil."
   text:
-    - "Cnossos dort encore. Au fond du palais s’ouvre une porte noire. Derrière elle commencent les couloirs de Dédale, si emmêlés que nul n’a jamais retrouvé la sortie."
-    - "Tes compagnons attendent, serrés les uns contre les autres. Ariane te tend encore la pelote. Ses doigts tremblent, mais sa voix est ferme. Dédale lui-même lui a soufflé cette ruse."
+    - "Tout le palais dort. Devant toi s’ouvre une porte noire. Derrière elle commencent les couloirs de Dédale, si emmêlés que nul n’a jamais retrouvé la sortie."
+    - "Tes compagnons attendent, serrés les uns contre les autres. Ariane te tend la pelote. Ses doigts tremblent, mais sa voix est ferme. Dédale lui-même lui a soufflé cette ruse."
     - "« Il n’y a qu’une sortie. Ce fil est le seul à s’en souvenir. »"
   without-thread:
     choice: Partir sans le fil
@@ -138,11 +154,14 @@ gate:
     choice: Attacher le fil à la porte
 
 labyrinth:
+  opening:
+    name: Le Labyrinthe
+    link: "Vous entrez. Tes compagnons restent dans le premier couloir, tout près de la porte. Toi, tu pars seul chercher le monstre."
   title: Dans le Labyrinthe
   picture: "Thésée avance dans un couloir du Labyrinthe, une torche à la main. Le fil court derrière lui sur les dalles."
   text:
     - "Le fil se déroule derrière toi. Un couloir, un tournant, un autre couloir : tous se ressemblent. Ta torche n’éclaire que quelques pas."
-    - "Au fond, quelque chose respire. C’est le fils de Pasiphaé, un corps d’homme, une tête de taureau. Il s’appelle Astérion. La Crète dit : le Minotaure."
+    - "Au fond, quelque chose respire. C’est le fils de la reine Pasiphaé, un corps d’homme, une tête de taureau. Il s’appelle Astérion. La Crète dit : le Minotaure."
     - "La torche crépite. Aussitôt, le souffle s’arrête. Il ne reprend que lorsque la flamme se calme."
   put-out-torch:
     choice: Éteindre la torche et écouter
@@ -166,7 +185,7 @@ heard:
     - "Il surgit du tournant, essoufflé par sa course. Il est déjà sur toi."
 
 duel-minotaur:
-  announce: "Un corps d’homme, une tête de taureau"
+  announce: "Nul ne lui a jamais échappé"
   title: Le Minotaure
   picture: Thésée face au Minotaure, deux fois plus large que lui.
   hints:
@@ -186,20 +205,27 @@ duel-minotaur:
   victory: Le silence revient dans le Labyrinthe.
 
 way-out:
+  opening:
+    name: Le chemin du retour
+    link: "C’est fini : Athènes ne paiera plus le tribut. Mais tu es au cœur du Labyrinthe, et il faut en sortir."
   title: Le fil
   picture: "Thésée ressort du Labyrinthe en suivant le fil. De jeunes Athéniens marchent derrière lui."
   text:
     - "Tu as tué le Minotaure de tes mains nues. Tu ne cries pas victoire. À tâtons, tu cherches le fil, et tu le suis, tournant après tournant."
-    - "Les jeunes Athéniens marchent derrière toi, en file, la main sur l’épaule de celui qui précède. Personne ne parle. Enfin, un peu d’air frais."
-    - "Dehors, la nuit est revenue. Ariane t’attend, les doigts sur le nœud que tu as serré à la porte."
+    - "Dans le premier couloir, tes compagnons t’attendent. Ils te suivent en file, la main sur l’épaule de celui qui précède. Personne ne parle. Enfin, un peu d’air frais."
+    - "Tu sors le premier. Il fait encore nuit. Ariane t’attend, les doigts sur le nœud que tu as serré à la porte."
 
 flight:
+  opening:
+    name: Dehors
+    detail: "Devant la porte du Labyrinthe"
+    link: "Le Minotaure est mort : Minos ne vous laissera pas partir. Il faut atteindre le port et prendre la mer cette nuit, avant que le palais s’éveille."
   title: La fuite
   picture: "Devant la porte du Labyrinthe, la nuit. En bas, les navires crétois. Ariane presse Thésée de partir."
   text:
-    - "Sous les murs, les navires crétois dorment au mouillage. Presque personne ne les garde."
+    - "Sous les murs, les navires crétois dorment dans le port. Presque personne ne les garde."
     - "« Sur la mer, personne ne leur échappe », souffle Ariane."
-    - "Des torches descendent vers vous. C’est Deucalion, un fils de Minos, avec des gardes aux hauts boucliers. À la porte, tes compagnons sortent un à un. L’un d’eux trébuche, un autre le relève. Même épuisés, ils s’entraident."
+    - "Des torches descendent vers vous. C’est Deucalion, un fils de Minos, avec des gardes aux hauts boucliers. À la porte, tes compagnons sortent un à un. L’un d’eux trébuche, un autre le relève. Même effrayés, ils s’entraident."
   pierce-hulls:
     choice: Percer la coque des navires
     labels: [Moins de boucliers]
@@ -212,7 +238,7 @@ hulls:
   picture: "Deucalion se retourne vers le port, surpris. Thésée lui fait face."
   text:
     - "Tu dévales le chemin avec deux compagnons. Les haches mordent le bois, l’eau entre en grondant. Des cris montent du port. La moitié des gardes y courent."
-    - "Devant toi, il reste Deucalion, et bien peu de boucliers."
+    - "Quand tu remontes à la porte, il ne reste que Deucalion, et bien peu de boucliers."
 
 captives:
   title: Tous dehors
@@ -240,13 +266,15 @@ duel-deucalion:
   victory: Deucalion tombe devant la porte. La mer est à vous.
 
 naxos:
-  opening: { name: Naxos, detail: "Une île, loin de la Crète" }
+  opening:
+    name: Naxos
+    link: "Les gardes s’enfuient. Vous courez à votre navire avec Ariane, et le vent vous emporte avant qu’on vous poursuive. Quelques jours plus tard, vous faites halte devant une île."
   title: Naxos
   picture: "Sur le navire couvert de vigne, Dionysos, couronné de lierre, se tient près d’Ariane."
   text:
-    - "Vous fuyez dans la nuit, jusqu’à l’île de Naxos. Un parfum de raisin te réveille. En une seule nuit, la vigne a couvert le pont, le mât, les cordages. Aucune main humaine ne fait cela."
+    - "C’est la nuit, à bord du navire. Un parfum de raisin te réveille. En une seule nuit, la vigne a couvert le pont, le mât, les cordages. Aucune main humaine ne fait cela."
     - "Un inconnu couronné de lierre se tient près d’Ariane. C’est Dionysos, le dieu du vin. Tes compagnons baissent les yeux."
-    - "« Elle reste ici. Toi, reprends la mer. »"
+    - "« J’aime Ariane. Elle reste ici. Toi, reprends la mer. »"
   defy-dionysus:
     choice: Défier Dionysos
     chosen: "Tu as choisi : défier Dionysos."
@@ -255,7 +283,9 @@ naxos:
     choice: Reprendre la mer sans elle
 
 delos:
-  opening: { name: Délos, detail: "L’île d’Apollon" }
+  opening:
+    name: Délos
+    link: "Naxos s’éloigne, et Ariane avec elle. De toute la journée, tu ne dis presque rien. Vers le soir, vous abordez une autre île."
   title: Délos
   picture: "Au couchant, de jeunes Athéniens dansent en file autour d’un autel fait de cornes."
   text:
@@ -268,11 +298,13 @@ delos:
     choice: Les regarder, puis danser avec eux
 
 ending:
-  opening: { name: Athènes, detail: "En vue du port, au couchant" }
+  opening:
+    name: Athènes
+    link: "La danse finie, le navire repart. Tes compagnons chantent : demain, ils seront chez eux. Toi, tu regardes la mer, et tu te tais."
   title: La voile noire
   picture: "Le navire rentre au couchant, sous sa voile noire. Du haut du rocher, Égée le regarde venir."
   text:
-    - "Athènes est en vue. Tu penses encore à Ariane, et personne ne pense à la voile. Elle est restée noire."
+    - "Athènes est en vue. Tu penses encore à Ariane, et personne ne pense à hisser la voile blanche. Le navire rentre sous la noire."
     - "Du haut de l’Acropole, Égée la voit. Il croit son fils mort, et ne survit pas à son chagrin."
     - "Te voilà roi. On raconte que la mer Égée porte depuis le nom de ton père. Quant au navire, les Athéniens le gardent pendant des siècles. Dès qu’une planche s’use, ils la remplacent."
 
