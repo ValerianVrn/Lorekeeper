@@ -37,6 +37,7 @@ Mythology → **cycle** → **episode**.
 - Narration is long enough to teach the myth, about 60 to 80 words per screen. Dialogue is short. There is no storyteller character and no voice.
 - Choices have no visible stat or label. In a battle episode they change the next duel: health, who starts, a weakened or enraged opponent, a hint, an item. In a story episode they change the reward.
 - When a choice changes the next duel, a short scene follows and shows what it caused: the opponent passes in the dark without seeing the protagonist, or hears them and charges. In the duel, a small label recalls it.
+- The story never jumps: each change of place or time says in one or two sentences where we are, how much time has passed and why.
 - Moving to a new place shows its name; in the same place, the picture stays. The text flows in without a jump, and a tap skips any wait.
 - The text always contains a clue to the better choice.
 - A choice that contradicts the myth gives a short message and returns to the choice, at most twice per episode.

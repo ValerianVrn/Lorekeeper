@@ -49,11 +49,19 @@ The author finds it very nice. To change, before lot 2 (rules and transitions in
 1. **Rules:** a guard cancels the bonus of a trick; opponents get a resistance *r*, so less health with the same difficulty. All duels tuned again, Deucalion above all. The careful automated player keeps a trick until the guard is lowered.
 2. **Health bars:** same colours for both, number inside, small squares instead of « ×2 », white trace of each blow.
 3. **Transitions** between places, inside a place, of the text, after an answer, before a duel.
-4. **Rewards** one after the other.
-5. **Episode list:** card count per tale, and all the cards of the chosen one.
-6. **Silence:** sound effects and their setting removed until the audio lot.
-7. **Naxos:** the vine leaves the scene, its picture and the Dionysos card, since it belongs to the story of the pirates. Dionysos keeps his ivy. Texts and drawings checked again (`factcheck.md`).
-8. **iPhone icon:** one PNG made from `docs/art/icon.svg` (ADR 0011).
+4. **Links** between scenes. Missing today, found by reading the tale in order:
+   - The ship → Cnossos: the arrival in Crete.
+   - Taurus beaten → Ariane: why the Labyrinth is still ahead, although the captives were called the winner's prize.
+   - Ariane → the gate: one answer sleeps until morning, then the picture shows the night.
+   - The gate → the way out: the companions wait at the door, then walk behind Thésée in the corridors, then come out again in *La fuite*.
+   - Deucalion beaten → Naxos: boarding and leaving Crete.
+   - Naxos → Délos: leaving without Ariane, and what it does to Thésée.
+   Write them with `episode-writer`, then check them.
+5. **Rewards** one after the other.
+6. **Episode list:** card count per tale, and all the cards of the chosen one.
+7. **Silence:** sound effects and their setting removed until the audio lot.
+8. **Naxos:** the vine leaves the scene, its picture and the Dionysos card, since it belongs to the story of the pirates. Dionysos keeps his ivy. Texts and drawings checked again (`factcheck.md`).
+9. **iPhone icon:** one PNG made from `docs/art/icon.svg` (ADR 0011).
 
 **Answers to the open questions:** the way to Hard stays long until lot 2 brings other tales. A defeat in Hard still starts the tale again. Both are judged again at the end of lot 2.
 

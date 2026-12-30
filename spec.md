@@ -145,12 +145,13 @@ The same steps for every episode, done by agents without the author. The list of
 | 1 | **Research** | `research.md`: versions of the myth, sources read, figures, places, objects, what is disputed | Every fact has a source that was opened and read, with its reference |
 | 2 | **Design** | `episode.md`, on the model of the Minotaur: scenes, choices with their clue and effect, duels, rewards, cards, drawings needed | Characters, main events and ending follow the sources; both answers to a choice can win; every item and card comes from the myth |
 | 3 | **Numbers** | Hero profile and ability, opponents' styles, *v* and *f* | Automated duels within 3.7, with each choice and each item. Change *v* and *f* first, then the style; never the general formulas |
-| 4 | **French texts** | Scenes, dialogues, hints, cards | 60 to 80 words a scene, 25 to 45 for an outcome scene, short dialogue, a clue before each choice, names from `content/glossary.md`, sensitive themes told gently |
+| 4 | **French texts** | Scenes, dialogues, hints, cards | 60 to 80 words a scene, 25 to 45 for an outcome scene, 10 to 30 for a link, short dialogue, a clue before each choice, names from `content/glossary.md`, sensitive themes told gently |
 | 5 | **Drawings** | Poster, places, characters, cards, items, in the mythology's style | Checked on screenshots, at phone and computer sizes, next to approved drawings |
 | 6 | **Fact check** | `factcheck.md` | Done in a fresh session that did not write the texts: every card and every claim against its source; nothing left in doubt |
 | 7 | **Play** | Automated playthrough of every path, screenshots of every screen | All checks of section 7 pass |
 
 - **Outcome scene:** each answer that changes a duel leads to its own short scene: one picture and 25 to 45 words, showing what the choice caused. When the duel comes next, the scene ends on its first move and says why it starts that way. When the duel comes later, the scene leads back to the story, and the label in the duel recalls it. It never says what the other answer would have given.
+- **Link:** each change of place or time, and each scene after a duel, begins with one or two sentences, 10 to 30 words, on the black screen that names the place. They answer: where are we, how much time has passed, why are we here, and what did the victory change. Example: « Minos a salué ta victoire. Mais le tribut reste dû : demain, vous entrerez tous dans le Labyrinthe. » Links may invent small moments, never an event of the myth, and are part of the fact check. When the scene before can end on two answers, the link must follow from both.
 - **Order:** 1 and 2 first; then 3, 4 and 5 can run together; then 6 and 7.
 - **Pull requests:** one for steps 1 and 2, then one per step, or several for drawings.
 - **When stuck:** a doubtful fact is left out of cards. If the myth does not fit the rules, or needs a new rule or screen, that episode stops and the question goes to the author; the others continue.
@@ -221,7 +222,7 @@ One bar is worth **250 health**, for both fighters, and both use the **same colo
 
 Nothing changes at once, and any wait ends with a tap. Times are starting points, to adjust by eye.
 
-- **New place:** fade to black, the name of the place with a short line under it (about 2 s), then the picture, then the text.
+- **New place:** fade to black, the name of the place or the moment, then its **link** (section 4) word by word, then the picture and the text. A link waits for a tap; a name alone lasts about 2 s.
 - **Same place:** the picture stays; only the figures and the text change, in a crossfade.
 - **Text:** the old text fades out completely before the new one starts. The new one takes its full room from the start, so that nothing moves, then appears word by word in one continuous flow, each word fading in. Buttons come last. A screen reader gets whole paragraphs at once.
 - **Answer:** the chosen one stays lit for about 0.8 s while the others fade.

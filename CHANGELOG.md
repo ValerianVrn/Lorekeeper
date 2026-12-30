@@ -45,7 +45,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
-- Design after the second test: health bars that can be compared, slower transitions, rewards one after the other, the cards of each tale, a guard that cancels a trick, and sound kept for its own lot
+- Design after the second test: health bars that can be compared, slower transitions, sentences that link the scenes, rewards one after the other, the cards of each tale, a guard that cancels a trick, and sound kept for its own lot
 - Design after the first test: luck in damage, five points per level, a harder Hard, a scene between a choice and its duel, a new hero setup and duel screen
 - Rules: each blow varies by 15%, a level gives five smaller points, Ambroisie gives back 20%, Hard is eight levels above the tale
 - The Minotaur tuned again on both answers: Hard is nearly out of reach at level 6 and fair at level 9

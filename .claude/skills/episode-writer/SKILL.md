@@ -17,6 +17,7 @@ Present tense, « tu » to the player. Concrete and visual: what is seen, heard,
 
 - **Scene:** 60 to 80 words, choices not counted. One scene teaches one or two things about the myth, told through the action.
 - **Outcome scene:** 25 to 45 words after a choice that changes a duel. Shows what the choice caused. If the duel comes next, it ends on its first move (« Il surgit du tournant, essoufflé par sa course. Il frappe déjà. »). Never mentions the other answer.
+- **Link:** 10 to 30 words at each change of place or time, and after each duel: where, how much later, why, what the victory changed. The model is in `spec.md` section 4.
 - **Dialogue:** one to three lines, each under 20 words. Invented lines agree with what the sources say of the person.
 - **Clue:** a detail in the scene, just before the choice, that a careful reader connects to the better answer. Written as part of the story.
 - **Choice:** starts with a verb, under 10 words, says what the hero does. No stat, no hint of the reward.
@@ -32,4 +33,4 @@ Present tense, « tu » to the player. Concrete and visual: what is seen, heard,
 
 ## Done
 
-Read every path aloud in your head, from first to last scene: no repetition between scenes, no missing link when a scene is reached by its other answer, no word a newcomer would not know. Word counts hold, every text key exists, the content check passes.
+Read every path aloud in your head, from first to last scene: no repetition between scenes, no scene that starts without saying how we got there, whichever answer or duel came before, no contradiction of hour, place or who is present, in the text or the pictures, no word a newcomer would not know. Word counts hold, every text key exists, the content check passes.
