@@ -1,5 +1,16 @@
 import { GreekCard } from '../art/greek/cards.tsx';
+import type { IconName } from '../art/icons.tsx';
 import { cardText } from '../cards.ts';
+import type { CardKind } from '../rules/constants.ts';
+
+/** What wins each kind of card */
+export const KIND_ICONS: Record<CardKind, IconName> = {
+  story: 'book',
+  scenario: 'path',
+  medium: 'cup',
+  hard: 'cup',
+  cycle: 'crown',
+};
 
 interface Props {
   id: string;

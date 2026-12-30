@@ -134,6 +134,7 @@ cards:
   story:
     short: Histoire
     name: Carte d’histoire
+    done: Conte terminé
     how: Termine le conte.
     won: Gagnée en terminant le conte
   scenario:
@@ -144,30 +145,35 @@ cards:
   medium:
     short: Moyen
     name: Carte de Moyen
+    done: Fini en Moyen
     how: Termine le conte en Moyen ou en Difficile.
     won: Gagnée en terminant le conte en Moyen
   hard:
     short: Difficile
     name: Carte de Difficile
+    done: Fini en Difficile
     how: Termine le conte en Difficile.
     won: Gagnée en terminant le conte en Difficile
   cycle:
     short: Cycle
     name: Carte de cycle
+    done: Cycle terminé
     how: Termine tous les contes du cycle.
     won: Gagnée en terminant tous les contes du cycle
 rewards:
   xp: "+{xp} XP"
+  # What earned the XP, line by line. An answer that looked closer is quoted in its own words
+  reasons: Ce qui rapporte de l’XP
+  finished: "Conte fini en {difficulty}"
+  replayed: "Rejoué en {difficulty}"
   level: "Niveau {level}"
   points: points
   cards: Nouvelles cartes
   opened: Débloqué
 gifts:
-  one: Choisis un consommable
-  many: "Choisis {count} consommables"
+  title: Un consommable au choix
   # Nothing can be taken: five of each at most
-  full: Tes réserves sont pleines
-  owned: "Tu en as {count}"
+  full: Réserves pleines
 stats:
   health: Vie
   strength: Force

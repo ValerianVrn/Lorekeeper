@@ -51,6 +51,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- Rewards say what earned them: the XP line by line, with the answer that looked closer, and each card with how it was won. After a replay, the three consumables stay in sight, the chosen one lights up, and it can be changed until « Continuer »
 - Pace of the story: scenes already read come word by word like new ones, every black screen waits for its button, and the first new word comes less than a second after an answer
 - Naxos: the vine leaves the scene, its picture and the Dionysos card, since it belongs to the story of the pirates
 - The checks before a merge run on several machines at once

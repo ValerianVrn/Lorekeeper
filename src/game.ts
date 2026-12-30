@@ -12,11 +12,12 @@ import {
 } from './rules/constants.ts';
 import {
   addXp,
-  battleXp,
   isOpen,
   nextDifficulty,
+  noticedXp,
   type Progress,
   type Wins,
+  winXp,
 } from './rules/progress.ts';
 import {
   itemSlots,
@@ -130,9 +131,16 @@ export const markRead = (save: Save, episode: string, scene: string): Save => {
 };
 
 /** Kept apart from the texts and drawings of the rewards screen, which shows all of it */
+/** One part of the XP won, and the answer that earned it. Without one, it is for finishing the tale */
+export interface XpReason {
+  xp: number;
+  answer?: { scene: string; choice: string };
+}
+
 export interface Rewards {
   difficulty: Difficulty;
-  xp: number;
+  /** The XP won is their sum */
+  reasons: XpReason[];
   before: Progress;
   after: Progress;
   /** What the hero gained by rising in level, before points and items */
@@ -170,12 +178,19 @@ export function finishRun(
   const earlierWins = wins[difficulty] ?? 0;
   const before = { level: save.level, xp: save.xp };
   const recommended = recommendedLevel(taleLevel(episode.episodesBefore), difficulty);
-  const xp = battleXp(difficulty, {
-    earlierWins,
-    levelsAbove: save.level - recommended,
-    noticed: answered(episode, run).filter(({ choice }) => choice.noticed).length,
-  });
-  const after = addXp(before, xp);
+  const reasons: XpReason[] = [
+    { xp: winXp(difficulty, { earlierWins, levelsAbove: save.level - recommended }) },
+    ...answered(episode, run)
+      .filter(({ choice }) => choice.noticed)
+      .map(({ scene, choice }) => ({
+        xp: noticedXp(difficulty),
+        answer: { scene, choice: choice.id },
+      })),
+  ];
+  const after = addXp(
+    before,
+    reasons.reduce((sum, { xp }) => sum + xp, 0),
+  );
 
   const played: Save = {
     ...dropRun(save, episode.id),
@@ -198,7 +213,7 @@ export function finishRun(
     },
     {
       difficulty,
-      xp,
+      reasons,
       before,
       after,
       stats: STATS.map((stat) => ({
