@@ -36,6 +36,7 @@ import { Palace } from './greek/palace.tsx';
 import { AthenianBoy, AthenianGirl, Pilot } from './greek/people.tsx';
 import { Periphetes } from './greek/periphetes.tsx';
 import { Perseus } from './greek/perseus.tsx';
+import { PerseusDawn, PerseusPoster } from './greek/perseus-posters.tsx';
 import { Procrustes } from './greek/procrustes.tsx';
 import { Phytalid, Villager } from './greek/road-people.tsx';
 import { Sciron } from './greek/sciron.tsx';
@@ -116,6 +117,8 @@ export interface PosterArt {
 export const POSTERS: Record<string, PosterArt> = {
   'black-sail': { Drawing: BlackSail, phone: '-24 104 440 800', wide: '-640 -10 1100 619' },
   'king-and-son': { Drawing: KingAndSon, phone: '-24 104 440 800', wide: '-640 -10 1100 619' },
+  perseus: { Drawing: PerseusPoster, phone: '0 -62 1200 850', wide: '0 -14 1200 675' },
+  'perseus-dawn': { Drawing: PerseusDawn, phone: '-24 104 440 800', wide: '-640 -10 1100 619' },
   theseus: { Drawing: TheseusPoster, phone: '0 -62 1200 850', wide: '0 -14 1200 675' },
   zeus: { Drawing: ZeusPoster, phone: '0 -62 1200 850', wide: '0 -14 1200 675' },
 };
