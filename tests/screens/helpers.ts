@@ -91,23 +91,26 @@ export const speedUp = (page: Page, rate = 40) =>
 
 /** Accessible, nothing wider than the screen, every button at least 44 px high */
 export async function expectGoodScreen(page: Page) {
-  // Safari's engine starts the animations of a new screen only once it is drawn
-  await page.evaluate(
-    () => new Promise((drawn) => requestAnimationFrame(() => requestAnimationFrame(drawn))),
-  );
-  await page.evaluate(() =>
-    Promise.all(
+  await page.evaluate(async () => {
+    // Safari's engine starts the animations of a new screen only once it is drawn
+    const drawn = () =>
+      new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+    // Neither the endless ones nor those a pause has stopped
+    const moving = () =>
       document
         .getAnimations()
-        // Neither the endless ones nor those a pause has stopped
         .filter(
           (animation) =>
             animation.playState === 'running' &&
             animation.effect?.getComputedTiming().iterations !== Infinity,
-        )
-        .map((animation) => animation.finished.catch(() => undefined)),
-    ),
-  );
+        );
+    await drawn();
+    // One movement leads to the next: the figures, then the words, then the buttons
+    while (moving().length > 0) {
+      await Promise.all(moving().map((animation) => animation.finished.catch(() => undefined)));
+      await drawn();
+    }
+  });
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
   const layout = await page.evaluate(() => ({
     overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
