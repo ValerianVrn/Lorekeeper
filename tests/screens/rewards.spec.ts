@@ -6,6 +6,7 @@ import {
   leaveSetup,
   openSetup,
   play,
+  remember,
   test,
 } from './helpers.ts';
 
@@ -46,13 +47,13 @@ test.describe('at their real pace', () => {
     }
     const medal = page.locator('.medal');
     await expect(medal).toHaveText(/1$/);
+    const levels = await remember(page, '.medal');
     await expect(page.locator('.grown')).toBeHidden();
     await expect(goOn).toBeHidden();
-    // Each level rings on the way
-    await expect(medal).toHaveText(/2$/);
-    await expect(medal).toHaveText(/3$/);
+    await expect(medal).toHaveText(/4$/, { timeout: 15_000 });
+    // Each level rang on the way
+    expect((await levels()).map((text) => text.slice(-1))).toEqual(['1', '2', '3', '4']);
     await expect(page.locator('.myth-card')).toBeHidden();
-    await expect(medal).toHaveText(/4$/);
     await expect(page.locator('.grown')).toBeVisible();
     await page.locator('body').click({ position: { x: 20, y: 200 }, force: true });
     await expect(goOn).toBeVisible({ timeout: 1000 });
