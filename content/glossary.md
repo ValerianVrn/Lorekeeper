@@ -33,6 +33,8 @@ Names of figures, places and objects. Player texts use the French form, document
 
 | Relationship | Form |
 |---|---|
+| Menus, settings, rewards, guide, hints of the first duel, to the player | neutral, or vous |
+| Narrator to the hero: scenes, links, lines of a duel, defeat | tu |
 | Gods to mortals | tu |
 | Mortals to gods | tu (ritual Greek usage) |
 | Theseus and Aegeus (father and son) | tu |

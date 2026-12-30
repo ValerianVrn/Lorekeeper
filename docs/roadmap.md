@@ -42,7 +42,21 @@ Then, in order:
 
 Duels are fun, Hard is worth training for, the link between a choice and its duel is clear. The last remarks are done: placing many points in one gesture, saying what the thread does on a phone, the hero's portrait.
 
-### Lot 1b: second round built, to play by the author
+### Lot 1b: third round to build
+
+The author played the second round and finds it very nice. A short third round, before lot 2, whose tales use the same screens. Rules in `spec.md`, section 5; screens in `docs/screens.md`; playable drawing in `docs/art/mockups/tale-round-3.html`, approved.
+
+1. **Pace:** scenes already read come word by word like new ones, since a save from an older version hid the new pace. Every black screen waits for « Continuer ». Less than 1 s between an answer and the next word. Speech is as large as the rest of the text: on a computer, `.speech` is smaller today.
+2. **Announcement of a duel**, face to face.
+3. **A trick that is ready** is shown.
+4. **What an answer gives**, just after it.
+5. **Rewards** with their reasons, and a consumable that is visibly chosen.
+6. **Chosen difficulty** filled, the others dimmed, no tick. « Reprendre » with the laurels of its difficulty.
+7. **Collection** button on every menu page and the hero setup; cards of a tale that open; a name written once.
+8. **Menus without « tu »** (`intent.md`, "Speaking to the player").
+9. **Posters on a phone** fill the width.
+
+### Lot 1b: second round, played by the author
 
 The author found the first version very nice, and asked for nine changes (rules and transitions in `spec.md`, screens in `docs/screens.md`, playable drawing in `docs/art/mockups/tale-round-2.html`). All are in the game:
 

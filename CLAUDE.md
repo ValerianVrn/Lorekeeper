@@ -32,7 +32,7 @@ To make an episode, use the `make-episode` skill; for a new mythology, `new-myth
 
 This replaces the author's global rule "never merge a PR unless I approve it", for `develop` only (ADR 0007):
 
-- One branch and one small pull request per feature or fix, into `develop`.
+- One branch and one small pull request per feature or fix, into `develop`. GitHub deletes the branch once it is merged.
 - Agents do not merge. GitHub merges a pull request into `develop` by itself once every required check passes. If it does not, leave the pull request open and say why; never work around it. Never bypass, skip or loosen a check.
 - If `develop` is broken, fixing it comes before any other work.
 - `main`, releases and tags: only when the author asks. Never force push, rewrite shared history or delete a branch without asking.
