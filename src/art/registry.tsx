@@ -20,6 +20,7 @@ import { Gate } from './greek/gate.tsx';
 import { GuestRoom } from './greek/guest-room.tsx';
 import { Harbour } from './greek/harbour.tsx';
 import { Isthmus } from './greek/isthmus.tsx';
+import { KingAndSon } from './greek/king-and-son.tsx';
 import { Labyrinth } from './greek/labyrinth.tsx';
 import { Medea } from './greek/medea.tsx';
 import { Minos } from './greek/minos.tsx';
@@ -89,6 +90,7 @@ export interface PosterArt {
 }
 export const POSTERS: Record<string, PosterArt> = {
   'black-sail': { Drawing: BlackSail, phone: '-24 104 440 800', wide: '-640 -10 1100 619' },
+  'king-and-son': { Drawing: KingAndSon, phone: '-24 66 440 800', wide: '-640 -10 1100 619' },
   theseus: { Drawing: TheseusPoster, phone: '0 -62 1200 850', wide: '0 -14 1200 675' },
   zeus: { Drawing: ZeusPoster, phone: '0 -62 1200 850', wide: '0 -14 1200 675' },
 };
