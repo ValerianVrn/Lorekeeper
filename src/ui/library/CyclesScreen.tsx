@@ -1,13 +1,15 @@
 import { useState } from 'preact/hooks';
 import { Icon } from '../../art/icons.tsx';
-import { cardsOf } from '../../cards.ts';
+import { type CardEntry, cardsOf, cardText } from '../../cards.ts';
 import { type LoadedEpisode, type Mythology, type Shown, ui } from '../../content.ts';
 import { dropRun, winsOf } from '../../game.ts';
 import { bestWin } from '../../rules/progress.ts';
 import { currentStep } from '../../run.ts';
 import { type CycleState, cycleStates, finishedTales, type Tale } from '../../unlocks.ts';
+import { KIND_ICONS } from '../collection/CollectionScreen.tsx';
 import { useGame } from '../game.tsx';
 import { Laurels } from '../Laurels.tsx';
+import { MythCard } from '../MythCard.tsx';
 import { PosterPage } from '../Poster.tsx';
 import { Sheet } from '../Sheet.tsx';
 import { LayerButton } from '../Tools.tsx';
@@ -112,12 +114,14 @@ function OpenCycle({
             <TaleTile
               tale={tale}
               content={content}
+              cards={cards.filter((card) => card.episode === tale.id)}
               picked={tale.id === picked}
               onPick={() => pick(tale.id)}
             />
           </li>
         ))}
       </ul>
+      {episode && <TaleCards cards={cards.filter((card) => card.episode === episode.id)} />}
       {episode && (
         <button type="button" class="button main" onClick={() => onPlay(episode)}>
           {ui(run ? 'cycles.resume' : 'cycles.play')}
@@ -158,11 +162,12 @@ function OpenCycle({
 interface TileProps {
   tale: Tale;
   content: Mythology;
+  cards: CardEntry[];
   picked: boolean;
   onPick: () => void;
 }
 
-function TaleTile({ tale, content, picked, onPick }: TileProps) {
+function TaleTile({ tale, content, cards, picked, onPick }: TileProps) {
   const { save } = useGame();
   const best = bestWin(winsOf(save, tale.id));
   const name = content.text(`tales.${tale.id}`);
@@ -180,11 +185,40 @@ function TaleTile({ tale, content, picked, onPick }: TileProps) {
         )}
       </div>
     );
+  const won = cards.filter(({ id }) => save.cards.includes(id)).length;
   return (
     <button type="button" class="tale" aria-pressed={picked} onClick={onPick}>
       {name}
       {best ? <Laurels difficulty={best} silent /> : <small>{ui('cycles.new')}</small>}
+      <span class={won === cards.length ? 'tale-count all' : 'tale-count'}>
+        <Icon name="cards" />
+        <span class="hidden">{ui('library.cards')}</span> {won}/{cards.length}
+        <span class="tale-bar">
+          <i style={{ width: `${(100 * won) / cards.length}%` }} />
+        </span>
+      </span>
     </button>
+  );
+}
+
+/** Every card of the chosen tale: in colour once won, otherwise grey with how it is won */
+function TaleCards({ cards }: { cards: CardEntry[] }) {
+  const { save } = useGame();
+  return (
+    <ul class="tale-cards" aria-label={ui('library.cards')}>
+      {cards.map(({ id, kind }) => {
+        const won = save.cards.includes(id);
+        return (
+          <li key={id} class={won ? undefined : 'missing'}>
+            <MythCard id={id} missing />
+            <span class="hidden">
+              {won ? cardText(id, 'name') : `${ui('cards.missing')}, ${ui(`cards.${kind}.short`)}`}
+            </span>
+            {!won && <Icon name={KIND_ICONS[kind]} />}
+          </li>
+        );
+      })}
+    </ul>
   );
 }
 

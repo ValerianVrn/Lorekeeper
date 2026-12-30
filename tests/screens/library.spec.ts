@@ -46,6 +46,15 @@ test('a cycle shows its tales, and a locked one what it needs', async ({ page })
   await button(page, 'Entrer').click();
   await expect(button(page, 'Le Minotaure')).toHaveAttribute('aria-pressed', 'true');
   await expect(button(page, 'Le Minotaure')).toContainText('Moyen');
+  await expect(button(page, 'Le Minotaure')).toContainText('Cartes 3/9');
+  // Every card of the chosen tale: the missing ones say how they are won
+  const cards = page.locator('.tale-cards li');
+  await expect(cards).toHaveCount(9);
+  await expect(cards.first()).toContainText('Le Minotaure');
+  await expect(page.locator('.tale-cards .missing')).toHaveCount(6);
+  await expect(cards.nth(1)).toHaveText('Carte à gagner, Scénario');
+  await expect(cards.last()).toHaveText('Carte à gagner, Difficile');
+  await expect(cards.last()).toBeInViewport({ ratio: 1 });
   await expect(page.getByText('La route d’Athènes').locator('..')).toContainText('Bientôt');
   await expect(page.getByText('Cartes 3/10')).toBeVisible();
   await expectGoodScreen(page);
