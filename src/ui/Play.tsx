@@ -12,6 +12,7 @@ import {
   type Rewards,
   spend,
 } from '../game.ts';
+import { noticedXp } from '../rules/progress.ts';
 import {
   answer,
   backToLastChoice,
@@ -29,6 +30,7 @@ import { DuelScreen } from './duel/DuelScreen.tsx';
 import { duelLabels } from './duel/labels.ts';
 import { EndingScreen } from './ending/EndingScreen.tsx';
 import { RewardsScreen } from './ending/RewardsScreen.tsx';
+import { Gains, useGains } from './Gains.tsx';
 import { useGame } from './game.tsx';
 import { PauseButton, PauseSheet } from './PauseSheet.tsx';
 import { SceneScreen } from './SceneScreen.tsx';
@@ -69,6 +71,7 @@ export function Play({ episode, onLeave }: Props) {
   );
   /** Behind a curtain, everything is new */
   const [visit, setVisit] = useState(0);
+  const [gains, giveGains] = useGains();
   const difficulty = (saved?.preparation ?? draft).difficulty;
 
   const readIds = save.read[episode.id] ?? [];
@@ -100,8 +103,11 @@ export function Play({ episode, onLeave }: Props) {
             uncover();
           }}
           onDone={() => draw(undefined)}
-        />
+        >
+          <Gains {...gains} />
+        </Curtain>
       )}
+      <Gains {...gains} first />
     </>
   );
 
@@ -210,7 +216,13 @@ export function Play({ episode, onLeave }: Props) {
             covered={Boolean(curtain)}
             paused={over === 'pause' || covered}
             tools={tools}
-            onAnswer={(choice) => goTo(answer(run, choice))}
+            onAnswer={(choice) => {
+              giveGains({
+                card: choice.card && !save.cards.includes(choice.card) ? choice.card : undefined,
+                xp: choice.noticed ? noticedXp(difficulty) : undefined,
+              });
+              return goTo(answer(run, choice));
+            }}
             onContinue={() => scene.next && goTo({ ...run, step: scene.next })()}
             skip={skipFrom(episode, scene, readIds)}
             onSkip={(step) => goTo({ ...run, step })()}

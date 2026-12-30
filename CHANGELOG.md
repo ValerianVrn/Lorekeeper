@@ -6,6 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- Just after an answer, a small sign over the picture shows what it gave: a card with its name, or an eye with the XP
 - In a duel, a gold sign shows that a trick is ready, half empty once a blow has weakened it, and « Attaquer » is lit
 - A duel is announced face to face: the screen cut in two, the hero above, the opponent below, and a red « Combattre » button
 - The game's icon on iPhone, made from its drawing

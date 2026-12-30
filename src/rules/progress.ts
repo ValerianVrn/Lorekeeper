@@ -26,6 +26,11 @@ export function addXp({ level, xp }: Progress, gained: number): Progress {
   return next;
 }
 
+const toFive = (xp: number) => Math.round(xp / 5) * 5;
+
+/** For each answer that looked closer, whatever the replays and the level */
+export const noticedXp = (difficulty: Difficulty) => toFive(FIRST_WIN_XP[difficulty] * NOTICED_XP);
+
 /** A battle episode always gives something, however often it is played and however strong the player is */
 export function battleXp(
   difficulty: Difficulty,
@@ -33,8 +38,8 @@ export function battleXp(
 ): number {
   const replay = REPLAY_SHARES[Math.min(earlierWins, REPLAY_SHARES.length - 1)] ?? 1;
   const strong = 1 - XP_LOST_PER_LEVEL * Math.max(0, levelsAbove);
-  const share = Math.max(LEAST_XP_SHARE, replay * strong) + NOTICED_XP * noticed;
-  return Math.round((FIRST_WIN_XP[difficulty] * share) / 5) * 5;
+  const share = Math.max(LEAST_XP_SHARE, replay * strong);
+  return toFive(FIRST_WIN_XP[difficulty] * share) + noticedXp(difficulty) * noticed;
 }
 
 export type Wins = Partial<Record<Difficulty, number>>;

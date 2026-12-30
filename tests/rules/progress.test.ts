@@ -1,5 +1,12 @@
 import { expect, test } from 'vitest';
-import { addXp, battleXp, bestWin, isOpen, nextDifficulty } from '../../src/rules/progress.ts';
+import {
+  addXp,
+  battleXp,
+  bestWin,
+  isOpen,
+  nextDifficulty,
+  noticedXp,
+} from '../../src/rules/progress.ts';
 
 const first = { earlierWins: 0, levelsAbove: 0, noticed: 0 };
 
@@ -23,6 +30,7 @@ test('a stronger player wins less, but never under a quarter of the first win', 
 
 test('looking closer adds a tenth of the first win', () => {
   expect(battleXp('easy', { ...first, noticed: 1 })).toBe(660);
+  expect([noticedXp('easy'), noticedXp('medium'), noticedXp('hard')]).toEqual([60, 90, 120]);
 });
 
 test('each difficulty opens the next', () => {
