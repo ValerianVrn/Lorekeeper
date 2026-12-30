@@ -50,7 +50,7 @@ In every text read, Méduse is killed in her sleep. A duel against someone who s
 | 7 | The horse stamps the ground, and the bag is still open | « Suivre des yeux le cheval ailé » | Card: Pégase |
 | | | « Fermer aussitôt le sac » | Extra XP |
 | 8 | A cry like many voices, and Athéna stops to listen | « Écouter la plainte » | Card: L'air aux nombreuses têtes |
-| | | « Filer sans te retourner » | Nothing more: he is already far |
+| | | « Regarder les deux sœurs » | Extra XP: he sees their grief |
 
 The story never hopes to spare Méduse: her cry and Euryale's say what it costs.
 
