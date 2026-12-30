@@ -36,22 +36,36 @@ Then, in order:
 
 `spec.md`, section 2, says what each lot adds and what the author judges.
 
-- **1a** one duel · **1b** the whole Minotaur episode · **2** three more episodes, made with the recipe · **3** the rest of Greece, cycle by cycle · **4** Norse, Egyptian and Celtic, one after another
+- **1a** one duel · **1b** the whole Minotaur episode · **2** three more episodes, made with the recipe · **audio** music and sounds · **3** the rest of Greece, cycle by cycle · **4** Norse, Egyptian and Celtic, one after another
 
 ### Lot 1a: validated by the author
 
 Duels are fun, Hard is worth training for, the link between a choice and its duel is clear. The last remarks are done: placing many points in one gesture, saying what the thread does on a phone, the hero's portrait.
 
-### Lot 1b: the whole Minotaur episode, waiting for the author
+### Lot 1b: played by the author, second round to build
 
-Everything of `spec.md`, section 9, is built. `?niveau=9` at the end of the address lends a player of that level, whose progress is kept apart: **to remove before the public release** (`src/save/trial.ts`).
+The author finds it very nice. To change, before lot 2 (rules and transitions in `spec.md`, screens in `docs/screens.md`, playable drawing in `docs/art/mockups/tale-round-2.html`):
 
-**Questions for the author**
+1. **Rules:** a guard cancels the bonus of a trick; opponents get a resistance *r*, so less health with the same difficulty. All duels tuned again, Deucalion above all. The careful automated player keeps a trick until the guard is lowered.
+2. **Health bars:** same colours for both, number inside, small squares instead of « ×2 », white trace of each blow.
+3. **Transitions** between places, inside a place, of the text, after an answer, before a duel.
+4. **Links** between scenes. Missing today, found by reading the tale in order:
+   - The ship → Cnossos: the arrival in Crete.
+   - Taurus beaten → Ariane: why the Labyrinth is still ahead, although the captives were called the winner's prize.
+   - Ariane → the gate: one answer sleeps until morning, then the picture shows the night.
+   - The gate → the way out: the companions wait at the door, then walk behind Thésée in the corridors, then come out again in *La fuite*.
+   - Deucalion beaten → Naxos: boarding and leaving Crete.
+   - Naxos → Délos: leaving without Ariane, and what it does to Thésée.
+   Write them with `episode-writer`, then check them.
+5. **Rewards** one after the other.
+6. **Episode list:** card count per tale, and all the cards of the chosen one.
+7. **Silence:** sound effects and their setting removed until the audio lot.
+8. **Naxos:** the vine leaves the scene, its picture and the Dionysos card, since it belongs to the story of the pirates. Dionysos keeps his ivy. Texts and drawings checked again (`factcheck.md`).
+9. **iPhone icon:** one PNG made from `docs/art/icon.svg` (ADR 0011).
 
-1. **The way to Hard.** After the first win, a player is level 4; Medium leads to level 6; Hard is made for level 9. With one tale only, that is seven to ten replays of Medium, seven for a player who always takes the answer that gives extra XP. Is it too long, or fine since other tales will give XP from lot 2?
-2. **Three duels in a row in Hard.** One defeat starts the tale again, and a careful player of level 9 wins each duel 55 to 83 times in 100: between one run in five and one in three reaches the end. Keep it, or start again from the last duel won?
-3. **The icon on iPhone.** Apple only takes a PNG for an installed game, and the project draws in code only. An iPhone shows a picture of the page instead. Allow one PNG made from the drawing?
-4. **The vine on Naxos.** The vine that covers the ship belongs to another story of Dionysos, the pirates (*Homeric Hymn* 7). No card says it, but a player could take it for a part of this myth. Keep it, or change the scene and its drawing?
+**Answers to the open questions:** the way to Hard stays long until lot 2 brings other tales. A defeat in Hard still starts the tale again. Both are judged again at the end of lot 2.
+
+`?niveau=9` at the end of the address lends a player of that level, whose progress is kept apart: **to remove before the public release** (`src/save/trial.ts`).
 
 **Results of the balance.** Share of 1,000 automated duels won, from the worst to the best path of answers, at levels 1, 4 and 9, with points spread out and the items of `spec.md`, section 3.7:
 

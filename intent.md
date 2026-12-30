@@ -37,6 +37,8 @@ Mythology → **cycle** → **episode**.
 - Narration is long enough to teach the myth, about 60 to 80 words per screen. Dialogue is short. There is no storyteller character and no voice.
 - Choices have no visible stat or label. In a battle episode they change the next duel: health, who starts, a weakened or enraged opponent, a hint, an item. In a story episode they change the reward.
 - When a choice changes the next duel, a short scene follows and shows what it caused: the opponent passes in the dark without seeing the protagonist, or hears them and charges. In the duel, a small label recalls it.
+- The story never jumps: each change of place or time says in one or two sentences where we are, how much time has passed and why.
+- Moving to a new place shows its name; in the same place, the picture stays. The text flows in without a jump, and a tap skips any wait.
 - The text always contains a clue to the better choice.
 - A choice that contradicts the myth gives a short message and returns to the choice, at most twice per episode.
 - Scenes already read can be skipped, at every difficulty.
@@ -46,6 +48,8 @@ Mythology → **cycle** → **episode**.
 - Each fighter has a health bar and an energy bar. Energy fills in real time, faster with more Vitesse. When the player's bar is full, the action freezes until they choose.
 - Four actions: **Attack** (Force), **Trick** (Ruse: a stronger next attack; being hurt first halves the bonus), **Protect** (Défense) and the protagonist's **ability** (Divin), which must recharge.
 - The opponent's moves are hidden. They spend a turn preparing a big blow, which the text hints at without naming it.
+- A guard cancels the bonus of a trick: it is better to wait until it is lowered.
+- Both fighters' health is shown with the same colours, so that they can be compared. Human opponents have about the hero's health and resist blows better; monsters have more.
 - What a defeat costs depends on the difficulty:
 
 | Easy | Medium | Hard |
@@ -64,7 +68,7 @@ In the hero setup, each stat shows how much stronger the hero becomes as points 
 
 ## Endings and rewards
 
-The end of the story has its own full-screen picture and text. Rewards come on the next screen, as pictures with short labels, never as sentences: XP on the level bar, cards, item, difficulty opened, point gained. In a story episode, a bar shows what the noticed clues earn.
+The end of the story has its own full-screen picture and text. Rewards come on the next screen, as pictures with short labels, never as sentences: XP on the level bar, cards, item, difficulty opened, point gained. They come one after the other, and a tap shows them all. In a story episode, a bar shows what the noticed clues earn.
 
 ## Progression
 
@@ -109,7 +113,7 @@ Cards are never used in play. Completing the collection is the 100% goal.
 
 The number of cards depends on the episode, with at least one Medium and one Hard card in every battle episode.
 
-A missing card shows its silhouette and its kind, not how to find it. A card that has been won also says how, for example « Gagnée en Difficile ». Each card has its own drawing, simpler than a poster and never reused from one, and a few factual sentences with their source.
+A missing card shows its silhouette and its kind (a choice, a difficulty), not where to find it. Before a tale, the player sees which of its cards are missing. A card that has been won also says how, for example « Gagnée en Difficile ». Each card has its own drawing, simpler than a poster and never reused from one, and a few factual sentences with their source.
 
 ## Sensitive content
 
@@ -119,7 +123,7 @@ On the very first screen, before any mythology, a ring shows one symbol per myth
 
 ## Settings
 
-Music and sound on or off, language (French only at first), sensitive content, text size (three sizes), reduced motion, reset progress. Progress is saved automatically on the device; from lot 2, a save code brings it to another device (ADR 0009). Each episode keeps its own unfinished run; starting the same episode again replaces it, after a warning. A run that was left resumes at the same scene; a duel restarts from its beginning with the same setup, at every difficulty. Sound effects come with lot 1 and music from lot 2, from free-licence sources.
+Language (French only at first), sensitive content, text size (three sizes), reduced motion, reset progress. Progress is saved automatically on the device; from lot 2, a save code brings it to another device (ADR 0009). Each episode keeps its own unfinished run; starting the same episode again replaces it, after a warning. A run that was left resumes at the same scene; a duel restarts from its beginning with the same setup, at every difficulty. Music and sound effects have their own lot, after lot 2, from real recordings with a free licence; the game is silent until then, and their settings come with them.
 
 ## Reporting a problem
 

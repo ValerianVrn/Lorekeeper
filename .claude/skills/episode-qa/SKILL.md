@@ -13,7 +13,7 @@ Last step before the author plays. Automated checks prove that it works; the scr
 2. **Play every path** in a real browser: each answer to each choice, each difficulty, a defeat at each difficulty, leaving and resuming in a scene and in a duel, skipping read scenes.
 3. **Check what is won:** first win and replay, each card by the path that gives it, the consumables, the item, what opens next. Then the same tale five levels above.
 4. **Look at every screen** of the episode at 360 × 640, 390 × 844 and 1280 × 720, with the largest text, then with reduced motion. Compare with `docs/art/mockups/full-path.html`.
-5. **Play once as a newcomer**, reading everything: is each clue fair, does each choice make sense, does the ending land?
+5. **Play once as a newcomer**, reading everything: is each clue fair, does each choice make sense, does the ending land? At each new scene, ask where, when and why: the answer must be on the screen.
 6. **Correct** in the step where the fault was born (text, drawing, numbers), and run that path again.
 
 ## Done

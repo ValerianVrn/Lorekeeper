@@ -2,7 +2,7 @@
 
 A free web RPG to learn the world's mythologies by playing them: illustrated scenes, choices, duels, items and a card collection.
 
-**Current stage: lot 1b**, the whole Minotaur episode: built, waiting for the author to play it. Order of work: `spec.md`, section 9.
+**Current stage: lot 1b**, the whole Minotaur episode: played by the author, second round to build (`docs/roadmap.md`). Order of work: `spec.md`, section 9.
 
 ## Key documents
 
@@ -23,7 +23,7 @@ To make an episode, use the `make-episode` skill; for a new mythology, `new-myth
 - Main events, characters and endings follow the myth. Dialogue and small scenes may be invented; cards may not.
 - Player-facing text is written directly in French, kept separate from the code so other languages can be added. Docs, code and commits are in English.
 - Mobile first.
-- All art is drawn in code (SVG and CSS): no image generation, bitmaps, paid assets or tools.
+- All art is drawn in code (SVG and CSS): no image generation, bitmaps, paid assets or tools. One exception: the iPhone icon (ADR 0011).
 - Every animation stops under `prefers-reduced-motion` and the in-game setting.
 - No AI calls or API keys in the game.
 - Creating, changing or deleting an Azure resource always needs the author's confirmation.

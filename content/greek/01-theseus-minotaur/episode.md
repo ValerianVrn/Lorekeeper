@@ -39,7 +39,7 @@ Each choice has a clue in the text just before it. Both answers can win; one sui
 | | | « Marcher vers le bruit » | Outcome scene: he hears the steps, runs and comes out of the corridor, out of breath. The Minotaur acts first, but he is tired: less health |
 | 5 | The captives are free. The Cretan ships are close, and badly guarded | « Percer la coque des navires » (Pherecydes, in Plutarch 19) | Some guards run to the ships: Deucalion has less protection |
 | | | « Faire sortir les captifs d'abord » | They help him up: Thésée enters the duel with more health |
-| 6, Naxos | The vines grow over the deck in a single night | « Défier Dionysos » | **Against the myth**: short message, back to the choice |
+| 6, Naxos | A smell of grapes on the wind, and a stranger crowned with ivy beside Ariane (without the vine over the ship, which belongs to the pirates' story) | « Défier Dionysos » | **Against the myth**: short message, back to the choice |
 | | | « Reprendre la mer sans elle » | The story goes on |
 | 6, Délos | The young people walk in single file, like in the corridors | « Mener la danse » | Card: La danse de la Grue |
 | | | « Les regarder, puis danser avec eux » | Extra XP |

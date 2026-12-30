@@ -13,8 +13,9 @@ A game where adding an episode, a cycle or a mythology is **content work only**:
 | Lot | Adds | The author judges |
 |---|---|---|
 | 1a | The Minotaur duel, three difficulties, with the gate scene and the hero setup. Example players at levels 1, 4, 6 and 9 | Are duels fun? |
-| 1b | The whole Minotaur episode, all screens except My save and Report, XP, items, consumables, cards, save on the device, offline, sound effects | Does it work for someone who knows nothing about the game? |
-| 2 | La route d'Athènes, Méduse, Orphée aux Enfers, made with section 4 exactly as written. Save codes, reports, music | Progression, story episodes, and the quality of the recipe |
+| 1b | The whole Minotaur episode, all screens except My save and Report, XP, items, consumables, cards, save on the device, offline | Does it work for someone who knows nothing about the game? |
+| 2 | La route d'Athènes, Méduse, Orphée aux Enfers, made with section 4 exactly as written. Save codes, reports | Progression, story episodes, and the quality of the recipe |
+| Audio | After lot 2: music for each mythology, places and duels, and sound effects, from real recordings with a free licence. Until then the game is silent, without sound settings | Does sound add something? |
 | 3 | The rest of Greece, one cycle after another | Each cycle, by playing it |
 | 4 | Norse, Egyptian, Celtic: for each, the list of cycles first, then one episode, then its cycles | The list, the look, then each cycle |
 
@@ -52,7 +53,7 @@ A bar fills in 3 seconds × 150 / Vitesse. When the player's bar is full, **ever
 | Action | Effect |
 |---|---|
 | Attack | A blow, × 1 |
-| Trick | The next attack is × (1 + Ruse / Base(opponent's level)). A hit taken before it halves this bonus, once, unless the player was protected. Not possible while a whole trick is waiting |
+| Trick | The next attack is × (1 + Ruse / Base(opponent's level)). A hit taken before it halves this bonus, once, unless the player was protected. Not possible while a whole trick is waiting. Against a guard, the bonus is lost (3.4) |
 | Protect | Damage taken × 0.22 until the player's next turn |
 | Juste retour | Last blow received × 1.5 × Divin / Base(opponent's level), at most × 2.5, ignoring protection. That blow is then used up. Recharges in 4 turns |
 | Ambroisie | Uses the turn. +20% of Vie |
@@ -65,7 +66,7 @@ A bar fills in 3 seconds × 150 / Vitesse. When the player's bar is full, **ever
 
 **Ref(L) = 135 + 23 × L**: what a balanced player has at that level with their points spread out.
 
-An opponent has Défense = Ref, Vie = Ref × *v* and Force = Ref × *f*. Their style gives the rest:
+An opponent has Défense = Ref × *r*, Vie = Ref × *v* / *r* and Force = Ref × *f*. **Resistance *r*** changes what the player sees, not the difficulty: less health, but each blow takes less. It is 1.8 for a human, whose health is then about the hero's, and 1.5 for a monster, who keeps clearly more. Juste retour is divided by *r* too. Checked on the three duels of the Minotaur tale: win rates stay within two points. Their style gives the rest:
 
 | Style | Vitesse | Attack / prepare / protect | Big blow | Added in Hard | *v*, *f* Easy | Medium | Hard |
 |---|---|---|---|---|---|---|---|
@@ -73,7 +74,7 @@ An opponent has Défense = Ref, Vie = Ref × *v* and Force = Ref × *f*. Their s
 | Heavy (Minotaur) | 115 | 55 / 45 / 0 % | × 2.8 | Half of the charges prepare another, never three | 1.4, 0.8 | 1.4, 1.1 | 1.4, 1.4 |
 | Guarded (Deucalion) | 140 | 38 / 24 / 38 % | × 2.4 | While protected, answers a normal attack with a blow × 0.6 | 1.2, 1 | 1.8, 0.85 | 1.8, 1.15 |
 
-- A protected opponent takes 35% from normal attacks until their next turn. A tricked attack or an ability ignores it.
+- A protected opponent takes 35% from normal attacks until their next turn. A tricked attack gets through, but loses the bonus of the trick: it counts as a normal blow, × 1. The trick is better kept until the guard is lowered. An ability ignores the guard.
 - A hint is always shown while a big blow is being prepared.
 - These *v* and *f* suit a balanced hero. **They are a starting point**: each duel is then tuned for its own hero (section 4, step 3).
 - A new style may be added when the myth asks for it, with one clear thing to learn.
@@ -144,12 +145,13 @@ The same steps for every episode, done by agents without the author. The list of
 | 1 | **Research** | `research.md`: versions of the myth, sources read, figures, places, objects, what is disputed | Every fact has a source that was opened and read, with its reference |
 | 2 | **Design** | `episode.md`, on the model of the Minotaur: scenes, choices with their clue and effect, duels, rewards, cards, drawings needed | Characters, main events and ending follow the sources; both answers to a choice can win; every item and card comes from the myth |
 | 3 | **Numbers** | Hero profile and ability, opponents' styles, *v* and *f* | Automated duels within 3.7, with each choice and each item. Change *v* and *f* first, then the style; never the general formulas |
-| 4 | **French texts** | Scenes, dialogues, hints, cards | 60 to 80 words a scene, 25 to 45 for an outcome scene, short dialogue, a clue before each choice, names from `content/glossary.md`, sensitive themes told gently |
+| 4 | **French texts** | Scenes, dialogues, hints, cards | 60 to 80 words a scene, 25 to 45 for an outcome scene, 10 to 30 for a link, short dialogue, a clue before each choice, names from `content/glossary.md`, sensitive themes told gently |
 | 5 | **Drawings** | Poster, places, characters, cards, items, in the mythology's style | Checked on screenshots, at phone and computer sizes, next to approved drawings |
 | 6 | **Fact check** | `factcheck.md` | Done in a fresh session that did not write the texts: every card and every claim against its source; nothing left in doubt |
 | 7 | **Play** | Automated playthrough of every path, screenshots of every screen | All checks of section 7 pass |
 
 - **Outcome scene:** each answer that changes a duel leads to its own short scene: one picture and 25 to 45 words, showing what the choice caused. When the duel comes next, the scene ends on its first move and says why it starts that way. When the duel comes later, the scene leads back to the story, and the label in the duel recalls it. It never says what the other answer would have given.
+- **Link:** each change of place or time, and each scene after a duel, begins with one or two sentences, 10 to 30 words, on the black screen that names the place. They answer: where are we, how much time has passed, why are we here, and what did the victory change. Example: « Minos a salué ta victoire. Mais le tribut reste dû : demain, vous entrerez tous dans le Labyrinthe. » Links may invent small moments, never an event of the myth, and are part of the fact check. When the scene before can end on two answers, the link must follow from both.
 - **Order:** 1 and 2 first; then 3, 4 and 5 can run together; then 6 and 7.
 - **Pull requests:** one for steps 1 and 2, then one per step, or several for drawings.
 - **When stuck:** a doubtful fact is left out of cards. If the myth does not fit the rules, or needs a new rule or screen, that episode stops and the question goes to the author; the others continue.
@@ -214,7 +216,22 @@ Save codes and reports share the same small function and storage. A report holds
 
 ### Health bars in a duel
 
-One bar is worth **250 health**, for both fighters. More health is shown as bars laid over each other: each layer has its own colour, unlike the one under it, and the last one keeps the fighter's own. Beside them, a small « ×3 » says how many bars are left, the one being emptied included, so that nothing is told by colour alone; it disappears with the last bar. A fighter with less than 250 health has a shorter bar, full at the start. The rules do not change: the bars only show health.
+One bar is worth **250 health**, for both fighters, and both use the **same colours in the same order**: red for the last bar, then gold, green and blue, so that a colour means the same amount on both sides. More health is shown as bars laid over each other. The number is written inside the bar. Under it, one small square per full bar still waiting below, emptied when that bar is reached: nothing is told by colour alone, and there is no « ×2 ». A blow leaves a white trace of what it took, which then shrinks. The rules do not change: the bars only show health.
+
+### Transitions
+
+Nothing changes at once, and any wait ends with a tap. Times are starting points, to adjust by eye.
+
+- **New place:** fade to black, the name of the place or the moment, then its **link** (section 4) word by word, then the picture and the text. A link waits for a tap; a name alone lasts about 2 s.
+- **Same place:** the picture stays; only the figures and the text change, in a crossfade.
+- **Text:** the old text fades out completely before the new one starts. The new one takes its full room from the start, so that nothing moves, then appears word by word in one continuous flow, each word fading in. Buttons come last. A screen reader gets whole paragraphs at once.
+- **Answer:** the chosen one stays lit for about 0.8 s while the others fade.
+- **Duel:** both names on black, with a few words about the opponent.
+- With reduced motion, everything appears at once, and the name of a new place is still shown. A scene already read shows its text at once.
+
+### Rewards
+
+They come one after the other, and a tap shows them all: the XP bar fills and stops at each level, which rings; then the stats gained, the cards turned over one by one, the item, and the button. Everything is saved before the first movement.
 
 ### Explaining the game
 
@@ -256,7 +273,7 @@ Every lot, and every cycle, is done when the checks pass and the author can play
 
 **1a:** project and checks · duel rules and automated duels · episode format and gate scene · duel screen and animations · hero setup, defeat, pause · balance.
 
-**1b:** saves · progression, items, consumables · the other scenes and duels · endings and rewards · mythology, cycle and first screens · collection · settings, guide, offline · sound effects · fact check · full playthroughs.
+**1b:** saves · progression, items, consumables · the other scenes and duels · endings and rewards · mythology, cycle and first screens · collection · settings, guide, offline · fact check · full playthroughs.
 
 Each step is one or more small pull requests.
 

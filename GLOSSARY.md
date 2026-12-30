@@ -53,6 +53,10 @@ _Avoid_: Turn, action points
 The one power unique to a protagonist, taken from their myth, which must recharge after use.
 _Avoid_: Special, skill
 
+**Link**:
+One or two sentences shown with the name of a new place or moment, telling how the story got there.
+_Avoid_: Transition (the movement on screen)
+
 **Outcome scene**:
 A short scene after a choice that changes a duel, showing what the choice caused.
 

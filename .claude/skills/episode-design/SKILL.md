@@ -10,6 +10,7 @@ Writes `content/<mythology>/<episode-id>/episode.md` from `research.md`. Model, 
 ## Steps
 
 1. **Scenes**, 6 to 9. For each: what happens, what the player learns, its source. Every fixed point of the research has its scene, in order.
+   Between two scenes, write what links them: time passed, journey, reason. If the reason is hard to find, the design has a hole: settle it here.
 2. **Choices**, one in most scenes. For each: the clue placed in the text just before, both answers, the effect of each.
    - Battle episode: both answers can win; each suits a different way of fighting the next duel.
    - Battle episode: each answer that changes a duel leads to its own outcome scene (`spec.md` section 4). Say what it shows, and why the duel starts that way.
