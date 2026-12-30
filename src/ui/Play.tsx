@@ -125,7 +125,7 @@ export function Play({ episode, onLeave }: Props) {
           onRetry={() => show(undefined)}
           onChangeSetup={() => show('setup')}
           onLastChoice={() => {
-            if (saved) goTo(backToLastChoice(saved.run));
+            if (saved) goTo(backToLastChoice(saved.run))();
           }}
           onRestart={restart}
           onQuit={() => onLeave()}
@@ -160,6 +160,7 @@ export function Play({ episode, onLeave }: Props) {
     if (!saved) return null;
     const run = shown;
     const { preparation } = saved;
+    /** Saved at once. What it gives moves the screen on, when it is time */
     function goTo(next: Run) {
       update((last) => {
         const current = last.runs[episode.id];
@@ -167,7 +168,7 @@ export function Play({ episode, onLeave }: Props) {
         const seen = markRead(last, episode.id, current.run.step);
         return keepRun(seen, episode.id, { ...current, run: next });
       });
-      moveTo(next);
+      return () => moveTo(next);
     }
 
     const step = currentStep(episode, run);
@@ -209,11 +210,12 @@ export function Play({ episode, onLeave }: Props) {
             scene={scene}
             known={isRead(scene.id)}
             covered={Boolean(curtain)}
+            paused={over === 'pause' || covered}
             tools={tools}
             onAnswer={(choice) => goTo(answer(run, choice))}
-            onContinue={() => scene.next && goTo({ ...run, step: scene.next })}
+            onContinue={() => scene.next && goTo({ ...run, step: scene.next })()}
             skip={skipFrom(episode, scene, readIds)}
-            onSkip={(step) => goTo({ ...run, step })}
+            onSkip={(step) => goTo({ ...run, step })()}
           />
           {pause}
         </>

@@ -29,9 +29,12 @@ interface Props {
   known: boolean;
   /** Something is over the screen: the text waits */
   covered: boolean;
+  /** The game is paused: the story holds its breath */
+  paused: boolean;
   /** Buttons at the end of the top bar */
   tools?: ComponentChildren;
-  onAnswer: (choice: Exclude<Choice, { against: true }>) => void;
+  /** Keeps the answer at once, and gives what moves the screen on */
+  onAnswer: (choice: Exclude<Choice, { against: true }>) => () => void;
   onContinue: () => void;
   /** Where a scene already read can jump to */
   skip: Skip | undefined;
@@ -40,7 +43,17 @@ interface Props {
 
 /** The scenes of one place, one after the other: the picture stays, the figures and the words change */
 export function SceneScreen(props: Props) {
-  const { episode, scene: next, covered, tools, onAnswer, onContinue, skip, onSkip } = props;
+  const {
+    episode,
+    scene: next,
+    covered,
+    paused,
+    tools,
+    onAnswer,
+    onContinue,
+    skip,
+    onSkip,
+  } = props;
   const { text } = episode;
   const flow = useFlow();
   const [page, turn] = useState<Page>({ scene: next, known: props.known });
@@ -64,6 +77,7 @@ export function SceneScreen(props: Props) {
     if (!following.known) await flow.wait(document.body, CROSSFADE);
     speak(following);
   };
+  useEffect(() => flow.hold(paused), [paused]);
   useEffect(() => {
     if (!covered && phase === 'silent') speak(page);
   }, [covered]);
@@ -80,9 +94,11 @@ export function SceneScreen(props: Props) {
     if (chosen) return;
     choose(choice.id);
     flow.begin();
+    const goOn = contradicts(choice)
+      ? () => goTo({ scene, refused: choice, known: false })
+      : onAnswer(choice);
     await flow.wait(document.body, LIT);
-    if (contradicts(choice)) goTo({ scene, refused: choice, known: false });
-    else onAnswer(choice);
+    goOn();
   };
 
   const leadsToDuel = episode.duels.some(({ id }) => id === scene.next);
