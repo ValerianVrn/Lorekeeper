@@ -31,6 +31,11 @@ test('a new place shows its name on black, then its words one by one, then the b
   await button(page, 'Commencer').click();
   await button(page, 'Commencer quand même').click();
   await expect(curtain(page).getByRole('heading', { name: 'Athènes' })).toBeFocused();
+  // Even without a link, it stays until the player goes on
+  const goOn = curtain(page).getByRole('button', { name: 'Continuer' });
+  await expect(goOn).toBeVisible();
+  await page.waitForTimeout(3000);
+  await goOn.click();
   await expect(curtain(page)).toHaveCount(0);
   await expect(page.getByRole('heading', { name: 'Le tribut' })).toBeFocused();
   // A screen reader has the whole text at once
@@ -118,27 +123,85 @@ test('a duel is announced with both names, and time waits', async ({ page }) => 
   await expect(names).toBeVisible();
   await expect(curtain(page)).toContainText('jamais vaincu à la lutte');
   await expect(page.locator('.duel')).toBeAttached();
+  await expect(curtain(page).locator('.choice.main')).toBeVisible();
   const energy = () =>
     page
       .locator('.energy i')
       .evaluateAll((all) => all.map((bar) => getComputedStyle(bar).transform));
   const before = await energy();
-  await page.waitForTimeout(400);
-  if (await curtain(page).count()) expect(await energy()).toEqual(before);
+  // Longer than a name used to stay
+  await page.waitForTimeout(3000);
+  expect(await energy()).toEqual(before);
+  await curtain(page).locator('.choice.main').click();
   await expect(curtain(page)).toHaveCount(0);
   await expect(page.getByRole('heading', { name: 'Taurus' })).toBeFocused();
   await heroTurn(page);
 });
 
-test('a scene already read shows its text at once', async ({ page }) => {
+test('a scene already read comes word by word too, and a tap shows it at once', async ({
+  page,
+}) => {
+  await begin(page, 1, 'crowd-quiet');
+  await page.evaluate(() => {
+    const key = 'lorekeeper-trial-1';
+    const save = JSON.parse(localStorage.getItem(key) ?? '');
+    const [tale = ''] = Object.keys(save.runs);
+    save.read[tale] = ['crowd-quiet', 'knossos'];
+    localStorage.setItem(key, JSON.stringify(save));
+  });
+  await jump(page, 'crowd-quiet');
+  await expect(page.getByRole('heading', { name: 'Le silence du roi' })).toBeFocused();
+  await expect(button(page, 'Combattre')).toBeHidden();
+  expect(await said(page)).toBeLessThan(await page.locator('.scene .word').count());
+  await skipTo(page, button(page, 'Combattre'));
+  expect(await said(page)).toBe(await page.locator('.scene .word').count());
+
+  // Its black screen waits too
+  await jump(page, 'knossos');
+  await expect(curtain(page).getByRole('button', { name: 'Continuer' })).toBeHidden();
+  await skipTo(page, curtain(page).getByRole('button', { name: 'Continuer' }));
+});
+
+test('the first new word comes less than a second after an answer', async ({ page }) => {
+  await begin(page, 1, 'taurus');
+  /** Milliseconds between the tap and the first word of the next scene */
+  const wait = async () => {
+    await jump(page, 'taurus');
+    await skipTo(page, button(page, 'Demander à Minos'));
+    await page.evaluate(() => {
+      document.addEventListener(
+        'click',
+        () => {
+          const tapped = performance.now();
+          const look = () => {
+            const title = document.querySelector('.scene h1')?.textContent;
+            const word = title === 'Le silence du roi' && document.querySelector('.scene .word');
+            if (word && Number(getComputedStyle(word).opacity) > 0)
+              document.documentElement.dataset.waited = String(performance.now() - tapped);
+            else requestAnimationFrame(look);
+          };
+          look();
+        },
+        { once: true, capture: true },
+      );
+    });
+    await button(page, 'Demander à Minos').click();
+    const root = page.locator('html');
+    await expect(root).toHaveAttribute('data-waited', /./);
+    return Number(await root.getAttribute('data-waited'));
+  };
+  // A slow machine can add to it, never take away: one good time is enough
+  await expect(async () => expect(await wait()).toBeLessThan(1000)).toPass({ timeout: 25_000 });
+});
+
+test('speech is as large as the rest of the text', async ({ page }) => {
   await begin(page, 1, 'tribute');
   await skipTo(page, page.locator('.scene').getByRole('button', { name: 'Continuer' }));
-  await button(page, 'Continuer').click();
-  await expect(page.getByRole('heading', { name: 'La promesse' })).toBeFocused();
-  await jump(page, 'tribute');
-  await expect(curtain(page)).toHaveCount(0);
-  await expect(button(page, 'Continuer')).toBeVisible({ timeout: 2000 });
-  await expect(page.locator('.scene .word')).toHaveCount(0);
+  const sizes = await page
+    .locator('.scene .words p')
+    .evaluateAll((all) => all.map((one) => getComputedStyle(one).fontSize));
+  expect(sizes).toHaveLength(3);
+  expect(new Set(sizes).size).toBe(1);
 });
 
 test.describe('with reduced motion', () => {

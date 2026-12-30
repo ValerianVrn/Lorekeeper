@@ -33,9 +33,7 @@ export function Words({ paragraphs, when, flow, onSaid }: Props) {
   return (
     <div class={when === 'later' ? 'words unsaid' : 'words'} ref={box}>
       {paragraphs.map((paragraph) => (
-        <p key={paragraph} class={paragraph.startsWith('«') ? 'speech' : undefined}>
-          {split ? <Split text={paragraph} /> : paragraph}
-        </p>
+        <p key={paragraph}>{split ? <Split text={paragraph} /> : paragraph}</p>
       ))}
     </div>
   );

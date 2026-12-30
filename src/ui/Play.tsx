@@ -72,8 +72,6 @@ export function Play({ episode, onLeave }: Props) {
   const difficulty = (saved?.preparation ?? draft).difficulty;
 
   const readIds = save.read[episode.id] ?? [];
-  const isRead = (step: string) =>
-    step === 'end' ? Boolean(save.wins[episode.id]) : readIds.includes(step);
   /** The story never closes a pause opened just before it moved on */
   const uncover = () => show((what) => (what === 'pause' ? what : undefined));
   /** Shows the next step, after its black screen if it has one */
@@ -93,7 +91,6 @@ export function Play({ episode, onLeave }: Props) {
         <Curtain
           key={curtain.to.step}
           {...curtain.arrival}
-          known={isRead(curtain.to.step)}
           black={curtain.black}
           onBlack={() => {
             if (curtain.black) return;
@@ -179,7 +176,6 @@ export function Play({ episode, onLeave }: Props) {
         <EndingScreen
           key={visit}
           episode={episode}
-          known={isRead('end')}
           covered={Boolean(curtain)}
           onContinue={() =>
             update((last) => {
@@ -210,7 +206,6 @@ export function Play({ episode, onLeave }: Props) {
             key={visit}
             episode={episode}
             scene={scene}
-            known={isRead(scene.id)}
             covered={Boolean(curtain)}
             paused={over === 'pause' || covered}
             tools={tools}

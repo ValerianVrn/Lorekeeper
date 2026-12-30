@@ -35,25 +35,6 @@ export class Flow {
     options: KeyframeAnimationOptions = {},
   ): Promise<void> {
     if (isCalm()) return Promise.resolve();
-    return this.run(element, steps, duration, options);
-  }
-
-  /** `always`: with reduced motion too, for something to read */
-  wait(element: Element, duration: number, always = false): Promise<void> {
-    return always ? this.run(element, [], duration) : this.play(element, [], duration);
-  }
-
-  stop() {
-    for (const animation of this.running) animation.cancel();
-    this.running.clear();
-  }
-
-  private run(
-    element: Element,
-    steps: Keyframe[],
-    duration: number,
-    options: KeyframeAnimationOptions = {},
-  ): Promise<void> {
     return new Promise((resolve) => {
       const animation = element.animate(steps, {
         duration,
@@ -70,7 +51,23 @@ export class Flow {
       else if (this.held) animation.pause();
     });
   }
+
+  wait(element: Element, duration: number): Promise<void> {
+    return this.play(element, [], duration);
+  }
+
+  stop() {
+    for (const animation of this.running) animation.cancel();
+    this.running.clear();
+  }
 }
+
+/**
+ * Milliseconds the chosen answer stays lit, then the old text or picture takes to leave. The first
+ * new word comes after both, and has to be there less than a second after the tap
+ */
+export const LIT = 300;
+export const LEAVING = 250;
 
 export const FADE_IN: Keyframe[] = [{ opacity: 0 }, { opacity: 1 }];
 export const FADE_OUT: Keyframe[] = [{ opacity: 1 }, { opacity: 0 }];
