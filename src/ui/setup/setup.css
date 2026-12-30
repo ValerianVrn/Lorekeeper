@@ -370,16 +370,6 @@ button.slot {
   background: none;
   line-height: 1.2;
 }
-.difficulty[aria-pressed="true"] {
-  border-width: 3px;
-  background: color-mix(in srgb, var(--laurel) 14%, transparent);
-}
-.difficulty:disabled {
-  cursor: default;
-}
-.difficulties:disabled .difficulty[aria-pressed="false"] {
-  opacity: 0.35;
-}
 .difficulty .laurels {
   flex-direction: column;
   gap: 0;
@@ -390,6 +380,34 @@ button.slot {
 .difficulty small {
   font-size: 0.9rem;
   color: var(--muted);
+}
+.difficulty:disabled {
+  cursor: default;
+}
+/* The chosen one is filled, and the others step back, still easy to read */
+.difficulty[aria-pressed="false"] {
+  border-color: color-mix(in srgb, var(--laurel) 50%, transparent);
+  color: #a99684;
+}
+.difficulty[aria-pressed="false"] small {
+  color: #9a8573;
+}
+.difficulty[aria-pressed="false"] .wreaths {
+  opacity: 0.55;
+}
+.difficulty[aria-pressed="true"] {
+  border-width: 3px;
+  background: var(--laurel);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--laurel) 45%, transparent);
+  font-weight: 600;
+  color: #160b05;
+  scale: 1.05;
+}
+.difficulty[aria-pressed="true"] :is(small, .icon) {
+  color: inherit;
+}
+.difficulties:disabled .difficulty[aria-pressed="false"] {
+  opacity: 0.35;
 }
 .setup-begin {
   position: sticky;

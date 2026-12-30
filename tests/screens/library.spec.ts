@@ -72,7 +72,9 @@ test('a run that was left is offered again, or replaced after a warning', async 
   await leaveSetup(page);
   await button(page, 'Pause').click();
   await button(page, 'Quitter le conte').click();
-  await expect(button(page, 'Reprendre')).toContainText('Le tribut');
+  // With the laurels of its difficulty, which only a screen reader names
+  await expect(button(page, 'Reprendre')).toHaveText(/^ReprendreFacile$/);
+  await expect(button(page, 'Reprendre').locator('.wreaths .icon:visible')).toHaveCount(1);
   await expectGoodScreen(page);
 
   await button(page, 'Recommencer').click();

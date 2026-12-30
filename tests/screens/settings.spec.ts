@@ -33,7 +33,8 @@ test('a save with the old sound setting keeps its progress', async ({ page }) =>
   await expect(page.getByRole('dialog')).toHaveCount(0);
   await button(page, 'Entrer').click();
   await expect(button(page, 'Cartes 2/10')).toBeVisible();
-  await expect(button(page, /^Reprendre/)).toContainText('Dans le Labyrinthe');
+  await button(page, /^Reprendre/).click();
+  await expect(page.getByRole('heading', { name: 'Dans le Labyrinthe' })).toBeFocused();
 });
 
 test('erasing asks first, and the safe answer changes nothing', async ({ page }) => {

@@ -4,7 +4,6 @@ import { type CardEntry, cardsOf, cardText } from '../../cards.ts';
 import { type LoadedEpisode, type Mythology, type Shown, ui } from '../../content.ts';
 import { dropRun, winsOf } from '../../game.ts';
 import { bestWin } from '../../rules/progress.ts';
-import { currentStep } from '../../run.ts';
 import { type CycleState, cycleStates, finishedTales, type Tale } from '../../unlocks.ts';
 import { useGame } from '../game.tsx';
 import { Laurels } from '../Laurels.tsx';
@@ -95,10 +94,7 @@ function OpenCycle({
   );
   const [replacing, replace] = useState<LoadedEpisode>();
   const episode = open.find(({ id }) => id === picked)?.episode;
-  const run = episode && save.runs[episode.id]?.run;
-  const step = episode && run && currentStep(episode, run);
-  const place =
-    step?.type === 'scene' ? step.scene.id : step?.type === 'duel' ? step.duel.id : 'ending';
+  const run = episode && save.runs[episode.id];
   return (
     <>
       <h2>{content.text(`cycles.${cycle.id}`)}</h2>
@@ -124,7 +120,7 @@ function OpenCycle({
       {episode && (
         <button type="button" class="button main" onClick={() => onPlay(episode)}>
           {ui(run ? 'cycles.resume' : 'cycles.play')}
-          {run && <small>{episode.text(`${place}.title`)}</small>}
+          {run && <Laurels difficulty={run.preparation.difficulty} silent />}
         </button>
       )}
       {episode && run && (
