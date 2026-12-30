@@ -63,6 +63,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Removed
 
 - Sound effects and their setting: the game is silent until the audio lot. Older saves keep their progress
+- A pull request that only changes documents no longer waits for the screen tests
 
 ### Fixed
 

@@ -44,7 +44,7 @@ This replaces the author's global rule "never merge a PR unless I approve it", f
 
 ## Commands
 
-- `npm run check`: everything the `build` check verifies, on one machine (GitHub shares the screens between several). Run it before each pull request.
+- `npm run check`: everything the `build` check verifies, on one machine (GitHub shares the screens between several, and skips them when only `.md` files or drawings in `docs/` change). Run it before each pull request.
 - `npm run dev`: the game on this machine. `npm run format`: fixes the layout of the code.
 - `npm test`: rules, automated duels, content. `npm run screens`: the built game in a real browser (`npm run build` first).
 - `npm run icon`: makes the iPhone icon again, after a change of `docs/art/icon.svg`.

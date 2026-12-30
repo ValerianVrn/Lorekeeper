@@ -14,6 +14,29 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # Documents cannot change a screen: without anything else, the screens are not played
+  changes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pull-requests: read
+    outputs:
+      screens: ${{ steps.find.outputs.screens }}
+    steps:
+      - id: find
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          # A renamed file counts under both names
+          files=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$NUMBER/files" \
+            --jq '.[] | .filename, (.previous_filename // empty)')
+          echo "$files"
+          # In doubt, they are played
+          screens=true
+          if [ -n "$files" ] && ! grep -qvE '\.md$|^docs/.*\.html$' <<< "$files"; then screens=false; fi
+          echo "screens=$screens" >> "$GITHUB_OUTPUT"
+
   code:
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -37,6 +60,8 @@ jobs:
 
   # The same tests as `npm run screens`, shared between machines: one alone takes 13 minutes
   screens:
+    needs: changes
+    if: needs.changes.outputs.screens == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     # The browsers are already in it: their packages took minutes to download, and sometimes hung.
@@ -74,15 +99,19 @@ jobs:
 
   # Required before any merge into develop or main (spec.md, section 7): passes only when all the others do
   build:
-    needs: [code, screens]
+    needs: [changes, code, screens]
     # Even after a failure: GitHub counts a skipped check as passed
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 5
     env:
+      CHANGES: ${{ needs.changes.result }}
+      PLAYED: ${{ needs.changes.outputs.screens }}
       CODE: ${{ needs.code.result }}
       SCREENS: ${{ needs.screens.result }}
     steps:
       - run: |
-          echo "code: $CODE, screens: $SCREENS"
-          [ "$CODE" = success ] && [ "$SCREENS" = success ]
+          echo "changes: $CHANGES, code: $CODE, screens: $SCREENS (to play: $PLAYED)"
+          [ "$CHANGES" = success ] && [ "$CODE" = success ] || exit 1
+          # Skipped is accepted only when nothing but documents changed
+          [ "$SCREENS" = success ] || { [ "$PLAYED" = false ] && [ "$SCREENS" = skipped ]; }
