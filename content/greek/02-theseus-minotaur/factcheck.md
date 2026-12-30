@@ -1,7 +1,7 @@
 # Le Minotaure: fact check
 
 - Date: 2026-12-30 for the texts between scenes and the scenes changed with them; 2026-12-28 for everything else
-- Fingerprint of the texts checked: `f4c8d42d16dc`
+- Fingerprint of the texts checked: `95864dc86421`
 - By a reviewer who did not write the episode. Every passage below, except in "Texts between scenes", was opened and read again on 2026-12-28, in English translation, with the Greek of Plutarch 19 on [Remacle](https://remacle.org/bloodwolf/historiens/Plutarque/thesee.htm)
 
 ## Sources
@@ -95,6 +95,7 @@ The `opening` and `announce` texts, checked on 2026-12-30, with every path of an
 | Text | Claim | Source, and its words | Verdict |
 |---|---|---|---|
 | Tribute | They leave by sea from Athens, at sunset | Plutarch 18.1: "went down to the sea" | True. No source gives the hour: sunset is ours, as in the picture |
+| Tribute, scene: « tu viens à peine de retrouver ton père, le roi Égée » | Thésée found his father shortly before the third tribute | Plutarch 12.3: Égée "embraced him, and formally recognized him"; 15.1: "Not long afterwards there came from Crete for the third time the collectors of the tribute" | True. The sons of Pallas and the bull of Marathon come between the two (Plutarch 13, 14), and are not told |
 | En mer, twice | A crossing of several days | No source read gives its length | Invention, likely for such a distance |
 | Cnossos | Minos reigns there | *Odyssey* 19 ([Theoi](https://www.theoi.com/Text/HomerOdyssey19.html)): "the great city Cnosus, where Minos reigned" | True |
 | | Guards wait at the landing | None | Invention |

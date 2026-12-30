@@ -28,7 +28,7 @@ src/art/registry.tsx             gives each drawing the id used in the content f
 ## Ids
 
 - Lower case, English, words joined by hyphens: `theseus-minotaur`, `ariadne-crown`.
-- An episode folder starts with a number in the order of the mythology's list; the number is not part of the id.
+- An episode folder starts with a number in the order of the mythology's list, all its cycles counted, made or not: `01-road-to-athens`, `02-theseus-minotaur`, `04-orpheus`, `09-medusa`. The number is not part of the id.
 - Figures, places and objects use the id of `content/glossary.md` everywhere.
 - An id never changes once it is on `develop`: saves refer to it.
 

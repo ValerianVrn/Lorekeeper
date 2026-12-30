@@ -1,0 +1,304 @@
+# La route d'Athènes. Its design is in episode.md, its texts in texts.fr.yaml.
+# Part 9, the king and his son, is the picture that ends the story.
+id: road-to-athens
+hero: theseus
+episodesBefore: 0
+parts: 9
+start: rock
+
+scenes:
+  - id: rock
+    part: 1
+    picture:
+      place: troezen
+      figures:
+        - { id: theseus, expression: surprised, x: -50, y: 183 }
+        - { id: aethra, expression: worried, x: 372, y: 203 }
+    choices:
+      - id: ask-father
+        clue: rock.text
+        card: aethra
+        next: crossing
+      - id: look-sword
+        clue: rock.text
+        noticed: true
+        next: crossing
+
+  - id: crossing
+    part: 1
+    picture:
+      place: troezen
+      figures:
+        - { id: theseus, expression: determined, x: -50, y: 183 }
+        - { id: aethra, expression: worried, x: 340, y: 203 }
+    choices:
+      - id: take-sea
+        clue: crossing.text
+        against: true
+        picture:
+          place: troezen
+          figures:
+            - { id: theseus, expression: neutral, x: -50, y: 183 }
+            - { id: aethra, expression: worried, x: 340, y: 203 }
+      - id: take-road
+        clue: crossing.text
+        next: wood
+
+  - id: wood
+    part: 2
+    picture:
+      place: wood-road
+      figures:
+        - { id: theseus, expression: worried, x: -20, y: 183 }
+        - { id: periphetes, expression: neutral, x: 330, y: 190, scale: 0.98 }
+    choices:
+      - id: watch-legs
+        clue: wood.text
+        effects:
+          - { kind: plain-hints }
+        next: bad-leg
+      - id: walk-fast
+        clue: wood.text
+        effects:
+          - { kind: less-energy, who: opponent }
+        next: in-haste
+
+  - id: bad-leg
+    part: 2
+    outcome: true
+    picture:
+      place: wood-road
+      figures:
+        - { id: theseus, expression: determined, x: -40, y: 176 }
+        - { id: periphetes, expression: determined, x: 280, y: 140, scale: 1.1 }
+    next: duel-periphetes
+
+  - id: in-haste
+    part: 2
+    outcome: true
+    picture:
+      place: wood-road
+      figures:
+        - { id: periphetes, expression: surprised, x: -10, y: 200, scale: 0.92, dark: 0.15 }
+        - { id: theseus, expression: determined, x: 310, y: 168 }
+    next: duel-periphetes
+
+  - id: isthmus
+    part: 3
+    picture:
+      place: isthmus
+      figures:
+        - { id: theseus, expression: neutral, x: -40, y: 183 }
+        - { id: villager, expression: surprised, x: 350, y: 183 }
+    choices:
+      - id: hear-travellers
+        clue: isthmus.text
+        card: sinis
+        next: cliff
+      - id: follow-peasants
+        clue: isthmus.text
+        card: phaea
+        next: cliff
+
+  - id: cliff
+    part: 4
+    picture:
+      place: cliffs
+      figures:
+        - { id: theseus, expression: worried, x: -50, y: 183 }
+        - { id: sciron, expression: neutral, x: 350, y: 212 }
+    choices:
+      - id: kneel
+        clue: cliff.text
+        effects:
+          - { kind: full-bar, who: hero }
+        next: caught-foot
+      - id: step-back
+        clue: cliff.text
+        effects:
+          - { kind: less-defense, who: opponent }
+        next: from-his-rock
+
+  - id: caught-foot
+    part: 4
+    outcome: true
+    picture:
+      place: cliffs
+      figures:
+        - { id: theseus, expression: determined, x: -20, y: 168 }
+        - { id: sciron, expression: surprised, x: 350, y: 200, scale: 0.95 }
+    next: duel-sciron
+
+  - id: from-his-rock
+    part: 4
+    outcome: true
+    picture:
+      place: cliffs
+      figures:
+        - { id: theseus, expression: neutral, x: -60, y: 176 }
+        - { id: sciron, expression: determined, x: 250, y: 150, scale: 1.08 }
+    next: duel-sciron
+
+  - id: eleusis
+    part: 5
+    picture:
+      place: eleusis
+      figures:
+        - { id: theseus, expression: determined, x: -40, y: 183 }
+        - { id: cercyon, expression: neutral, x: 320, y: 173 }
+    choices:
+      - id: tire-him
+        clue: eleusis.text
+        effects:
+          - { kind: more-health, who: hero }
+        card: cercyon
+        next: out-of-breath
+      - id: lift-him
+        clue: eleusis.text
+        effects:
+          - { kind: less-energy, who: opponent }
+        next: off-the-ground
+
+  - id: out-of-breath
+    part: 5
+    outcome: true
+    picture:
+      place: eleusis
+      figures:
+        - { id: cercyon, expression: worried, x: 330, y: 206, scale: 0.92 }
+        - { id: theseus, expression: neutral, x: 0, y: 168 }
+    next: host
+
+  - id: off-the-ground
+    part: 5
+    outcome: true
+    picture:
+      place: eleusis
+      figures:
+        - { id: cercyon, expression: surprised, x: 300, y: 130, scale: 0.98 }
+        - { id: theseus, expression: determined, x: 60, y: 176 }
+    next: host
+
+  - id: host
+    part: 6
+    picture:
+      place: guest-room
+      figures:
+        - { id: theseus, expression: neutral, x: -50, y: 183 }
+        - { id: procrustes, expression: neutral, x: 350, y: 181 }
+    choices:
+      - id: ask-others
+        clue: host.text
+        effects:
+          - { kind: less-defense, who: opponent }
+        next: unmasked
+      - id: pretend-sleep
+        clue: host.text
+        effects:
+          - { kind: full-bar, who: hero }
+        next: awake
+
+  - id: unmasked
+    part: 6
+    outcome: true
+    picture:
+      place: guest-room
+      figures:
+        - { id: procrustes, expression: determined, x: 96, y: 70, scale: 1.5, rush: true }
+    next: duel-procrustes
+
+  - id: awake
+    part: 6
+    outcome: true
+    picture:
+      place: guest-room
+      dark: 0.4
+      figures:
+        - { id: theseus, expression: determined, x: 0, y: 172 }
+        - { id: procrustes, expression: surprised, x: 340, y: 166 }
+    next: duel-procrustes
+
+  - id: river
+    part: 7
+    picture:
+      place: cephisus
+      figures:
+        - { id: phytalid, expression: neutral, x: -30, y: 205 }
+        - { id: theseus, expression: neutral, x: 360, y: 183 }
+    choices:
+      - id: share-meal
+        clue: river.text
+        card: phytalids
+        next: banquet
+      - id: ask-news
+        clue: river.text
+        noticed: true
+        next: banquet
+
+  - id: banquet
+    part: 8
+    picture:
+      place: banquet
+      figures:
+        - { id: aegeus, expression: worried, x: -60, y: 181 }
+        - { id: medea, expression: neutral, x: 370, y: 219 }
+    choices:
+      - id: say-name
+        clue: banquet.text
+        against: true
+        picture:
+          place: banquet
+          figures:
+            - { id: theseus, expression: surprised, x: -60, y: 183 }
+            - { id: medea, expression: determined, x: 370, y: 219 }
+      - id: carve
+        clue: banquet.text
+        next: end
+
+# v and f start from spec.md, section 3.4, and are tuned with every path to the duel
+duels:
+  - id: duel-periphetes
+    part: 2
+    opponent: periphetes
+    place: wood-road
+    aids: []
+    tuning:
+      easy: { health: 1.9, strength: 0.587 }
+      medium: { health: 1.45, strength: 1.17, prepare: 0.5 }
+      hard: { health: 1.45, strength: 1.515, prepare: 0.5 }
+    next: isthmus
+  - id: duel-sciron
+    part: 4
+    opponent: sciron
+    place: cliffs
+    aids: []
+    tuning:
+      easy: { health: 2.05, strength: 0.494, prepare: 0.48 }
+      medium: { health: 1.6, strength: 0.76, prepare: 0.43 }
+      hard: { health: 1.75, strength: 0.64, prepare: 0.43 }
+    next: eleusis
+  - id: duel-procrustes
+    part: 6
+    opponent: procrustes
+    place: guest-room
+    aids: []
+    tuning:
+      easy: { health: 2.05, strength: 0.64 }
+      medium: { health: 1.75, strength: 1.073 }
+      hard: { health: 1.7, strength: 1.716 }
+    next: river
+
+ending: king-and-son
+
+items: { easy: turtle-shell, medium: aegeus-sword, hard: periphetes-club }
+
+cards:
+  - { id: procrustes, kind: story }
+  - { id: aethra, kind: scenario }
+  - { id: sinis, kind: scenario }
+  - { id: phaea, kind: scenario }
+  - { id: cercyon, kind: scenario }
+  - { id: phytalids, kind: scenario }
+  - { id: periphetes, kind: medium }
+  - { id: sciron, kind: medium }
+  - { id: medea, kind: hard }

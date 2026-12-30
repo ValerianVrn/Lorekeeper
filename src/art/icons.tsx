@@ -153,5 +153,46 @@ export const OBJECTS = {
       />
     </>,
   ),
+  'turtle-shell': object(
+    undefined,
+    <>
+      <path d="M50 10C74 10 88 32 88 54C88 76 72 92 50 92C28 92 12 76 12 54C12 32 26 10 50 10Z" />
+      <path
+        d="M50 28L68 40V62L50 74L32 62V40ZM50 28V10M68 40L84 32M68 62L82 74M50 74V92M32 62L18 74M32 40L16 32"
+        fill="none"
+        stroke="#170e0a"
+        stroke-width="5"
+        stroke-linejoin="round"
+      />
+    </>,
+  ),
+  'aegeus-sword': object(
+    undefined,
+    <>
+      <path d="M88 6L92 10L88 30L44 72L28 56L70 14Z" />
+      <path
+        d="M20 50L50 80M30 70L14 86"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="10"
+        stroke-linecap="round"
+      />
+      <circle cx="12" cy="88" r="8" />
+      <path d="M84 14L40 58" fill="none" stroke="#170e0a" stroke-width="3.500" />
+    </>,
+  ),
+  'periphetes-club': object(
+    undefined,
+    <>
+      <path d="M60 10C76 2 98 22 90 40C84 54 62 62 48 66L20 94L6 80L34 52C38 38 46 18 60 10Z" />
+      <g fill="#170e0a">
+        <circle cx="62" cy="24" r="4.500" />
+        <circle cx="78" cy="30" r="4.500" />
+        <circle cx="56" cy="42" r="4.500" />
+        <circle cx="72" cy="46" r="4.500" />
+      </g>
+      <path d="M20 66L34 80" fill="none" stroke="#170e0a" stroke-width="4" />
+    </>,
+  ),
 };
 export type ObjectId = keyof typeof OBJECTS;

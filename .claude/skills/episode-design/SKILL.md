@@ -13,6 +13,7 @@ Writes `content/<mythology>/<episode-id>/episode.md` from `research.md`. Model, 
    Between two scenes, write what links them: time passed, journey, reason. If the reason is hard to find, the design has a hole: settle it here.
 2. **Choices**, one in most scenes. For each: the clue placed in the text just before, both answers, the effect of each.
    - Battle episode: both answers can win; each suits a different way of fighting the next duel.
+   - Battle episode: the two answers of a choice help about as much. *Enraged* against *full bar* does not fit any duel in Hard (`spec.md` 3.7).
    - Battle episode: each answer that changes a duel leads to its own outcome scene (`spec.md` section 4). Say what it shows, and why the duel starts that way.
    - Story episode: exactly 5 clues, in five different choices. What they earn is fixed (`spec.md` 3.6); the unique item exists only if the list gives one. Add one strong moment, played by holding a button (`spec.md` section 5, "Story episodes"): say what moves, the few words that come with it, and how it ends in the myth.
    - An answer against the myth sends back to the choice, twice per episode at most.

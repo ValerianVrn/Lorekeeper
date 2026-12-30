@@ -2,7 +2,7 @@
 
 What happens, what the player chooses and what they win. The French texts below are samples of tone; the script is `texts.fr.yaml`. Rules are in `intent.md`.
 
-- Cycle: Thésée, second episode, after *La route d'Athènes*. It is built first, so in lots 1a and 1b it also has to teach the game.
+- Cycle: Thésée, second episode, after *La route d'Athènes*, which teaches the game. It was built first, and was the first tale until lot 2
 - Kind: battle, three duels, about 25 to 30 minutes the first time (to check in lot 1b)
 - Protagonist: Thésée. Ability: **Juste retour**, sends part of the last blow he took back to his opponent
 - Sensitive: no. The two dark moments, the tribute and Égée's death, are always told briefly

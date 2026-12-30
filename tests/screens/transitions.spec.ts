@@ -1,15 +1,17 @@
 // The pace of the story: black screens, crossfades and words. Every other test plays it faster
-import { readFileSync } from 'node:fs';
 import type { Locator, Page } from '@playwright/test';
-import { parse } from 'yaml';
-import type { Episode } from '../../content/schema.ts';
-import { begin, expect, expectGoodScreen, heroTurn, jump, openSetup, test } from './helpers.ts';
+import {
+  begin,
+  expect,
+  expectGoodScreen,
+  heroTurn,
+  jump,
+  openSetup,
+  TALES,
+  test,
+} from './helpers.ts';
 
 test.use({ pace: 'real' });
-
-const { duels } = parse(
-  readFileSync('content/greek/02-theseus-minotaur/episode.yaml', 'utf8'),
-) as Episode;
 
 const curtain = (page: Page) => page.locator('.curtain');
 const button = (page: Page, name: string) => page.getByRole('button', { name });
@@ -215,9 +217,13 @@ test('speech is as large as the rest of the text', async ({ page }) => {
 test.describe('with reduced motion', () => {
   test.use({ contextOptions: { reducedMotion: 'reduce' } });
 
-  for (const text of ['normal', 'large'])
-    test(`both fighters face each other, whole and still, in ${text} text`, async ({ page }) => {
-      await begin(page, 6, 'duel-taurus');
+  for (const [{ title, duels }, text] of TALES.flatMap((tale) =>
+    ['normal', 'large'].map((size) => [tale, size] as const),
+  ))
+    test(`${title}: both fighters face each other, whole and still, in ${text} text`, async ({
+      page,
+    }) => {
+      await begin(page, 6, duels[0]?.id, title);
       await page.evaluate((size) => {
         const save = JSON.parse(localStorage.getItem('lorekeeper-trial-6') ?? '');
         save.settings.text = size;

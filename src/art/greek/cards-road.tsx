@@ -264,7 +264,7 @@ function Periphetes() {
         </g>
         <Scratched d="M98 88L90 80M100 78L94 68M108 70L104 58M118 66L118 54M130 66L134 56M140 72L148 64M32 78H52" />
       </Fighter>
-      <Name x={162} y={54}>
+      <Name x={162} y={46}>
         ΠΕΡΙΦΗΤΗΣ
       </Name>
     </>

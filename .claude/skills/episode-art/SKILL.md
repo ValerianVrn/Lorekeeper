@@ -19,6 +19,7 @@ Everything is SVG and CSS written by hand, in the style described in `docs/art-d
 ## What to look for on the screenshots
 
 - Faces: eyes inside their whites, neck and shoulders joined, no gap between shapes, all four expressions different at a glance
+- Whole heads at 360 × 640 in a scene with a choice, where the picture is the smallest: only what is below y = 246 of the place shows, so a figure whose head begins at *h* stands at y = 249 − *h* × scale or lower
 - Two characters side by side have the same scale and light
 - Nothing important behind the title, the buttons or the health bars
 - Clothes, buildings and objects right for the culture and the time of the myth; violence suggested

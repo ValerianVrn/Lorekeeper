@@ -1,6 +1,7 @@
 import { expect, test } from 'vitest';
 import type { Cycles } from '../../content/schema.ts';
 import { greece, type LoadedEpisode } from '../../src/content.ts';
+import type { SavedRun } from '../../src/save/save.ts';
 import { cycleCards, cycleStates, finishedTales, talesOf } from '../../src/unlocks.ts';
 
 const made = (id: string) => ({ id }) as LoadedEpisode;
@@ -43,9 +44,27 @@ test('the card of a cycle needs all its episodes', () => {
   expect(cycleCards(progress(['a', 'c']), { ...tales, cycles })).toEqual(['one']);
 });
 
-test('in Greece, the Minotaur can be played from the start, and the numbers can be reached', () => {
-  const [theseus] = cycleStates(progress([], false), greece);
-  expect(theseus?.tales.map(({ state }) => state)).toEqual(['soon', 'open']);
+test('a tale begun, or finished, stays open when another one comes before it', () => {
+  const run = { run: {}, preparation: {} } as unknown as SavedRun;
+  const [cycle] = CYCLES;
+  if (!cycle) throw new Error('No cycle');
+  const left = { ...progress([]), runs: { b: run } };
+  expect(talesOf(cycle, left, tales).map(({ state }) => state)).toEqual([
+    'soon',
+    'open',
+    'open',
+    'locked',
+  ]);
+  expect(states(['c'])).toEqual(['soon', 'open', 'locked', 'open']);
+});
+
+test('in Greece, the road to Athens comes first, and the numbers can be reached', () => {
+  const thesee = (finished: string[]) =>
+    cycleStates(progress(finished, false), greece)[0]?.tales.map(({ state }) => state);
+  expect(thesee([])).toEqual(['open', 'locked']);
+  expect(thesee(['road-to-athens'])).toEqual(['open', 'open']);
+  // Someone who played the Minotaur before the road was made keeps it
+  expect(thesee(['theseus-minotaur'])).toEqual(['open', 'open']);
   let before = 0;
   for (const { opensAt = 0, episodes } of greece.cycles) {
     expect(before).toBeGreaterThanOrEqual(opensAt);

@@ -12,3 +12,15 @@ deucalion:
   style: guarded
   nature: human
   stand: { x: 356, y: 164, scale: 1.02 }
+periphetes:
+  style: heavy
+  nature: human
+  stand: { x: 326, y: 134, scale: 1.12 }
+sciron:
+  style: swift
+  nature: human
+  stand: { x: 344, y: 152, scale: 1.04 }
+procrustes:
+  style: guarded
+  nature: human
+  stand: { x: 356, y: 156, scale: 1.02 }

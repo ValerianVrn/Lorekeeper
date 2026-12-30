@@ -2,8 +2,8 @@
 # Part 7, the return under the black sail, is the picture that ends the story.
 id: theseus-minotaur
 hero: theseus
-# Built first, it has the numbers of a first tale (spec.md, section 3.5)
-episodesBefore: 0
+# La route d’Athènes comes first (spec.md, section 3.5)
+episodesBefore: 1
 parts: 7
 start: tribute
 
@@ -301,9 +301,9 @@ duels:
     place: games
     aids: []
     tuning:
-      easy: { health: 2.4, strength: 0.4, prepare: 0.48 }
-      medium: { health: 2.28, strength: 0.485, prepare: 0.46 }
-      hard: { health: 1.8, strength: 0.6 }
+      easy: { health: 2.1, strength: 0.417, prepare: 0.48 }
+      medium: { health: 1.8, strength: 0.623, prepare: 0.48 }
+      hard: { health: 1.6, strength: 0.76, prepare: 0.43 }
     next: ariadne
   - id: duel-minotaur
     part: 4
@@ -311,9 +311,9 @@ duels:
     place: labyrinth
     aids: [ariadne-thread]
     tuning:
-      easy: { health: 2.3, strength: 0.55 }
-      medium: { health: 1.98, strength: 0.9, prepare: 0.5 }
-      hard: { health: 2.1, strength: 1.2 }
+      easy: { health: 2.5, strength: 0.494 }
+      medium: { health: 2.3, strength: 0.696 }
+      hard: { health: 2.05, strength: 1, prepare: 0.36 }
     next: way-out
   - id: duel-deucalion
     part: 5
@@ -321,9 +321,9 @@ duels:
     place: gate
     aids: []
     tuning:
-      easy: { health: 1.7, strength: 0.7 }
-      medium: { health: 1.8, strength: 0.95 }
-      hard: { health: 1.75, strength: 1.55 }
+      easy: { health: 1.9, strength: 0.587 }
+      medium: { health: 1.75, strength: 0.984, prepare: 0.29 }
+      hard: { health: 1.75, strength: 1.5, prepare: 0.33 }
     next: naxos
 
 ending: black-sail

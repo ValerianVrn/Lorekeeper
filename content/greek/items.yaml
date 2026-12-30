@@ -14,3 +14,19 @@ keraton-horn:
   share: 0.1
   # The altar of Délos, built of horns fitted together like a rampart
   effect: swift-guard
+turtle-shell:
+  stat: defense
+  rarity: common
+aegeus-sword:
+  stat: cunning
+  rarity: rare
+  heroes: [theseus]
+  # Drawn at the banquet to be recognised: strength ready before anyone expects it
+  effect: ready-ability
+periphetes-club:
+  stat: strength
+  rarity: unique
+  heroes: [theseus]
+  share: 0.1
+  # « In his own hands it was invincible »
+  effect: charge-breaker

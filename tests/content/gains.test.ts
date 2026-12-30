@@ -4,7 +4,7 @@ import { greece } from '../../src/content.ts';
 import type { Stat } from '../../src/rules/constants.ts';
 import { statGains } from '../../src/ui/setup/gains.ts';
 
-const [episode] = greece.episodes;
+const episode = greece.episodes.find(({ id }) => id === 'theseus-minotaur');
 const [duel] = episode?.duels ?? [];
 if (!episode || !duel) throw new Error('No duel');
 

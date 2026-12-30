@@ -12,6 +12,8 @@ test('a new player goes from the first launch to the rewards', async ({ page }) 
   await page.getByRole('button', { name: /^Facile/ }).click();
   await leaveSetup(page);
   const { seen } = await playTale(page);
+  // The first tale is the road to Athens
+  expect(seen[0]).toBe('Le rocher');
   expect(seen.length).toBeGreaterThan(12);
 
   await page.getByRole('button', { name: 'Continuer' }).click();
@@ -19,5 +21,5 @@ test('a new player goes from the first launch to the rewards', async ({ page }) 
   const cards = await page.locator('.myth-card').count();
   expect(cards).toBeGreaterThan(1);
   await page.getByRole('button', { name: 'Continuer' }).click();
-  await expect(page.getByRole('button', { name: `Cartes ${cards}/10` })).toBeVisible();
+  await expect(page.getByRole('button', { name: `Cartes ${cards}/19` })).toBeVisible();
 });

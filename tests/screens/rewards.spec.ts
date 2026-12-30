@@ -109,11 +109,16 @@ test('each reason of the XP, and each card, says what earned it', async ({ page 
   await begin(page, 4, 'end');
   await page.evaluate(() => {
     const save = JSON.parse(localStorage.getItem('lorekeeper-trial-4') ?? '');
-    for (const { run } of Object.values<{ run: { answers: object[] } }>(save.runs))
+    for (const { run, preparation } of Object.values<{
+      run: { answers: object[] };
+      preparation: { difficulty: string };
+    }>(save.runs)) {
+      preparation.difficulty = 'medium';
       run.answers = [
         { scene: 'promise', choice: 'repeat-promise' },
         { scene: 'delos', choice: 'watch-dance' },
       ];
+    }
     localStorage.setItem('lorekeeper-trial-4', JSON.stringify(save));
   });
   await jump(page, 'end');

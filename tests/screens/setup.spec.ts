@@ -11,7 +11,9 @@ test('points are placed on tiles, which say what they change, and taken back', a
   await openSetup(page, 4);
   await expect(page.getByRole('heading', { name: 'Thésée' })).toBeFocused();
   await pointsLeft(page, 20);
-  await expect(button(page, 'Moyen')).toHaveAttribute('aria-pressed', 'true');
+  // Medium is open, but asks for a higher level
+  await expect(button(page, 'Moyen')).toBeEnabled();
+  await expect(button(page, 'Facile')).toHaveAttribute('aria-pressed', 'true');
   // The sandals already make the wait shorter
   await expect(tile(page, 'Vitesse')).toContainText('Attente −6 %');
   await expectGoodScreen(page);

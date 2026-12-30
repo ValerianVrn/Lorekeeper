@@ -32,7 +32,7 @@ test('a save with the old sound setting keeps its progress', async ({ page }) =>
   await page.reload();
   await expect(page.getByRole('dialog')).toHaveCount(0);
   await button(page, 'Entrer').click();
-  await expect(button(page, 'Cartes 2/10')).toBeVisible();
+  await expect(button(page, /^Cartes 2\//)).toBeVisible();
   await button(page, /^Reprendre/).click();
   await expect(page.getByRole('heading', { name: 'Dans le Labyrinthe' })).toBeFocused();
 });
@@ -45,7 +45,7 @@ test('erasing asks first, and the safe answer changes nothing', async ({ page })
   await expect(page.getByText('C’est définitif')).toBeVisible();
   await button(page, 'Garder ma progression').click();
   await button(page, 'Fermer').click();
-  await expect(button(page, 'Cartes 3/10')).toBeVisible();
+  await expect(button(page, /^Cartes 3\//)).toBeVisible();
 
   await button(page, 'Réglages').click();
   await button(page, 'Effacer ma progression').click();
@@ -134,7 +134,7 @@ test('the largest text fits every screen', async ({ page }) => {
   });
   await page.reload();
   await expectGoodScreen(page);
-  await button(page, 'Cartes 3/10').click();
+  await button(page, /^Cartes 3\//).click();
   await expectGoodScreen(page);
   await button(page, 'Grèce').click();
   await button(page, 'Entrer').click();

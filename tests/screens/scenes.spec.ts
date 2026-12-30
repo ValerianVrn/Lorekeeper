@@ -1,4 +1,4 @@
-import { begin, expect, expectGoodScreen, heroTurn, jump, test } from './helpers.ts';
+import { begin, expect, expectGoodScreen, heroTurn, jump, TALES, test } from './helpers.ts';
 
 test('the door, and into the Labyrinth', async ({ page }) => {
   await begin(page);
@@ -44,23 +44,23 @@ for (const { choice, title, labels } of answers)
     await expect(page.locator('.life.opponent .label')).toHaveText(labels.opponent);
   });
 
-/** The other scenes, in groups that run at the same time */
-const scenes = [
-  ['tribute', 'promise', 'pilot-talks', 'deck-training'],
-  ['knossos', 'taurus', 'crowd-quiet', 'taurus-enraged'],
-  ['ariadne', 'daedalus-secret', 'dawn-together', 'way-out'],
-  ['flight', 'hulls', 'captives', 'naxos', 'delos'],
-];
-for (const group of scenes)
-  test(`these scenes fit, with their answers: ${group.join(', ')}`, async ({ page }) => {
-    await begin(page);
-    for (const scene of group) {
-      await jump(page, scene);
-      await expect(page.locator('.scene h1')).toBeFocused();
-      await expectGoodScreen(page);
-      await expect(page.locator('.choice').last()).toBeInViewport({ ratio: 1 });
-    }
-  });
+/** Every scene of every tale, in groups that run at the same time */
+const PER_GROUP = 5;
+for (const { title, scenes } of TALES)
+  for (let from = 0; from < scenes.length; from += PER_GROUP) {
+    const group = scenes.slice(from, from + PER_GROUP).map(({ id }) => id);
+    test(`${title}, these scenes fit, with their answers: ${group.join(', ')}`, async ({
+      page,
+    }) => {
+      await begin(page, 1, group[0], title);
+      for (const scene of group) {
+        await jump(page, scene);
+        await expect(page.locator('.scene h1')).toBeFocused();
+        await expectGoodScreen(page);
+        await expect(page.locator('.choice').last()).toBeInViewport({ ratio: 1 });
+      }
+    });
+  }
 
 test('the tale can be played up to the first duel, and Taurus strikes', async ({ page }) => {
   await begin(page, 1, 'promise');
@@ -85,7 +85,7 @@ test('an answer that gives a card or XP shows it just after, never before', asyn
     { scene: 'ariadne', answer: 'Jurer, et demander', gain: 'Dédale' },
     { scene: 'ariadne', answer: 'Jurer, sans rien', gain: 'Ariane' },
     { scene: 'delos', answer: 'Mener la danse', gain: 'La danse de la Grue' },
-    { scene: 'delos', answer: 'Les regarder', gain: '+90 XP' },
+    { scene: 'delos', answer: 'Les regarder', gain: '+60 XP' },
   ];
   for (const { scene, answer, gain } of given) {
     await jump(page, scene);

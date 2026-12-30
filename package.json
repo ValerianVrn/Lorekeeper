@@ -16,6 +16,7 @@
     "icon": "node scripts/make-icon.mjs",
     "weight": "node scripts/check-weight.mjs",
     "test": "vitest run --passWithNoTests",
+    "tune": "node --disable-warning=ExperimentalWarning scripts/tune-duel.ts",
     "screens": "playwright test",
     "check": "npm run docs && npm run lint && npm run types && npm test && npm run build && npm run weight && npm run screens"
   },

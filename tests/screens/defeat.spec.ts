@@ -74,12 +74,12 @@ test('in Easy, the setup can change after a defeat, but not the difficulty', asy
 
 test('in Medium, the duel starts again as it was, or the tale does', async ({ page }) => {
   await speedUp(page);
-  await begin(page, 4);
+  await begin(page, 6);
   await toDuel(page);
   await lose(page);
   await expect(choices(page)).toHaveText([/Reprendre/, /Recommencer/]);
   await press(page, 'Reprendre le duel');
-  await expectFullHealth(page, 195);
+  await expectFullHealth(page, 225);
   await lose(page);
   await press(page, 'Recommencer le conte');
   await expect(page.getByRole('button', { name: 'Commencer' })).toBeVisible();
@@ -87,7 +87,7 @@ test('in Medium, the duel starts again as it was, or the tale does', async ({ pa
 
 test('in Hard, the tale starts again', async ({ page }) => {
   await speedUp(page);
-  await begin(page, 9);
+  await begin(page, 11);
   await toDuel(page);
   await lose(page);
   await expect(choices(page)).toHaveText([/Recommencer/]);

@@ -1,7 +1,9 @@
 // Until the public release: `?niveau=9` in the address lends a player of that level, for the author
 // and the tests. Their progress is kept apart, so the real one is never touched.
-import { type Difficulty, SLOT_LEVELS } from '../rules/constants.ts';
-import { recommendedLevel, taleLevel } from '../rules/stats.ts';
+import { greece } from '../content.ts';
+import type { Difficulty } from '../rules/constants.ts';
+import type { Wins } from '../rules/progress.ts';
+import { itemSlots, recommendedLevel, taleLevel } from '../rules/stats.ts';
 import { newSave, type Save } from './save.ts';
 import { KEY } from './storage.ts';
 
@@ -10,28 +12,49 @@ export interface Trial {
   save: Save;
 }
 
+/** What each tale gives to win once in Easy, then in Medium, when a player of this level would have */
+function wonAt(level: number) {
+  const wins: Record<string, Wins> = {};
+  const items: string[] = [];
+  const cards: string[] = [];
+  for (const episode of greece.episodes) {
+    const from = (difficulty: Difficulty) =>
+      recommendedLevel(taleLevel(episode.episodesBefore), difficulty);
+    if (level < from('medium')) continue;
+    // Medium leads two levels higher
+    const medium = level >= from('medium') + 2;
+    wins[episode.id] = { easy: 1, ...(medium && { medium: 1 }) };
+    items.push(episode.items.easy, ...(medium ? [episode.items.medium] : []));
+    const kinds = ['story', ...(medium ? ['medium'] : [])];
+    cards.push(...episode.cards.filter(({ kind }) => kinds.includes(kind)).map(({ id }) => id));
+  }
+  return { wins, items, cards };
+}
+
 /** What someone of this level would usually own (spec.md, sections 3.5 and 3.7) */
 export function trialFrom(address: string): Trial | undefined {
   const level = Number(new URLSearchParams(address).get('niveau'));
   if (!Number.isInteger(level) || level < 1 || level > 60) return undefined;
-  const reached = (difficulty: Difficulty) => level >= recommendedLevel(taleLevel(0), difficulty);
-  const medium = reached('medium');
-  /** Medium leads to level 6 */
-  const hard = level >= 6;
-  const items = [...(medium ? ['aegeus-sandals'] : []), ...(hard ? ['ariadne-crown'] : [])];
+  const won = wonAt(level);
+  const started = won.items.length > 0;
   const model = newSave();
+  const worn = (hero: string) =>
+    won.items
+      .filter((id) => greece.items[id]?.heroes?.includes(hero) ?? true)
+      .slice(-itemSlots(level));
   return {
     key: `${KEY}-trial-${level}`,
     save: {
       ...model,
+      ...won,
       level,
-      items,
-      cards: [...(medium ? ['minotaur'] : []), ...(hard ? ['taurus', 'dionysus'] : [])],
-      consumables: medium ? { ambrosia: 2, 'maron-wine': 2, moly: 2 } : {},
-      outfits: {
-        theseus: { points: {}, items: items.slice(0, SLOT_LEVELS.length), consumables: [] },
-      },
-      wins: medium ? { 'theseus-minotaur': { easy: 1, ...(hard && { medium: 1 }) } } : {},
+      consumables: started ? { ambrosia: 2, 'maron-wine': 2, moly: 2 } : {},
+      outfits: Object.fromEntries(
+        Object.keys(greece.heroes).map((hero) => [
+          hero,
+          { points: {}, items: worn(hero), consumables: [] },
+        ]),
+      ),
       settings: { ...model.settings, sensitive: true },
     },
   };

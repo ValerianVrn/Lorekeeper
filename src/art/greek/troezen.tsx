@@ -71,12 +71,8 @@ export function Troezen() {
       <ellipse cx="316" cy="452" rx="122" ry="26" fill="#260e09" />
       <path d="M196 448 C230 424 400 424 438 448" fill="none" stroke="#e7a66c" stroke-width="4" />
       <path d="M262 456 l60 -9 4 7 -60 9 Z" fill="#f6dc93" />
-      <path
-        d="M322 440 l12 22 M322 451 l20 -4"
-        stroke="#d9a441"
-        stroke-width="5"
-        stroke-linecap="round"
-      />
+      <path d="M322 440 l12 22" stroke="#d9a441" stroke-width="5" stroke-linecap="round" />
+      <path d="M322 451 l20 -4" stroke="#fff0d6" stroke-width="5" stroke-linecap="round" />
       <path
         d="M352 458 c12 -6 26 -5 32 0 M358 464 c12 -5 24 -4 30 1"
         fill="none"
