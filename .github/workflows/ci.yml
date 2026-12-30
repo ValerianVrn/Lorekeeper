@@ -38,23 +38,26 @@ jobs:
   # The same tests as `npm run screens`, shared between machines: one alone takes 13 minutes
   screens:
     runs-on: ubuntu-latest
-    # The slowest browser download, then the slowest screens
-    timeout-minutes: 30
+    timeout-minutes: 20
+    # The browsers are already in it: their packages took minutes to download, and sometimes hung.
+    # The same version as @playwright/test in package.json, or no browser is found
+    container:
+      image: mcr.microsoft.com/playwright:v1.63.0-noble
+      options: --user 1001 --ipc=host
     strategy:
       # The others still tell what fails
       fail-fast: false
       matrix:
         include:
-          - { project: small phone, browser: chromium, part: 1/1 }
-          - { project: phone, browser: chromium, part: 1/1 }
-          - { project: computer, browser: chromium, part: 1/1 }
+          - { project: small phone, part: 1/1 }
+          - { project: phone, part: 1/1 }
+          - { project: computer, part: 1/1 }
           # Safari's engine is the slowest
-          - { project: iphone, browser: webkit, part: 1/2 }
-          - { project: iphone, browser: webkit, part: 2/2 }
+          - { project: iphone, part: 1/2 }
+          - { project: iphone, part: 2/2 }
     name: screens, ${{ matrix.project }} ${{ matrix.part }}
     env:
       PROJECT: ${{ matrix.project }}
-      BROWSER: ${{ matrix.browser }}
       PART: ${{ matrix.part }}
     steps:
       - uses: actions/checkout@v7
@@ -66,8 +69,6 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
-      - name: Install browser
-        run: bash scripts/install-browsers.sh "$BROWSER"
       - name: Screens
         run: npm run screens -- --project="$PROJECT" --shard="$PART"
 
