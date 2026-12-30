@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
-# Installs the test browsers on the GitHub machine. A download there sometimes hangs for ever:
-# each part gets two minutes, usually needs less than one, and is tried three times.
+# Installs the test browsers on the GitHub machine. A download there sometimes hangs, or takes up to
+# eight minutes instead of one: each part gets four minutes, and is tried three times.
+# Packages already downloaded are kept, so the next attempt goes on from there.
 set -u
-limit="${LIMIT:-120}"
+limit="${LIMIT:-240}"
 
 try() {
   local name="$1"

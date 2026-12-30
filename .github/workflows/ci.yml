@@ -17,7 +17,8 @@ jobs:
   # Required before any merge into develop or main (spec.md, section 7)
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    # The slowest browser download, then the slowest screens
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
         with:
