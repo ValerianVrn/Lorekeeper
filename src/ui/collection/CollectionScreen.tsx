@@ -1,22 +1,14 @@
 import { useState } from 'preact/hooks';
-import { Icon, type IconName } from '../../art/icons.tsx';
+import { Icon } from '../../art/icons.tsx';
 import { allCards, type CardEntry, cardsOf } from '../../cards.ts';
 import { type Mythology, type Shown, ui } from '../../content.ts';
-import { CARD_KINDS, type CardKind } from '../../rules/constants.ts';
+import { CARD_KINDS } from '../../rules/constants.ts';
 import { useGame } from '../game.tsx';
-import { MythCard } from '../MythCard.tsx';
+import { KIND_ICONS, MythCard } from '../MythCard.tsx';
 import { useTitleFocus } from '../use.ts';
 import { CardScreen } from './CardScreen.tsx';
 import { ItemsPage } from './ItemsPage.tsx';
 import './collection.css';
-
-export const KIND_ICONS: Record<CardKind, IconName> = {
-  story: 'book',
-  scenario: 'path',
-  medium: 'cup',
-  hard: 'cup',
-  cycle: 'crown',
-};
 
 interface Props {
   mythology: Shown;

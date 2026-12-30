@@ -1,4 +1,5 @@
 import { expect, test } from 'vitest';
+import { allCards, howWon } from '../../src/cards.ts';
 import { greece } from '../../src/content.ts';
 import {
   finishRun,
@@ -30,7 +31,7 @@ test('a first win gives its XP, item and cards, and opens the next difficulty', 
   const begun = keepRun(start, episode.id, saved('easy', start));
   const [save, rewards] = finish('easy', begun, [['promise', 'repeat-promise']]);
   expect(rewards).toMatchObject({
-    xp: 600,
+    reasons: [{ xp: 600 }],
     before: { level: 1, xp: 0 },
     after: { level: 4, xp: 0 },
     points: 15,
@@ -62,7 +63,7 @@ test('Easy then Medium leads to level 6, with the cards of Medium and no card tw
 test('a replay gives less XP and a consumable to choose, five of each at most', () => {
   const [first] = finish('easy', newSave());
   const [again, rewards] = finish('easy', first);
-  expect(rewards).toMatchObject({ xp: 150, cards: [], gift: true });
+  expect(rewards).toMatchObject({ reasons: [{ xp: 150 }], cards: [], gift: true });
   expect(rewards.item).toBeUndefined();
   const taken = takeGift(again, 'moly');
   expect(taken).toMatchObject({ gifts: 0, consumables: { moly: 1 } });
@@ -72,7 +73,56 @@ test('a replay gives less XP and a consumable to choose, five of each at most', 
 });
 
 test('looking closer is worth more XP', () => {
-  expect(finish('easy', newSave(), [['delos', 'watch-dance']])[1].xp).toBe(660);
+  const [save, rewards] = finish('easy', newSave(), [['delos', 'watch-dance']]);
+  expect(rewards.reasons).toEqual([
+    { xp: 600 },
+    { xp: 60, answer: { scene: 'delos', choice: 'watch-dance' } },
+  ]);
+  expect(save).toMatchObject({ level: 4, xp: 60 });
+});
+
+test('the reasons add up to the XP won, whatever the replays, the level and the answers', () => {
+  const total = ({ level, xp }: Pick<Save, 'level' | 'xp'>) => 50 * level * (level - 1) + xp;
+  // As if several answers of a tale looked closer
+  const closer = episode.scenes.flatMap(({ choices = [], id }) =>
+    choices.flatMap((choice) => ('noticed' in choice ? [[id, choice.id] as [string, string]] : [])),
+  );
+  expect(closer.length).toBeGreaterThan(0);
+  for (const [difficulty, base, recommended] of [
+    ['easy', 600, 1],
+    ['medium', 900, 4],
+    ['hard', 1200, 9],
+  ] as const)
+    for (let level = 1; level <= 30; level++)
+      for (const earlier of [0, 1, 2, 7])
+        for (const looks of [0, 1, 3]) {
+          const wins = { [episode.id]: { easy: 1, medium: 1, hard: 1, [difficulty]: earlier } };
+          const answers = Array.from({ length: looks }, () => closer).flat();
+          const start = { ...newSave(), level, xp: 35, wins };
+          const [save, { reasons, before, after }] = finish(difficulty, start, answers);
+          const sum = reasons.reduce((all, { xp }) => all + xp, 0);
+          expect(sum).toBe(total(save) - total(start));
+          expect(after).toEqual({ level: save.level, xp: save.xp });
+          expect(before).toEqual({ level, xp: 35 });
+          // spec.md, section 3.6: rounded to 5, never under a quarter, a tenth for each closer look
+          const share = ([1, 0.5][earlier] ?? 0.25) * (1 - 0.2 * Math.max(0, level - recommended));
+          const wanted = base * Math.max(0.25, share) + 0.1 * base * answers.length;
+          expect(sum).toBe(Math.round(wanted / 5) * 5);
+          expect(reasons).toHaveLength(1 + answers.length);
+          for (const { xp } of reasons) expect(xp).toBeGreaterThan(0);
+        }
+});
+
+test('every card says how it was won', () => {
+  const how = Object.fromEntries(allCards(greece).map((card) => [card.id, howWon(card)]));
+  expect(how).toMatchObject({
+    minotaur: 'Conte terminé',
+    'white-sail': 'Répéter la promesse devant le pilote',
+    'crane-dance': 'Mener la danse',
+    taurus: 'Fini en Moyen',
+    asterion: 'Fini en Difficile',
+    theseus: 'Cycle terminé',
+  });
 });
 
 test('a hero finds the last outfit again, as far as it can still be worn', () => {

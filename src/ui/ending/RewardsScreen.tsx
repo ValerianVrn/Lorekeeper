@@ -1,18 +1,18 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
-import { OBJECTS, type ObjectId } from '../../art/icons.tsx';
-import { allCards } from '../../cards.ts';
+import { Icon, OBJECTS, type ObjectId } from '../../art/icons.tsx';
+import { allCards, cardText, howWon } from '../../cards.ts';
 import { greece, type LoadedEpisode, ui } from '../../content.ts';
-import type { Rewards } from '../../game.ts';
-import { levelCost, type Progress } from '../../rules/progress.ts';
+import { type Rewards, takeGift, type XpReason } from '../../game.ts';
+import { addXp, levelCost, type Progress } from '../../rules/progress.ts';
 import { itemBonus } from '../../rules/stats.ts';
 import { thousands } from '../../texts.ts';
 import { CardScreen } from '../collection/CardScreen.tsx';
 import { FADE_IN, useFlow, useTap } from '../flow.ts';
 import { useGame } from '../game.tsx';
 import { Laurels } from '../Laurels.tsx';
-import { MythCard } from '../MythCard.tsx';
+import { KIND_ICONS, MythCard } from '../MythCard.tsx';
 import { isCalm, useTitleFocus } from '../use.ts';
-import { Gifts } from './Gifts.tsx';
+import { Gifts, mustChoose } from './Gifts.tsx';
 import './rewards.css';
 
 interface Props {
@@ -21,11 +21,12 @@ interface Props {
   onContinue: () => void;
 }
 
-/** Milliseconds: to fill the bar, for a level to ring, between two stats, and between two cards */
-const FILL = 2600;
+/** Milliseconds: to fill the bar with one XP, for a level to ring, between two lines, stats and cards */
+const FILL = 2.5;
 const RING = 550;
+const LINE = 350;
 const STAT = 130;
-const CARD = 560;
+const CARD = 600;
 
 const POP: Keyframe[] = [
   { opacity: 0, transform: 'scale(.6)' },
@@ -54,20 +55,23 @@ function stretches(
 /** Everything that was won, one thing after the other. It is already saved */
 export function RewardsScreen({ episode, rewards, onContinue }: Props) {
   const title = useTitleFocus();
-  const { save } = useGame();
+  const { save, update } = useGame();
   const [gifts] = useState(save.gifts);
   const [reading, read] = useState<string>();
   const card = allCards(greece).find(({ id }) => id === reading);
-  const { before, after, stats, points, cards, item, opened } = rewards;
+  const [chosen, choose] = useState<string>();
+  const { before, after, reasons, stats, points, item, opened } = rewards;
+  const entries = allCards(greece);
+  const cards = rewards.cards.flatMap((id) => entries.find((entry) => entry.id === id) ?? []);
   const grown = after.level > before.level;
 
   const flow = useFlow();
   const [turn, setTurn] = useState<Turn>(isCalm() ? 'end' : 'level');
   const [level, setLevel] = useState(turn === 'end' ? after.level : before.level);
-  const [turned, turnCard] = useState(turn === 'end' ? cards.length : 0);
+  const [told, tellReason] = useState(turn === 'end' ? reasons.length : 0);
+  const [won, winCard] = useState(turn === 'end' ? cards.length : 0);
   const bar = useRef<HTMLElement>(null);
   const count = useRef<HTMLSpanElement>(null);
-  const gained = useRef<HTMLElement>(null);
   const grownList = useRef<HTMLUListElement>(null);
   const cardList = useRef<HTMLUListElement>(null);
   const wonList = useRef<HTMLUListElement>(null);
@@ -75,39 +79,36 @@ export function RewardsScreen({ episode, rewards, onContinue }: Props) {
   const has = (wanted: Turn) => TURNS.indexOf(turn) >= TURNS.indexOf(wanted);
   const seen = (wanted: Turn) => (has(wanted) ? '' : ' unseen');
 
-  /** The numbers follow the bar */
-  const tell = (now: Progress, xp: number) => {
+  /** The number follows the bar */
+  const tell = (now: Progress) => {
     if (count.current)
       count.current.textContent = `${thousands(now.xp)} / ${thousands(levelCost(now.level))}`;
-    if (gained.current) gained.current.textContent = ui('rewards.xp', { xp: thousands(xp) });
   };
-  const fill = async () => {
-    if (!bar.current) return;
-    let earlier = 0;
-    for (const { level: now, from, to } of stretches(before, after)) {
-      if (now > before.level) {
+  const fill = async (from: Progress, to: Progress) => {
+    for (const { level: now, from: start, to: stop } of stretches(from, to)) {
+      const element = bar.current;
+      if (!element) return;
+      if (now > from.level) {
         setLevel(now);
-        tell({ level: now, xp: 0 }, earlier);
-        bar.current.style.transform = 'scaleX(0)';
+        tell({ level: now, xp: 0 });
+        element.style.transform = 'scaleX(0)';
         await flow.wait(document.body, RING);
       }
       const share = (xp: number) => ({ transform: `scaleX(${xp / levelCost(now)})` });
-      const element = bar.current;
-      element.style.transform = share(to).transform;
+      element.style.transform = share(stop).transform;
       let filling = true;
       const follow = () => {
         if (!filling) return;
         const { a: part } = new DOMMatrix(getComputedStyle(element).transform);
-        const xp = Math.round(part * levelCost(now));
-        tell({ level: now, xp }, earlier + xp - from);
+        tell({ level: now, xp: Math.round(part * levelCost(now)) });
         requestAnimationFrame(follow);
       };
       follow();
-      const time = (FILL * (to - from)) / rewards.xp;
-      await flow.play(element, [share(from), share(to)], time, { easing: 'linear' });
+      await flow.play(element, [share(start), share(stop)], FILL * (stop - start), {
+        easing: 'linear',
+      });
       filling = false;
-      earlier += to - from;
-      tell({ level: now, xp: to }, earlier);
+      tell({ level: now, xp: stop });
     }
   };
   /** What comes under the edge of a small screen is brought up, unless the player has skipped */
@@ -117,8 +118,15 @@ export function RewardsScreen({ episode, rewards, onContinue }: Props) {
   };
   const showAll = async () => {
     await flow.wait(document.body, 500);
-    await fill();
-    await flow.wait(document.body, 300);
+    let reached = before;
+    for (const [index, { xp }] of reasons.entries()) {
+      tellReason(index + 1);
+      await flow.wait(document.body, LINE);
+      const next = addXp(reached, xp);
+      await fill(reached, next);
+      reached = next;
+      await flow.wait(document.body, 250);
+    }
     setTurn('stats');
     await Promise.all(
       [...(grownList.current?.children ?? [])].map((stat, index) =>
@@ -127,7 +135,7 @@ export function RewardsScreen({ episode, rewards, onContinue }: Props) {
     );
     setTurn('cards');
     for (const [index] of cards.entries()) {
-      turnCard(index + 1);
+      winCard(index + 1);
       reveal(cardList.current?.children[index]);
       await flow.wait(document.body, CARD);
     }
@@ -153,7 +161,6 @@ export function RewardsScreen({ episode, rewards, onContinue }: Props) {
       <h1 ref={title} tabIndex={-1}>
         {episode.text('title')}
       </h1>
-      <Laurels difficulty={rewards.difficulty} />
 
       <div class="level">
         <span key={level} class={level > before.level ? 'medal rung' : 'medal'}>
@@ -167,9 +174,16 @@ export function RewardsScreen({ episode, rewards, onContinue }: Props) {
           <span ref={count}>
             {thousands(start.xp)} / {thousands(levelCost(start.level))}
           </span>
-          <b ref={gained}>{ui('rewards.xp', { xp: turn === 'end' ? thousands(rewards.xp) : 0 })}</b>
         </p>
       </div>
+
+      <ul class="reasons" aria-label={ui('rewards.reasons')}>
+        {reasons.map((reason, index) => (
+          <li key={index} class={index >= told ? 'unsaid' : undefined}>
+            <Reason reason={reason} episode={episode} rewards={rewards} />
+          </li>
+        ))}
+      </ul>
 
       {grown && (
         <ul
@@ -190,12 +204,18 @@ export function RewardsScreen({ episode, rewards, onContinue }: Props) {
 
       {cards.length > 0 && (
         <ul class="won-cards" ref={cardList} aria-label={ui('rewards.cards')}>
-          {cards.map((id, index) => (
-            <li key={id} class={index >= turned ? 'unseen' : turn === 'end' ? undefined : 'turned'}>
-              <button type="button" class="card" onClick={() => read(id)}>
-                <MythCard id={id} />
+          {cards.map((entry, index) => (
+            <li key={entry.id} class={index >= won ? 'unsaid' : undefined}>
+              <button type="button" onClick={() => read(entry.id)}>
+                <MythCard id={entry.id} bare />
+                <span>
+                  <strong>{cardText(entry.id, 'name')}</strong>
+                  <span class="how">
+                    <Icon name={KIND_ICONS[entry.kind]} />
+                    {howWon(entry)}
+                  </span>
+                </span>
               </button>
-              <span class="card-back" aria-hidden="true" />
             </li>
           ))}
         </ul>
@@ -215,16 +235,49 @@ export function RewardsScreen({ episode, rewards, onContinue }: Props) {
 
       {gifts > 0 && (
         <div class={`given${seen('end')}`}>
-          <Gifts />
+          <Gifts chosen={chosen} onChoose={choose} />
         </div>
       )}
 
       <div class={`rewards-end${seen('end')}`} ref={end}>
-        <button type="button" class="button main" onClick={onContinue}>
+        <button
+          type="button"
+          class="button main"
+          disabled={gifts > 0 && mustChoose(save) && !chosen}
+          onClick={() => {
+            if (chosen) update((last) => takeGift(last, chosen));
+            onContinue();
+          }}
+        >
           {ui('scene.continue')}
         </button>
       </div>
     </main>
+  );
+}
+
+/** Laurels for the tale, or an eye and the answer that looked closer */
+function Reason(props: { reason: XpReason; episode: LoadedEpisode; rewards: Rewards }) {
+  const { reason, episode, rewards } = props;
+  const { answer, xp } = reason;
+  const difficulty = ui(`difficulty.${rewards.difficulty}`);
+  return (
+    <>
+      {answer ? (
+        <Icon name="eye" />
+      ) : (
+        // The words beside them say the difficulty
+        <span class="reason-laurels" aria-hidden="true">
+          <Laurels difficulty={rewards.difficulty} silent />
+        </span>
+      )}
+      <span>
+        {answer
+          ? episode.text(`${answer.scene}.${answer.choice}.choice`)
+          : ui(rewards.gift ? 'rewards.replayed' : 'rewards.finished', { difficulty })}
+      </span>
+      <b>{ui('rewards.xp', { xp: thousands(xp) })}</b>
+    </>
   );
 }
 

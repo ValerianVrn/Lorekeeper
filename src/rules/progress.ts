@@ -31,15 +31,17 @@ const toFive = (xp: number) => Math.round(xp / 5) * 5;
 /** For each answer that looked closer, whatever the replays and the level */
 export const noticedXp = (difficulty: Difficulty) => toFive(FIRST_WIN_XP[difficulty] * NOTICED_XP);
 
-/** A battle episode always gives something, however often it is played and however strong the player is */
-export function battleXp(
+/**
+ * For finishing a battle episode: always something, however often it is played and however strong
+ * the player is. Rounded alone, so that the reasons shown add up to the XP won
+ */
+export function winXp(
   difficulty: Difficulty,
-  { earlierWins, levelsAbove, noticed }: Record<'earlierWins' | 'levelsAbove' | 'noticed', number>,
+  { earlierWins, levelsAbove }: Record<'earlierWins' | 'levelsAbove', number>,
 ): number {
   const replay = REPLAY_SHARES[Math.min(earlierWins, REPLAY_SHARES.length - 1)] ?? 1;
   const strong = 1 - XP_LOST_PER_LEVEL * Math.max(0, levelsAbove);
-  const share = Math.max(LEAST_XP_SHARE, replay * strong);
-  return toFive(FIRST_WIN_XP[difficulty] * share) + noticedXp(difficulty) * noticed;
+  return toFive(FIRST_WIN_XP[difficulty] * Math.max(LEAST_XP_SHARE, replay * strong));
 }
 
 export type Wins = Partial<Record<Difficulty, number>>;

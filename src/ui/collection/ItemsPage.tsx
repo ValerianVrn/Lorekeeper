@@ -2,7 +2,7 @@ import { OBJECTS, type ObjectId } from '../../art/icons.tsx';
 import { type Mythology, ui } from '../../content.ts';
 import { DIFFICULTIES } from '../../rules/constants.ts';
 import { itemBonus } from '../../rules/stats.ts';
-import { Gifts } from '../ending/Gifts.tsx';
+import { LeftGifts } from '../ending/Gifts.tsx';
 import { useGame } from '../game.tsx';
 import { Laurels } from '../Laurels.tsx';
 
@@ -13,7 +13,7 @@ export function ItemsPage({ content }: { content: Mythology }) {
   const heroes = Object.keys(content.heroes);
   return (
     <div class="talk">
-      <Gifts />
+      <LeftGifts />
       <h2>{ui('collection.consumables')}</h2>
       <ul class="things">
         {Object.entries(content.aids)

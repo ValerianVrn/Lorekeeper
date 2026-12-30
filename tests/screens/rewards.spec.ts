@@ -21,7 +21,8 @@ test('the first win: the end of the story, then everything it gives', async ({ p
   for (const text of ['+600 XP', '+45', '+15', 'Sandales d’Égée', 'Moyen', 'Débloqué'])
     await expect(rewards).toContainText(text);
   await expect(page.locator('.medal')).toHaveText(/4$/);
-  await expect(page.locator('.myth-card')).toHaveText(['Le Minotaure']);
+  await expect(page.locator('.reasons li')).toHaveText([/Conte fini en Facile\+600 XP/]);
+  await expect(page.locator('.won-cards li')).toHaveText([/^Le MinotaureConte terminé$/]);
   await expectGoodScreen(page);
 
   // Everything is already saved
@@ -53,11 +54,11 @@ test.describe('at their real pace', () => {
     await expect(medal).toHaveText(/4$/, { timeout: 15_000 });
     // Each level rang on the way
     expect((await levels()).map((text) => text.slice(-1))).toEqual(['1', '2', '3', '4']);
-    await expect(page.locator('.myth-card')).toBeHidden();
+    await expect(page.locator('.won-cards li')).toBeHidden();
     await expect(page.locator('.grown')).toBeVisible();
     await page.locator('body').click({ position: { x: 20, y: 200 }, force: true });
     await expect(goOn).toBeVisible({ timeout: 1000 });
-    await expect(page.locator('.myth-card')).toBeVisible();
+    await expect(page.locator('.won-cards li')).toBeVisible();
     await expect(page.locator('.rewards')).toContainText('+600 XP');
     await expectGoodScreen(page);
   });
@@ -79,13 +80,73 @@ test('a replay gives a consumable to choose', async ({ page }) => {
   await leaveSetup(page);
   await jump(page, 'end');
   await page.getByRole('button', { name: 'Continuer' }).click();
-  await expect(page.getByRole('heading', { name: 'Choisis un consommable' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Un consommable au choix' })).toBeVisible();
+  await expect(page.locator('.reasons li')).toHaveText([/Rejoué en Facile\+150 XP/]);
+  const goOn = page.getByRole('button', { name: 'Continuer' });
+  const gift = (name: string) => page.locator('.gift').filter({ hasText: name });
+  await expect(goOn).toBeDisabled();
   await expectGoodScreen(page);
-  await page.getByRole('button', { name: 'Moly' }).click();
-  await expect(page.getByRole('button', { name: 'Moly' })).toHaveCount(0);
-  await page.getByRole('button', { name: 'Continuer' }).click();
+  // All of them stay, and the choice can change
+  await gift('Ambroisie').click();
+  await expect(gift('Ambroisie')).toHaveAttribute('aria-pressed', 'true');
+  await expect(gift('Ambroisie')).toContainText('×3');
+  await gift('Moly').click();
+  await expect(gift('Moly')).toContainText('×3');
+  await expect(gift('Moly').locator('.tick')).toBeVisible();
+  await expect(gift('Ambroisie')).toHaveAttribute('aria-pressed', 'false');
+  await expect(gift('Ambroisie')).toContainText('×2');
+  await expect(page.locator('.gift')).toHaveCount(3);
+  await expectGoodScreen(page);
+  await goOn.click();
 
   await page.getByRole('button', { name: 'Jouer' }).click();
   await page.getByRole('button', { name: 'Choisis un consommable' }).click();
   await expect(page.getByRole('button', { name: 'Moly' })).toContainText('×3');
+});
+
+test('each reason of the XP, and each card, says what earned it', async ({ page }) => {
+  await begin(page, 4, 'end');
+  await page.evaluate(() => {
+    const save = JSON.parse(localStorage.getItem('lorekeeper-trial-4') ?? '');
+    for (const { run } of Object.values<{ run: { answers: object[] } }>(save.runs))
+      run.answers = [
+        { scene: 'promise', choice: 'repeat-promise' },
+        { scene: 'delos', choice: 'watch-dance' },
+      ];
+    localStorage.setItem('lorekeeper-trial-4', JSON.stringify(save));
+  });
+  await jump(page, 'end');
+  await page.getByRole('button', { name: 'Continuer' }).click();
+  await expect(page.locator('.reasons li')).toHaveText([
+    /Conte fini en Moyen\+900 XP/,
+    /^Les regarder, puis danser avec eux\+90 XP$/,
+  ]);
+  await expect(page.locator('.won-cards li')).toHaveText([
+    /^La voile blancheRépéter la promesse devant le pilote$/,
+    // After the name painted in its drawing
+    /TaurusFini en Moyen$/,
+    /^DionysosFini en Moyen$/,
+  ]);
+  // Level 4 with nothing: 990 XP lead to level 6, with 90 more
+  await expect(page.locator('.level-count')).toHaveText('90 / 600');
+  await expectGoodScreen(page);
+});
+
+test('a consumable that was not chosen waits in the collection', async ({ page }) => {
+  await openSetup(page, 9);
+  await page.getByRole('button', { name: 'Facile' }).click();
+  await leaveSetup(page);
+  await jump(page, 'end');
+  await page.getByRole('button', { name: 'Continuer' }).click();
+  await page.locator('.gift').filter({ hasText: 'Moly' }).click();
+  // Closing the game before « Continuer » keeps the choice for later
+  await page.reload();
+  await page.getByRole('button', { name: /^Cartes/ }).click();
+  await page.getByRole('button', { name: /^Objets/ }).click();
+  await expect(page.getByRole('heading', { name: 'Un consommable au choix' })).toBeVisible();
+  await page.locator('.gift').filter({ hasText: 'Ambroisie' }).click();
+  await expectGoodScreen(page);
+  await page.getByRole('button', { name: 'Prendre' }).click();
+  await expect(page.locator('.gift')).toHaveCount(0);
+  await expect(page.locator('.thing').filter({ hasText: 'Ambroisie' })).toContainText('×3');
 });
