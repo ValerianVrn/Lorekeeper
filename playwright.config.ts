@@ -20,7 +20,15 @@ export default defineConfig({
     { name: 'computer', use: { viewport: { width: 1280, height: 720 } } },
     // Safari's engine is only installed by the GitHub check
     ...(process.env.CI
-      ? [{ name: 'iphone', use: { ...devices['iPhone 13'], deviceScaleFactor: 1 } }]
+      ? [
+          {
+            name: 'iphone',
+            use: { ...devices['iPhone 13'], deviceScaleFactor: 1 },
+            // It draws slowly there, and up to 40% more from one machine to another
+            timeout: 90_000,
+            expect: { timeout: 10_000 },
+          },
+        ]
       : []),
   ],
 });
