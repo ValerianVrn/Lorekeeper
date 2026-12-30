@@ -1,5 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
-import { test as base, expect, type Page } from '@playwright/test';
+import { test as base, expect, type Locator, type Page } from '@playwright/test';
 
 /** The black screens, fades and words of the story, forty times faster */
 const hurryStory = () => {
@@ -82,6 +82,25 @@ export async function begin(page: Page, level = 1, step = 'gate') {
   await jump(page, step);
 }
 
+/**
+ * The game waits for the player. Time runs for real in a duel: a first turn takes 4 seconds, and
+ * more when the opponent acts before, or on a slow machine
+ */
+export const heroTurn = (page: Page) =>
+  expect(page.getByText('À toi, Thésée')).toBeVisible({ timeout: 15_000 });
+
+/**
+ * The action has begun, or the duel is `over`. At the speed of the tests, the next turn can already
+ * be there: then there is nothing left to wait for
+ */
+export async function acted(page: Page, over?: Locator) {
+  const moving = page.locator('.duel:not(.choosing)');
+  await (over ? moving.or(over) : moving)
+    .first()
+    .waitFor({ timeout: 1000 })
+    .catch(() => undefined);
+}
+
 /** Plays movements and waits faster, to reach the end of a duel in a few seconds */
 export const speedUp = (page: Page, rate = 40) =>
   page.addInitScript((faster) => {
@@ -92,6 +111,26 @@ export const speedUp = (page: Page, rate = 40) =>
       return animation;
     };
   }, rate);
+
+/** Keeps every text that a part of the screen shows, however briefly, for a test to read later */
+export async function remember(page: Page, part: string) {
+  await page.evaluate((selector) => {
+    const seen: string[] = [];
+    const look = () => {
+      const text = document.querySelector(selector)?.textContent;
+      if (text !== undefined && text !== null && text !== seen.at(-1)) seen.push(text);
+      document.documentElement.dataset.seen = JSON.stringify(seen);
+    };
+    look();
+    new MutationObserver(look).observe(document.body, {
+      subtree: true,
+      childList: true,
+      characterData: true,
+    });
+  }, part);
+  return () =>
+    page.evaluate(() => JSON.parse(document.documentElement.dataset.seen ?? '[]') as string[]);
+}
 
 /** Accessible, nothing wider than the screen, every button at least 44 px high */
 export async function expectGoodScreen(page: Page) {

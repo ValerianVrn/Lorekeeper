@@ -1,6 +1,6 @@
 // The pace of the story: black screens, crossfades and words. Every other test plays it faster
 import type { Locator, Page } from '@playwright/test';
-import { begin, expect, expectGoodScreen, jump, openSetup, test } from './helpers.ts';
+import { begin, expect, expectGoodScreen, heroTurn, jump, openSetup, test } from './helpers.ts';
 
 test.use({ pace: 'real' });
 
@@ -81,10 +81,16 @@ test('in the same place, the picture stays, the answer stays lit, and the figure
   await skipTo(page, button(page, 'Demander à Minos'));
   const place = await page.locator('.picture > :first-child').elementHandle();
   const answer = button(page, 'Demander à Minos');
+  // The other figures leave while these come, for less than a second
+  await page.evaluate(() => {
+    new MutationObserver(() => {
+      if (document.querySelector('.entering')) document.documentElement.dataset.faded = 'yes';
+    }).observe(document.body, { subtree: true, childList: true, attributes: true });
+  });
   await answer.click();
   await expect(answer).toHaveClass(/lit/);
   await expect(button(page, 'Répondre à Taurus')).toHaveClass(/unlit/);
-  await expect(page.locator('.entering')).not.toHaveCount(0);
+  await expect(page.locator('html')).toHaveAttribute('data-faded', 'yes');
   await expect(page.getByRole('heading', { name: 'Le silence du roi' })).toBeFocused();
   await expect(page.locator('.entering, .leaving')).toHaveCount(0);
   expect(await place?.evaluate((drawing) => drawing.isConnected)).toBe(true);
@@ -121,7 +127,7 @@ test('a duel is announced with both names, and time waits', async ({ page }) => 
   if (await curtain(page).count()) expect(await energy()).toEqual(before);
   await expect(curtain(page)).toHaveCount(0);
   await expect(page.getByRole('heading', { name: 'Taurus' })).toBeFocused();
-  await expect(page.getByText('À toi, Thésée')).toBeAttached();
+  await heroTurn(page);
 });
 
 test('a scene already read shows its text at once', async ({ page }) => {
