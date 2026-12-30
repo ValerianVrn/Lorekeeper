@@ -13,6 +13,7 @@
     "lint": "biome ci .",
     "format": "biome check --write .",
     "docs": "node scripts/check-docs.mjs",
+    "icon": "node scripts/make-icon.mjs",
     "weight": "node scripts/check-weight.mjs",
     "test": "vitest run --passWithNoTests",
     "screens": "playwright test",
