@@ -161,7 +161,7 @@ cards:
 rewards:
   xp: "+{xp} XP"
   level: "Niveau {level}"
-  points: points à placer
+  points: points
   cards: Nouvelles cartes
   opened: Débloqué
 gifts:

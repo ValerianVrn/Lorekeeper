@@ -6,7 +6,7 @@ const hurryStory = () => {
   const { animate } = Element.prototype;
   Element.prototype.animate = function (...values) {
     const animation = animate.apply(this, values);
-    if (this === document.body || this.closest('.scene, .curtain, .ending'))
+    if (this === document.body || this.closest('.scene, .curtain, .ending, .rewards'))
       animation.playbackRate = 40;
     return animation;
   };
@@ -99,6 +99,26 @@ export const speedUp = (page: Page, rate = 40) =>
       return animation;
     };
   }, rate);
+
+/** Keeps every text that a part of the screen shows, however briefly, for a test to read later */
+export async function remember(page: Page, part: string) {
+  await page.evaluate((selector) => {
+    const seen: string[] = [];
+    const look = () => {
+      const text = document.querySelector(selector)?.textContent;
+      if (text !== undefined && text !== null && text !== seen.at(-1)) seen.push(text);
+      document.documentElement.dataset.seen = JSON.stringify(seen);
+    };
+    look();
+    new MutationObserver(look).observe(document.body, {
+      subtree: true,
+      childList: true,
+      characterData: true,
+    });
+  }, part);
+  return () =>
+    page.evaluate(() => JSON.parse(document.documentElement.dataset.seen ?? '[]') as string[]);
+}
 
 /** Accessible, nothing wider than the screen, every button at least 44 px high */
 export async function expectGoodScreen(page: Page) {
