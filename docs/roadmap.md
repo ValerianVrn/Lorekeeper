@@ -42,19 +42,33 @@ Then, in order:
 
 Duels are fun, Hard is worth training for, the link between a choice and its duel is clear. The last remarks are done: placing many points in one gesture, saying what the thread does on a phone, the hero's portrait.
 
-### Lot 1b: played by the author, second round to build
+### Lot 1b: second round built, to play by the author
 
-The author finds it very nice. To change, before lot 2 (rules and transitions in `spec.md`, screens in `docs/screens.md`, playable drawing in `docs/art/mockups/tale-round-2.html`):
+The author found the first version very nice, and asked for nine changes (rules and transitions in `spec.md`, screens in `docs/screens.md`, playable drawing in `docs/art/mockups/tale-round-2.html`). All are in the game:
 
-1. ~~**Rules:**~~ done: a guard cancels the bonus of a trick; opponents get a resistance *r*, so less health with the same difficulty. All duels tuned again, Deucalion above all. The careful automated player keeps a trick until the guard is lowered.
-2. ~~**Health bars:**~~ done: same colours for both, number inside, small squares instead of « ×2 », white trace of each blow.
-3. ~~**Transitions**~~ done: between places, inside a place, of the text, after an answer, before a duel.
-4. ~~**Links** between scenes~~ done, with the contradictions found by reading every path: the crossing, the night before the Labyrinth, the companions, who wait in the first corridor, and the place of the last duel.
-5. ~~**Rewards**~~ done: one after the other.
-6. ~~**Episode list:**~~ done: card count per tale, and all the cards of the chosen one.
-7. ~~**Silence:**~~ done: sound effects and their setting removed until the audio lot.
-8. ~~**Naxos:**~~ done: the vine leaves the scene, its picture and the Dionysos card, since it belongs to the story of the pirates. Dionysos keeps his ivy. Texts and drawings checked again (`factcheck.md`).
-9. ~~**iPhone icon:**~~ done: one PNG made from `docs/art/icon.svg` (ADR 0011).
+1. **Rules:** a guard cancels the bonus of a trick; opponents resist blows, so they have less health for the same difficulty. Deucalion tuned again.
+2. **Health bars** that can be compared: same colours, number inside, small squares, a white trace after each blow.
+3. **Transitions** between places, inside a place, of the text, after an answer, before a duel.
+4. **Links** between scenes, and the contradictions of the tale corrected.
+5. **Rewards** one after the other.
+6. **Episode list:** card count per tale, and all the cards of the chosen one.
+7. **Silence** until the audio lot.
+8. **Naxos** without the vine, in the scene, its picture and the Dionysos card.
+9. **iPhone icon**, made from `docs/art/icon.svg` (ADR 0011).
+
+**To play:** the whole tale with one answer, then the other, on a phone; Deucalion with a trick kept until the shields part; `?niveau=9` for Hard; on an iPhone, installing the game.
+
+**To judge:** the pace of the words and of the black screens; whether each link says where, when and why; whether health can be compared at a glance; the rewards; the list of cards.
+
+**Settled without the author, to confirm:**
+
+- A black screen with a link waits for a tap. For a scene already read, it passes by itself after two seconds.
+- The companions go into the Labyrinth and wait in the first corridor. Everything there happens in one night.
+- Minos keeps the captives after Taurus, although Philochorus says he gave them back: the Taurus card tells that version.
+- The door of the Labyrinth is drawn inside the palace, then outside, above the port. The texts do not hide it.
+- On the Dionysos card, the vine became Ariane's crown among the stars.
+- Taurus and the Minotaur keep their numbers: nothing better was found within the limits. In Medium, Taurus sits on the edge of one limit (97%).
+- Nothing on the screen says that a guard has just cancelled a trick; only « Comment jouer » and the « i » of Ruse do.
 
 **Answers to the open questions:** the way to Hard stays long until lot 2 brings other tales. A defeat in Hard still starts the tale again. Both are judged again at the end of lot 2.
 
