@@ -168,10 +168,7 @@ export function DuelScreen(props: Props) {
       <div class="lives">
         {(['hero', 'opponent'] as const).map((side) => (
           <div key={side} class={`life ${side}`}>
-            <p class="life-name">
-              <span>{names[side]}</span>
-              <span class="health">{state[side].health}</span>
-            </p>
+            <p class="life-name">{names[side]}</p>
             <LifeBar health={state[side].health} most={state[side].most} />
             <div class={`energy${side === 'hero' && choosing ? ' full' : ''}`}>
               <i ref={energy[side]} style="transform: scaleX(0)" />

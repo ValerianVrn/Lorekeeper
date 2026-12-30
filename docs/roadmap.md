@@ -47,7 +47,7 @@ Duels are fun, Hard is worth training for, the link between a choice and its due
 The author finds it very nice. To change, before lot 2 (rules and transitions in `spec.md`, screens in `docs/screens.md`, playable drawing in `docs/art/mockups/tale-round-2.html`):
 
 1. ~~**Rules:**~~ done: a guard cancels the bonus of a trick; opponents get a resistance *r*, so less health with the same difficulty. All duels tuned again, Deucalion above all. The careful automated player keeps a trick until the guard is lowered.
-2. **Health bars:** same colours for both, number inside, small squares instead of « ×2 », white trace of each blow.
+2. ~~**Health bars:**~~ done: same colours for both, number inside, small squares instead of « ×2 », white trace of each blow.
 3. **Transitions** between places, inside a place, of the text, after an answer, before a duel.
 4. **Links** between scenes. Missing today, found by reading the tale in order:
    - The ship → Cnossos: the arrival in Crete.

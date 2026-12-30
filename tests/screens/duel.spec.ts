@@ -143,15 +143,47 @@ test('a duel can be played with the keyboard', async ({ page, isMobile }) => {
   await expect(button(page, 'Attaquer')).toBeFocused();
 });
 
-test('health is shown as stacked bars of 250, with their count', async ({ page }) => {
+test('health is shown as stacked bars of 250, with one square per full bar left', async ({
+  page,
+}) => {
   await begin(page, 9);
   for (const name of ['Attacher le fil', 'Éteindre la torche', 'Combattre'])
     await button(page, name).click();
   await myTurn(page);
-  const health = Number(await page.locator('.life.opponent .health').innerText());
-  await expect(page.locator('.life.opponent .life-count')).toHaveText(
-    `×${Math.ceil(health / 250)}`,
-  );
-  await expect(page.locator('.life.opponent .life-bar i')).toHaveCount(Math.ceil(health / 250));
+  for (const side of ['hero', 'opponent']) {
+    const life = page.locator(`.life.${side}`);
+    const bars = Math.ceil(Number(await life.locator('.health').innerText()) / 250);
+    await expect(life.locator('.life-bar .held')).toHaveCount(bars);
+    await expect(life.locator('.life-left i')).toHaveCount(bars - 1);
+    await expect(life.locator('.life-left .reached')).toHaveCount(0);
+  }
+  // The same colour is worth as much on both sides
+  const colours = (side: string) =>
+    page
+      .locator(`.life.${side} .life-bar .held`)
+      .evaluateAll((all) => all.map((bar) => getComputedStyle(bar).backgroundColor));
+  const [hero, opponent] = [await colours('hero'), await colours('opponent')];
+  expect(opponent.slice(0, hero.length)).toEqual(hero.slice(0, opponent.length));
   await expectGoodScreen(page);
+});
+
+test('a blow leaves a white trace, and empties the square of the bar it reaches', async ({
+  page,
+}) => {
+  await begin(page, 9);
+  for (const name of ['Attacher le fil', 'Éteindre la torche', 'Combattre'])
+    await button(page, name).click();
+  await myTurn(page);
+  const life = page.locator('.life.opponent');
+  const width = (part: string) =>
+    life
+      .locator(part)
+      .last()
+      .evaluate((bar) => bar.getBoundingClientRect().width);
+  const before = await life.locator('.health').innerText();
+  await button(page, 'Attaquer').click();
+  await expect(life.locator('.health')).not.toHaveText(before);
+  // The trace waits, then follows
+  await expect.poll(async () => (await width('.lost')) - (await width('.held'))).toBeGreaterThan(2);
+  await expect.poll(async () => (await width('.lost')) - (await width('.held'))).toBeLessThan(0.5);
 });

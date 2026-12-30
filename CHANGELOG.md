@@ -45,6 +45,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- Health bars: the same colours for both fighters, the number inside, one small square per full bar left instead of « ×2 », and a white trace after each blow
 - Rules: a guard cancels the bonus of a trick, and opponents resist blows, so that their health can be compared with the hero's; Deucalion tuned again
 - Design after the second test: health bars that can be compared, slower transitions, sentences that link the scenes, rewards one after the other, the cards of each tale, a guard that cancels a trick, and sound kept for its own lot
 - Design after the first test: luck in damage, five points per level, a harder Hard, a scene between a choice and its duel, a new hero setup and duel screen
