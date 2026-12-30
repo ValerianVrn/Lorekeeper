@@ -42,11 +42,11 @@ Then, in order:
 
 Duels are fun, Hard is worth training for, the link between a choice and its duel is clear. The last remarks are done: placing many points in one gesture, saying what the thread does on a phone, the hero's portrait.
 
-### Lot 1b: third round to build
+### Lot 1b: third round, to play by the author
 
-The author played the second round and finds it very nice. A short third round, before lot 2, whose tales use the same screens. Rules in `spec.md`, section 5; screens in `docs/screens.md`; playable drawing in `docs/art/mockups/tale-round-3.html`, approved.
+The author played the second round and finds it very nice. This short third round comes before lot 2, whose tales use the same screens. Rules in `spec.md`, section 5; screens in `docs/screens.md`; playable drawing in `docs/art/mockups/tale-round-3.html`, approved. All are in the game:
 
-1. **Pace:** scenes already read come word by word like new ones, since a save from an older version hid the new pace. Every black screen waits for « Continuer ». Less than 1 s between an answer and the next word. Speech is as large as the rest of the text: on a computer, `.speech` is smaller today.
+1. **Pace:** scenes already read come word by word like new ones. Every black screen waits for its button. The first new word comes about 0.6 s after an answer, instead of 1.3 to 2 s. Speech is as large as the rest of the text.
 2. **Announcement of a duel**, face to face.
 3. **A trick that is ready** is shown.
 4. **What an answer gives**, just after it.
@@ -55,6 +55,22 @@ The author played the second round and finds it very nice. A short third round, 
 7. **Collection** button on every menu page and the hero setup; cards of a tale that open; a name written once.
 8. **Menus without « tu »** (`intent.md`, "Speaking to the player").
 9. **Posters on a phone** fill the width.
+
+**To play:** the whole tale again on a phone, with the scenes already read; the three duels, for their announcement and the « Ruse » sign, once with a guard and once without; Délos with one answer, then the other; a replay, to choose a consumable; the cards in the list of tales, and « Collection » from the hero setup. Then the announcement of a duel on a computer. `?niveau=9` for Hard.
+
+**To judge:** the pace after an answer; whether a duel feels like a duel before it begins; whether the sign makes tricks clearer; whether each reward says where it comes from; the new top line of the hero setup; the tone of the menus.
+
+**Settled without the author, to confirm:**
+
+- On a computer, the diagonal of a duel stands up: the hero above on the left, the opponent below on the right. The drawing only shows a phone.
+- A tap anywhere on a black screen goes on too, not only its button, once everything is said.
+- Coming back from an answer that contradicts the myth shows the choice at once, not word by word.
+- « Ruse » comes under the labels of the choices, so that they do not move when it appears.
+- The rewards quote an answer in full: « Les regarder, puis danser avec eux ».
+- After a replay, « Continuer » waits for a consumable, as in the drawing. One left by closing the game is chosen later in the collection.
+- « Reprendre » no longer names its scene.
+- In the hero setup, « Retour », « Collection » and « ? » are on one line at the top.
+- « Garder ma progression », « Effacer ma progression » and « Ma sauvegarde » stay: there, the player speaks.
 
 ### Lot 1b: second round, played by the author
 
@@ -76,7 +92,6 @@ The author found the first version very nice, and asked for nine changes (rules 
 
 **Settled without the author, to confirm:**
 
-- A black screen with a link waits for a tap. For a scene already read, it passes by itself after two seconds.
 - The companions go into the Labyrinth and wait in the first corridor. Everything there happens in one night.
 - Minos keeps the captives after Taurus, although Philochorus says he gave them back: the Taurus card tells that version.
 - The door of the Labyrinth is drawn inside the palace, then outside, above the port. The texts do not hide it.
