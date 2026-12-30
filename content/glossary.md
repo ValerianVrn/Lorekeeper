@@ -40,4 +40,4 @@ Names of figures, places and objects. Player texts use the French form, document
 | Theseus and Aegeus (father and son) | tu |
 | Theseus to Minos | vous |
 | Theseus and Ariadne | vous at first, tu after the oath |
-| The game to the player | tu |
+| The game to the player: menus, settings, rewards, hints of the first duel | neutral, vous where a person is needed |

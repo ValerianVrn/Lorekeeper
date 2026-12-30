@@ -12,8 +12,8 @@ test('cards by kind: a won one opens, a missing one says how to win it', async (
   await expectGoodScreen(page);
   for (const [index, text] of [
     [0, 'Elle dépend d’un choix'],
-    [5, 'Termine le conte en Difficile'],
-    [6, 'Termine tous les contes du cycle'],
+    [5, 'Terminer le conte en Difficile'],
+    [6, 'Terminer tous les contes du cycle'],
   ] as const) {
     await page.locator('.card.missing').nth(index).click();
     await expect(page.locator('.asked')).toContainText(text);

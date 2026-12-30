@@ -57,10 +57,10 @@ test('erasing asks first, and the safe answer changes nothing', async ({ page })
 test('the guide explains the stats, the duel and the symbols', async ({ page }) => {
   await openSetup(page, 1);
   await button(page, 'Comment jouer').click();
-  await expect(page.getByText('Tes attaques font plus de dégâts')).toBeVisible();
+  await expect(page.getByText('Les attaques font plus de dégâts')).toBeVisible();
   await expectGoodScreen(page);
   await button(page, 'Duel').click();
-  await expect(page.getByText('Pleine, c’est à toi')).toBeVisible();
+  await expect(page.getByText('Pleine, c’est au héros d’agir')).toBeVisible();
   await expectGoodScreen(page);
   await button(page, 'Symboles').click();
   await expect(page.getByText('Un : Facile. Deux : Moyen. Trois : Difficile')).toBeVisible();
@@ -77,13 +77,13 @@ test('a duel waits behind the settings and the guide', async ({ page }) => {
   await button(page, 'Pause').click();
   await button(page, 'Réglages').click();
   await page.locator('.settings').getByRole('button', { name: 'Comment jouer' }).click();
-  await expect(page.getByText('Tes attaques font plus de dégâts')).toBeVisible();
+  await expect(page.getByText('Les attaques font plus de dégâts')).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(page.getByRole('dialog', { name: 'Réglages' })).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(page.getByRole('dialog', { name: 'Pause' })).toBeVisible();
   await page.getByRole('dialog').getByRole('button', { name: 'Comment jouer' }).click();
-  await expect(page.getByText('Pleine, c’est à toi')).toBeVisible();
+  await expect(page.getByText('Pleine, c’est au héros d’agir')).toBeVisible();
   const bars = () =>
     page
       .locator('.energy i')

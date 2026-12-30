@@ -52,6 +52,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- Menus, settings, « Comment jouer » and the hints of the first duel no longer say « tu »: only the story does
 - On a phone, a poster fills the whole width
 - The chosen difficulty is filled with its colour, and the others step back; « Reprendre » shows the laurels of its run
 - Rewards say what earned them: the XP line by line, with the answer that looked closer, and each card with how it was won. After a replay, the three consumables stay in sight, the chosen one lights up, and it can be changed until « Continuer »

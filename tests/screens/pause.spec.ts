@@ -5,7 +5,7 @@ test('a scene can be paused, left, and found again', async ({ page }) => {
   await begin(page);
   await page.getByRole('button', { name: 'Pause' }).click();
   await expect(page.getByRole('dialog', { name: 'Pause' })).toBeVisible();
-  await expect(page.getByText('Tu reviendras à cette scène')).toBeVisible();
+  await expect(page.getByText('Le conte reprendra à cette scène')).toBeVisible();
   await expectGoodScreen(page);
   await page.keyboard.press('Escape');
   await expect(page.getByRole('dialog')).toHaveCount(0);
@@ -27,7 +27,7 @@ test('pausing a duel stops time', async ({ page }) => {
   // Once the blow is over, the bars fill again
   await expect(page.locator('.effect')).toHaveCount(0);
   await page.getByRole('button', { name: 'Pause' }).click();
-  await expect(page.getByText('Tu reviendras au début de ce duel')).toBeVisible();
+  await expect(page.getByText('Le conte reprendra au début de ce duel')).toBeVisible();
   await expectGoodScreen(page);
 
   const bars = () =>
