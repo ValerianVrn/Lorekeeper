@@ -6,3 +6,7 @@
   /* biome-ignore lint/complexity/noImportantStyles: no other rule may bring a movement back */
   animation: none !important;
 }
+.calm .shield,
+.calm .trick-sign {
+  transition: none;
+}
