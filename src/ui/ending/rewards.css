@@ -96,7 +96,7 @@
   text-align: left;
 }
 .reasons b,
-.reasons .laurels {
+.reason-laurels {
   flex: none;
 }
 .reasons b {
