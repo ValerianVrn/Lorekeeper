@@ -1,7 +1,7 @@
 # Le Minotaure: fact check
 
 - Date: 2026-12-30 for the texts between scenes and the scenes changed with them; 2026-12-28 for everything else
-- Fingerprint of the texts checked: `9c033564475e`
+- Fingerprint of the texts checked: `f4c8d42d16dc`
 - By a reviewer who did not write the episode. Every passage below, except in "Texts between scenes", was opened and read again on 2026-12-28, in English translation, with the Greek of Plutarch 19 on [Remacle](https://remacle.org/bloodwolf/historiens/Plutarque/thesee.htm)
 
 ## Sources

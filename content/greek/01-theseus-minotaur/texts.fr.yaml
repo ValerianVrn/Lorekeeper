@@ -61,7 +61,7 @@ taurus:
   title: Taurus
   picture: "Taurus, le général de Minos, s’avance pour lutter. Derrière lui, le roi regarde ailleurs."
   text:
-    - "Taurus a encore gagné. La foule hurle son nom, et chaque cri le rend plus vif. Si les captifs sont le prix, tu vas les gagner. Tu demandes à combattre."
+    - "Taurus a encore gagné. La foule hurle son nom, et chaque cri le rend plus vif. Les captifs sont le prix ? Tu demandes à combattre."
     - "« Un enfant d’Athènes ! Je vais te casser en deux. »"
     - "Il rit en montrant les captifs. Minos, lui, ne rit pas. Il n’a pas regardé la lutte. Il tient un vase, et son doigt suit un nom peint : Androgée. S’il levait la main, tous se tairaient."
   ask-androgeus:
