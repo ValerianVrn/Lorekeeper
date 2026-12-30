@@ -17,7 +17,8 @@ jobs:
   # Required before any merge into develop or main (spec.md, section 7)
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    # The slowest browser download, then the slowest screens
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
         with:
@@ -36,6 +37,6 @@ jobs:
       - name: Build and weigh
         run: npm run build && npm run weight
       - name: Install browsers
-        run: npx playwright install --with-deps chromium webkit
+        run: bash scripts/install-browsers.sh
       - name: Screens
         run: npm run screens
