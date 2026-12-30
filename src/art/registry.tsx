@@ -4,16 +4,22 @@ import type { Figure } from './figure.ts';
 import { Aegeus } from './greek/aegeus.tsx';
 import { Aethra } from './greek/aethra.tsx';
 import { Ariadne } from './greek/ariadne.tsx';
+import { Banquet } from './greek/banquet.tsx';
 import { BlackSail } from './greek/black-sail.tsx';
 import { GREEK_CARDS } from './greek/cards.tsx';
+import { Cephisus } from './greek/cephisus.tsx';
 import { Cercyon } from './greek/cercyon.tsx';
+import { Cliffs } from './greek/cliffs.tsx';
 import { Deck } from './greek/deck.tsx';
 import { Delos } from './greek/delos.tsx';
 import { Deucalion } from './greek/deucalion.tsx';
 import { Dionysus } from './greek/dionysus.tsx';
+import { Eleusis } from './greek/eleusis.tsx';
 import { Games } from './greek/games.tsx';
 import { Gate } from './greek/gate.tsx';
+import { GuestRoom } from './greek/guest-room.tsx';
 import { Harbour } from './greek/harbour.tsx';
+import { Isthmus } from './greek/isthmus.tsx';
 import { Labyrinth } from './greek/labyrinth.tsx';
 import { Medea } from './greek/medea.tsx';
 import { Minos } from './greek/minos.tsx';
@@ -29,6 +35,8 @@ import { Taurus } from './greek/taurus.tsx';
 import { Theseus } from './greek/theseus.tsx';
 import { TheseusPoster } from './greek/theseus-poster.tsx';
 import { Torch } from './greek/torch.tsx';
+import { Troezen } from './greek/troezen.tsx';
+import { WoodRoad } from './greek/wood-road.tsx';
 import { ZeusPoster } from './greek/zeus-poster.tsx';
 
 export const FIGURES: Record<string, Figure> = {
@@ -55,14 +63,22 @@ export const FIGURES: Record<string, Figure> = {
 };
 
 export const PLACES: Record<string, FunctionComponent> = {
+  banquet: Banquet,
+  cephisus: Cephisus,
+  cliffs: Cliffs,
   deck: Deck,
   delos: Delos,
+  eleusis: Eleusis,
   games: Games,
   gate: Gate,
+  'guest-room': GuestRoom,
   harbour: Harbour,
+  isthmus: Isthmus,
   labyrinth: Labyrinth,
   naxos: Naxos,
   palace: Palace,
+  troezen: Troezen,
+  'wood-road': WoodRoad,
 };
 
 /** A drawing that fills the screen, and the part of it to show */
