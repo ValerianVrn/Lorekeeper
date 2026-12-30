@@ -51,10 +51,13 @@ export const careful: Player = (state) => {
     const heal = aid(state, 'heal');
     if (heal) return heal;
   }
-  if (hero.trick === 1) return (!comesFirst && aid(state, 'strengthen')) || 'attack';
+  // A guard would waste the trick: he keeps it, under his own guard, until the other is lowered
+  const waits = opponent.protected && hero.trick > 0;
+  if (hero.trick === 1 && !waits) return (!comesFirst && aid(state, 'strengthen')) || 'attack';
   if (ability > attack) return 'ability';
+  if (waits) return canAct(state, 'protect') ? 'protect' : 'attack';
   if (hero.trick > 0) return 'attack';
-  // A trick pays when no blow is about to spoil it, or when it opens a guard
+  // A trick pays when no blow is about to spoil it, or when a guard would soften an attack anyway
   const safe = !comesFirst || hero.swiftGuard || hero.itemEffects.includes('steady-trick');
   const worthIt = safe || opponent.protected || trickMultiplier(state) > 2.3;
   return worthIt ? 'trick' : 'attack';

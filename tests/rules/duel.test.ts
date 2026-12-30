@@ -13,12 +13,16 @@ import {
   nextTurn,
   opponentAct,
 } from '../../src/rules/duel.ts';
-import { heroStats, opponentStats } from '../../src/rules/stats.ts';
+import { heroStats, type OpponentKind, opponentStats } from '../../src/rules/stats.ts';
+
+/** The Minotaur's kind, at level 4: 227 × 1.5 */
+const heavy = { style: 'heavy', nature: 'monster' } as const;
+const DEFENSE = 227 * 1.5;
 
 const setup = (more: Partial<DuelSetup> = {}): DuelSetup => ({
   stats: heroStats('balanced', 4, { strength: 10, defense: 5 }),
   ability: 'juste-retour',
-  opponent: opponentStats('heavy', 4, { health: 1.4, strength: 1.1 }),
+  opponent: opponentStats(heavy, 4, { health: 1.4, strength: 1.1 }),
   hard: false,
   seed: 1,
   ...more,
@@ -46,9 +50,9 @@ const average = (values: number[]) => values.reduce((sum, value) => sum + value,
 
 test('an attack follows the formula, and takes that much health', () => {
   const duel = createDuel(setup());
-  expect(attackDamage(duel)).toBeCloseTo(((195 / 4) * 245) / 227);
+  expect(attackDamage(duel)).toBeCloseTo(((195 / 4) * 245) / DEFENSE);
   const [after, events] = heroAct(duel, 'attack');
-  const damage = 318 - after.opponent.health;
+  const damage = 212 - after.opponent.health;
   expect(events).toEqual([{ type: 'blow', from: 'hero', kind: 'attack', damage, softened: false }]);
 });
 
@@ -92,7 +96,7 @@ test('bars fill in 3 seconds at 150 of speed, and the hero goes first when both 
 
 test('a trick makes the next attack stronger, once', () => {
   const tricked = act(createDuel(setup()), 'trick');
-  expect(attackDamage(tricked)).toBeCloseTo(((195 / 4) * 245 * (1 + 265 / 195)) / 227);
+  expect(attackDamage(tricked)).toBeCloseTo(((195 / 4) * 245 * (1 + 265 / 195)) / DEFENSE);
   expect(attackDamage(act(tricked, 'attack'))).toBe(attackDamage(createDuel(setup())));
 });
 
@@ -132,9 +136,9 @@ test('Juste retour sends back the last blow, uses it up, and is ready four turns
   expect(canAct(duel, 'ability')).toBe(false);
   const [hit] = opponentDoes(duel, 'blow');
   const damage = abilityDamage(hit);
-  expect(damage).toBe(Math.round((hit.hero.lastBlow * 1.5 * 125) / 195));
+  expect(damage).toBe(Math.round((hit.hero.lastBlow * 1.5 * 125) / 195 / 1.5));
   let state = act(hit, 'ability');
-  expect(state.opponent.health).toBe(318 - damage);
+  expect(state.opponent.health).toBe(212 - damage);
   expect(state.hero.lastBlow).toBe(0);
   for (const left of [3, 2, 1]) {
     expect(state.hero.recharge).toBe(left);
@@ -155,7 +159,7 @@ test('the consumables and the thread take the turn, and work once', () => {
   expect(aids.map(({ id }) => canAct(duel, use(id)))).toEqual([false, true, false, false]);
 
   const wine = act(duel, use('wine'));
-  expect(attackDamage(wine)).toBeCloseTo(((195 / 4) * 245 * 1.8) / 227);
+  expect(attackDamage(wine)).toBeCloseTo(((195 / 4) * 245 * 1.8) / DEFENSE);
   expect(blowTaken(wine, 1)).toBeCloseTo(blowTaken(duel, 1) * 1.3);
 
   const [preparing] = opponentDoes(duel, 'prepare');
@@ -172,22 +176,55 @@ test('choices change the start of the duel', () => {
   expect(start({ kind: 'full-bar', who: 'hero' }).hero.energy).toBe(1);
   expect(nextTurn(start({ kind: 'full-bar', who: 'opponent' })).who).toBe('opponent');
   expect(start({ kind: 'less-energy', who: 'opponent' }).opponent.energy).toBe(-0.5);
-  expect(start({ kind: 'less-health', who: 'opponent' }).opponent.health).toBe(254);
+  expect(start({ kind: 'less-health', who: 'opponent' }).opponent.health).toBe(170);
   expect(start({ kind: 'more-health', who: 'hero' }).hero.health).toBe(215);
   const enraged = start({ kind: 'enraged' });
-  expect(attackDamage(enraged)).toBeCloseTo(((195 / 4) * 245) / (227 * 0.85));
+  expect(attackDamage(enraged)).toBeCloseTo(((195 / 4) * 245) / (DEFENSE * 0.85));
   expect(createDuel(setup({ bonusHealth: 0.1 })).hero.most).toBe(215);
 });
 
+const captain = { style: 'guarded', nature: 'human' } as const;
+
 test('a guard softens normal attacks only, and answers them in Hard', () => {
-  const opponent = opponentStats('guarded', 6, { health: 1.8, strength: 1.15 });
+  const opponent = opponentStats(captain, 6, { health: 1.8, strength: 1.15 });
   const [guarded] = opponentDoes(createDuel(setup({ opponent, hard: true })), 'protect');
   const [, events] = heroAct(guarded, 'attack');
   expect(events.map((event) => event.type === 'blow' && event.kind)).toEqual(['attack', 'answer']);
   expect(events[0]).toMatchObject({ softened: true });
   const [, tricked] = heroAct(act(guarded, 'trick'), 'attack');
   expect(tricked).toHaveLength(1);
-  expect(tricked[0]).toMatchObject({ kind: 'tricked', softened: false });
+  expect(tricked[0]).toMatchObject({ kind: 'attack', softened: false });
+});
+
+test('a guard cancels the bonus of a trick, whole or weakened, and only while it is up', () => {
+  const opponent = opponentStats(captain, 4, { health: 1.8, strength: 1 });
+  const duel = createDuel(setup({ opponent }));
+  const facing = (guarded: boolean, trick: number) => ({
+    ...duel,
+    hero: { ...duel.hero, trick },
+    opponent: { ...duel.opponent, protected: guarded },
+  });
+  const plain = attackDamage(facing(false, 0));
+  expect(attackDamage(facing(true, 0))).toBeCloseTo(plain * 0.35);
+  expect(attackDamage(facing(true, 0.5))).toBeCloseTo(plain);
+  expect(attackDamage(facing(true, 1))).toBeCloseTo(plain);
+  expect(attackDamage(facing(false, 1))).toBeCloseTo(plain * (1 + 265 / 195));
+  // Used up all the same
+  expect(act(facing(true, 1), 'attack').hero.trick).toBe(0);
+  // Kept while the hero does something else, until the guard is lowered
+  const waited = opponentDoes(act(facing(true, 1), 'protect'), 'prepare')[0];
+  expect(waited.opponent.protected).toBe(false);
+  expect(waited.hero.trick).toBe(1);
+});
+
+test('the ability ignores the guard, but not the resistance', () => {
+  const send = (kind: OpponentKind) => {
+    const opponent = opponentStats(kind, 4, { health: 1.4, strength: 1.1 });
+    const duel = createDuel(setup({ opponent }));
+    return abilityDamage({ ...duel, hero: { ...duel.hero, lastBlow: 100 } });
+  };
+  expect(send(heavy)).toBe(Math.round((150 * 125) / 195 / 1.5));
+  expect(send(captain)).toBe(Math.round((150 * 125) / 195 / 1.8));
 });
 
 test('in Hard, the Minotaur charges twice at most, always announced', () => {
@@ -211,7 +248,7 @@ test('in Hard, the Minotaur charges twice at most, always announced', () => {
 });
 
 test('a duel ends at zero health, and nothing more can happen', () => {
-  const opponent = { ...opponentStats('heavy', 4, { health: 1, strength: 1 }), health: 10 };
+  const opponent = { ...opponentStats(heavy, 4, { health: 1, strength: 1 }), health: 10 };
   const [over, events] = heroAct(createDuel(setup({ opponent })), 'attack');
   expect(over.winner).toBe('hero');
   expect(events.at(-1)).toEqual({ type: 'end', winner: 'hero' });

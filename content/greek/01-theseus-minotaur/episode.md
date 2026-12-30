@@ -55,7 +55,7 @@ What a blow does depends on stats; formulas are in `spec.md`, section 3; Taurus 
 | | Taurus | The Minotaur | Deucalion |
 |---|---|---|---|
 | Style | Fast, regular blows, few big ones | Slow. Huge blows after a preparatory turn | Protects himself often, with his guards |
-| What it teaches | Attack, and protect at the right time | Read the hint, then protect or finish him first | Prepare a trick: only strong attacks get through |
+| What it teaches | Attack, and protect at the right time | Read the hint, then protect or finish him first | Prepare a trick, and keep it until the shields part |
 | Best use of Juste retour | On his regular blows | On a charge the player survived | When his protection is up: it ignores it |
 | Hints | « Il baisse les épaules » | « Il gratte le sol », « Son souffle s'accélère » | « Les boucliers se resserrent » |
 | Added in Hard | Two quick blows in a row | A second charge just after the first | He sends back a badly prepared attack |

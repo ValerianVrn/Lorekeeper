@@ -1,11 +1,14 @@
-# Opponents of Greece, with their style (spec.md, section 3.4). v and f belong to each duel
+# Opponents of Greece, with their style and their nature (spec.md, section 3.4). v and f belong to each duel
 minotaur:
   style: heavy
+  nature: monster
   stand: { x: 330, y: 118, scale: 1.14 }
   poster: theseus
 taurus:
   style: swift
+  nature: human
   stand: { x: 322, y: 136, scale: 1.08 }
 deucalion:
   style: guarded
+  nature: human
   stand: { x: 356, y: 164, scale: 1.02 }

@@ -134,6 +134,11 @@ A careful duel lasts 6 to 16 player turns.
 - With *plain hints*, the distracted player misses about one big blow in ten instead of four, and answers most of the others as the careful one does.
 - Against a swift opponent, striking first is worth a lot. Taurus is the narrowest duel to tune: more health, less Force, and big blows more often than his style in Easy and Medium (table in `docs/roadmap.md`).
 
+**What the second round of lot 1b found**, with resistance and a guard that cancels a trick:
+
+- Win rates of Taurus and the Minotaur moved by one point at most, so resistance changes what the player sees, not the difficulty.
+- A guard that cancels a trick costs the careful player 3 to 5 points against Deucalion in Medium and Hard. Keeping the trick, under a guard of one's own, until the other is lowered is the best answer.
+
 Other abilities are not simulated yet.
 
 ## 4. Making an episode

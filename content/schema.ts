@@ -4,9 +4,11 @@ import {
   ABILITIES,
   type AbilityId,
   ITEM_EFFECTS,
+  type Nature,
   PROFILES,
   type Profile,
   RARITIES,
+  RESISTANCES,
   STATS,
   STYLES,
   type Style,
@@ -120,6 +122,8 @@ export const opponentsSchema = z.record(
   id,
   z.strictObject({
     style: keysOf<Style>(STYLES),
+    /** How well they resist each blow: a human has about the hero's health, a monster more */
+    nature: keysOf<Nature>(RESISTANCES),
     /** Where and how large the opponent stands in a duel, in a place drawn in 690 by 600 */
     stand: z.strictObject({ x: z.number(), y: z.number(), scale: z.number().positive() }),
     /** Shown greyed after a defeat, instead of the opponent in the place of the duel */

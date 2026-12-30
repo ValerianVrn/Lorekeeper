@@ -212,9 +212,10 @@ export const trickMultiplier = (state: DuelState, share = 1) =>
 /** What the hero's next attack takes from the opponent, before luck */
 export function attackDamage(state: DuelState): number {
   const { hero, opponent, setup } = state;
-  const guard = opponent.protected && hero.trick === 0 ? GUARDED_DAMAGE : 1;
+  // A trick gets through a guard, but its bonus is lost
+  const guarded = hero.trick > 0 ? 1 : GUARDED_DAMAGE;
   const wine = hero.wine ? WINE.attack : 1;
-  const multiplier = trickMultiplier(state, hero.trick) * wine * guard;
+  const multiplier = (opponent.protected ? guarded : trickMultiplier(state, hero.trick)) * wine;
   return blow(state, setup.stats.strength, opponent.defense, multiplier);
 }
 
@@ -226,7 +227,7 @@ export function abilityShare(state: DuelState): number {
 
 /** What the ability would take from the opponent now, 0 when there is nothing to send back */
 export const abilityDamage = (state: DuelState) =>
-  Math.round(state.hero.lastBlow * abilityShare(state));
+  Math.round((state.hero.lastBlow * abilityShare(state)) / state.setup.opponent.resistance);
 
 /** What a blow of the opponent takes from the hero now, before luck */
 export function blowTaken(state: DuelState, multiplier: number): number {
@@ -323,7 +324,7 @@ export function heroAct(before: DuelState, action: HeroAction): Step {
       ...drawn,
       hero: { ...hero, trick: 0, steady: false, wine: false },
     };
-    const kind = trick > 0 ? 'tricked' : 'attack';
+    const kind = trick > 0 && !state.opponent.protected ? 'tricked' : 'attack';
     return then(hitOpponent(after, kind, damage, guarded), (next) =>
       guarded && state.setup.hard && state.setup.opponent.style === 'guarded'
         ? hitHero(next, 'answer', HARD_ANSWER.multiplier)

@@ -60,7 +60,9 @@ guide:
     life: { name: Barre de vie, text: "À zéro, le duel est perdu. ×3 : il reste trois barres" }
     energy: { name: Barre d’énergie, text: "Pleine, c’est à toi. Le temps s’arrête" }
     attack: { name: Attaquer, text: Frappe tout de suite }
-    trick: { name: Ruser, text: Renforce ta prochaine attaque. Un coup reçu avant l’affaiblit }
+    trick:
+      name: Ruser
+      text: "Renforce ta prochaine attaque. Un coup reçu avant l’affaiblit, une garde l’annule"
     protect: { name: Se protéger, text: Presque plus de dégâts jusqu’à ton prochain tour }
     ability: { name: Pouvoir du héros, text: "Unique à chaque héros. Il se recharge" }
     hint: { name: Le texte, text: "Un grand coup se prépare. Lis-le bien" }
@@ -219,7 +221,7 @@ setup:
     health: "Ce que tu peux perdre en duel avant de tomber."
     strength: "Plus elle est haute, plus tes coups blessent."
     defense: "Réduit les dégâts de chaque coup reçu."
-    cunning: "Renforce l’attaque qui suit une ruse."
+    cunning: "Renforce l’attaque qui suit une ruse, sauf contre une garde."
     divine: "Renforce ton pouvoir : {ability}."
     speed: "Ton tour revient plus vite."
 scene:

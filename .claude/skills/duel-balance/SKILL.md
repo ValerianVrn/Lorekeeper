@@ -9,7 +9,7 @@ Formulas, starting values and limits: `spec.md` section 3. An episode only sets 
 
 ## Steps
 
-1. **Enter the starting values**: the hero's profile, the opponents' style table, the tale level from 3.5.
+1. **Enter the starting values**: the hero's profile, each opponent's style and nature (human or monster, which sets their resistance), the style table, the tale level from 3.5.
 2. **New ability:** write its rule and tests first, then find its strength. It is right when the careful player wins clearly more often in Hard with it than without it, and using it every time it is ready is not always the best move.
 3. **Run the automated duels** (`npx vitest run tests/duels`, which covers every duel in `content/`) at the three difficulties, and read all three players: careful, distracted, only attacks.
 4. **Tune** *v* and *f* until all are within 3.7:
