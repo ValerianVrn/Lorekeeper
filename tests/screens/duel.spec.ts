@@ -200,3 +200,59 @@ test('a blow leaves a white trace, and empties the square of the bar it reaches'
     squares - Math.ceil(health / 250) + 1,
   );
 });
+
+test('a trick that is ready shows until an attack uses it, half empty once a blow weakens it', async ({
+  page,
+}) => {
+  await speedUp(page);
+  await openDuel(page);
+  const sign = page.locator('.trick-sign');
+  const attack = button(page, 'Attaquer');
+  const seen = { whole: false, guarded: false, weakened: false };
+  const over = page
+    .getByRole('heading', { name: 'Tu tombes' })
+    .or(page.getByRole('button', { name: 'Continuer' }));
+  /** False when a blow has just ended the duel: it starts again */
+  const nextTurn = async () => {
+    await acted(page, over);
+    await over.or(page.locator('.duel.choosing')).first().waitFor();
+    if (!(await over.count())) return true;
+    await page.reload();
+    await button(page, 'Entrer').click();
+    await button(page, 'Reprendre').click();
+    await heroTurn(page);
+    return false;
+  };
+  await heroTurn(page);
+  await expect(sign).toBeHidden();
+  await expect(attack).not.toHaveClass(/ready/);
+  for (let round = 0; round < 30 && !Object.values(seen).every(Boolean); round++) {
+    await button(page, 'Ruser').click();
+    if (!(await nextTurn())) continue;
+    await expect(sign).toBeVisible();
+    await expect(attack).toHaveClass(/ready/);
+    const text = (await sign.innerText()) + (await sign.locator('.hidden').textContent());
+    if (text.includes('affaibli')) {
+      seen.weakened = true;
+      await expect(sign.locator('.trick-dot')).toHaveAttribute('style', /50%/);
+      await expect(page.getByRole('status')).toContainText('Un coup a affaibli la ruse');
+      await expectGoodScreen(page);
+    } else {
+      seen.whole = true;
+      expect(text).toContain('Une ruse est prête');
+      await expect(sign.locator('.trick-dot')).toHaveAttribute('style', /100%/);
+    }
+    // A guard leaves it there, and protects it too
+    await button(page, 'Se protéger').click();
+    if (!(await nextTurn())) continue;
+    await expect(sign).toBeVisible();
+    expect(await sign.locator('.hidden').textContent()).toContain(
+      text.includes('affaibli') ? 'affaibli' : 'prête',
+    );
+    seen.guarded = true;
+    await attack.click();
+    if (!(await nextTurn())) continue;
+    await expect(sign).toBeHidden();
+  }
+  expect(seen).toEqual({ whole: true, guarded: true, weakened: true });
+});

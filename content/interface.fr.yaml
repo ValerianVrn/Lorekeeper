@@ -242,7 +242,12 @@ duel:
   turn: À toi, {hero}
   lives: "{hero} : {health} sur {most}. {opponent} : {opponent-health} sur {opponent-most}."
   attack: { name: Attaquer, done: Tu frappes. }
-  trick: { name: Ruser, done: Tu feintes. Il perd ta trace. }
+  trick:
+    name: Ruser
+    done: Tu feintes. Il perd ta trace.
+    # Read by a screen reader, for the sign that stays until the next attack
+    ready: Une ruse est prête pour la prochaine attaque.
+    weakened: "Un coup a affaibli la ruse : elle attend toujours la prochaine attaque."
   protect: { name: Se protéger, done: Tu te mets en garde. }
   recharging: se recharge
   # Beside the hint, when a choice of the tale helps to read the opponent
