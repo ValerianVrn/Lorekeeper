@@ -1,4 +1,4 @@
-import { begin, expect, expectGoodScreen, jump, test } from './helpers.ts';
+import { begin, expect, expectGoodScreen, heroTurn, jump, test } from './helpers.ts';
 
 test('the door, and into the Labyrinth', async ({ page }) => {
   await begin(page);
@@ -71,6 +71,6 @@ test('the tale can be played up to the first duel, and Taurus strikes', async ({
     'Grands coups annoncés',
     'Furieux, il se garde mal',
   ]);
-  await expect(page.getByText('À toi, Thésée')).toBeVisible();
+  await heroTurn(page);
   await expectGoodScreen(page);
 });

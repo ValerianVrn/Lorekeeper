@@ -1,4 +1,4 @@
-import { begin, expect, expectGoodScreen, speedUp, test } from './helpers.ts';
+import { begin, expect, expectGoodScreen, heroTurn, speedUp, test } from './helpers.ts';
 import { fight } from './tale.ts';
 
 test('a scene can be paused, left, and found again', async ({ page }) => {
@@ -41,7 +41,7 @@ test('pausing a duel stops time', async ({ page }) => {
   await expect.poll(bars).not.toEqual(before);
   // The Minotaur's bar is almost full, so he acts first: his blow, or his preparation, then the
   // rest of the hero's bar take 4 to 5 seconds. More than the usual wait on a slow machine
-  await expect(page.getByText('À toi, Thésée')).toBeVisible({ timeout: 15_000 });
+  await heroTurn(page);
 });
 
 test('pausing after a victory leaves the beaten opponent down', async ({ page }) => {
