@@ -14,9 +14,14 @@ import { Deck } from './greek/deck.tsx';
 import { Delos } from './greek/delos.tsx';
 import { Deucalion } from './greek/deucalion.tsx';
 import { Dionysus } from './greek/dionysus.tsx';
+import { Graea, Nymph, Pegasus } from './greek/edge-of-the-world.tsx';
 import { Eleusis } from './greek/eleusis.tsx';
 import { Games } from './greek/games.tsx';
 import { Gate } from './greek/gate.tsx';
+import { Athena, Hermes } from './greek/gods.tsx';
+import { GorgonRocks } from './greek/gorgon-rocks.tsx';
+import { GorgonSister, Medusa } from './greek/gorgons.tsx';
+import { GreyLand } from './greek/grey-land.tsx';
 import { GuestRoom } from './greek/guest-room.tsx';
 import { Harbour } from './greek/harbour.tsx';
 import { Isthmus } from './greek/isthmus.tsx';
@@ -26,12 +31,18 @@ import { Medea } from './greek/medea.tsx';
 import { Minos } from './greek/minos.tsx';
 import { Minotaur } from './greek/minotaur.tsx';
 import { Naxos } from './greek/naxos.tsx';
+import { NymphGarden } from './greek/nymph-garden.tsx';
 import { Palace } from './greek/palace.tsx';
 import { AthenianBoy, AthenianGirl, Pilot } from './greek/people.tsx';
 import { Periphetes } from './greek/periphetes.tsx';
+import { Perseus } from './greek/perseus.tsx';
+import { PerseusDawn, PerseusPoster } from './greek/perseus-posters.tsx';
 import { Procrustes } from './greek/procrustes.tsx';
 import { Phytalid, Villager } from './greek/road-people.tsx';
 import { Sciron } from './greek/sciron.tsx';
+import { Seriphos } from './greek/seriphos.tsx';
+import { Danae, Polydectes } from './greek/seriphos-people.tsx';
+import { StoneField } from './greek/stone-field.tsx';
 import { Taurus } from './greek/taurus.tsx';
 import { Theseus } from './greek/theseus.tsx';
 import { TheseusPoster } from './greek/theseus-poster.tsx';
@@ -44,17 +55,27 @@ export const FIGURES: Record<string, Figure> = {
   aegeus: Aegeus,
   aethra: Aethra,
   ariadne: Ariadne,
+  athena: Athena,
   'athenian-boy': AthenianBoy,
   'athenian-girl': AthenianGirl,
   cercyon: Cercyon,
+  danae: Danae,
   deucalion: Deucalion,
   dionysus: Dionysus,
+  'gorgon-sister': GorgonSister,
+  graea: Graea,
+  hermes: Hermes,
   medea: Medea,
+  medusa: Medusa,
   minos: Minos,
   minotaur: Minotaur,
+  nymph: Nymph,
+  pegasus: Pegasus,
   periphetes: Periphetes,
+  perseus: Perseus,
   phytalid: Phytalid,
   pilot: Pilot,
+  polydectes: Polydectes,
   procrustes: Procrustes,
   sciron: Sciron,
   taurus: Taurus,
@@ -72,12 +93,17 @@ export const PLACES: Record<string, FunctionComponent> = {
   eleusis: Eleusis,
   games: Games,
   gate: Gate,
+  'gorgon-rocks': GorgonRocks,
+  'grey-land': GreyLand,
   'guest-room': GuestRoom,
   harbour: Harbour,
   isthmus: Isthmus,
   labyrinth: Labyrinth,
   naxos: Naxos,
+  'nymph-garden': NymphGarden,
   palace: Palace,
+  seriphos: Seriphos,
+  'stone-field': StoneField,
   troezen: Troezen,
   'wood-road': WoodRoad,
 };
@@ -91,6 +117,8 @@ export interface PosterArt {
 export const POSTERS: Record<string, PosterArt> = {
   'black-sail': { Drawing: BlackSail, phone: '-24 104 440 800', wide: '-640 -10 1100 619' },
   'king-and-son': { Drawing: KingAndSon, phone: '-24 104 440 800', wide: '-640 -10 1100 619' },
+  perseus: { Drawing: PerseusPoster, phone: '0 -62 1200 850', wide: '0 -14 1200 675' },
+  'perseus-dawn': { Drawing: PerseusDawn, phone: '-24 104 440 800', wide: '-640 -10 1100 619' },
   theseus: { Drawing: TheseusPoster, phone: '0 -62 1200 850', wide: '0 -14 1200 675' },
   zeus: { Drawing: ZeusPoster, phone: '0 -62 1200 850', wide: '0 -14 1200 675' },
 };
