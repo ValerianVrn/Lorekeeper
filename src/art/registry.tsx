@@ -19,7 +19,9 @@ import { Eleusis } from './greek/eleusis.tsx';
 import { Games } from './greek/games.tsx';
 import { Gate } from './greek/gate.tsx';
 import { Athena, Hermes } from './greek/gods.tsx';
+import { GorgonRocks } from './greek/gorgon-rocks.tsx';
 import { GorgonSister, Medusa } from './greek/gorgons.tsx';
+import { GreyLand } from './greek/grey-land.tsx';
 import { GuestRoom } from './greek/guest-room.tsx';
 import { Harbour } from './greek/harbour.tsx';
 import { Isthmus } from './greek/isthmus.tsx';
@@ -29,6 +31,7 @@ import { Medea } from './greek/medea.tsx';
 import { Minos } from './greek/minos.tsx';
 import { Minotaur } from './greek/minotaur.tsx';
 import { Naxos } from './greek/naxos.tsx';
+import { NymphGarden } from './greek/nymph-garden.tsx';
 import { Palace } from './greek/palace.tsx';
 import { AthenianBoy, AthenianGirl, Pilot } from './greek/people.tsx';
 import { Periphetes } from './greek/periphetes.tsx';
@@ -36,7 +39,9 @@ import { Perseus } from './greek/perseus.tsx';
 import { Procrustes } from './greek/procrustes.tsx';
 import { Phytalid, Villager } from './greek/road-people.tsx';
 import { Sciron } from './greek/sciron.tsx';
+import { Seriphos } from './greek/seriphos.tsx';
 import { Danae, Polydectes } from './greek/seriphos-people.tsx';
+import { StoneField } from './greek/stone-field.tsx';
 import { Taurus } from './greek/taurus.tsx';
 import { Theseus } from './greek/theseus.tsx';
 import { TheseusPoster } from './greek/theseus-poster.tsx';
@@ -87,12 +92,17 @@ export const PLACES: Record<string, FunctionComponent> = {
   eleusis: Eleusis,
   games: Games,
   gate: Gate,
+  'gorgon-rocks': GorgonRocks,
+  'grey-land': GreyLand,
   'guest-room': GuestRoom,
   harbour: Harbour,
   isthmus: Isthmus,
   labyrinth: Labyrinth,
   naxos: Naxos,
+  'nymph-garden': NymphGarden,
   palace: Palace,
+  seriphos: Seriphos,
+  'stone-field': StoneField,
   troezen: Troezen,
   'wood-road': WoodRoad,
 };
