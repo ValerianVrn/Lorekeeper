@@ -325,7 +325,8 @@ h1:focus {
   width: min(100%, 27rem);
   text-align: center;
 }
-.said.later {
+.said.later,
+.versus.later {
   opacity: 0;
 }
 .arrival {
@@ -337,9 +338,6 @@ h1:focus {
 }
 .arrival:focus {
   outline: none;
-}
-.arrival .other {
-  color: var(--text);
 }
 .said p {
   font-size: 1.2rem;

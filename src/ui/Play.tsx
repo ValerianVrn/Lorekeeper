@@ -90,7 +90,8 @@ export function Play({ episode, onLeave }: Props) {
       {curtain && (
         <Curtain
           key={curtain.to.step}
-          {...curtain.arrival}
+          episode={episode}
+          arrival={curtain.arrival}
           black={curtain.black}
           onBlack={() => {
             if (curtain.black) return;

@@ -1,8 +1,15 @@
 // The pace of the story: black screens, crossfades and words. Every other test plays it faster
+import { readFileSync } from 'node:fs';
 import type { Locator, Page } from '@playwright/test';
+import { parse } from 'yaml';
+import type { Episode } from '../../content/schema.ts';
 import { begin, expect, expectGoodScreen, heroTurn, jump, openSetup, test } from './helpers.ts';
 
 test.use({ pace: 'real' });
+
+const { duels } = parse(
+  readFileSync('content/greek/01-theseus-minotaur/episode.yaml', 'utf8'),
+) as Episode;
 
 const curtain = (page: Page) => page.locator('.curtain');
 const button = (page: Page, name: string) => page.getByRole('button', { name });
@@ -119,7 +126,7 @@ test('a duel is announced with both names, and time waits', async ({ page }) => 
   await begin(page, 1, 'crowd-quiet');
   await skipTo(page, button(page, 'Combattre'));
   await button(page, 'Combattre').click();
-  const names = curtain(page).getByRole('heading', { name: /Thésée\s*Taurus/ });
+  const names = curtain(page).getByRole('heading', { name: 'Thésée, Taurus' });
   await expect(names).toBeVisible();
   await expect(curtain(page)).toContainText('jamais vaincu à la lutte');
   await expect(page.locator('.duel')).toBeAttached();
@@ -206,6 +213,81 @@ test('speech is as large as the rest of the text', async ({ page }) => {
 
 test.describe('with reduced motion', () => {
   test.use({ contextOptions: { reducedMotion: 'reduce' } });
+
+  for (const text of ['normal', 'large'])
+    test(`both fighters face each other, whole and still, in ${text} text`, async ({ page }) => {
+      await begin(page, 6, 'duel-taurus');
+      await page.evaluate((size) => {
+        const save = JSON.parse(localStorage.getItem('lorekeeper-trial-6') ?? '');
+        save.settings.text = size;
+        localStorage.setItem('lorekeeper-trial-6', JSON.stringify(save));
+      }, text);
+      for (const { id } of duels) {
+        await jump(page, id);
+        await expect(curtain(page).getByRole('button', { name: 'Combattre' })).toBeInViewport({
+          ratio: 1,
+        });
+        // Each head has its room, on its side of the line, without a word over it
+        const heads = await page.evaluate(() => {
+          const line = document.querySelector<SVGPathElement>('.cut path');
+          const frame = document.querySelector('.versus')?.getBoundingClientRect();
+          if (!line || !frame) return [];
+          const [from, to] = [
+            line.getPointAtLength(0),
+            line.getPointAtLength(line.getTotalLength()),
+          ];
+          return [...document.querySelectorAll<SVGSVGElement>('.fighter-side')].map((drawing) => {
+            const { x, y, width, height } = drawing.viewBox.baseVal;
+            const matrix = drawing.getScreenCTM();
+            const at = (across: number, down: number) =>
+              new DOMPoint(x + width * across, y + height * down).matrixTransform(
+                matrix ?? undefined,
+              );
+            /** Above 0 on the hero's side. The corners by the neck are empty */
+            const side = (point: DOMPoint) => {
+              const [across, down] = [point.x / frame.width, point.y / frame.height];
+              const [a, b] = [(to.x - from.x) / 100, (to.y - from.y) / 100];
+              return a * (from.y / 100 - down) - b * (from.x / 100 - across);
+            };
+            const corners = [
+              at(0.03, 0.06),
+              at(0.97, 0.06),
+              at(0.5, 1),
+              at(0.32, 0.8),
+              at(0.68, 0.8),
+            ];
+            const head = { top: at(0, 0).y, bottom: at(0, 1).y, size: at(0, 1).y - at(0, 0).y };
+            return {
+              sides: corners.map(side),
+              head,
+              inside: head.top >= 0 && at(0, 0).x >= 0 && at(1, 1).x <= frame.width,
+              covered: [...(drawing.parentElement?.querySelectorAll('.fighter-name') ?? [])].some(
+                (name) => {
+                  const { top, bottom } = name.getBoundingClientRect();
+                  return bottom > head.top + 1 && top < head.bottom - 1;
+                },
+              ),
+            };
+          });
+        });
+        expect(heads).toHaveLength(2);
+        for (const [index, { sides, inside, covered, head }] of heads.entries()) {
+          for (const side of sides) expect(index ? -side : side, id).toBeGreaterThan(0);
+          expect({ inside, covered }, id).toEqual({ inside: true, covered: false });
+          expect(head.size, id).toBeGreaterThan(90);
+        }
+        expect(
+          await page.evaluate(
+            () =>
+              document
+                .getAnimations()
+                .filter((one) => (one.effect as KeyframeEffect).target?.closest('.versus')).length,
+          ),
+        ).toBe(0);
+      }
+      await expectGoodScreen(page);
+    });
+
   test('everything is shown at once, but a new place still says its name', async ({ page }) => {
     await begin(page, 1, 'knossos');
     await expect(curtain(page).getByRole('heading', { name: 'Cnossos' })).toBeVisible();

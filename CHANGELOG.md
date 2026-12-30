@@ -6,6 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- A duel is announced face to face: the screen cut in two, the hero above, the opponent below, and a red « Combattre » button
 - The game's icon on iPhone, made from its drawing
 - Each tale shows how many of its cards are won, and the chosen one shows them all, the missing ones in grey with how to win them
 - One or two sentences before each new place, and after each duel, that say how we got there
