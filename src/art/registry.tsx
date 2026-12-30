@@ -2,9 +2,11 @@
 import type { FunctionComponent } from 'preact';
 import type { Figure } from './figure.ts';
 import { Aegeus } from './greek/aegeus.tsx';
+import { Aethra } from './greek/aethra.tsx';
 import { Ariadne } from './greek/ariadne.tsx';
 import { BlackSail } from './greek/black-sail.tsx';
 import { GREEK_CARDS } from './greek/cards.tsx';
+import { Cercyon } from './greek/cercyon.tsx';
 import { Deck } from './greek/deck.tsx';
 import { Delos } from './greek/delos.tsx';
 import { Deucalion } from './greek/deucalion.tsx';
@@ -13,11 +15,16 @@ import { Games } from './greek/games.tsx';
 import { Gate } from './greek/gate.tsx';
 import { Harbour } from './greek/harbour.tsx';
 import { Labyrinth } from './greek/labyrinth.tsx';
+import { Medea } from './greek/medea.tsx';
 import { Minos } from './greek/minos.tsx';
 import { Minotaur } from './greek/minotaur.tsx';
 import { Naxos } from './greek/naxos.tsx';
 import { Palace } from './greek/palace.tsx';
 import { AthenianBoy, AthenianGirl, Pilot } from './greek/people.tsx';
+import { Periphetes } from './greek/periphetes.tsx';
+import { Procrustes } from './greek/procrustes.tsx';
+import { Phytalid, Villager } from './greek/road-people.tsx';
+import { Sciron } from './greek/sciron.tsx';
 import { Taurus } from './greek/taurus.tsx';
 import { Theseus } from './greek/theseus.tsx';
 import { TheseusPoster } from './greek/theseus-poster.tsx';
@@ -26,17 +33,25 @@ import { ZeusPoster } from './greek/zeus-poster.tsx';
 
 export const FIGURES: Record<string, Figure> = {
   aegeus: Aegeus,
+  aethra: Aethra,
   ariadne: Ariadne,
   'athenian-boy': AthenianBoy,
   'athenian-girl': AthenianGirl,
+  cercyon: Cercyon,
   deucalion: Deucalion,
   dionysus: Dionysus,
+  medea: Medea,
   minos: Minos,
   minotaur: Minotaur,
+  periphetes: Periphetes,
+  phytalid: Phytalid,
   pilot: Pilot,
+  procrustes: Procrustes,
+  sciron: Sciron,
   taurus: Taurus,
   theseus: Theseus,
   torch: Torch,
+  villager: Villager,
 };
 
 export const PLACES: Record<string, FunctionComponent> = {

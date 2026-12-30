@@ -118,3 +118,51 @@ export function Head({ skin, shade, line }: { skin: string; shade: string; line:
     </>
   );
 }
+
+/** Lashes at the outer corners of the eyes */
+export const Lashes = () => (
+  <path
+    d="M122 137 l-8 -5 M124 133 l-6 -6 M198 137 l8 -5 M196 133 l6 -6"
+    fill="none"
+    stroke="#1e1512"
+    stroke-width="2.6"
+    stroke-linecap="round"
+  />
+);
+
+/** A closed hand around something upright, its middle at x, y */
+export const Fist = ({
+  x,
+  y,
+  skin,
+  line,
+}: Record<'x' | 'y', number> & Record<'skin' | 'line', string>) => (
+  <g transform={`translate(${x} ${y})`}>
+    <path
+      d="M-24 -4 C-26 -20 -14 -26 0 -26 C18 -26 26 -18 24 -4 L20 24 C16 36 -16 36 -20 24 Z"
+      fill={skin}
+    />
+    <path
+      d="M-12 -10 H22 M-12 4 H21 M-11 17 H19"
+      fill="none"
+      stroke={line}
+      stroke-width="2.4"
+      stroke-linecap="round"
+    />
+  </g>
+);
+
+/** The light of anger behind an opponent who prepares a big blow */
+export const Rage = ({ wide = false }: { wide?: boolean }) => (
+  <g class="rage">
+    <path
+      d={
+        wide
+          ? 'M-54 440 C-52 320 -8 262 88 238 C70 120 110 40 160 40 C210 40 250 120 232 238 C328 262 372 320 374 440 Z'
+          : 'M6 440 C8 320 46 262 100 244 C76 130 102 26 160 14 C218 26 244 130 220 244 C274 262 316 320 316 440 Z'
+      }
+      fill="#ff7a35"
+      opacity=".34"
+    />
+  </g>
+);
