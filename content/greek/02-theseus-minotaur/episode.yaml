@@ -212,7 +212,7 @@ scenes:
     picture:
       place: labyrinth
       figures:
-        - { id: athenian-boy, expression: worried, x: 400, y: 200, scale: 0.8, dark: 0.3 }
+        - { id: athenian-boy, expression: worried, x: 384, y: 204, scale: 0.9, dark: 0.3 }
         - { id: athenian-girl, expression: surprised, x: 250, y: 186, scale: 0.9, dark: 0.15 }
         - { id: theseus, expression: neutral, x: 10, y: 172 }
     next: flight
@@ -222,7 +222,7 @@ scenes:
     picture:
       place: gate
       figures:
-        - { id: theseus, expression: worried, x: -30, y: 176 }
+        - { id: theseus, expression: worried, x: -16, y: 176 }
         - { id: ariadne, expression: worried, x: 330, y: 168 }
     choices:
       - id: pierce-hulls
@@ -243,7 +243,7 @@ scenes:
       place: gate
       figures:
         - { id: deucalion, expression: surprised, x: 330, y: 176, scale: 0.96 }
-        - { id: theseus, expression: determined, x: -20, y: 172 }
+        - { id: theseus, expression: determined, x: -16, y: 172 }
     next: duel-deucalion
 
   - id: captives
@@ -252,8 +252,8 @@ scenes:
     picture:
       place: gate
       figures:
-        - { id: athenian-boy, expression: neutral, x: 360, y: 186, scale: 0.92 }
-        - { id: athenian-girl, expression: neutral, x: -60, y: 186, scale: 0.92 }
+        - { id: athenian-boy, expression: neutral, x: 360, y: 192, scale: 0.92 }
+        - { id: athenian-girl, expression: neutral, x: -6, y: 192, scale: 0.92 }
         - { id: theseus, expression: determined, x: 150, y: 168 }
     next: duel-deucalion
 
@@ -282,7 +282,7 @@ scenes:
     picture:
       place: delos
       figures:
-        - { id: theseus, expression: neutral, x: -60, y: 182, scale: 0.95 }
+        - { id: theseus, expression: neutral, x: -8, y: 182, scale: 0.95 }
     choices:
       - id: lead-dance
         clue: delos.text

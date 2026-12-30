@@ -12,8 +12,8 @@ scenes:
     picture:
       place: troezen
       figures:
-        - { id: theseus, expression: surprised, x: -50, y: 183 }
-        - { id: aethra, expression: worried, x: 372, y: 203 }
+        - { id: theseus, expression: surprised, x: -16, y: 183 }
+        - { id: aethra, expression: worried, x: 345, y: 203 }
     choices:
       - id: ask-father
         clue: rock.text
@@ -29,7 +29,7 @@ scenes:
     picture:
       place: troezen
       figures:
-        - { id: theseus, expression: determined, x: -50, y: 183 }
+        - { id: theseus, expression: determined, x: -16, y: 183 }
         - { id: aethra, expression: worried, x: 340, y: 203 }
     choices:
       - id: take-sea
@@ -38,7 +38,7 @@ scenes:
         picture:
           place: troezen
           figures:
-            - { id: theseus, expression: neutral, x: -50, y: 183 }
+            - { id: theseus, expression: neutral, x: -16, y: 183 }
             - { id: aethra, expression: worried, x: 340, y: 203 }
       - id: take-road
         clue: crossing.text
@@ -49,7 +49,7 @@ scenes:
     picture:
       place: wood-road
       figures:
-        - { id: theseus, expression: worried, x: -20, y: 183 }
+        - { id: theseus, expression: worried, x: -16, y: 183 }
         - { id: periphetes, expression: neutral, x: 330, y: 190, scale: 0.98 }
     choices:
       - id: watch-legs
@@ -69,7 +69,7 @@ scenes:
     picture:
       place: wood-road
       figures:
-        - { id: theseus, expression: determined, x: -40, y: 176 }
+        - { id: theseus, expression: determined, x: -16, y: 176 }
         - { id: periphetes, expression: determined, x: 280, y: 140, scale: 1.1 }
     next: duel-periphetes
 
@@ -88,8 +88,8 @@ scenes:
     picture:
       place: isthmus
       figures:
-        - { id: theseus, expression: neutral, x: -40, y: 183 }
-        - { id: villager, expression: surprised, x: 350, y: 183 }
+        - { id: theseus, expression: neutral, x: -16, y: 183 }
+        - { id: villager, expression: surprised, x: 345, y: 183 }
     choices:
       - id: hear-travellers
         clue: isthmus.text
@@ -105,8 +105,8 @@ scenes:
     picture:
       place: cliffs
       figures:
-        - { id: theseus, expression: worried, x: -50, y: 183 }
-        - { id: sciron, expression: neutral, x: 350, y: 212 }
+        - { id: theseus, expression: worried, x: -16, y: 183 }
+        - { id: sciron, expression: neutral, x: 345, y: 212 }
     choices:
       - id: kneel
         clue: cliff.text
@@ -125,7 +125,7 @@ scenes:
     picture:
       place: cliffs
       figures:
-        - { id: theseus, expression: determined, x: -20, y: 168 }
+        - { id: theseus, expression: determined, x: -16, y: 168 }
         - { id: sciron, expression: surprised, x: 350, y: 200, scale: 0.95 }
     next: duel-sciron
 
@@ -135,7 +135,7 @@ scenes:
     picture:
       place: cliffs
       figures:
-        - { id: theseus, expression: neutral, x: -60, y: 176 }
+        - { id: theseus, expression: neutral, x: -16, y: 176 }
         - { id: sciron, expression: determined, x: 250, y: 150, scale: 1.08 }
     next: duel-sciron
 
@@ -144,7 +144,7 @@ scenes:
     picture:
       place: eleusis
       figures:
-        - { id: theseus, expression: determined, x: -40, y: 183 }
+        - { id: theseus, expression: determined, x: -16, y: 183 }
         - { id: cercyon, expression: neutral, x: 320, y: 173 }
     choices:
       - id: tire-him
@@ -175,7 +175,7 @@ scenes:
     picture:
       place: eleusis
       figures:
-        - { id: cercyon, expression: surprised, x: 300, y: 130, scale: 0.98 }
+        - { id: cercyon, expression: surprised, x: 300, y: 165, scale: 0.98 }
         - { id: theseus, expression: determined, x: 60, y: 176 }
     next: host
 
@@ -184,8 +184,8 @@ scenes:
     picture:
       place: guest-room
       figures:
-        - { id: theseus, expression: neutral, x: -50, y: 183 }
-        - { id: procrustes, expression: neutral, x: 350, y: 181 }
+        - { id: theseus, expression: neutral, x: -16, y: 183 }
+        - { id: procrustes, expression: neutral, x: 345, y: 181 }
     choices:
       - id: ask-others
         clue: host.text
@@ -223,8 +223,8 @@ scenes:
     picture:
       place: cephisus
       figures:
-        - { id: phytalid, expression: neutral, x: -30, y: 205 }
-        - { id: theseus, expression: neutral, x: 360, y: 183 }
+        - { id: phytalid, expression: neutral, x: -16, y: 205 }
+        - { id: theseus, expression: neutral, x: 345, y: 183 }
     choices:
       - id: share-meal
         clue: river.text
@@ -240,8 +240,8 @@ scenes:
     picture:
       place: banquet
       figures:
-        - { id: aegeus, expression: worried, x: -60, y: 181 }
-        - { id: medea, expression: neutral, x: 370, y: 219 }
+        - { id: aegeus, expression: worried, x: -16, y: 181 }
+        - { id: medea, expression: neutral, x: 345, y: 219 }
     choices:
       - id: say-name
         clue: banquet.text
@@ -249,8 +249,8 @@ scenes:
         picture:
           place: banquet
           figures:
-            - { id: theseus, expression: surprised, x: -60, y: 183 }
-            - { id: medea, expression: determined, x: 370, y: 219 }
+            - { id: theseus, expression: surprised, x: -16, y: 183 }
+            - { id: medea, expression: determined, x: 345, y: 219 }
       - id: carve
         clue: banquet.text
         next: end
