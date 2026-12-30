@@ -2,7 +2,7 @@ import { OBJECTS, type ObjectId } from '../../art/icons.tsx';
 import { type Mythology, ui } from '../../content.ts';
 import { DIFFICULTIES } from '../../rules/constants.ts';
 import { itemBonus } from '../../rules/stats.ts';
-import { LeftGifts } from '../ending/Gifts.tsx';
+import { LeftGifts, ownedText } from '../ending/Gifts.tsx';
 import { useGame } from '../game.tsx';
 import { Laurels } from '../Laurels.tsx';
 
@@ -28,7 +28,7 @@ export function ItemsPage({ content }: { content: Mythology }) {
                   {content.text(`aids.${id}.name`)}
                   <small>{content.text(`aids.${id}.effect`)}</small>
                 </span>
-                <em>×{count}</em>
+                <em>{ownedText(count)}</em>
               </li>
             );
           })}

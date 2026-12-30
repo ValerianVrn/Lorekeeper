@@ -2,7 +2,7 @@
 
 A free web RPG to learn the world's mythologies by playing them: illustrated scenes, choices, duels, items and a card collection.
 
-**Current stage: lot 1b**, the whole Minotaur episode: third round built, to play by the author (`docs/roadmap.md`). Order of work: `spec.md`, section 9.
+**Current stage: lot 2**, started: La route d'Athènes, Méduse, then the research for Orphée aux Enfers (`docs/roadmap.md`). Lot 1b, the whole Minotaur episode, is validated.
 
 ## Key documents
 

@@ -246,7 +246,7 @@ They come one after the other, and a tap shows them all: the XP, line by line; t
 
 - **Each XP line has its reason**, and the bar fills at each one, stopping at each level, which rings: laurels and « Conte fini en Moyen +900 XP », an eye and the answer that looked closer, « Regarder la danse +90 XP ». A replay says « Rejoué en Moyen », never how many times. The lines add up to the XP won.
 - **Each card says how it was won**, beside it: the icon of its kind, then « Conte terminé », « Fini en Moyen », or the answer that gave it, in its own words. Cards give no XP, so the two lists stay apart.
-- **Choosing a consumable:** all of them stay visible with their number. The chosen one lights up, ticked, its number goes up by one and the others step back. It can be changed until « Continuer », which saves it; closing the game before keeps the choice for later, as today.
+- **Choosing a consumable:** all of them stay visible with their number. The chosen one lights up, ticked, its number goes up by one and the others step back. It can be changed until « Continuer », which saves it; closing the game before keeps the choice for later. A kind that is full shows « 5/5 » and cannot be taken. When every kind is full, « Continuer » is open, and a sentence says that the consumable is kept for later, in the collection, with the number of those that wait.
 
 ### Story episodes
 

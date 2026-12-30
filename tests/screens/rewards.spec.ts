@@ -1,3 +1,4 @@
+import type { Page } from '@playwright/test';
 import {
   begin,
   expect,
@@ -149,4 +150,63 @@ test('a consumable that was not chosen waits in the collection', async ({ page }
   await page.getByRole('button', { name: 'Prendre' }).click();
   await expect(page.locator('.gift')).toHaveCount(0);
   await expect(page.locator('.thing').filter({ hasText: 'Ambroisie' })).toContainText('×3');
+});
+
+/** Finishes a replay in Easy, with these consumables owned and that many already kept for later */
+async function replayWith(page: Page, consumables: Record<string, number>, gifts = 0) {
+  await begin(page, 9, 'end');
+  await page.evaluate(
+    ([owned, kept]) => {
+      const key = 'lorekeeper-trial-9';
+      const save = JSON.parse(localStorage.getItem(key) ?? '');
+      for (const { preparation } of Object.values<{ preparation: { difficulty: string } }>(
+        save.runs,
+      ))
+        preparation.difficulty = 'easy';
+      Object.assign(save, { consumables: owned, gifts: kept });
+      localStorage.setItem(key, JSON.stringify(save));
+    },
+    [consumables, gifts] as const,
+  );
+  await jump(page, 'end');
+  await page.getByRole('button', { name: 'Continuer' }).click();
+}
+
+test('a kind that is full says 5/5, and the others can be taken', async ({ page }) => {
+  await replayWith(page, { ambrosia: 5, 'maron-wine': 4, moly: 0 });
+  const gift = (name: string) => page.locator('.gift').filter({ hasText: name });
+  await expect(gift('Ambroisie')).toBeDisabled();
+  await expect(gift('Ambroisie').locator('.owned')).toHaveText('5/5');
+  await expect(gift('Vin de Maron').locator('.owned')).toHaveText('×4');
+  await expect(page.locator('.kept')).toHaveCount(0);
+  const goOn = page.getByRole('button', { name: 'Continuer' });
+  await expect(goOn).toBeDisabled();
+  await gift('Vin de Maron').click();
+  await expect(gift('Vin de Maron').locator('.owned')).toHaveText('5/5');
+  await expect(goOn).toBeEnabled();
+  await expectGoodScreen(page);
+});
+
+test('when every kind is full, the consumable is kept for later', async ({ page }) => {
+  const full = { ambrosia: 5, 'maron-wine': 5, moly: 5 };
+  await replayWith(page, full);
+  await expect(page.getByRole('heading', { name: 'Réserves pleines' })).toBeVisible();
+  await expect(page.locator('.gift .owned')).toHaveText(['5/5', '5/5', '5/5']);
+  await expect(page.locator('.kept')).toHaveText(
+    'Un consommable est gardé pour plus tard, dans la collection.',
+  );
+  await expectGoodScreen(page);
+  await page.getByRole('button', { name: 'Continuer' }).click();
+  await expect(page.getByRole('button', { name: 'Jouer' })).toBeVisible();
+
+  // However many replays are played, their number can be read
+  await replayWith(page, full, 12_344);
+  await expect(page.locator('.kept')).toContainText('12\u00a0345 consommables sont gardés');
+  await expectGoodScreen(page);
+  await page.getByRole('button', { name: 'Continuer' }).click();
+  await page.getByRole('button', { name: 'Collection' }).click();
+  await page.getByRole('button', { name: /^Objets/ }).click();
+  await expect(page.locator('.kept')).toHaveText('12\u00a0345 consommables gardés pour plus tard');
+  await expect(page.locator('.thing').filter({ hasText: 'Moly' })).toContainText('5/5');
+  await expectGoodScreen(page);
 });

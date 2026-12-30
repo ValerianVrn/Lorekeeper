@@ -22,10 +22,10 @@ Texts and numbers in the drawings are examples. Mythologies, cycles, episodes, c
 | 10 | Pause | A sheet over the scene or duel: the same buttons, and a note saying where the player will come back | Reprendre; Réglages → 18; Comment jouer → 22; Signaler → 20; Quitter → 3 |
 | 11 | Defeat | The opponent who won, greyed, and the difficulty | Easy: retry → 9, setup → 4, last choice → 6. Medium: retry → 9, restart → 4. Hard: restart → 4. Quitter → 3 |
 | 12 | End of the story | Full-screen picture and closing text, no reward | Continuer → 13 (battle) or 14 (story) |
-| 13 | Rewards, battle episode | One after the other: XP on the level bar, one line per reason, what each stat gained with the level, points to place, new cards, each with how it was won, new item with its effect, difficulty opened; for a replay, one consumable to choose among three | Continuer → 3; a card → 17 |
+| 13 | Rewards, battle episode | One after the other: XP on the level bar, one line per reason, what each stat gained with the level, points to place, new cards, each with how it was won, new item with its effect, difficulty opened; for a replay, one consumable to choose among three, « 5/5 » on a full kind, and how many are kept for later | Continuer → 3; a card → 17 |
 | 14 | Rewards, story episode | XP on the level bar, one line per reason, the row of five eyes with what they earn, the consumables won, to choose, new item, new cards with how each was won | Continuer → 3; a card → 17 |
 | 15 | Collection: cards | One page per cycle, cards grouped by kind; a missing card shows its silhouette | Arrows change cycle; owned card → 17; missing card shows its kind below; Objets → 16 |
-| 16 | Collection: items | Consumables with their number, and those still to choose; items for the whole mythology, then for one hero. A missing item shows its shape, and the tale and difficulty that give it | Cartes → 15 |
+| 16 | Collection: items | Consumables with their number (« 5/5 » when full), and those still to choose, with how many wait; items for the whole mythology, then for one hero. A missing item shows its shape, and the tale and difficulty that give it | Cartes → 15 |
 | 17 | Card in detail | Drawing, how it was won, facts, source | Back to 15, 3 or the rewards; flag → 20 |
 | 18 | Settings | sensitive content, reduced motion, text size, language | Comment jouer → 22; Signaler → 20; Ma sauvegarde → 21; Effacer → 19; Fermer → previous screen |
 | 19 | Erase progress | What will be lost | Keep → 18; erase → 1 |
