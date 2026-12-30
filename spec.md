@@ -227,16 +227,25 @@ One bar is worth **250 health**, for both fighters, and both use the **same colo
 
 Nothing changes at once, and any wait ends with a tap. Times are starting points, to adjust by eye.
 
-- **New place:** fade to black, the name of the place or the moment, then its **link** (section 4) word by word, then the picture and the text. A link waits for a tap; a name alone lasts about 2 s.
+- **New place:** fade to black, the name of the place or the moment, then its **link** (section 4) word by word, then the picture and the text. A « Continuer » button closes it, always: nothing to read ever leaves by itself.
 - **Same place:** the picture stays; only the figures and the text change, in a crossfade.
-- **Text:** the old text fades out completely before the new one starts. The new one takes its full room from the start, so that nothing moves, then appears word by word in one continuous flow, each word fading in. Buttons come last. A screen reader gets whole paragraphs at once.
-- **Answer:** the chosen one stays lit for about 0.8 s while the others fade.
-- **Duel:** both names on black, with a few words about the opponent.
-- With reduced motion, everything appears at once, and the name of a new place is still shown. A scene already read shows its text at once, and its black screen passes without a tap.
+- **Text:** the old text fades out completely before the new one starts, while the picture changes. The new one takes its full room from the start, so that nothing moves, then appears word by word in one continuous flow, each word fading in. Buttons come last. A screen reader gets whole paragraphs at once.
+- **Answer:** the chosen one lights up at once while the others fade. The first new word comes less than 1 s after the tap.
+- **What an answer gives:** just after it, never before, a small sign over the picture shows it for about 3 s: the card with its name, or an eye with « +90 XP ». An answer that changes a duel already has its outcome scene.
+- **Duel:** never like a place. The screen is cut in two by a diagonal, the hero above on orange, the opponent below on red, each sliding in from its side, with both names, a few words about the opponent and a red « Combattre » button.
+- With reduced motion, everything appears at once, and the name of a new place is still shown. A scene already read behaves like a new one: a tap shows its text at once, and « Passer » skips it.
+
+### A trick in a duel
+
+While a trick is ready, a gold sign « Ruse », with its icon, stays under the hero's health bar, and « Attaquer » is lit. A blow that weakens the trick empties half of the sign. Protecting oneself or using the ability leaves it there: only an attack uses it. The rules do not change.
 
 ### Rewards
 
-They come one after the other, and a tap shows them all: the XP bar fills and stops at each level, which rings; then the stats gained, the cards turned over one by one, the item, and the button. Everything is saved before the first movement.
+They come one after the other, and a tap shows them all: the XP, line by line; then the stats gained, the cards one by one, the item, and the button. Everything is saved before the first movement.
+
+- **Each XP line has its reason**, and the bar fills at each one, stopping at each level, which rings: laurels and « Conte fini en Moyen +900 XP », an eye and the answer that looked closer, « Regarder la danse +90 XP ». A replay says « Rejoué en Moyen », never how many times. The lines add up to the XP won.
+- **Each card says how it was won**, beside it: the icon of its kind, then « Conte terminé », « Fini en Moyen », or the answer that gave it, in its own words. Cards give no XP, so the two lists stay apart.
+- **Choosing a consumable:** all of them stay visible with their number. The chosen one lights up, ticked, its number goes up by one and the others step back. It can be changed until « Continuer », which saves it; closing the game before keeps the choice for later, as today.
 
 ### Explaining the game
 
