@@ -177,6 +177,11 @@ gifts:
   title: Un consommable au choix
   # Nothing can be taken: five of each at most
   full: Réserves pleines
+  # Those that wait, said after a tale, then in the collection itself
+  later-one: "Un consommable est gardé pour plus tard, dans la collection."
+  later: "{count} consommables sont gardés pour plus tard, dans la collection."
+  here-one: Un consommable gardé pour plus tard
+  here: "{count} consommables gardés pour plus tard"
 stats:
   health: Vie
   strength: Force

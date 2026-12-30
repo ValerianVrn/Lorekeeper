@@ -42,68 +42,29 @@ Then, in order:
 
 Duels are fun, Hard is worth training for, the link between a choice and its duel is clear. The last remarks are done: placing many points in one gesture, saying what the thread does on a phone, the hero's portrait.
 
-### Lot 1b: third round, to play by the author
+### Lot 1b: validated by the author on 2026-12-30
 
-The author played the second round and finds it very nice. This short third round comes before lot 2, whose tales use the same screens. Rules in `spec.md`, section 5; screens in `docs/screens.md`; playable drawing in `docs/art/mockups/tale-round-3.html`, approved. All are in the game:
-
-1. **Pace:** scenes already read come word by word like new ones. Every black screen waits for its button. The first new word comes about 0.6 s after an answer, instead of 1.3 to 2 s. Speech is as large as the rest of the text.
-2. **Announcement of a duel**, face to face.
-3. **A trick that is ready** is shown.
-4. **What an answer gives**, just after it.
-5. **Rewards** with their reasons, and a consumable that is visibly chosen.
-6. **Chosen difficulty** filled, the others dimmed, no tick. « Reprendre » with the laurels of its difficulty.
-7. **Collection** button on every menu page and the hero setup; cards of a tale that open; a name written once.
-8. **Menus without « tu »** (`intent.md`, "Speaking to the player").
-9. **Posters on a phone** fill the width.
-
-**To play:** the whole tale again on a phone, with the scenes already read; the three duels, for their announcement and the « Ruse » sign, once with a guard and once without; Délos with one answer, then the other; a replay, to choose a consumable; the cards in the list of tales, and « Collection » from the hero setup. Then the announcement of a duel on a computer. `?niveau=9` for Hard.
-
-**To judge:** the pace after an answer; whether a duel feels like a duel before it begins; whether the sign makes tricks clearer; whether each reward says where it comes from; the new top line of the hero setup; the tone of the menus.
-
-**Settled without the author, to confirm:**
-
-- On a computer, the diagonal of a duel stands up: the hero above on the left, the opponent below on the right. The drawing only shows a phone.
-- A tap anywhere on a black screen goes on too, not only its button, once everything is said.
-- Coming back from an answer that contradicts the myth shows the choice at once, not word by word.
-- « Ruse » comes under the labels of the choices, so that they do not move when it appears.
-- The rewards quote an answer in full: « Les regarder, puis danser avec eux ».
-- After a replay, « Continuer » waits for a consumable, as in the drawing. One left by closing the game is chosen later in the collection.
-- « Reprendre » no longer names its scene.
-- In the hero setup, « Retour », « Collection » and « ? » are on one line at the top.
-- « Garder ma progression », « Effacer ma progression » and « Ma sauvegarde » stay: there, the player speaks.
-
-### Lot 1b: second round, played by the author
-
-The author found the first version very nice, and asked for nine changes (rules and transitions in `spec.md`, screens in `docs/screens.md`, playable drawing in `docs/art/mockups/tale-round-2.html`). All are in the game:
-
-1. **Rules:** a guard cancels the bonus of a trick; opponents resist blows, so they have less health for the same difficulty. Deucalion tuned again.
-2. **Health bars** that can be compared: same colours, number inside, small squares, a white trace after each blow.
-3. **Transitions** between places, inside a place, of the text, after an answer, before a duel.
-4. **Links** between scenes, and the contradictions of the tale corrected.
-5. **Rewards** one after the other.
-6. **Episode list:** card count per tale, and all the cards of the chosen one.
-7. **Silence** until the audio lot.
-8. **Naxos** without the vine, in the scene, its picture and the Dionysos card.
-9. **iPhone icon**, made from `docs/art/icon.svg` (ADR 0011).
-
-**To play:** the whole tale with one answer, then the other, on a phone; Deucalion with a trick kept until the shields part; `?niveau=9` for Hard; on an iPhone, installing the game.
-
-**To judge:** the pace of the words and of the black screens; whether each link says where, when and why; whether health can be compared at a glance; the rewards; the list of cards.
-
-**Settled without the author, to confirm:**
-
-- The companions go into the Labyrinth and wait in the first corridor. Everything there happens in one night.
-- Minos keeps the captives after Taurus, although Philochorus says he gave them back: the Taurus card tells that version.
-- The door of the Labyrinth is drawn inside the palace, then outside, above the port. The texts do not hide it.
-- On the Dionysos card, the vine became Ariane's crown among the stars.
-- Taurus and the Minotaur keep their numbers: nothing better was found within the limits. In Medium, Taurus sits on the edge of one limit (97%).
-- Nothing on the screen says that a guard has just cancelled a trick; only « Comment jouer » and the « i » of Ruse do.
-
-**Answers to the open questions:** the way to Hard stays long until lot 2 brings other tales. A defeat in Hard still starts the tale again. Both are judged again at the end of lot 2.
+The whole Minotaur episode, in three rounds: the tale and its screens; then rules, transitions, links and rewards; then the announcement of duels, the « Ruse » sign, what each answer gives and the chosen difficulty. Rules are in `spec.md`, screens in `docs/screens.md`, playable drawings in `docs/art/mockups/`.
 
 `?niveau=9` at the end of the address lends a player of that level, whose progress is kept apart: **to remove before the public release** (`src/save/trial.ts`).
 
-**Results of the balance.** Share of 1,000 automated duels won, from the worst to the best path of answers, at levels 1, 4 and 9, with points spread out and the items of `spec.md`, section 3.7:
+**Answers still open**, judged again at the end of lot 2: the way to Hard stays long until lot 2 brings other tales; a defeat in Hard still starts the tale again.
+
+### Lot 2: started on 2026-12-30
+
+In this order, made with the recipe of `spec.md`, section 4:
+
+1. Consumables after a replay: a full kind says « 5/5 », and what cannot be taken is kept for later
+2. **La route d'Athènes**, the first tale of the Thésée cycle, which now teaches the game. Le Minotaure becomes the second one, with its duels tuned again
+3. **Méduse**, with a new hero, Persée, and his ability
+4. **Orphée aux Enfers**: the research only, while the author decides how story episodes are played
+5. Save codes and reports: later, not in the present work
+
+**Questions for the author:** none yet.
+
+### Results of the balance
+
+**Lot 1b.** Share of 1,000 automated duels won, from the worst to the best path of answers, at levels 1, 4 and 9, with points spread out and the items of `spec.md`, section 3.7:
 
 | Player | Duel | Easy | Medium | Hard |
 |---|---|---|---|---|
