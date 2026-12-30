@@ -12,6 +12,7 @@ import {
   HEAL_SHARE,
   HURT_TRICK_SHARE,
   type ItemEffect,
+  LAST_STROKE,
   LESS_DEFENSE,
   LESS_HEALTH,
   LUCK,
@@ -84,6 +85,10 @@ export interface DuelState {
     itemEffects: readonly ItemEffect[];
     /** A trick that a blow cannot weaken */
     steady: boolean;
+    /** A blow that comes before the hero's next turn will miss */
+    dodging: boolean;
+    /** The trick serves one more attack after this one */
+    doubled: boolean;
     /** The guard that took no time covers the action that follows it too */
     swiftGuard: boolean;
   };
@@ -116,6 +121,9 @@ export type DuelEvent =
       broke?: true;
     }
   | { type: 'trick' }
+  /** The hero is ready to dodge, then has dodged a blow of that kind */
+  | { type: 'poise' }
+  | { type: 'dodge'; kind: BlowKind }
   /** `swift`: the turn is not used up */
   | { type: 'protect'; who: Side; swift?: true }
   | { type: 'prepare' }
@@ -157,6 +165,8 @@ export function createDuel(setup: DuelSetup): DuelState {
       aids: setup.aids ?? [],
       itemEffects: setup.itemEffects ?? [],
       steady: false,
+      dodging: false,
+      doubled: false,
       swiftGuard: false,
     },
     opponent: {
@@ -224,18 +234,24 @@ export function attackDamage(state: DuelState): number {
   const guarded = hero.trick > 0 ? 1 : GUARDED_DAMAGE;
   const wine = hero.wine ? WINE.attack : 1;
   const multiplier = (opponent.protected ? guarded : trickMultiplier(state, hero.trick)) * wine;
-  return blow(state, setup.stats.strength, opponent.defense, multiplier);
+  const usual = blow(state, setup.stats.strength, opponent.defense, multiplier);
+  const last =
+    hero.itemEffects.includes('last-stroke') && opponent.health <= opponent.most * LAST_STROKE;
+  // Enough whatever the luck
+  return last ? Math.max(usual, (opponent.health + 1) / (1 - LUCK)) : usual;
 }
 
-/** Share of the last blow that the ability sends back */
+/** What the ability does, by its Divin: the share of the last blow sent back, or of the energy given back by a dodge */
 export function abilityShare(state: DuelState): number {
-  const { returned, most } = ABILITIES[state.setup.ability];
-  return Math.min(most, (returned * state.setup.stats.divine) / scale(state));
+  const { share, most } = ABILITIES[state.setup.ability];
+  return Math.min(most, (share * state.setup.stats.divine) / scale(state));
 }
 
-/** What the ability would take from the opponent now, 0 when there is nothing to send back */
+/** What the ability would take from the opponent now, 0 when it takes nothing */
 export const abilityDamage = (state: DuelState) =>
-  Math.round((state.hero.lastBlow * abilityShare(state)) / state.setup.opponent.resistance);
+  state.setup.ability === 'juste-retour'
+    ? Math.round((state.hero.lastBlow * abilityShare(state)) / state.setup.opponent.resistance)
+    : 0;
 
 /** What a blow of the opponent takes from the hero now, before luck */
 export function blowTaken(state: DuelState, multiplier: number): number {
@@ -253,7 +269,11 @@ const healing = (state: DuelState, effect: AidEffect) => {
 
 export function canAct(state: DuelState, action: HeroAction): boolean {
   if (state.winner) return false;
-  if (action === 'ability') return state.hero.recharge === 0 && abilityDamage(state) > 0;
+  if (action === 'ability') {
+    const { hero, setup } = state;
+    const useful = setup.ability === 'winged-sandals' ? !hero.dodging : abilityDamage(state) > 0;
+    return hero.recharge === 0 && useful;
+  }
   // A trick that is still whole gains nothing from another
   if (action === 'trick') return state.hero.trick < 1;
   // Already behind a guard that took no time
@@ -282,6 +302,13 @@ function hitOpponent(
 }
 
 function hitHero(before: DuelState, kind: BlowKind, multiplier: number): Step {
+  if (before.hero.dodging) {
+    const energy = Math.min(1, before.hero.energy + abilityShare(before));
+    return [
+      { ...before, hero: { ...before.hero, dodging: false, energy } },
+      [{ type: 'dodge', kind }],
+    ];
+  }
   const [damage, state] = lucky(before, blowTaken(before, multiplier));
   const { hero } = state;
   const health = Math.max(0, hero.health - damage);
@@ -330,6 +357,7 @@ export function heroAct(before: DuelState, action: HeroAction): Step {
     ...before.hero,
     energy: 0,
     protected: before.hero.swiftGuard,
+    dodging: false,
     swiftGuard: false,
     recharge: Math.max(0, before.hero.recharge - 1),
   };
@@ -343,7 +371,15 @@ export function heroAct(before: DuelState, action: HeroAction): Step {
     const itemEffects = hero.itemEffects.filter((effect) => !breaks || effect !== 'charge-breaker');
     const after: DuelState = {
       ...drawn,
-      hero: { ...hero, trick: 0, steady: false, wine: false, itemEffects },
+      // A trick seen by no one is still there for a second attack
+      hero: {
+        ...hero,
+        trick: hero.doubled ? trick : 0,
+        doubled: false,
+        steady: false,
+        wine: false,
+        itemEffects,
+      },
       opponent: breaks
         ? { ...drawn.opponent, preparing: false, secondCharge: false }
         : drawn.opponent,
@@ -357,8 +393,12 @@ export function heroAct(before: DuelState, action: HeroAction): Step {
   }
   if (action === 'trick') {
     const steady = hero.itemEffects.includes('steady-trick');
-    const itemEffects = hero.itemEffects.filter((effect) => effect !== 'steady-trick');
-    return [{ ...state, hero: { ...hero, trick: 1, steady, itemEffects } }, [{ type: 'trick' }]];
+    const doubled = hero.itemEffects.includes('double-trick');
+    const itemEffects = hero.itemEffects.filter(
+      (effect) => effect !== 'steady-trick' && effect !== 'double-trick',
+    );
+    const tricked = { ...hero, trick: 1, steady, doubled, itemEffects };
+    return [{ ...state, hero: tricked }, [{ type: 'trick' }]];
   }
   if (action === 'protect')
     return [{ ...state, hero: { ...hero, protected: true } }, [{ type: 'protect', who: 'hero' }]];
@@ -367,6 +407,11 @@ export function heroAct(before: DuelState, action: HeroAction): Step {
     const atOnce = hero.itemEffects.includes('ready-ability');
     const recharge = atOnce ? 0 : ABILITIES[state.setup.ability].recharge - 1;
     const itemEffects = hero.itemEffects.filter((effect) => effect !== 'ready-ability');
+    if (state.setup.ability === 'winged-sandals')
+      return [
+        { ...state, hero: { ...hero, dodging: true, recharge, itemEffects } },
+        [{ type: 'poise' }],
+      ];
     const after: DuelState = { ...state, hero: { ...hero, lastBlow: 0, recharge, itemEffects } };
     return hitOpponent(after, 'ability', abilityDamage(before));
   }

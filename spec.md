@@ -57,6 +57,7 @@ A bar fills in 3 seconds × 150 / Vitesse. When the player's bar is full, **ever
 | Trick | The next attack is × (1 + Ruse / Base(opponent's level)). A hit taken before it halves this bonus, once, unless the player was protected. Not possible while a whole trick is waiting. Against a guard, the bonus is lost (3.4) |
 | Protect | Damage taken × 0.22 until the player's next turn |
 | Juste retour | Last blow received × 1.5 × Divin / Base(opponent's level), at most × 2.5, ignoring protection. That blow is then used up. Recharges in 4 turns |
+| Les sandales ailées | A blow that comes before the hero's next turn misses him, and gives back 0.45 × Divin / Base(opponent's level) of his energy, at most a full bar. Recharges in 4 turns |
 | Ambroisie | Uses the turn. +20% of Vie |
 | Vin de Maron | Uses the turn. Next attack × 1.8, damage taken × 1.3 until then |
 | Moly | Uses the turn. Cancels the big blow being prepared |
@@ -99,6 +100,8 @@ An opponent has Défense = Ref × *r*, Vie = Ref × *v* / *r* and Force = Ref ×
 | Couronne d'Ariane, rare | The first trick is not weakened by a blow | Divin 20%, unchanged | 69 · 37%, against 69 · 36% with the stat alone |
 | Corne du Kératon, unique | The first guard takes no time, and lasts one action longer | Force 10% instead of 30% | 87 · 64%, against 82 · 40% for a plain 30% |
 | Épée d'Égée, rare | The first use of the ability does not have to recharge | Ruse 20%, unchanged | 58 · 92%, against 51 · 88% with the stat alone |
+| Casque d'Hadès, rare | The first trick serves two attacks | Défense | Set with *Méduse* |
+| Harpè d'adamant, unique | An attack ends the duel when the opponent has 20% of their health or less | Divin | Set with *Méduse* |
 | Massue de Périphétès, unique | The first attack on an opponent preparing a big blow stops it | Force 10% instead of 30% | 66 · 91%, against 64 · 95% for a plain 30% |
 
   Measured at level 9, wearing that item only: the first two on the Minotaur of lot 1a, after either answer (51 · 25% with nothing), the others on Périphétès, without an answer that helps, then acting first (42 · 80% with nothing). With the full 30%, the horn wins 95 · 77%: too much for one item.
@@ -148,7 +151,9 @@ A careful duel lasts 6 to 16 player turns.
 - Two answers that help too differently cannot share a duel: an *enraged* Procuste against one surprised in his sleep (*full bar*) stayed 25 to 30 points apart in Hard, whatever *v* and *f*. With *less defense* instead, they are 15 apart. Change an effect before the numbers.
 - « Item expected at that point » is now the one the tale itself gives, so that a new tale never changes the tuning of an older one.
 
-Other abilities are not simulated yet.
+**Les sandales ailées**, against three opponents of level 12 in Hard, in automated duels. The careful player wins 22% against a swift one without the ability, and 55% by keeping it for the big blows. Used every time it is ready, it falls to 8%. A dodge that waited for the next blow, however late, was always worth using (71% and more), so it only lasts until the next turn. Without the energy given back, Divin changed nothing.
+
+The abilities of the other heroes are not simulated yet.
 
 ## 4. Making an episode
 

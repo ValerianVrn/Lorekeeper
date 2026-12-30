@@ -41,8 +41,12 @@ export const careful: Player = (state) => {
   if (ability >= opponent.health) return 'ability';
 
   const comesFirst = opponentComesFirst(state);
-  if (opponent.preparing && comesFirst && !hero.swiftGuard)
-    return breaksCharge(state) ? 'attack' : (aid(state, 'cancel') ?? 'protect');
+  const dodges = state.setup.ability === 'winged-sandals' && canAct(state, 'ability');
+  if (opponent.preparing && comesFirst && !hero.swiftGuard && !hero.dodging) {
+    if (breaksCharge(state)) return 'attack';
+    // He keeps the dodge for the big blows
+    return dodges ? 'ability' : (aid(state, 'cancel') ?? 'protect');
+  }
 
   if (hero.health <= hero.most / 2) {
     if (hero.lastLoss >= hero.most / 4) {
@@ -59,7 +63,8 @@ export const careful: Player = (state) => {
   if (waits) return canAct(state, 'protect') ? 'protect' : 'attack';
   if (hero.trick > 0) return 'attack';
   // A trick pays when no blow is about to spoil it, or when a guard would soften an attack anyway
-  const safe = !comesFirst || hero.swiftGuard || hero.itemEffects.includes('steady-trick');
+  const safe =
+    !comesFirst || hero.dodging || hero.swiftGuard || hero.itemEffects.includes('steady-trick');
   const worthIt = safe || opponent.protected || trickMultiplier(state) > 2.3;
   return worthIt ? 'trick' : 'attack';
 };
@@ -69,7 +74,7 @@ export const distracted: Player = (state, chance) => {
   const { hero, opponent } = state;
   // Told plainly, he misses one in ten, and answers most of the others well
   if (opponent.preparing && opponent.plain && chance() > 0.3) return careful(state, chance);
-  if (opponent.preparing && !hero.swiftGuard && chance() > 0.4) return 'protect';
+  if (opponent.preparing && !hero.swiftGuard && !hero.dodging && chance() > 0.4) return 'protect';
   if (canAct(state, 'ability') && chance() < 0.5) return 'ability';
   if (state.hero.trick === 0 && chance() < 0.1) return 'trick';
   return 'attack';

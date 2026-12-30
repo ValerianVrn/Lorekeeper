@@ -4,7 +4,7 @@ What happens, what the player chooses and what they win. The script is `texts.fr
 
 - Cycle: Persée, first episode. The cycle opens after two finished Greek tales, and the next episode is *Andromède*
 - Kind: battle, one duel, about 15 minutes the first time
-- Protagonist: Persée, balanced. Ability: **Les sandales ailées**, dodges the next blow, and gives some of the energy back when it happens: more with Divin
+- Protagonist: Persée, balanced. Ability: **Les sandales ailées**, dodges a blow that comes before his next turn, and gives some of the energy back: more with Divin
 - Sensitive: no. Polydectès wants to marry Danaé, who refuses: one sentence. What Ovid tells of Poséidon and Méduse is left out. The blow that kills Méduse is seen in the shield, as a flash
 
 ## The question of this myth

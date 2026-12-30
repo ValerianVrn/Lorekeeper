@@ -126,6 +126,8 @@ export const opponentsSchema = z.record(
     nature: keysOf<Nature>(RESISTANCES),
     /** Where and how large the opponent stands in a duel, in a place drawn in 690 by 600 */
     stand: z.strictObject({ x: z.number(), y: z.number(), scale: z.number().positive() }),
+    /** Strikes from afar: a look for the big blow, and no body that rushes forward */
+    gaze: z.literal(true).optional(),
     /** Shown greyed after a defeat, instead of the opponent in the place of the duel */
     poster: id.optional(),
   }),
