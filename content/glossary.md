@@ -47,6 +47,40 @@ Names of figures, places and objects. Player texts use the French form, document
 | megara | Megara | Mégare | Place |
 | eleusis | Eleusis | Éleusis | Place |
 | cephisus | Cephisus | le Céphise | Place: river near Athens |
+| orpheus | Orpheus | Orphée | Singer of Thrace, son of Calliope and Oeagrus |
+| eurydice | Eurydice | Eurydice | Wife of Orpheus; Agriope in Hermesianax |
+| hades | Hades | Hadès | God, king of the dead; also called Pluto / Pluton |
+| persephone | Persephone | Perséphone | Goddess, queen of the dead; Latin name Proserpina / Proserpine |
+| hermes | Hermes | Hermès | God, maker of the first lyre; Latin name Mercury / Mercure |
+| hymenaeus | Hymen | Hyménée | God of weddings |
+| calliope | Calliope | Calliope | Muse, mother of Orpheus |
+| muses | the Muses | les Muses | Goddesses of song |
+| oeagrus | Oeagrus | Œagre | Thracian, father of Orpheus |
+| cerberus | Cerberus | Cerbère | Three-headed dog of the Underworld |
+| charon | Charon | Charon | Ferryman of the dead |
+| erinyes | the Erinyes | les Érinyes | Also Eumenides / Euménides; Latin name Furies / Furies |
+| tantalus | Tantalus | Tantale | Punished in the Underworld: the water flees him |
+| sisyphus | Sisyphus | Sisyphe | Punished in the Underworld: the rock |
+| ixion | Ixion | Ixion | Punished in the Underworld: the wheel |
+| tityos | Tityos | Tityos | Punished in the Underworld: the vultures |
+| danaids | the Danaids | les Danaïdes | Punished in the Underworld: the urns; Belides in Ovid |
+| naiads | the Naiads | les Naïades | Nymphs of fresh water |
+| dryads | the Dryads | les Dryades | Nymphs of the trees |
+| maenads | the Maenads | les Ménades | Women who follow Dionysus; Latin name Bacchantes / Bacchantes |
+| aristaeus | Aristaeus | Aristée | Beekeeper, son of Apollo and Cyrene; only in Virgil's version |
+| underworld | the Underworld | les Enfers | Place: the land of the dead; always plural in French |
+| styx | Styx | Styx | Place: river of the Underworld |
+| cocytus | Cocytus | Cocyte | Place: river of the Underworld |
+| taenarum | Taenarum | Ténare | Place: cape in the south of the Peloponnese, a way into the Underworld |
+| thrace | Thrace | Thrace | Place |
+| rhodope | Rhodope | Rhodope | Place: mountain of Thrace |
+| haemus | Haemus | Hémus | Place: mountain of Thrace |
+| strymon | Strymon | Strymon | Place: river of Thrace |
+| hebrus | Hebrus | Hèbre | Place: river of Thrace |
+| pieria | Pieria | Piérie | Place: region below Olympus, home of Orpheus or his tomb |
+| lesbos | Lesbos | Lesbos | Place: island |
+| methymna | Methymna | Méthymne | Place: town of Lesbos |
+| orpheus-lyre | the Lyre of Orpheus | la Lyre d'Orphée | Object; also the constellation of the Lyre / la Lyre |
 
 ## Address (tu / vous) in French
 
