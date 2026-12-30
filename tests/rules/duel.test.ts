@@ -304,3 +304,25 @@ test('an answer can lower the defense of the opponent, or make their big blows p
   expect(blowTaken(duel, 1)).toBe(blowTaken(plain, 1));
   expect([plain.opponent.plain, duel.opponent.plain]).toEqual([false, true]);
 });
+
+test('with the sword, the ability is ready again after its first use, then recharges', () => {
+  const [struck] = opponentDoes(createDuel(setup({ itemEffects: ['ready-ability'] })), 'blow');
+  const [again] = opponentDoes(act(struck, 'ability'), 'blow');
+  expect(canAct(again, 'ability')).toBe(true);
+  const [last] = opponentDoes(act(again, 'ability'), 'blow');
+  expect(last.hero.recharge).toBe(3);
+  expect(canAct(last, 'ability')).toBe(false);
+});
+
+test('with the club, the first attack on a big blow being prepared stops it', () => {
+  const armed = createDuel(setup({ itemEffects: ['charge-breaker'] }));
+  // Kept as long as nothing is being prepared
+  const [ready] = opponentDoes(act(armed, 'attack'), 'prepare');
+  const [after, [blow]] = heroAct(ready, 'attack');
+  expect(blow).toMatchObject({ type: 'blow', broke: true });
+  expect(after.opponent.preparing).toBe(false);
+  const [twice] = opponentDoes(after, 'prepare');
+  const [next, [ordinary]] = heroAct(twice, 'attack');
+  expect(ordinary).not.toHaveProperty('broke');
+  expect(next.opponent.preparing).toBe(true);
+});

@@ -224,6 +224,8 @@ setup:
   item-effect:
     steady-trick: "Première ruse : un coup reçu ne l’affaiblit pas"
     swift-guard: "Première protection : elle ne prend pas de tour"
+    ready-ability: "Premier usage du pouvoir : il est prêt à resservir"
+    charge-breaker: "Première attaque contre un grand coup préparé : elle l’annule"
   # What each stat changes. The screen adds how much, in percent, from the rules
   effect:
     health: Santé
@@ -257,7 +259,7 @@ scene:
 duel:
   turn: À toi, {hero}
   lives: "{hero} : {health} sur {most}. {opponent} : {opponent-health} sur {opponent-most}."
-  attack: { name: Attaquer, done: Tu frappes. }
+  attack: { name: Attaquer, done: Tu frappes., broke: Ton coup brise son élan. }
   trick:
     name: Ruser
     done: Tu feintes. Il perd ta trace.

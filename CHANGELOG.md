@@ -6,6 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- Two more effects for rare and unique items: an ability ready again after its first use, and a first attack that stops a big blow
 - After a replay, a full kind of consumable says « 5/5 ». When all are full, the consumable is kept for later in the collection, which says how many wait
 - A « Collection » button at the top of every menu page and of the hero setup, which finds everything as it was. In the list of tales, the cards are larger and open
 - Just after an answer, a small sign over the picture shows what it gave: a card with its name, or an eye with the XP
