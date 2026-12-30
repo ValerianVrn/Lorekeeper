@@ -54,6 +54,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- After a victory, closing the pause sheet no longer makes the beaten opponent fall again
 - Many points are placed in one gesture, by sliding on a stat
 - An object in a duel shows its name, and says what it does before it is used
 - The hero's portrait in the setup is no longer cut

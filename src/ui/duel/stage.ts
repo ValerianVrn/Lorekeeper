@@ -56,12 +56,13 @@ export class Stage {
 
   pause() {
     this.paused = true;
-    for (const animation of this.running) animation.pause();
+    // A finished movement is left alone: played again, it would start over
+    for (const animation of this.running) if (animation.playState === 'running') animation.pause();
   }
 
   resume() {
     this.paused = false;
-    for (const animation of this.running) animation.play();
+    for (const animation of this.running) if (animation.playState === 'paused') animation.play();
   }
 
   clear() {
