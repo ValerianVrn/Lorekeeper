@@ -196,6 +196,7 @@ export function DuelScreen(props: Props) {
                   </li>
                 ))}
             </ul>
+            {side === 'hero' && <TrickSign left={state.hero.trick} />}
           </div>
         ))}
         {tools && <div class="duel-tools">{tools}</div>}
@@ -220,6 +221,7 @@ export function DuelScreen(props: Props) {
           <>
             <p>{ui('duel.turn', { hero: names.hero })}</p>
             <p>{lives(state, names)}</p>
+            {state.hero.trick > 0 && <p>{trickText(state.hero.trick)}</p>}
           </>
         )}
       </div>
@@ -237,12 +239,13 @@ export function DuelScreen(props: Props) {
             {ACTIONS.map((action) => {
               const isAbility = action === 'ability';
               const { ability } = setup;
+              const ready = action === 'attack' && state.hero.trick > 0;
               const waited = 1 - state.hero.recharge / ABILITIES[ability].recharge;
               return (
                 <button
                   key={action}
                   type="button"
-                  class={`action${taught(lesson, action)}`}
+                  class={`action${taught(lesson, action)}${ready ? ' ready' : ''}`}
                   aria-disabled={!choosing || !canAct(state, action)}
                   data-off={!canAct(state, action) || undefined}
                   onClick={() => choose(action)}
@@ -306,6 +309,21 @@ const standing = ({ x, y, scale }: Stand) => `translate(${x} ${y}) scale(${scale
 function there<Part>(part: Part | null): Part {
   if (!part) throw new Error('The duel is not on the screen');
   return part;
+}
+
+const trickText = (left: number) => ui(left < 1 ? 'duel.trick.weakened' : 'duel.trick.ready');
+
+/** Stays until an attack uses the trick. A blow that weakens it empties half of the sign */
+function TrickSign({ left }: { left: number }) {
+  return (
+    <p class={left ? 'trick-sign' : 'trick-sign none'} aria-hidden={left === 0}>
+      <span class="trick-dot" style={{ '--left': `${100 * left}%` }}>
+        <Icon name="cunning" />
+      </span>
+      <span aria-hidden="true">{ui('stats.cunning')}</span>
+      <span class="hidden">{left > 0 && trickText(left)}</span>
+    </p>
+  );
 }
 
 /** Two arcs of light in front of a protected fighter */

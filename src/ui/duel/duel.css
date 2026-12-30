@@ -220,6 +220,37 @@
   color: inherit;
 }
 
+/* A trick still to be used */
+.trick-sign {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.4rem;
+  padding: 0.15rem 0.7rem 0.15rem 0.2rem;
+  border: 2px solid #ffc65c;
+  border-radius: 2rem;
+  background: #2b1705ee;
+  font-weight: 600;
+  color: #ffe2a6;
+}
+.trick-sign.none {
+  visibility: hidden;
+  opacity: 0;
+}
+.trick-dot {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 1.5px solid #ffc65c;
+  border-radius: 50%;
+  background: linear-gradient(#0000 calc(100% - var(--left)), #ffc65c calc(100% - var(--left)));
+}
+.trick-dot .icon {
+  color: #fff;
+  filter: drop-shadow(0 0 1.5px #000) drop-shadow(0 0 1.5px #000);
+}
+
 /* What the opponent prepares, beside them, and what a first duel explains */
 .says {
   display: grid;
@@ -377,6 +408,11 @@
 .duel.choosing .action:not([data-off]) {
   border-color: #c9794a;
 }
+.duel .action.ready {
+  border: 2px solid #ffc65c;
+  background: #5a3506;
+  box-shadow: 0 0 18px #ffc65c88;
+}
 .duel .taught {
   border-color: #ffd9a0;
   box-shadow: 0 0 0 2px #ffd9a0;
@@ -404,6 +440,16 @@
   }
   .rage {
     transition: opacity 0.4s;
+  }
+  .trick-sign {
+    transform-origin: 0 50%;
+    transition:
+      opacity 0.3s,
+      transform 0.3s,
+      visibility 0.3s;
+  }
+  .trick-sign.none {
+    transform: scale(0.5);
   }
   .preparing > g {
     animation: tremble 0.9s ease-in-out infinite;
@@ -465,6 +511,13 @@
   }
   .label {
     font-size: 1.1rem;
+  }
+  .trick-sign {
+    font-size: 1.25rem;
+  }
+  .trick-dot {
+    width: 2.2rem;
+    height: 2.2rem;
   }
   .says {
     margin-top: auto;
