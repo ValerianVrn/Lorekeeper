@@ -54,7 +54,7 @@ The author finds it very nice. To change, before lot 2 (rules and transitions in
 6. ~~**Episode list:**~~ done: card count per tale, and all the cards of the chosen one.
 7. ~~**Silence:**~~ done: sound effects and their setting removed until the audio lot.
 8. ~~**Naxos:**~~ done: the vine leaves the scene, its picture and the Dionysos card, since it belongs to the story of the pirates. Dionysos keeps his ivy. Texts and drawings checked again (`factcheck.md`).
-9. **iPhone icon:** one PNG made from `docs/art/icon.svg` (ADR 0011).
+9. ~~**iPhone icon:**~~ done: one PNG made from `docs/art/icon.svg` (ADR 0011).
 
 **Answers to the open questions:** the way to Hard stays long until lot 2 brings other tales. A defeat in Hard still starts the tale again. Both are judged again at the end of lot 2.
 
