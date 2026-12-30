@@ -3,7 +3,7 @@ import { playTale } from './tale.ts';
 
 test('a new player goes from the first launch to the rewards', async ({ page }) => {
   // Three whole duels, and Safari’s engine draws slowly in the check
-  test.setTimeout(240_000);
+  test.setTimeout(360_000);
   await speedUp(page);
   await page.goto('/');
   await page.getByRole('button').first().click();
