@@ -58,3 +58,4 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - An object in a duel shows its name, and says what it does before it is used
 - The hero's portrait in the setup is no longer cut
 - One merge into `develop` no longer publishes twice
+- The `build` check tries the browser download again when it hangs, instead of waiting until its time limit
