@@ -14,7 +14,7 @@ scenes:
       place: banquet
       dark: 0.25
       figures:
-        - { id: danae, expression: worried, x: -50, y: 188 }
+        - { id: danae, expression: worried, x: -16, y: 188 }
         - { id: polydectes, expression: neutral, x: 340, y: 186 }
     choices:
       - id: ask-chest
@@ -32,7 +32,7 @@ scenes:
       place: banquet
       dark: 0.25
       figures:
-        - { id: perseus, expression: surprised, x: -40, y: 214 }
+        - { id: perseus, expression: surprised, x: -16, y: 214 }
         - { id: polydectes, expression: determined, x: 330, y: 176 }
     next: shore
 
@@ -41,7 +41,7 @@ scenes:
     picture:
       place: seriphos
       figures:
-        - { id: hermes, expression: neutral, x: -50, y: 200 }
+        - { id: hermes, expression: neutral, x: -16, y: 200 }
         - { id: athena, expression: neutral, x: 340, y: 232 }
     next: graeae
 
@@ -50,8 +50,8 @@ scenes:
     picture:
       place: grey-land
       figures:
-        - { id: graea, expression: neutral, x: 200, y: 212, scale: 0.88, dark: 0.25 }
-        - { id: graea, expression: worried, x: -60, y: 184 }
+        - { id: graea, expression: neutral, x: 178, y: 212, scale: 0.88, dark: 0.25 }
+        - { id: graea, expression: worried, x: -16, y: 184 }
         - { id: graea, expression: surprised, x: 370, y: 184 }
     next: bargain
 
@@ -60,7 +60,7 @@ scenes:
     picture:
       place: grey-land
       figures:
-        - { id: perseus, expression: determined, x: -40, y: 214 }
+        - { id: perseus, expression: determined, x: -16, y: 214 }
         - { id: graea, expression: worried, x: 350, y: 184 }
     choices:
       - id: keep-eye
@@ -69,7 +69,7 @@ scenes:
         picture:
           place: grey-land
           figures:
-            - { id: perseus, expression: worried, x: -40, y: 214 }
+            - { id: perseus, expression: worried, x: -16, y: 214 }
             - { id: graea, expression: surprised, x: 350, y: 184 }
       - id: give-back
         clue: bargain.text
@@ -80,7 +80,7 @@ scenes:
     picture:
       place: nymph-garden
       figures:
-        - { id: perseus, expression: surprised, x: -60, y: 214 }
+        - { id: perseus, expression: surprised, x: -16, y: 214 }
         - { id: nymph, expression: neutral, x: 380, y: 184 }
     choices:
       - id: try-sandals
@@ -101,7 +101,7 @@ scenes:
     picture:
       place: nymph-garden
       figures:
-        - { id: nymph, expression: surprised, x: -50, y: 200, scale: 0.94 }
+        - { id: nymph, expression: surprised, x: -16, y: 200, scale: 0.94 }
         - { id: perseus, expression: surprised, x: 280, y: 92, scale: 1.16 }
     next: statues
 
@@ -119,7 +119,7 @@ scenes:
     picture:
       place: stone-field
       figures:
-        - { id: perseus, expression: worried, x: -60, y: 214 }
+        - { id: perseus, expression: worried, x: -16, y: 214 }
     choices:
       - id: look-there
         clue: statues.text
@@ -128,7 +128,7 @@ scenes:
           place: stone-field
           dark: 0.3
           figures:
-            - { id: perseus, expression: surprised, x: -60, y: 214 }
+            - { id: perseus, expression: surprised, x: -16, y: 214 }
       - id: look-at-shield
         clue: statues.text
         next: sleepers
@@ -138,8 +138,8 @@ scenes:
     picture:
       place: gorgon-rocks
       figures:
-        - { id: perseus, expression: worried, x: -70, y: 214 }
-        - { id: medusa, expression: neutral, x: 330, y: 218 }
+        - { id: perseus, expression: worried, x: -16, y: 214 }
+        - { id: medusa, expression: neutral, x: 306, y: 218 }
     choices:
       - id: wait-snakes
         clue: sleepers.text
@@ -160,8 +160,8 @@ scenes:
       place: gorgon-rocks
       dark: 0.2
       figures:
-        - { id: medusa, expression: determined, x: 250, y: 150, scale: 1.1 }
-        - { id: perseus, expression: surprised, x: -70, y: 190 }
+        - { id: medusa, expression: determined, x: 262, y: 150, scale: 1.1 }
+        - { id: perseus, expression: surprised, x: -16, y: 190 }
     next: duel-medusa
 
   - id: in-the-mirror
@@ -170,8 +170,8 @@ scenes:
     picture:
       place: gorgon-rocks
       figures:
-        - { id: perseus, expression: determined, x: -40, y: 176 }
-        - { id: medusa, expression: neutral, x: 320, y: 178 }
+        - { id: perseus, expression: determined, x: -16, y: 176 }
+        - { id: medusa, expression: neutral, x: 306, y: 178 }
     next: duel-medusa
 
   - id: winged-horse
@@ -179,7 +179,7 @@ scenes:
     picture:
       place: gorgon-rocks
       figures:
-        - { id: perseus, expression: surprised, x: -60, y: 214 }
+        - { id: perseus, expression: surprised, x: -16, y: 214 }
         - { id: pegasus, expression: neutral, x: 330, y: 220 }
     choices:
       - id: follow-horse
@@ -197,7 +197,7 @@ scenes:
       place: stone-field
       dark: 0.35
       figures:
-        - { id: gorgon-sister, expression: worried, x: -30, y: 218 }
+        - { id: gorgon-sister, expression: worried, x: -16, y: 218 }
         - { id: gorgon-sister, expression: worried, x: 330, y: 226 }
     choices:
       - id: listen
