@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# Installs the test browsers on the GitHub machine. A download there sometimes hangs for ever:
+# each part gets two minutes, usually needs less than one, and is tried three times.
+set -u
+limit="${LIMIT:-120}"
+
+try() {
+  local name="$1"
+  shift
+  for attempt in 1 2 3; do
+    echo "$name, attempt $attempt"
+    # -k: a process that ignores the first signal is stopped ten seconds later
+    if "$@"; then return 0; fi
+    echo "::warning::$name failed or took more than $limit seconds (attempt $attempt)"
+    # An installation cut in the middle has to be finished before the next one
+    [ "$attempt" -lt 3 ] && [ "$name" = 'System packages' ] && sudo dpkg --configure -a
+  done
+  echo "::error::$name could not be installed"
+  return 1
+}
+
+# As root, so that the time limit can also stop apt
+try 'System packages' \
+  sudo env "PATH=$PATH" timeout -k 10 "$limit" npx playwright install-deps chromium webkit || exit 1
+try 'Browsers' \
+  timeout -k 10 "$limit" npx playwright install chromium webkit || exit 1

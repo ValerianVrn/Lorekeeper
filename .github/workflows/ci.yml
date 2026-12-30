@@ -36,6 +36,6 @@ jobs:
       - name: Build and weigh
         run: npm run build && npm run weight
       - name: Install browsers
-        run: npx playwright install --with-deps chromium webkit
+        run: bash scripts/install-browsers.sh
       - name: Screens
         run: npm run screens
