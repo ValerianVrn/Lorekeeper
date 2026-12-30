@@ -30,7 +30,7 @@ export function reader(texts: Texts): Reader {
   const read = (key: string, values: Values = {}) => {
     const text = find(key);
     if (typeof text !== 'string') throw new Error(`Missing text: ${key}`);
-    return spaced(text.replace(/\{(\w+)\}/g, (_, name: string) => String(values[name])));
+    return spaced(text.replace(/\{([\w-]+)\}/g, (_, name: string) => String(values[name])));
   };
   const all = (key: string) => {
     const list = find(key);
