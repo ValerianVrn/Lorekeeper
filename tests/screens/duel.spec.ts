@@ -1,5 +1,5 @@
 import type { Page } from '@playwright/test';
-import { begin, expect, expectGoodScreen, speedUp, test } from './helpers.ts';
+import { begin, expect, expectGoodScreen, heroTurn, speedUp, test } from './helpers.ts';
 
 async function openDuel(page: Page) {
   await begin(page);
@@ -7,12 +7,11 @@ async function openDuel(page: Page) {
     await page.getByRole('button', { name }).click();
 }
 const button = (page: Page, name: string) => page.getByRole('button', { name });
-const myTurn = (page: Page) => expect(page.getByText('À toi, Thésée')).toBeVisible();
 
 test('the first turn waits for the player, with buttons that say no number', async ({ page }) => {
   await openDuel(page);
   await expect(page.getByRole('heading', { name: 'Le Minotaure' })).toBeFocused();
-  await myTurn(page);
+  await heroTurn(page);
   await expect(page.getByText('Attaquer enlève de la vie')).toBeVisible();
   for (const action of await page.locator('.actions button').allInnerTexts())
     expect(action).not.toMatch(/\d/);
@@ -48,7 +47,7 @@ test('a duel goes on until one side falls', async ({ page }) => {
 test('an object says its name, then what it does, before it is used', async ({ page }) => {
   await speedUp(page);
   await openDuel(page);
-  await myTurn(page);
+  await heroTurn(page);
   const thread = button(page, 'Fil d’Ariane');
   await expect(thread).toContainText('Fil d’Ariane');
   await thread.click();
@@ -59,13 +58,13 @@ test('an object says its name, then what it does, before it is used', async ({ p
   await expect(button(page, 'Utiliser')).toHaveAttribute('aria-disabled', 'true');
   await button(page, 'Garder').click();
   await expect(sheet).toHaveCount(0);
-  await myTurn(page);
+  await heroTurn(page);
 
   const use = button(page, 'Utiliser');
   for (let turn = 0; turn < 20; turn++) {
     await button(page, 'Attaquer').click();
     await page.locator('.duel:not(.choosing)').waitFor();
-    await myTurn(page);
+    await heroTurn(page);
     await thread.click();
     if ((await use.getAttribute('aria-disabled')) === 'false') break;
     await button(page, 'Garder').click();
@@ -74,12 +73,12 @@ test('an object says its name, then what it does, before it is used', async ({ p
   await expect(sheet).toHaveCount(0);
   await expect(thread).toHaveCount(0);
   // The duel goes on
-  await myTurn(page);
+  await heroTurn(page);
 });
 
 test('an object can be read while the opponent acts, and time stops', async ({ page }) => {
   await openDuel(page);
-  await myTurn(page);
+  await heroTurn(page);
   await button(page, 'Attaquer').click();
   await page.locator('.duel:not(.choosing)').waitFor();
   await button(page, 'Fil d’Ariane').click();
@@ -88,13 +87,13 @@ test('an object can be read while the opponent acts, and time stops', async ({ p
   expect(await page.locator('.lives').innerText()).toBe(lives);
   await expect(page.locator('.duel.choosing')).toHaveCount(0);
   await button(page, 'Garder').click();
-  await myTurn(page);
+  await heroTurn(page);
 });
 
 test('a duel with reduced motion shows numbers and bars, and nothing moves', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await openDuel(page);
-  await myTurn(page);
+  await heroTurn(page);
   await button(page, 'Attaquer').click();
   await expect(page.locator('.effect text')).toBeVisible();
   const moving = await page.evaluate(() =>
@@ -133,13 +132,13 @@ test('a duel can be played with the keyboard', async ({ page, isMobile }) => {
   test.skip(isMobile, 'no keyboard on a phone');
   await speedUp(page);
   await openDuel(page);
-  await myTurn(page);
+  await heroTurn(page);
   // Full screen, guide, pause, then the actions
   for (let press = 0; press < 4; press++) await page.keyboard.press('Tab');
   await expect(button(page, 'Attaquer')).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(page.locator('.choosing')).toHaveCount(0);
-  await myTurn(page);
+  await heroTurn(page);
   await expect(button(page, 'Attaquer')).toBeFocused();
 });
 
@@ -149,7 +148,7 @@ test('health is shown as stacked bars of 250, with one square per full bar left'
   await begin(page, 9);
   for (const name of ['Attacher le fil', 'Éteindre la torche', 'Combattre'])
     await button(page, name).click();
-  await myTurn(page);
+  await heroTurn(page);
   for (const side of ['hero', 'opponent']) {
     const life = page.locator(`.life.${side}`);
     const bars = Math.ceil(Number(await life.locator('.health').innerText()) / 250);
@@ -173,17 +172,29 @@ test('a blow leaves a white trace, and empties the square of the bar it reaches'
   await begin(page, 9);
   for (const name of ['Attacher le fil', 'Éteindre la torche', 'Combattre'])
     await button(page, name).click();
-  await myTurn(page);
+  await heroTurn(page);
   const life = page.locator('.life.opponent');
-  const width = (part: string) =>
-    life
-      .locator(part)
-      .last()
-      .evaluate((bar) => bar.getBoundingClientRect().width);
+  // In the order they stop: the colour first, then the trace it leaves
+  await page.evaluate(() => {
+    const root = document.documentElement;
+    addEventListener('transitionend', ({ target }) => {
+      if (target instanceof Element && target.closest('.life.opponent .life-bar'))
+        root.dataset.ended = `${root.dataset.ended ?? ''} ${target.classList[0]}`;
+    });
+  });
   const before = await life.locator('.health').innerText();
   await button(page, 'Attaquer').click();
   await expect(life.locator('.health')).not.toHaveText(before);
-  // The trace waits, then follows
-  await expect.poll(async () => (await width('.lost')) - (await width('.held'))).toBeGreaterThan(2);
-  await expect.poll(async () => (await width('.lost')) - (await width('.held'))).toBeLessThan(0.5);
+  await expect(page.locator('html')).toHaveAttribute('data-ended', / held.* lost/);
+  const widths = (part: string) =>
+    life
+      .locator(part)
+      .evaluateAll((all) => all.map((bar) => Math.round(bar.getBoundingClientRect().width)));
+  expect(await widths('.lost')).toEqual(await widths('.held'));
+  // A square is emptied when the bar it stands for is reached
+  const health = Number(await life.locator('.health').innerText());
+  const squares = await life.locator('.life-left i').count();
+  await expect(life.locator('.life-left .reached')).toHaveCount(
+    squares - Math.ceil(health / 250) + 1,
+  );
 });
