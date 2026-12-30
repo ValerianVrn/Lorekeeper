@@ -150,6 +150,11 @@ describe.each(MYTHOLOGIES)('%s', (name, mythology) => {
         });
       });
 
+      test('the story opens and ends on a black screen that names the place', () => {
+        text(`${episode.start}.opening.name`);
+        text('ending.opening.name');
+      });
+
       test('the story ends with 60 to 100 words', () => {
         for (const key of ['title', 'picture']) text(`ending.${key}`);
         const length = text.all('ending.text').reduce((sum, line) => sum + words(line), 0);
@@ -193,7 +198,7 @@ describe.each(MYTHOLOGIES)('%s', (name, mythology) => {
             expect(lines.length).toBeGreaterThanOrEqual(3);
             for (const line of lines) expect(words(line)).toBeLessThan(8);
           }
-          const keys = ['title', 'picture', 'victory', 'attack', 'big'];
+          const keys = ['title', 'picture', 'announce', 'victory', 'attack', 'big'];
           if (style === 'swift') keys.push('second', 'second-softened');
           if (style === 'guarded') keys.push('protect', 'answer', 'answer-softened');
           for (const key of [...keys, 'attack-softened', 'big-softened']) text(`${duel.id}.${key}`);

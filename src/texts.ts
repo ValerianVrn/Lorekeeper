@@ -7,6 +7,7 @@ export interface Reader {
   (key: string, values?: Values): string;
   /** A list of paragraphs or variants */
   all: (key: string) => string[];
+  has: (key: string) => boolean;
 }
 
 /** French spacing: no line break before : ; ! ? », after «, or inside a number */
@@ -36,5 +37,5 @@ export function reader(texts: Texts): Reader {
     if (!Array.isArray(list)) throw new Error(`Missing list of texts: ${key}`);
     return list.map(spaced);
   };
-  return Object.assign(read, { all });
+  return Object.assign(read, { all, has: (key: string) => find(key) !== undefined });
 }

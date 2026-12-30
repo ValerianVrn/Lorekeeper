@@ -39,6 +39,8 @@ interface Props {
   labels: Label[];
   /** Stops time, for a sheet over the duel */
   paused?: boolean;
+  /** The curtain is still down */
+  covered?: boolean;
   /** Buttons over the picture */
   tools?: ComponentChildren;
   /** What the player already knows. Empty in the first duel */
@@ -49,12 +51,23 @@ interface Props {
 }
 
 export function DuelScreen(props: Props) {
-  const { episode, duel, setup, labels, paused = false, tools, known, onLearn, onEnd } = props;
+  const {
+    episode,
+    duel,
+    setup,
+    labels,
+    paused = false,
+    covered = false,
+    tools,
+    known,
+    onLearn,
+    onEnd,
+  } = props;
   const names = {
     hero: greece.text(`heroes.${episode.hero}.name`),
     opponent: greece.text(`opponents.${duel.opponent}.name`),
   };
-  const title = useTitleFocus();
+  const title = useTitleFocus(covered ? undefined : duel.id);
   const wide = useWide();
   const shake = useRef<HTMLDivElement>(null);
   const hero = useRef<SVGGElement>(null);
@@ -90,7 +103,7 @@ export function DuelScreen(props: Props) {
   };
   /** The object whose sheet is open. Time stops while it is read */
   const [reading, read] = useState<string>();
-  const { view, act } = useDuel(setup, connect, paused || reading !== undefined);
+  const { view, act } = useDuel(setup, connect, paused || covered || reading !== undefined);
   const { state, choosing, over } = view;
 
   const Place = PLACES[duel.place];

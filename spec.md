@@ -193,7 +193,7 @@ tests/          rules, automated duels, content, screens
 
 ### Episode format
 
-Texts are referenced by key, so that a language can be added without touching the structure: the texts of the scene `labyrinth` are under `labyrinth` in `texts.fr.yaml`. An answer that changes a duel has a `labels` list there: what the duel recalls, one label for each effect. The schema is `content/schema.ts`.
+Texts are referenced by key, so that a language can be added without touching the structure: the texts of the scene `labyrinth` are under `labyrinth` in `texts.fr.yaml`. An answer that changes a duel has a `labels` list there: what the duel recalls, one label for each effect. A scene in a new place or moment has an `opening` there: the `name` on the black screen, a few words of `detail`, and the `link`. A duel has an `announce`: a few words about the opponent. The schema is `content/schema.ts`.
 
 ```yaml
 id: theseus-minotaur
@@ -232,7 +232,7 @@ Nothing changes at once, and any wait ends with a tap. Times are starting points
 - **Text:** the old text fades out completely before the new one starts. The new one takes its full room from the start, so that nothing moves, then appears word by word in one continuous flow, each word fading in. Buttons come last. A screen reader gets whole paragraphs at once.
 - **Answer:** the chosen one stays lit for about 0.8 s while the others fade.
 - **Duel:** both names on black, with a few words about the opponent.
-- With reduced motion, everything appears at once, and the name of a new place is still shown. A scene already read shows its text at once.
+- With reduced motion, everything appears at once, and the name of a new place is still shown. A scene already read shows its text at once, and its black screen passes without a tap.
 
 ### Rewards
 

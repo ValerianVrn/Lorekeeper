@@ -1,15 +1,35 @@
 import type { ComponentChildren } from 'preact';
-import { useState } from 'preact/hooks';
+import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import type { Choice, Scene } from '../../content/schema.ts';
 import { greece, type LoadedEpisode, ui } from '../content.ts';
 import { contradicts, type Skip } from '../run.ts';
 import { play } from '../sound.ts';
-import { ScenePicture } from './ScenePicture.tsx';
-import { useTitleFocus } from './use.ts';
+import { FADE_IN, FADE_OUT, useFlow, useTap } from './flow.ts';
+import { CROSSFADE, ScenePicture } from './ScenePicture.tsx';
+import { isCalm, useTitleFocus } from './use.ts';
+import { Words } from './Words.tsx';
+
+/** Milliseconds the chosen answer stays lit, and the old text takes to leave */
+const LIT = 800;
+const LEAVING = 480;
+
+type Refused = Extract<Choice, { against: true }>;
+
+/** What is on the screen: a scene, or what the hero did instead of an answer */
+interface Page {
+  scene: Scene;
+  refused?: Refused;
+  /** Already read: its text comes at once */
+  known: boolean;
+}
 
 interface Props {
   episode: LoadedEpisode;
   scene: Scene;
+  /** This scene was already read */
+  known: boolean;
+  /** Something is over the screen: the text waits */
+  covered: boolean;
   /** Buttons at the end of the top bar */
   tools?: ComponentChildren;
   onAnswer: (choice: Exclude<Choice, { against: true }>) => void;
@@ -19,17 +39,61 @@ interface Props {
   onSkip: (step: string) => void;
 }
 
-export function SceneScreen({ episode, scene, tools, onAnswer, onContinue, skip, onSkip }: Props) {
+/** The scenes of one place, one after the other: the picture stays, the figures and the words change */
+export function SceneScreen(props: Props) {
+  const { episode, scene: next, covered, tools, onAnswer, onContinue, skip, onSkip } = props;
   const { text } = episode;
-  const title = useTitleFocus();
-  const [refused, refuse] = useState<Extract<Choice, { against: true }>>();
-  const leadsToDuel = episode.duels.some(({ id }) => id === scene.next);
-  const paragraphs = text.all(`${scene.id}.text`);
+  const flow = useFlow();
+  const [page, turn] = useState<Page>({ scene: next, known: props.known });
+  const [phase, setPhase] = useState<'silent' | 'saying' | 'ready'>('silent');
+  const [chosen, choose] = useState<string>();
+  const talk = useRef<HTMLDivElement>(null);
+  const buttons = useRef<HTMLDivElement>(null);
+  const { scene, refused } = page;
+  const key = `${scene.id} ${refused?.id ?? ''}`;
+  const title = useTitleFocus(covered ? undefined : key);
 
+  const speak = ({ known }: Page) => setPhase(known || isCalm() ? 'ready' : 'saying');
+  /** The old text leaves completely, then the figures change, then the new text comes */
+  const goTo = async (following: Page) => {
+    if (!talk.current) return;
+    flow.begin();
+    setPhase('silent');
+    await flow.play(talk.current, FADE_OUT, LEAVING, { fill: 'forwards' });
+    choose(undefined);
+    turn(following);
+    if (!following.known) await flow.wait(document.body, CROSSFADE);
+    speak(following);
+  };
+  useEffect(() => {
+    if (!covered && phase === 'silent') speak(page);
+  }, [covered]);
+  useEffect(() => {
+    if (next !== scene) goTo({ scene: next, known: props.known });
+  }, [next]);
+  useLayoutEffect(() => {
+    if (phase === 'ready' && !page.known && buttons.current)
+      flow.play(buttons.current, FADE_IN, 600);
+  }, [phase]);
+  useTap(!covered && (phase !== 'ready' || chosen !== undefined), () => flow.skip());
+
+  const pick = async (choice: Choice) => {
+    if (chosen) return;
+    play('choice');
+    choose(choice.id);
+    flow.begin();
+    await flow.wait(document.body, LIT);
+    if (contradicts(choice)) goTo({ scene, refused: choice, known: false });
+    else onAnswer(choice);
+  };
+
+  const leadsToDuel = episode.duels.some(({ id }) => id === scene.next);
+  const when = phase === 'silent' && !page.known ? 'later' : page.known ? 'at-once' : 'now';
+  const choices = phase === 'ready' ? 'choices' : 'choices unseen';
   return (
     <main class={scene.outcome ? 'split scene outcome' : 'split scene'}>
       <header class="bar">
-        <h1 ref={title} tabIndex={-1}>
+        <h1 key={key} ref={title} tabIndex={-1}>
           {text(`${scene.id}.title`)}
         </h1>
         <span class="bar-end">
@@ -40,38 +104,41 @@ export function SceneScreen({ episode, scene, tools, onAnswer, onContinue, skip,
       <ScenePicture
         picture={refused?.picture ?? scene.picture}
         description={text(`${scene.id}.picture`)}
+        flow={flow}
       />
       {refused ? (
-        <div class="talk" key="refused">
+        <div class="talk" key={key} ref={talk}>
           <p class="muted">{text(`${scene.id}.${refused.id}.chosen`)}</p>
           <section class="against" role="status">
             <h2>{ui('scene.against', { hero: greece.text(`heroes.${episode.hero}.name`) })}</h2>
-            <p>{text(`${scene.id}.${refused.id}.against`)}</p>
+            <Words
+              paragraphs={[text(`${scene.id}.${refused.id}.against`)]}
+              when={when}
+              flow={flow}
+              onSaid={() => setPhase('ready')}
+            />
           </section>
-          <div class="choices">
-            <button type="button" class="choice main" onClick={() => refuse(undefined)}>
+          <div class={choices} ref={buttons}>
+            <button type="button" class="choice main" onClick={() => goTo({ scene, known: true })}>
               {ui('scene.back')}
             </button>
           </div>
         </div>
       ) : (
-        <div class="talk" key="text">
-          {paragraphs.map((paragraph) => (
-            <p key={paragraph} class={paragraph.startsWith('«') ? 'speech' : undefined}>
-              {paragraph}
-            </p>
-          ))}
-          <div class="choices">
+        <div class="talk" key={key} ref={talk}>
+          <Words
+            paragraphs={text.all(`${scene.id}.text`)}
+            when={when}
+            flow={flow}
+            onSaid={() => setPhase('ready')}
+          />
+          <div class={choices} ref={buttons}>
             {scene.choices?.map((choice) => (
               <button
                 type="button"
-                class="choice"
+                class={`choice${chosen ? (chosen === choice.id ? ' lit' : ' unlit') : ''}`}
                 key={choice.id}
-                onClick={() => {
-                  play('choice');
-                  if (contradicts(choice)) refuse(choice);
-                  else onAnswer(choice);
-                }}
+                onClick={() => pick(choice)}
               >
                 {text(`${scene.id}.${choice.id}.choice`)}
               </button>

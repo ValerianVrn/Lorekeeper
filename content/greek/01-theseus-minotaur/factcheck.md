@@ -1,8 +1,8 @@
 # Le Minotaure: fact check
 
-- Date: 2026-12-28
-- Fingerprint of the texts checked: `04ad2d245eb0`
-- By a reviewer who did not write the episode. Every passage below was opened and read again that day, in English translation, with the Greek of Plutarch 19 on [Remacle](https://remacle.org/bloodwolf/historiens/Plutarque/thesee.htm)
+- Date: 2026-12-30 for the texts between scenes; 2026-12-28 for everything else
+- Fingerprint of the texts checked: `a1fd90e3f7bb`
+- By a reviewer who did not write the episode. Every passage below, except in "Texts between scenes", was opened and read again on 2026-12-28, in English translation, with the Greek of Plutarch 19 on [Remacle](https://remacle.org/bloodwolf/historiens/Plutarque/thesee.htm)
 
 ## Sources
 
@@ -87,6 +87,23 @@
 
 **Drawings.** Nothing contradicts the myth: horns at the altar, black sail, thread tied to the door, beardless Thésée, ivy for Dionysos, Cretan columns and helmet. Two liberties: the Acropolis stands over the sea in the last picture, and the Cretan ships at anchor keep their sails up.
 
+## Texts between scenes
+
+The `opening` and `announce` texts, checked on 2026-12-30. The LacusCurtius page of Plutarch could not be read in its own words that day: `curl` refused its certificate, and the web reader gave only a summary. Plutarch 16 to 19, 21 and 22 were read on [Perseus](https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A2008.01.0067%3Achapter%3D19) instead, in Perrin's translation.
+
+| Text | Claim | Source, and its words | Verdict |
+|---|---|---|---|
+| Tribute: « Le port, au couchant » | They leave by sea from Athens | Plutarch 18.1: "went down to the sea" | True. No source gives the hour: sunset is an invention, the same as in the picture |
+| Cnossos: « Le palais de Minos, en Crète » | Minos reigns there | *Odyssey* 19 ([Theoi](https://www.theoi.com/Text/HomerOdyssey19.html)): "the great city Cnosus, where Minos reigned" | True |
+| Taurus: « Général de Minos, jamais vaincu à la lutte » | General | Plutarch 19.2: "the general of Minos" | True |
+| | Never beaten at wrestling | Plutarch 19.2: "expected to conquer all his competitors", "as he had done before"; 19.3: Thésée "conquered Taurus in wrestling" | Accepted: he had won the games before, but Plutarch does not name wrestling for those. It repeats the pilot's « personne n’a jamais renversé Taurus » |
+| Minotaur: « Un corps d’homme, une tête de taureau » | His shape | *Library* 3.1.4: "the face of a bull, but the rest of him was human" | True |
+| Deucalion: « Fils de Minos, à la tête de ses gardes » | Son of Minos | *Library* 3.1.2: "He begat sons, to wit, Catreus, Deucalion"; Plutarch 19.5: "Deucalion, his son" | True |
+| | With his guards | Plutarch 19.6: "slew Deucalion and his body-guard" | True |
+| Naxos: « Une île, loin de la Crète » | An island, out at sea | Diodorus 4.61.5: "put in at the island", "now called Naxos" | True. « Loin » is ours: the crossing fits in the story's night |
+| Délos: « L’île d’Apollon » | His island | *Homeric Hymn* 3 ([Theoi](https://www.theoi.com/Text/HomericHymns1.html)): "in Delos do you most delight your heart"; Plutarch 21.1: "sacrificed to the god" | True |
+| Ending: « En vue du port, au couchant » | The ship is still at sea when Égée sees it | *Epitome* 1.10: "when he stood for port"; Plutarch 22.1: "as they drew nigh the coast of Attica" | Corrected. Sunset as in the picture |
+
 ## Corrected
 
 | Where | Before | After | Why |
@@ -98,9 +115,10 @@
 | Card Astérion, source | Apollodorus and Plutarch | Pausanias 2.31.1 added | The two others do not give the form Astérion |
 | Naxos, answer against the myth | « et la pleura longtemps » | « plein de chagrin » | The grief is in the sources, not how long it lasted |
 | Délos, second answer | « Les regarder danser » | « Les regarder, puis danser avec eux » | Thésée himself dances in Plutarch 21 |
+| Ending, opening | « Le port, au couchant » | « En vue du port, au couchant » | Égée dies before the ship lands; the scene and its picture show it still at sea |
 
 `episode.md` and `research.md` follow these corrections.
 
 ## Verdict
 
-**Passed.** Every claim of the ten cards has its passage, and no doubt is left on a card.
+**Passed.** Every claim of the ten cards has its passage, and no doubt is left on a card. The texts between scenes pass too, after one correction.

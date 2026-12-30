@@ -283,6 +283,80 @@ h1:focus {
   font-weight: 600;
   text-align: center;
 }
+/* The answer just given, before the story goes on */
+.choice.lit {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #170e0a;
+}
+.choice.unlit {
+  opacity: 0.12;
+}
+/* The words of the story. Before they appear, and before the buttons do, their room is kept */
+.words {
+  display: contents;
+}
+.unsaid > p {
+  opacity: 0;
+}
+.unseen {
+  visibility: hidden;
+}
+
+/* The black screen before a new place, a new moment or a duel */
+.curtain {
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  padding: 1.5rem;
+  border: 0;
+  background: #050302;
+  color: var(--text);
+}
+.curtain[open] {
+  display: grid;
+  place-items: center;
+}
+.curtain::backdrop {
+  background: none;
+}
+.said {
+  display: grid;
+  gap: 0.9rem;
+  justify-items: center;
+  width: min(100%, 27rem);
+  text-align: center;
+}
+.said.later {
+  opacity: 0;
+}
+.arrival {
+  display: grid;
+  justify-items: center;
+  gap: 0.8rem;
+  font-size: 2rem;
+  color: #e8a274;
+}
+.arrival:focus {
+  outline: none;
+}
+.arrival .other {
+  color: var(--text);
+}
+.said p {
+  font-size: 1.2rem;
+  line-height: 1.4;
+}
+.said .choice {
+  width: min(100%, 20rem);
+  margin-top: 0.8rem;
+}
+.ornament {
+  width: 9.4rem;
+  fill: none;
+  color: var(--accent);
+}
 .against {
   border: 2px solid var(--accent);
   border-radius: 8px;
@@ -313,13 +387,13 @@ h1:focus {
   .sheet {
     animation: rise 0.25s ease-out;
   }
-  .talk > * {
+  .layer .talk > * {
     animation: rise 0.45s ease-out backwards;
   }
-  .talk > :nth-child(2) {
+  .layer .talk > :nth-child(2) {
     animation-delay: 0.08s;
   }
-  .talk > :nth-child(n + 3) {
+  .layer .talk > :nth-child(n + 3) {
     animation-delay: 0.16s;
   }
 }
@@ -359,6 +433,16 @@ h1:focus {
   .split > .talk {
     overflow-y: auto;
     padding: 1.4rem 1.6rem 1.6rem;
+  }
+  .said {
+    width: 34rem;
+    gap: 1.2rem;
+  }
+  .arrival {
+    font-size: 3rem;
+  }
+  .said p {
+    font-size: 1.4rem;
   }
   .poster-low {
     width: 26rem;
