@@ -59,6 +59,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- On a tall phone, no face touches the edge of the picture any more
 - Menus, settings, « Comment jouer » and the hints of the first duel no longer say « tu »: only the story does
 - On a phone, a poster fills the whole width
 - The chosen difficulty is filled with its colour, and the others step back; « Reprendre » shows the laurels of its run
