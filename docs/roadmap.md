@@ -52,7 +52,7 @@ The author finds it very nice. To change, before lot 2 (rules and transitions in
 4. ~~**Links** between scenes~~ done, with the contradictions found by reading every path: the crossing, the night before the Labyrinth, the companions, who wait in the first corridor, and the place of the last duel.
 5. ~~**Rewards**~~ done: one after the other.
 6. ~~**Episode list:**~~ done: card count per tale, and all the cards of the chosen one.
-7. **Silence:** sound effects and their setting removed until the audio lot.
+7. ~~**Silence:**~~ done: sound effects and their setting removed until the audio lot.
 8. **Naxos:** the vine leaves the scene, its picture and the Dionysos card, since it belongs to the story of the pirates. Dionysos keeps his ivy. Texts and drawings checked again (`factcheck.md`).
 9. **iPhone icon:** one PNG made from `docs/art/icon.svg` (ADR 0011).
 

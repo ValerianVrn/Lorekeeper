@@ -15,7 +15,7 @@ const CYCLES: Cycles = [
 const tales = { cycles: CYCLES, episodes: ['a', 'b', 'c', 'd'].map(made) };
 const progress = (finished: string[], sensitive = true) => ({
   wins: Object.fromEntries(finished.map((id) => [id, { easy: 1 }])),
-  settings: { sound: true, calm: false, text: 'normal' as const, sensitive },
+  settings: { calm: false, text: 'normal' as const, sensitive },
 });
 const states = (finished: string[], sensitive?: boolean) =>
   CYCLES[0] && talesOf(CYCLES[0], progress(finished, sensitive), tales).map(({ state }) => state);

@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import type { Page } from '@playwright/test';
 import { begin, expect, expectGoodScreen, openSetup, test } from './helpers.ts';
 
@@ -8,10 +9,9 @@ test('settings are kept, and change the game at once', async ({ page }) => {
   await page.goto('/?niveau=3');
   await button(page, 'Réglages').click();
   await expect(page.getByRole('dialog', { name: 'Réglages' })).toBeVisible();
-  await expect(toggle(page, 'Musique')).toBeDisabled();
+  await expect(page.getByRole('switch')).toHaveCount(2);
   await expectGoodScreen(page);
 
-  await toggle(page, 'Effets sonores').click();
   await toggle(page, 'Réduire les animations').click();
   await button(page, 'Grande').click();
   await expectGoodScreen(page);
@@ -19,10 +19,21 @@ test('settings are kept, and change the game at once', async ({ page }) => {
   await expect(page.locator('html')).toHaveClass('calm');
   await expect(page.locator('html')).toHaveCSS('font-size', '19px');
   await button(page, 'Réglages').click();
-  await expect(toggle(page, 'Effets sonores')).not.toBeChecked();
+  await expect(toggle(page, 'Réduire les animations')).toBeChecked();
   await expect(toggle(page, 'Contes sensibles')).toBeChecked();
   await button(page, 'Fermer').click();
   await expect(button(page, 'Entrer')).toBeVisible();
+});
+
+test('a save with the old sound setting keeps its progress', async ({ page }) => {
+  await page.goto('/?niveau=6');
+  const old = readFileSync('tests/save/version-1.json', 'utf8');
+  await page.evaluate((save) => localStorage.setItem('lorekeeper-trial-6', save), old);
+  await page.reload();
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+  await button(page, 'Entrer').click();
+  await expect(button(page, 'Cartes 2/10')).toBeVisible();
+  await expect(button(page, /^Reprendre/)).toContainText('Dans le Labyrinthe');
 });
 
 test('erasing asks first, and the safe answer changes nothing', async ({ page }) => {

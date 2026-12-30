@@ -1,7 +1,6 @@
 import { OBJECTS, type ObjectId } from '../../art/icons.tsx';
 import { greece, ui } from '../../content.ts';
 import { canTakeGift, takeGift } from '../../game.ts';
-import { play } from '../../sound.ts';
 import { useGame } from '../game.tsx';
 import './rewards.css';
 
@@ -27,10 +26,7 @@ export function Gifts() {
                 type="button"
                 class="gift"
                 disabled={!canTakeGift(save, id)}
-                onClick={() => {
-                  play('reward');
-                  update((last) => takeGift(last, id));
-                }}
+                onClick={() => update((last) => takeGift(last, id))}
               >
                 <Shape />
                 {greece.text(`aids.${id}.name`)}

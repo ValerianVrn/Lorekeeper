@@ -17,8 +17,6 @@ export function SettingsLayer({ onClose }: { onClose: () => void }) {
   return (
     <Layer title={ui('settings.title')} onClose={onClose}>
       <div class="talk settings">
-        <Switch name="music" note={ui('soon')} on={false} disabled />
-        <Switch name="sound" on={settings.sound} onChange={(sound) => set({ sound })} />
         <Switch
           name="sensitive"
           note={ui('settings.sensitive-note')}

@@ -8,8 +8,6 @@ close: Fermer
 level: Niveau
 settings:
   title: Réglages
-  music: Musique
-  sound: Effets sonores
   sensitive: Contes sensibles
   sensitive-note: Suicide, inceste, violences sexuelles, enfants tués
   calm: Réduire les animations
@@ -83,7 +81,7 @@ guide:
     rarities: { name: Cadre d’un objet, text: "Commun, rare, unique" }
     add: { name: Place libre, text: Choisis ce que tu emportes }
     pause: { name: Pause, text: Tout s’arrête. Tu peux partir et revenir }
-    settings: { name: Réglages, text: "Sons, animations, taille du texte" }
+    settings: { name: Réglages, text: "Animations, taille du texte, progression" }
     help: { name: Aide, text: Ouvre cette page }
     expand: { name: Plein écran, text: Le jeu prend tout l’écran }
     shrink: { name: Quitter le plein écran, text: Le jeu revient dans sa fenêtre }
