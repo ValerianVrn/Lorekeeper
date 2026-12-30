@@ -1,5 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
-import { test as base, expect, type Page } from '@playwright/test';
+import { test as base, expect, type Locator, type Page } from '@playwright/test';
 
 /** The black screens, fades and words of the story, forty times faster */
 const hurryStory = () => {
@@ -88,6 +88,18 @@ export async function begin(page: Page, level = 1, step = 'gate') {
  */
 export const heroTurn = (page: Page) =>
   expect(page.getByText('À toi, Thésée')).toBeVisible({ timeout: 15_000 });
+
+/**
+ * The action has begun, or the duel is `over`. At the speed of the tests, the next turn can already
+ * be there: then there is nothing left to wait for
+ */
+export async function acted(page: Page, over?: Locator) {
+  const moving = page.locator('.duel:not(.choosing)');
+  await (over ? moving.or(over) : moving)
+    .first()
+    .waitFor({ timeout: 1000 })
+    .catch(() => undefined);
+}
 
 /** Plays movements and waits faster, to reach the end of a duel in a few seconds */
 export const speedUp = (page: Page, rate = 40) =>

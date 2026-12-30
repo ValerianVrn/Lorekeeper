@@ -256,7 +256,7 @@ They come one after the other, and a tap shows them all: the XP bar fills and st
 
 ## 7. Checks before a merge
 
-All of them run in one required GitHub check named `build`:
+One required GitHub check named `build` passes only when all of them do. The screens are shared between several machines, to go faster:
 
 1. Types, lint, format, build
 2. Rules, and saves from older versions
