@@ -47,6 +47,33 @@ jobs:
           done
           echo "Not merged: nothing to publish."
 
+  # The repository's own setting does not act on a merge made by GitHub's robot
+  clean:
+    needs: target
+    if: github.event_name == 'workflow_run' && needs.target.outputs.branch == 'develop'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - name: Delete the merged branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ github.event.workflow_run.head_branch }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          case "$BRANCH" in
+            '' | main | develop) echo "Kept: $BRANCH"; exit 0 ;;
+          esac
+          # Only at the commit that was merged: newer work on it is kept
+          NOW=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/$BRANCH" --jq .object.sha 2>/dev/null) || NOW=gone
+          if [ "$NOW" = "$HEAD_SHA" ]; then
+            gh api -X DELETE "repos/$GITHUB_REPOSITORY/git/refs/heads/$BRANCH"
+            echo "Deleted: $BRANCH"
+          else
+            echo "Kept, or already gone: $BRANCH ($NOW)"
+          fi
+
   deploy:
     needs: target
     if: needs.target.outputs.branch == 'develop' || needs.target.outputs.branch == 'main'
