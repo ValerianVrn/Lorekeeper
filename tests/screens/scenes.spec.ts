@@ -111,3 +111,12 @@ test('an answer that gives a card or XP shows it just after, never before', asyn
   await expect(page.getByRole('heading', { name: 'Le silence du roi' })).toBeFocused();
   await expect(gains).toHaveCount(0);
 });
+
+test('what an answer gave never covers a duel', async ({ page }) => {
+  await begin(page, 1, 'taurus');
+  await page.getByRole('button', { name: 'Demander à Minos' }).click();
+  await expect(page.locator('.gain')).toContainText('Androgée');
+  await page.getByRole('button', { name: 'Combattre' }).click();
+  await expect(page.locator('.duel')).toBeAttached();
+  await expect(page.locator('.gain')).toHaveCount(0, { timeout: 500 });
+});

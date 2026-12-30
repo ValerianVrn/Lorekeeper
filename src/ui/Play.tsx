@@ -77,6 +77,8 @@ export function Play({ episode, cycle, onLeave }: Props) {
   const [gains, giveGains] = useGains();
   /** The collection, opened from the hero setup, which waits as it was */
   const [browsing, browse] = useState(false);
+  /** A duel has no room for what an answer gave: its bars are there */
+  const duelling = episode.duels.some(({ id }) => id === (curtain?.to ?? shown)?.step);
   const difficulty = (saved?.preparation ?? draft).difficulty;
 
   const readIds = save.read[episode.id] ?? [];
@@ -118,10 +120,10 @@ export function Play({ episode, cycle, onLeave }: Props) {
           }}
           onDone={() => draw(undefined)}
         >
-          <Gains {...gains} />
+          {!duelling && <Gains {...gains} />}
         </Curtain>
       )}
-      <Gains {...gains} first />
+      {!duelling && <Gains {...gains} first />}
     </>
   );
 
