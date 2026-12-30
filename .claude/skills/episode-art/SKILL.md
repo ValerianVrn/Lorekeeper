@@ -10,7 +10,7 @@ Everything is SVG and CSS written by hand, in the style described in `docs/art-d
 ## Steps
 
 1. **List** what `episode.md` needs and what exists in `src/art/`. Reuse a place with another light before drawing a new one; a figure has one drawing for the whole game.
-2. **Characters** (rules in `docs/art-direction.md`): start from the closest existing one. The silhouette alone tells who it is. Attributes come from `research.md`.
+2. **Characters** (rules in `docs/art-direction.md`): start from the closest existing one. The head, with its horns or helmet, stays in the box `HEAD` of `src/art/figure.ts`: the announcement of a duel shows exactly that. The silhouette alone tells who it is. Attributes come from `research.md`.
 3. **Places**, in layers: back, characters, front, light. A light source, depth and grain in each.
 4. **Poster:** one strong moment of the episode, readable at phone size, with calm space for the title and buttons.
 5. **Cards**, in the mythology's ancient style, simpler than a poster and drawn for the card. **Items:** one shape readable at 24 px.

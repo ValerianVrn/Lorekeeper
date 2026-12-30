@@ -20,3 +20,9 @@ export interface Look {
   /** Where the eyes look, sideways */
   dx: number;
 }
+
+/**
+ * Where the whole head of a figure is, with its horns or helmet, in its drawing of 320 by 440. Only a
+ * plume may rise above. A screen that shows this box never cuts a face
+ */
+export const HEAD = { x: 10, y: 26, width: 300, height: 236 };
