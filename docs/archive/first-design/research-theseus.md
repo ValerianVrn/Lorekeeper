@@ -3,7 +3,7 @@
 > **Outdated.** Describes the first design. Do not build or produce content from it. It is rewritten at the end of lot 0; until then `intent.md`, `GLOSSARY.md` and `docs/roadmap.md` take precedence.
 
 - Mythology: greek
-- Episode id: 01-theseus-minotaur
+- Episode id: 02-theseus-minotaur
 - Protagonist: Theseus (mortal hero, son of Aegeus, king of Athens; some traditions also call him a son of Poseidon)
 - Storyteller: Greek rhapsode (to define in `content/greek/storyteller.md`)
 

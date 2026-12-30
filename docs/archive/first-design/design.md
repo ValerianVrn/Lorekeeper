@@ -122,7 +122,7 @@ type StoryStep =
 - **Titles**: `Listener` 0, `Apprentice` 50, `Teller` 200, `Keeper of Tales` 350, in `public/data/titles.json`. The highest title reached is saved and never lost.
 - **Replays**: every question is asked again; a reward already found adds nothing.
 - **Progress** per episode: Lore out of 100 and approaches finished out of 3. No combined percentage.
-- **Unlocks**: storytellers are always open. An episode requires the previous one in its mythology: `{ "episode": "02-perseus", "requires": { "completed": "01-theseus-minotaur" } }`. A bonus page requires Lore earned in its own episode.
+- **Unlocks**: storytellers are always open. An episode requires the previous one in its mythology: `{ "episode": "02-perseus", "requires": { "completed": "02-theseus-minotaur" } }`. A bonus page requires Lore earned in its own episode.
 
 ## 7. Save system
 
@@ -170,7 +170,7 @@ interface SaveV1 {
 
 After the MVP: gallery, relic-carrying screen, mastery tracks and text speed.
 
-Routing: hash-based (`#/hub`, `#/play/01-theseus-minotaur`) so it works on any static host.
+Routing: hash-based (`#/hub`, `#/play/02-theseus-minotaur`) so it works on any static host.
 
 ### Episode player layout
 
