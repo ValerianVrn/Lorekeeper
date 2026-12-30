@@ -1,7 +1,7 @@
 import { useState } from 'preact/hooks';
 import { Icon } from '../../art/icons.tsx';
 import { allCards, type CardEntry, cardsOf } from '../../cards.ts';
-import { type Mythology, type Shown, ui } from '../../content.ts';
+import { type Mythology, ui } from '../../content.ts';
 import { CARD_KINDS } from '../../rules/constants.ts';
 import { useGame } from '../game.tsx';
 import { KIND_ICONS, MythCard } from '../MythCard.tsx';
@@ -11,14 +11,15 @@ import { ItemsPage } from './ItemsPage.tsx';
 import './collection.css';
 
 interface Props {
-  mythology: Shown;
+  /** Where the way back leads */
+  back: string;
   content: Mythology;
   /** The cycle to open first */
   cycle: string | undefined;
   onBack: () => void;
 }
 
-export function CollectionScreen({ mythology, content, cycle, onBack }: Props) {
+export function CollectionScreen({ back, content, cycle, onBack }: Props) {
   const { save } = useGame();
   const [tab, setTab] = useState<'cards' | 'items'>('cards');
   const [reading, read] = useState<CardEntry>();
@@ -56,7 +57,7 @@ export function CollectionScreen({ mythology, content, cycle, onBack }: Props) {
         </h1>
         <button type="button" class="plain back" onClick={onBack}>
           <Icon name="left" />
-          {mythology.name}
+          {back}
         </button>
       </header>
       <nav class="tabs">

@@ -4,7 +4,7 @@ import { mythologies, type Shown, ui } from '../../content.ts';
 import { allTales, finishedTales } from '../../unlocks.ts';
 import { useGame } from '../game.tsx';
 import { PosterPage } from '../Poster.tsx';
-import { FullScreenButton, LayerButton } from '../Tools.tsx';
+import { CollectionButton, FullScreenButton, LayerButton } from '../Tools.tsx';
 import { useTitleFocus } from '../use.ts';
 import { Counters } from './Counters.tsx';
 import { Shelf } from './Shelf.tsx';
@@ -19,6 +19,9 @@ interface Props {
 export function MythologiesScreen({ at, onMove, onEnter, onCards }: Props) {
   const { save } = useGame();
   const title = useTitleFocus();
+  /** The collection of the mythology on the screen, or of the first one that is made */
+  const made = mythologies.filter(({ content }) => content);
+  const collection = made.find(({ id }) => id === at) ?? made[0];
   return (
     <main class="library">
       <header class="poster-top">
@@ -29,6 +32,7 @@ export function MythologiesScreen({ at, onMove, onEnter, onCards }: Props) {
           {ui('level')} {save.level}
         </span>
         <span class="bar-end">
+          {collection && <CollectionButton onOpen={() => onCards(collection.id)} />}
           <FullScreenButton />
           <LayerButton layer="settings" />
         </span>

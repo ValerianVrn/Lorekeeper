@@ -7,7 +7,9 @@
 .banner {
   position: relative;
   /* Takes the room that is left on tall phones */
-  flex: 1 0 7.6rem;
+  flex: 1 0 auto;
+  display: flex;
+  min-height: 9rem;
   max-height: 17rem;
   overflow: hidden;
 }
@@ -18,17 +20,16 @@
   height: 100%;
 }
 .banner > .banner-hero {
-  inset: 14% 8% 0 auto;
-  width: 52%;
-  height: 86%;
+  inset: 3.4rem 4% 0 auto;
+  width: 40%;
+  height: calc(100% - 3.4rem);
   background: radial-gradient(closest-side, #ffb27066, #ffb27000);
 }
 .banner-text {
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: 52%;
-  padding: 0.7rem 0 0 1.1rem;
-  background: linear-gradient(90deg, #0b0705e6 40%, #0b070500);
+  position: relative;
+  width: 60%;
+  padding: 3.4rem 0 0.4rem 1.1rem;
+  background: linear-gradient(90deg, #0b0705e6 55%, #0b070500);
   line-height: 1.2;
 }
 .banner h1 {
@@ -43,20 +44,16 @@
 .banner .muted {
   font-size: 0.95rem;
 }
+/* One line at the top: the way back on the left, the collection and the guide on the right */
 .banner-tools {
   position: absolute;
-  top: 0.5rem;
-  right: 0.7rem;
+  inset: 0.4rem 0.6rem auto;
   display: flex;
-  flex-direction: column-reverse;
-  align-items: flex-end;
+  align-items: center;
+  gap: 0.3rem;
 }
-.pill {
-  min-height: 2.75rem;
-  padding: 0 1rem;
-  border: 0;
-  border-radius: 1.4rem;
-  background: #0b0705bb;
+.banner-tools > .collection-button {
+  margin-left: auto;
 }
 .setup-points,
 .setup-gear {
@@ -422,19 +419,25 @@ button.slot {
 /* The smallest phones keep everything in one screen */
 @media (max-height: 700px) and (max-width: 899px) {
   .banner {
-    flex-basis: 6.3rem;
+    min-height: 6.9rem;
   }
-  /* Between the text and the way back */
   .banner > .banner-hero {
-    inset: 6% 19% 0 auto;
-    width: 30%;
-    height: 94%;
+    inset: 2.9rem 0 0 auto;
+    width: 34%;
+    height: calc(100% - 2.9rem);
   }
   .banner-text {
-    padding-top: 0.4rem;
+    width: 72%;
+    padding-block: 2.8rem 0.2rem;
+  }
+  .banner h1 {
+    font-size: 1.45rem;
   }
   .banner .ability {
-    margin-top: 0.15rem;
+    margin-top: 0;
+  }
+  .banner-tools {
+    top: 0.1rem;
   }
   .tile {
     padding-block: 0.25rem 0.35rem;
@@ -443,7 +446,10 @@ button.slot {
     min-height: 3.1rem;
   }
   .setup-begin {
-    padding-top: 0.5rem;
+    padding-block: 0.4rem max(0.5rem, env(safe-area-inset-bottom));
+  }
+  .difficulty {
+    min-height: 4rem;
   }
 }
 
@@ -458,6 +464,7 @@ button.slot {
   }
   .banner {
     grid-area: hero;
+    min-height: 0;
     max-height: none;
   }
   .banner > .banner-hero {
@@ -466,6 +473,7 @@ button.slot {
     height: calc(100% - 7.5rem);
   }
   .banner-text {
+    position: absolute;
     inset: auto 0 0;
     width: auto;
     padding: 5rem 1.6rem 1rem;
@@ -480,8 +488,6 @@ button.slot {
   }
   .banner-tools {
     inset: 1rem 1.2rem auto;
-    flex-direction: row-reverse;
-    justify-content: space-between;
   }
   .setup-gear {
     grid-area: gear;

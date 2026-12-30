@@ -40,6 +40,7 @@ function Screens() {
     return (
       <Play
         episode={episode}
+        cycle={place.cycle}
         onLeave={(finished) => {
           go({ screen: 'cycles' });
           if (!finished || totalWins(save) !== 1) return;
@@ -51,7 +52,7 @@ function Screens() {
   if (screen === 'collection' && mythology && content)
     return (
       <CollectionScreen
-        mythology={mythology}
+        back={mythology.name}
         content={content}
         cycle={place.cycle}
         onBack={() => go({ screen: place.from ?? 'cycles' })}

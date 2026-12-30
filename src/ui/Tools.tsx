@@ -30,6 +30,14 @@ export function FullScreenButton() {
   );
 }
 
+/** The cards, the items and the consumables: the same button on every menu page and the hero setup */
+export const CollectionButton = ({ onOpen }: { onOpen: () => void }) => (
+  <button type="button" class="pill collection-button" onClick={onOpen}>
+    <Icon name="cards" />
+    {ui('collection.title')}
+  </button>
+);
+
 /** Opens a screen over this one: the settings, or the guide */
 export function LayerButton({ layer, tab }: { layer: 'settings' | 'guide'; tab?: GuideTab }) {
   const { open } = useGame();

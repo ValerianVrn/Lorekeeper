@@ -22,7 +22,7 @@ import {
 import { thousands } from '../../texts.ts';
 import { useGame } from '../game.tsx';
 import { Laurels } from '../Laurels.tsx';
-import { LayerButton } from '../Tools.tsx';
+import { CollectionButton, LayerButton } from '../Tools.tsx';
 import { useTitleFocus } from '../use.ts';
 import { statGains } from './gains.ts';
 import { Slots } from './Slots.tsx';
@@ -37,11 +37,12 @@ interface Props {
   /** After a defeat in Easy: the difficulty stays, and the duel starts again */
   resuming?: boolean;
   onBack: () => void;
+  onCollection: () => void;
   onBegin: () => void;
 }
 
 export function SetupScreen(props: Props) {
-  const { episode, preparation, onChange, resuming = false, onBack, onBegin } = props;
+  const { episode, preparation, onChange, resuming = false, onBack, onCollection, onBegin } = props;
   const { level, points, items, difficulty } = preparation;
   const title = useTitleFocus();
   const wins = winsOf(useGame().save, episode.id);
@@ -77,10 +78,11 @@ export function SetupScreen(props: Props) {
           <p class="muted">{greece.text(`${hero}.ability-effect`)}</p>
         </div>
         <div class="banner-tools">
-          <LayerButton layer="guide" />
           <button type="button" class="pill" onClick={onBack}>
             {ui('setup.back')}
           </button>
+          <CollectionButton onOpen={onCollection} />
+          <LayerButton layer="guide" />
         </div>
       </header>
 
