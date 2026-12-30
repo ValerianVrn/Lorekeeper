@@ -1,7 +1,7 @@
 # Le Minotaure: fact check
 
 - Date: 2026-12-30 for the texts between scenes and the scenes changed with them; 2026-12-28 for everything else
-- Fingerprint of the texts checked: `6db222d7d2ea`
+- Fingerprint of the texts checked: `9c033564475e`
 - By a reviewer who did not write the episode. Every passage below, except in "Texts between scenes", was opened and read again on 2026-12-28, in English translation, with the Greek of Plutarch 19 on [Remacle](https://remacle.org/bloodwolf/historiens/Plutarque/thesee.htm)
 
 ## Sources
@@ -84,9 +84,9 @@
 - Words spoken, the pilot's talk, the training on deck, the old Cretan, the vase of Minos, the night before the Labyrinth: small scenes that change no event.
 - The length of the crossings, the guards on the shore, the way to the gate while the palace sleeps, the companions waiting in the first corridor, the guards who run away: they link the scenes, and no card says them.
 - The Minotaur scraping the ground, and the torch put out: they describe the fight, which no source tells in detail.
-- The vine over the ship on Naxos: a true wonder of Dionysos, but from the story of the pirates (*Homeric Hymn* 7, [Theoi](https://www.theoi.com/Text/HomericHymns3.html): "a vine spread out"). No card says it. Accepted as a borrowing, and noted in `episode.md`.
+- The smell of grapes on the wind and the light on the deck at Naxos: no source tells them of this night. They announce the god of wine, on an island "most dear to him" whose wine "possesses an excellence" (Diodorus 5.52, [ToposText](https://topostext.org/work/133)).
 
-**Drawings.** Nothing contradicts the myth: horns at the altar, black sail, thread tied to the door, beardless Thésée, ivy for Dionysos, Cretan columns and helmet. Two liberties: the Acropolis stands over the sea in the last picture, and the Cretan ships at anchor keep their sails up.
+**Drawings.** Nothing contradicts the myth: horns at the altar, black sail, thread tied to the door, beardless Thésée, ivy for Dionysos ("ivy-crowned", *Homeric Hymn* 26, [Theoi](https://www.theoi.com/Text/HomericHymns3.html)), Cretan columns and helmet. No vine is left at Naxos or on the Dionysos card. That card shows Ariane's crown among the stars, as its text says (*Astronomica* 2.5.1): an open arc of seven stars, like the seven main stars seen today ([Wikipedia](https://en.wikipedia.org/wiki/Corona_Borealis): "a semicircular arc"). Three liberties: the brightest star is drawn at the top of the arc, the Acropolis stands over the sea in the last picture, and the Cretan ships at anchor keep their sails up.
 
 ## Texts between scenes
 
@@ -134,6 +134,7 @@ The `opening` and `announce` texts, checked on 2026-12-30, with every path of an
 | Naxos, link | « Vous courez au navire » | « à votre navire », « avant qu’on vous poursuive » | Only Cretan ships had been named, and nothing said why no one follows when their hulls are whole |
 | Naxos | « Elle reste ici. » | « J’aime Ariane. Elle reste ici. » | Nothing said why the god takes her; *Epitome* 1.9: "fell in love with Ariadne" |
 | Délos, link | « Pendant des jours […] Puis une autre île apparaît. » | « De toute la journée […] Vers le soir, vous abordez une autre île. » | Naxos and Délos are neighbours, and the picture shows sunset |
+| Naxos, scene, picture and Dionysos card | A vine covers the ship: « la vigne a couvert le pont, le mât, les cordages » | A smell of grapes from the island, and a light that is not the moon's; on the card, Ariane's crown in the sky | The vine belongs to the story of the pirates (*Homeric Hymn* 7: "a vine spread out"), and a player would take it for part of this one |
 
 `episode.md` and `research.md` follow these corrections.
 

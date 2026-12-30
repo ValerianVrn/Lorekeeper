@@ -84,7 +84,7 @@ Values are for a level 4 player. Each item comes with the first win at its diffi
 ## Drawings needed
 
 - **Characters:** Thésée and Ariane (approved), the Minotaur (approved in the duel), Égée, Minos, Taurus, Deucalion, Dionysos, two or three captives
-- **Places:** the port of Athens, the games at Cnossos, the palace at night (approved), the Labyrinth, its gate, the deck and vines at Naxos, Délos, the black sail (drawn)
+- **Places:** the port of Athens, the games at Cnossos, the palace at night (approved), the Labyrinth, its gate, the deck off Naxos, Délos, the black sail (drawn)
 - **Cards:** nine in the vase style, plus the Theseus cycle card; the Minotaur is drawn
 - **Items:** three
 
@@ -94,7 +94,7 @@ All sources were read on 2026-12-26 and 2026-12-27; the list, with addresses, is
 
 - Taurus is beaten at wrestling and disgraced (Philochorus, in Plutarch 19). In another version he dies in the harbour (Demon).
 - Deucalion is killed with his bodyguard at the gate of the Labyrinth (Cleidemus, in Plutarch 19), in a version where Thésée comes back with a fleet. We only borrow that fight.
-- The vine that covers the ship on Naxos is borrowed from another story of Dionysos, the pirates (*Homeric Hymn* 7). No source read tells it of Ariane.
+- The vine that covered the ship on Naxos was removed: it belongs to another story of Dionysos, the pirates (*Homeric Hymn* 7).
 - On Délos, Thésée dances with the young people on both paths, as in Plutarch 21.
 - Plutarch says joy made Thésée forget the sail; Apollodorus says grief for Ariane. We follow Apollodorus.
 - The name of the Aegean Sea comes from Hyginus, where Égée throws himself into the sea. No card uses it; the ending says « On raconte ».

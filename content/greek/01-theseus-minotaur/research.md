@@ -40,7 +40,7 @@ Seven young men and seven young women · Thésée offers himself · the promise 
 | 14 | Pausanias 2.31.1 ([Theoi](https://www.theoi.com/Text/Pausanias2C.html)) | The form Astérion: Thésée overcame "Asterion the son of Minos" in Crete |
 | 15 | Diodorus 4.61.3 to 4.61.8 ([ToposText](https://topostext.org/work/133)) | Every nine years; Ariane taken by Dionysos on Naxos; the sail forgotten out of grief; Égée throws himself from the Acropolis |
 | 16 | Plutarch, *Theseus* 24 | "Settled all the residents of Attica in one city", for the cycle card |
-| 17 | *Homeric Hymn* 7 ([Theoi](https://www.theoi.com/Text/HomericHymns3.html)) | Dionysos makes a vine grow over the sail and ivy around the mast of the pirates' ship. Borrowed for Naxos |
+| 17 | *Homeric Hymn* 7 ([Theoi](https://www.theoi.com/Text/HomericHymns3.html)) | Dionysos makes a vine grow over the sail and ivy around the mast of the pirates' ship. Not used here |
 
 ## Figures
 
@@ -53,7 +53,7 @@ Seven young men and seven young women · Thésée offers himself · the promise 
 | taurus | Taurus | General of Minos, always the winner of the games | Wrestler, massive |
 | minotaur | Le Minotaure, Astérion | Son of Pasiphaé | A man's body, a bull's head |
 | deucalion | Deucalion | Son of Minos; not the Deucalion of the flood | Cretan armour, tall shield |
-| dionysus | Dionysos | God who takes Ariane | Vines, ivy crown; more a presence than a person |
+| dionysus | Dionysos | God who takes Ariane | Ivy crown, violet light; more a presence than a person |
 | daedalus, androgeus, pasiphae | Dédale, Androgée, Pasiphaé | Named, not on stage | Dédale and Androgée have a card |
 
 ## Where the sources disagree
