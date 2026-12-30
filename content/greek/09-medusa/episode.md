@@ -23,10 +23,10 @@ In every text read, Méduse is killed in her sleep. A duel against someone who s
 |---|---|---|---|---|
 | 1 | Le festin du roi | On Sériphos, Polydectès asks each guest for a horse. Persée, who has none, boasts that he would bring the Gorgon's head. The king takes him at his word | Who Danaé is, the chest, the trap | 1, 2 |
 | 2 | Le rivage | At night, Athéna and Hermès come. She brings a bronze shield, he brings the harpè | Never look at Méduse; she alone is mortal | 2, 9 |
-| 3 | Les Grées | Three old sisters share one eye and one tooth. Persée takes them, and learns the way to the nymphs | The Grées | 2, 10 |
+| 3 | Les Grées | Three old sisters share one eye and one tooth. Persée takes them, and gives them back for the way to the nymphs | The Grées | 2, 10 |
 | 4 | Les nymphes | They give the winged sandals, the kibisis and the cap of Hadès | Who gives what | 2 |
 | 5 | Les statues | By the Ocean, men and animals of stone | What her gaze does | 7 |
-| 6 | Les trois Gorgones | They sleep; some of the snakes do not. **Duel: Méduse** | Her sisters; the snakes that keep watch | 2, 9 |
+| 6 | Les trois Gorgones | They sleep; Athéna shows him Méduse, the closest; some of the snakes do not. **Duel: Méduse** | Her sisters; the snakes that keep watch | 2, 9 |
 | 7 | Pégase | From Méduse spring Pégase and Chrysaor | Their birth | 2, 4 |
 | 8 | La plainte | Sthéno and Euryale wake and look for him; the cap hides him | The flute tune of Athéna | 2, 6 |
 | 9 | Au-dessus de la mer (ending) | He flies away with the head in its bag. On Sériphos, the king still waits | What comes next | 2, 3 |
@@ -93,6 +93,9 @@ Persée himself is kept for the card of the cycle, drawn with *Andromède*.
 
 ## Settled without the author
 
+- He acts first, starts against late snakes, or is struck first: the labels of the duel are « Tu agis en premier », « Serpents surpris », « Ils mordent déjà », « Affaiblie − 20 % », « Regard annoncé », short enough to leave her snakes visible on a small phone.
+- He puts on the cap of Hadès to try it, then to flee. Apollodorus has him wear it since the nymphs.
+- The numbers: *v* 2.4, 1.7, 1.7 and *f* 0.39, 0.66, 0.84; in Hard the gaze is prepared a little more often than the style says. Results in `docs/roadmap.md`.
 - Asleep, with her snakes awake, rather than awake as on two vases (Munich 2312, Getty 86.AE.146): all the texts agree.
 - The cap of Hadès is an item instead of the shield, which is given in the duel.
 - Dodging also gives energy back, so that Divin has something to strengthen: a dodge cannot be dodged more.

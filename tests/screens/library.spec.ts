@@ -1,5 +1,5 @@
 import type { Page } from '@playwright/test';
-import { expect, expectGoodScreen, leaveSetup, openSetup, test } from './helpers.ts';
+import { expect, expectGoodScreen, leaveSetup, openSetup, poster, test } from './helpers.ts';
 
 const button = (page: Page, name: string) => page.getByRole('button', { name });
 
@@ -50,10 +50,10 @@ test('a cycle shows its tales, and a locked one what it needs', async ({ page })
   await expect(tale).toContainText('Moyen');
   await expect(tale).toContainText('Cartes 3/9');
   // Every card of the chosen tale: the missing ones say how they are won
-  const cards = page.locator('.tale-cards li');
+  const cards = poster(page).locator('.tale-cards li');
   await expect(cards).toHaveCount(9);
   await expect(cards.first()).toContainText('Le Minotaure');
-  await expect(page.locator('.tale-cards .missing')).toHaveCount(6);
+  await expect(poster(page).locator('.tale-cards .missing')).toHaveCount(6);
   await expect(cards.nth(1)).toHaveText('Carte à gagner, Scénario');
   await expect(cards.last()).toHaveText('Carte à gagner, Difficile');
   await expect(cards.last()).toBeInViewport({ ratio: 1 });
@@ -110,7 +110,7 @@ test('a card of the tale opens: a won one to be read, a missing one with how to 
   await page.goto('/?niveau=6');
   await button(page, 'Entrer').click();
   await page.locator('.tale').filter({ hasText: 'Le Minotaure' }).click();
-  const cards = page.locator('.tale-cards button');
+  const cards = poster(page).locator('.tale-cards button');
   // Large enough for a thumb
   for (const box of await cards.evaluateAll((all) => all.map((one) => one.getBoundingClientRect())))
     expect(Math.min(box.width, box.height)).toBeGreaterThanOrEqual(44);
@@ -153,7 +153,7 @@ test('the collection opens from every menu page, and leads back to it', async ({
   await collection.click();
   await expect(title).toBeFocused();
   await button(page, 'Grèce').click();
-  await expect(button(page, 'Jouer')).toBeVisible();
+  await expect(poster(page).getByRole('button', { name: 'Jouer' })).toBeVisible();
 });
 
 test('a poster fills the width: nothing of the next one shows', async ({ page }) => {

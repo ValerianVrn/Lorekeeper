@@ -30,3 +30,18 @@ periphetes-club:
   share: 0.1
   # « In his own hands it was invincible »
   effect: charge-breaker
+kibisis:
+  stat: health
+  rarity: common
+  heroes: [perseus]
+hades-cap:
+  stat: defense
+  rarity: rare
+  share: 0.1
+  # Seen by no one, he can strike twice
+  effect: double-trick
+adamant-harpe:
+  stat: divine
+  rarity: unique
+  # « A single stroke »
+  effect: last-stroke

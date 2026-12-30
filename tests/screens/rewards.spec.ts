@@ -7,6 +7,7 @@ import {
   leaveSetup,
   openSetup,
   play,
+  poster,
   remember,
   test,
 } from './helpers.ts';
@@ -100,7 +101,7 @@ test('a replay gives a consumable to choose', async ({ page }) => {
   await expectGoodScreen(page);
   await goOn.click();
 
-  await page.getByRole('button', { name: 'Jouer' }).click();
+  await poster(page).getByRole('button', { name: 'Jouer' }).click();
   await page.getByRole('button', { name: 'Choisir un consommable' }).click();
   await expect(page.getByRole('button', { name: 'Moly' })).toContainText('×3');
 });
@@ -202,7 +203,7 @@ test('when every kind is full, the consumable is kept for later', async ({ page 
   );
   await expectGoodScreen(page);
   await page.getByRole('button', { name: 'Continuer' }).click();
-  await expect(page.getByRole('button', { name: 'Jouer' })).toBeVisible();
+  await expect(poster(page).getByRole('button', { name: 'Jouer' })).toBeVisible();
 
   // However many replays are played, their number can be read
   await replayWith(page, full, 12_344);

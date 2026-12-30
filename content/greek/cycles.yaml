@@ -14,6 +14,7 @@
     - { id: europa, sensitive: true }
     - { id: psyche }
 - id: perseus
+  poster: perseus
   # Greek episodes to finish, whichever they are
   opensAt: 2
   episodes:

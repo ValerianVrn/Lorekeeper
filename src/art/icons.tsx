@@ -183,6 +183,54 @@ export const OBJECTS = {
       <path d="M84 14L40 58" fill="none" stroke="#170e0a" stroke-width="3.500" />
     </>,
   ),
+  'bronze-mirror': object(
+    '#e8b868',
+    <>
+      <path
+        fill-rule="evenodd"
+        d="M50 6A44 44 0 1 0 50 94A44 44 0 1 0 50 6ZM50 18A32 32 0 1 1 50 82A32 32 0 1 1 50 18Z"
+      />
+      <path
+        d="M24 50Q50 24 76 50Q50 76 24 50ZM50 40A10 10 0 1 0 50 60A10 10 0 1 0 50 40Z"
+        fill-rule="evenodd"
+      />
+    </>,
+  ),
+  kibisis: object(
+    undefined,
+    <>
+      <path d="M28 34C6 54 10 92 50 92C90 92 94 54 72 34C60 42 40 42 28 34Z" />
+      <path
+        d="M30 28C42 36 58 36 70 28M34 26C30 16 36 8 44 12M66 26C70 16 64 8 56 12"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="7"
+        stroke-linecap="round"
+      />
+      <path d="M26 58C40 66 60 66 74 58" fill="none" stroke="#170e0a" stroke-width="5" />
+    </>,
+  ),
+  'hades-cap': object(
+    undefined,
+    <>
+      <path d="M16 70C12 32 28 10 50 10C72 10 88 32 84 70C62 78 38 78 16 70Z" />
+      <path d="M12 76C36 88 64 88 88 76V86C64 98 36 98 12 86Z" />
+      <path
+        d="M50 16V72M32 58C32 38 40 24 50 18M68 58C68 38 60 24 50 18"
+        fill="none"
+        stroke="#170e0a"
+        stroke-width="4"
+      />
+    </>,
+  ),
+  'adamant-harpe': object(
+    undefined,
+    <>
+      <path d="M28 60C14 36 30 8 60 8C80 8 92 22 92 38C82 24 64 22 54 34C46 44 48 54 44 66Z" />
+      <path d="M24 58L48 70L36 94L14 84Z" />
+      <path d="M22 72L40 80" fill="none" stroke="#170e0a" stroke-width="4" />
+    </>,
+  ),
   'periphetes-club': object(
     undefined,
     <>

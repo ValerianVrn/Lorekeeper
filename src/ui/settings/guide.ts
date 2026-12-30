@@ -35,6 +35,7 @@ export const GUIDE: Record<GuideTab, Entry[]> = {
     { id: 'hint', shape: 'words' },
     { id: 'eye', icon: 'eye' },
     { id: 'thread', object: 'ariadne-thread' },
+    { id: 'mirror', object: 'bronze-mirror' },
   ],
   symbols: [
     { id: 'laurels', icon: 'laurel', shape: 'laurels' },
@@ -54,6 +55,9 @@ export const GUIDE: Record<GuideTab, Entry[]> = {
     { id: 'turtle-shell', object: 'turtle-shell' },
     { id: 'aegeus-sword', object: 'aegeus-sword' },
     { id: 'periphetes-club', object: 'periphetes-club' },
+    { id: 'kibisis', object: 'kibisis' },
+    { id: 'hades-cap', object: 'hades-cap' },
+    { id: 'adamant-harpe', object: 'adamant-harpe' },
     { id: 'add', icon: 'add' },
     { id: 'pause', shape: 'pause' },
     { id: 'settings', icon: 'settings' },

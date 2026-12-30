@@ -52,7 +52,8 @@ for (const { title, scenes } of TALES)
     test(`${title}, these scenes fit, with their answers: ${group.join(', ')}`, async ({
       page,
     }) => {
-      await begin(page, 1, group[0], title);
+      // At this level, enough tales are finished to open every cycle that has one
+      await begin(page, 4, group[0], title);
       for (const scene of group) {
         await jump(page, scene);
         await expect(page.locator('.scene h1')).toBeFocused();

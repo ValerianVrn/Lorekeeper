@@ -54,15 +54,15 @@ The whole Minotaur episode, in three rounds: the tale and its screens; then rule
 
 In this order, made with the recipe of `spec.md`, section 4:
 
-1. Consumables after a replay: a full kind says « 5/5 », and what cannot be taken is kept for later
-2. **La route d'Athènes**, the first tale of the Thésée cycle, which now teaches the game. Le Minotaure becomes the second one, with its duels tuned again
-3. **Méduse**, with a new hero, Persée, and his ability
-4. **Orphée aux Enfers**: the research
+1. ~~Consumables after a replay: a full kind says « 5/5 », and what cannot be taken is kept for later~~
+2. ~~**La route d'Athènes**, the first tale of the Thésée cycle, which now teaches the game. Le Minotaure becomes the second one, with its duels tuned again~~
+3. ~~**Méduse**, with a new hero, Persée, and his ability~~
+4. ~~**Orphée aux Enfers**: the research~~
 5. Making Orphée aux Enfers, whose way of playing is now decided (`spec.md`, section 5, "Story episodes")
 
 Save codes and reports have their own lot, just before the public release.
 
-**Questions for the author:** none yet.
+**Questions for the author**, to judge by playing: does a duel against Méduse asleep, whose snakes fight for her, feel right (`content/greek/09-medusa/episode.md`)? Nothing is blocked.
 
 ### Results of the balance
 
@@ -92,6 +92,18 @@ Save codes and reports have their own lot, just before the public release.
 | Careful, three levels under in Hard | Road · Minotaur | | | 0 to 10 · 0 to 17 |
 
 Every one-stat build wins at least 30% in Medium on every path; the weakest is Divin against Taurus, 48%.
+
+**Méduse**, the third tale, with Persée, at levels 4, 7 and 12, in the same way:
+
+| Player | Easy | Medium | Hard |
+|---|---|---|---|
+| Careful (95 to 100, 80 to 97, 55 to 85) | 98 to 100 | 85 to 94 | 61 to 76 |
+| Distracted (60 to 95, 25 to 65, 5 to 50) | 63 to 74 | 35 to 52 | 8 to 22 |
+| Only attacks (at most 80, 35, 10) | 2 to 78 | 1 to 17 | 0 |
+| Careful, turns (6 to 16) | 12.5 to 15.2 | 9.6 to 11.6 | 8.0 to 9.5 |
+| Careful, three levels under in Hard | | | 3 to 10 |
+
+Every one-stat build wins at least 67% in Medium; the weakest is Divin.
 
 **Lot 1b**, when Le Minotaure was the first tale. Share of 1,000 automated duels won, from the worst to the best path of answers, at levels 1, 4 and 9, with points spread out and the items of `spec.md`, section 3.7:
 

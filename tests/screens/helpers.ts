@@ -13,6 +13,10 @@ export const TALES = globSync('content/*/*/episode.yaml')
       .title as string,
   }));
 
+const cycles = parse(readFileSync('content/greek/cycles.yaml', 'utf8')) as {
+  episodes: { id: string }[];
+}[];
+
 /** The black screens, fades and words of the story, forty times faster */
 const hurryStory = () => {
   const { animate } = Element.prototype;
@@ -114,6 +118,10 @@ export async function jump(page: Page, step: string) {
   await play(page, 'Reprendre');
 }
 
+/** The poster of the cycle that holds a tale. The posters beside it have their own « Jouer » */
+export const poster = (page: Page, tale = 'Le Minotaure') =>
+  page.locator('.shelf > div').filter({ hasText: tale });
+
 /** From the poster of the cycle */
 export async function play(
   page: Page,
@@ -121,9 +129,17 @@ export async function play(
   tale = 'Le Minotaure',
 ) {
   await page.getByRole('button', { name: 'Entrer' }).click();
-  // The tale left in the middle is already chosen
+  // The cycle that holds the tale is so many posters away. The tale left in the middle is already chosen
+  const id = TALES.find(({ title }) => title === tale)?.id;
+  const away = cycles.findIndex(({ episodes }) => episodes.some((episode) => episode.id === id));
+  for (let place = 1; name === 'Jouer' && place <= away; place++) {
+    await page.getByRole('button', { name: 'Suivant' }).click();
+    await expect(page.getByText(`${place + 1} sur ${cycles.length}`)).toBeAttached();
+  }
   if (name === 'Jouer') await page.locator('.tale').filter({ hasText: tale }).click();
-  await page.getByRole('button', { name: new RegExp(`^${name}`) }).click();
+  await (name === 'Jouer' ? poster(page, tale) : page)
+    .getByRole('button', { name: new RegExp(`^${name}`) })
+    .click();
 }
 
 /** Opens the hero setup, with a player of that level (src/save/trial.ts) */
@@ -144,7 +160,7 @@ export async function begin(page: Page, level = 1, step = 'gate', tale?: string)
  * more when the opponent acts before, or on a slow machine
  */
 export const heroTurn = (page: Page) =>
-  expect(page.getByText('À toi, Thésée')).toBeVisible({ timeout: 15_000 });
+  expect(page.getByText(/^À toi, /)).toBeVisible({ timeout: 15_000 });
 
 /**
  * The action has begun, or the duel is `over`. At the speed of the tests, the next turn can already

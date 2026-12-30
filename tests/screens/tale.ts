@@ -8,6 +8,9 @@ export async function fight(page: Page): Promise<'won' | 'lost'> {
   const press = (name: string) => page.locator('.actions').getByRole('button', { name }).click();
   const off = (name: string) =>
     page.locator('.actions').getByRole('button', { name }).getAttribute('data-off');
+  // Theseus strikes back as soon as he can; Perseus keeps his dodge for the big blow
+  const ability = await page.locator('.actions button').last().innerText();
+  const dodges = ability.includes('sandales');
   // What the choices changed is said in full
   const cut = await page
     .locator('.label')
@@ -17,9 +20,10 @@ export async function fight(page: Page): Promise<'won' | 'lost'> {
     await won.or(lost).or(page.locator('.duel.choosing')).waitFor();
     if (await won.isVisible()) return 'won';
     if (await lost.isVisible()) return 'lost';
-    if ((await page.locator('.hint span').count()) && !(await off('Se protéger')))
-      await press('Se protéger');
-    else if (!(await off('Juste retour'))) await press('Juste retour');
+    const warned = (await page.locator('.hint span').count()) > 0;
+    if (warned && dodges && !(await off(ability))) await press(ability);
+    else if (warned && !(await off('Se protéger'))) await press('Se protéger');
+    else if (!dodges && !(await off(ability))) await press(ability);
     else if (turn % 2 === 0 && !(await off('Ruser'))) await press('Ruser');
     else await press('Attaquer');
     await acted(page, won.or(lost));
