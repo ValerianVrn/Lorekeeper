@@ -72,5 +72,10 @@ test('levels, slots and recommended power', () => {
 });
 
 test('the Minotaur in Medium has the health of the approved drawing', () => {
-  expect(opponentStats('heavy', 4, { health: 1.4, strength: 1.1 }).health).toBe(318);
+  const tuning = { health: 1.4, strength: 1.1 };
+  const monster = opponentStats({ style: 'heavy', nature: 'monster' }, 4, tuning);
+  expect(monster).toMatchObject({ health: 212, defense: 227 * 1.5 });
+  // The same duel, seen with less health and smaller blows
+  const human = opponentStats({ style: 'heavy', nature: 'human' }, 4, tuning);
+  expect(human).toMatchObject({ health: 177, defense: 227 * 1.8, strength: monster.strength });
 });

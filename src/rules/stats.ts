@@ -4,6 +4,7 @@ import {
   ITEM_SHARE,
   ITEM_SPEED,
   MAX_SPEED_POINTS,
+  type Nature,
   OPPONENT_FOLLOWS,
   POINT_POWER,
   POINT_VALUE,
@@ -12,6 +13,7 @@ import {
   type Profile,
   type Rarity,
   RECOMMENDED_ABOVE_TALE,
+  RESISTANCES,
   SLOT_LEVELS,
   STATS,
   STYLES,
@@ -117,9 +119,16 @@ export interface Tuning {
   prepare?: number | undefined;
 }
 
+export interface OpponentKind {
+  style: Style;
+  nature: Nature;
+}
+
 export interface OpponentStats {
   level: number;
   style: Style;
+  /** Divides health and what the ability takes; already counted in the defense */
+  resistance: number;
   health: number;
   strength: number;
   defense: number;
@@ -129,16 +138,19 @@ export interface OpponentStats {
   prepare: number;
 }
 
-export function opponentStats(style: Style, level: number, tuning: Tuning): OpponentStats {
+export function opponentStats(kind: OpponentKind, level: number, tuning: Tuning): OpponentStats {
   const ref = reference(level);
+  const { style, nature } = kind;
   const { speed, attack, prepare } = STYLES[style];
+  const resistance = RESISTANCES[nature];
   const preparing = tuning.prepare ?? prepare;
   return {
     level,
     style,
-    health: Math.round(ref * tuning.health),
+    resistance,
+    health: Math.round((ref * tuning.health) / resistance),
     strength: ref * tuning.strength,
-    defense: ref,
+    defense: ref * resistance,
     speed,
     attack: attack + prepare - preparing,
     prepare: preparing,

@@ -77,6 +77,9 @@ export const STYLES = {
   guarded: { speed: 140, attack: 0.38, prepare: 0.24, bigBlow: 2.4 },
 };
 export type Style = keyof typeof STYLES;
+/** Less health for the same difficulty: a blow, or the ability, takes that many times less */
+export const RESISTANCES = { human: 1.8, monster: 1.5 };
+export type Nature = keyof typeof RESISTANCES;
 export const GUARDED_DAMAGE = 0.35;
 /** What each style adds in Hard */
 export const HARD_SECOND_BLOW = { chance: 0.3, multiplier: 0.7 };

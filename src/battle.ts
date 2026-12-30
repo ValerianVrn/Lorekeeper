@@ -37,14 +37,14 @@ export function duelSetup(
 ): DuelSetup {
   const { level, difficulty, points, items, consumables } = preparation;
   const hero = pick(mythology.heroes, episode.hero);
-  const { style } = pick(mythology.opponents, duel.opponent);
+  const opponent = pick(mythology.opponents, duel.opponent);
   const recommended = recommendedLevel(taleLevel(episode.episodesBefore), difficulty);
   const worn = items.map((id) => pick(mythology.items, id));
   const retry = Math.min(RETRY_HEALTH.most, RETRY_HEALTH.perDefeat * (extra.defeats ?? 0));
   return {
     stats: heroStats(hero.profile, level, points, worn),
     ability: hero.ability,
-    opponent: opponentStats(style, opponentLevel(recommended, level), duel.tuning[difficulty]),
+    opponent: opponentStats(opponent, opponentLevel(recommended, level), duel.tuning[difficulty]),
     hard: difficulty === 'hard',
     seed: extra.seed,
     effects: extra.effects ?? [],

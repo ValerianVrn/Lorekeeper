@@ -46,7 +46,7 @@ Duels are fun, Hard is worth training for, the link between a choice and its due
 
 The author finds it very nice. To change, before lot 2 (rules and transitions in `spec.md`, screens in `docs/screens.md`, playable drawing in `docs/art/mockups/tale-round-2.html`):
 
-1. **Rules:** a guard cancels the bonus of a trick; opponents get a resistance *r*, so less health with the same difficulty. All duels tuned again, Deucalion above all. The careful automated player keeps a trick until the guard is lowered.
+1. ~~**Rules:**~~ done: a guard cancels the bonus of a trick; opponents get a resistance *r*, so less health with the same difficulty. All duels tuned again, Deucalion above all. The careful automated player keeps a trick until the guard is lowered.
 2. **Health bars:** same colours for both, number inside, small squares instead of « ×2 », white trace of each blow.
 3. **Transitions** between places, inside a place, of the text, after an answer, before a duel.
 4. **Links** between scenes. Missing today, found by reading the tale in order:
@@ -72,16 +72,18 @@ The author finds it very nice. To change, before lot 2 (rules and transitions in
 | Player | Duel | Easy | Medium | Hard |
 |---|---|---|---|---|
 | Careful (limits 95 to 100, 80 to 97, 55 to 85) | Taurus | 97 to 100 | 85 to 97 | 62 to 83 |
-| | The Minotaur | 99 to 100 | 83 to 96 | 58 to 80 |
-| | Deucalion | 99 | 88 to 90 | 55 |
-| Distracted (60 to 95, 25 to 65, 5 to 50) | Taurus | 64 to 68 | 26 to 46 | 27 to 43 |
-| | The Minotaur | 76 to 91 | 26 to 60 | 7 to 18 |
-| | Deucalion | 85 to 88 | 44 to 49 | 5 to 7 |
-| Only attacks (at most 80, 35, 10) | Taurus | 17 to 72 | 0 to 10 | 0 to 8 |
+| | The Minotaur | 99 to 100 | 83 to 96 | 59 to 80 |
+| | Deucalion | 98 | 84 to 86 | 62 to 64 |
+| Distracted (60 to 95, 25 to 65, 5 to 50) | Taurus | 63 to 67 | 26 to 47 | 27 to 43 |
+| | The Minotaur | 75 to 91 | 26 to 60 | 7 to 18 |
+| | Deucalion | 82 to 86 | 38 to 43 | 8 to 9 |
+| Only attacks (at most 80, 35, 10) | Taurus | 15 to 72 | 0 to 9 | 0 to 8 |
 | | The Minotaur | 17 to 79 | 0 to 1 | 0 |
-| | Deucalion | 54 to 76 | 4 to 11 | 0 |
-| Careful, turns (6 to 16) | All three | 7.7 to 14.7 | 8.3 to 14.3 | 6.7 to 11.7 |
-| Careful, level 6 in Hard (under 10) | All three | | | 0 to 8 |
+| | Deucalion | 55 to 77 | 4 to 11 | 0 |
+| Careful, turns (6 to 16) | All three | 9.6 to 14.6 | 9.2 to 14.4 | 8.4 to 11.5 |
+| Careful, level 6 in Hard (under 10) | All three | | | 0 to 7 |
+
+These are the results of the second round, with resistance and the guard that cancels a trick. Taurus and the Minotaur stayed within the limits with their old *v* and *f*. Deucalion in Hard fell to 50% (limit 55): with *v* 1.75 and *f* 1.55 instead of 1.85 and 1.5, and preparing as often as his style says, he is back inside.
 
 Every one-stat build wins at least 30% in Medium on every path; the weakest is Divin against Taurus, 39%.
 

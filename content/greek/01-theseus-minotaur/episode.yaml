@@ -323,7 +323,7 @@ duels:
     tuning:
       easy: { health: 1.7, strength: 0.7 }
       medium: { health: 1.8, strength: 0.95 }
-      hard: { health: 1.85, strength: 1.5, prepare: 0.16 }
+      hard: { health: 1.75, strength: 1.55 }
     next: naxos
 
 ending: black-sail
