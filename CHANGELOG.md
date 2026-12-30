@@ -65,6 +65,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Sound effects and their setting: the game is silent until the audio lot. Older saves keep their progress
 - A pull request that only changes documents no longer waits for the screen tests
 - Design after the third test: a duel announced face to face, a sign while a trick is ready, rewards that say what earned them, cards that open from the list of tales, a clearer chosen difficulty, menus without « tu »
+- A merged branch is deleted by itself
 
 ### Fixed
 
