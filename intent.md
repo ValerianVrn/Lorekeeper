@@ -35,13 +35,14 @@ Mythology → **cycle** → **episode**.
 ## Scenes
 
 - Narration is long enough to teach the myth, about 60 to 80 words per screen. Dialogue is short. There is no storyteller character and no voice.
-- Choices have no visible stat or label. In a battle episode they change the next duel: health, who starts, a weakened or enraged opponent, a hint, an item. In a story episode they change the reward.
+- Choices have no visible stat or label. In a battle episode they change the next duel: health, who starts, a weakened or enraged opponent, a hint, an item. In a story episode they change the reward: an answer that uses the clue counts as a clue noticed. The other answer goes on with the story, and nothing says that something was missed.
 - When a choice changes the next duel, a short scene follows and shows what it caused: the opponent passes in the dark without seeing the protagonist, or hears them and charges. In the duel, a small label recalls it.
 - The story never jumps: each change of place or time says in one or two sentences where we are, how much time has passed and why.
 - Moving to a new place shows its name; in the same place, the picture stays. The text flows in without a jump, and a tap skips any wait.
 - The text always contains a clue to the better choice. What an answer gave is shown just after it, never before.
 - A choice that contradicts the myth gives a short message and returns to the choice, at most twice per episode.
 - Scenes already read can be skipped, at every difficulty.
+- Each story episode has one **strong moment**, played by holding a button, such as Orphée walking back up without turning round. It cannot be failed, earns nothing, and ends as the myth does. A short tap works as well as holding.
 
 ## Duels
 
@@ -91,7 +92,7 @@ The end of the story has its own full-screen picture and text. Rewards come on t
 
 ## Consumables
 
-- A **story episode** gives one, two or three consumables, depending on the clues noticed. Some also hold one famous unique item, such as the Lyre d'Orphée, won by noticing every clue.
+- A **story episode** has five clues. Finishing it gives one consumable, two clues give a second one, four a third. Some also hold one famous unique item, such as the Lyre d'Orphée, won by noticing all five. When it is played again, only clues never noticed before count.
 - A **battle episode** gives its item at the first win of each difficulty, then one consumable per replay. Easy never gives a unique item, and luck plays no part.
 - The player carries two consumables in an episode and owns at most five of each. Using one takes the turn. They are kept for every tale of their mythology.
 - Greece: **Ambroisie** (health), **Vin de Maron** (a much stronger next attack, but less protection), **Moly** (cancels the big blow being prepared). Each mythology has its own.
@@ -127,11 +128,11 @@ On the very first screen, before any mythology, a ring shows one symbol per myth
 
 ## Settings
 
-Language (French only at first), sensitive content, text size (three sizes), reduced motion, reset progress. Progress is saved automatically on the device; from lot 2, a save code brings it to another device (ADR 0009). Each episode keeps its own unfinished run; starting the same episode again replaces it, after a warning. A run that was left resumes at the same scene; a duel restarts from its beginning with the same setup, at every difficulty. Music and sound effects have their own lot, after lot 2, from real recordings with a free licence; the game is silent until then, and their settings come with them.
+Language (French only at first), sensitive content, text size (three sizes), reduced motion, reset progress. Progress is saved automatically on the device; just before the public release, a save code brings it to another device (ADR 0009). Each episode keeps its own unfinished run; starting the same episode again replaces it, after a warning. A run that was left resumes at the same scene; a duel restarts from its beginning with the same setup, at every difficulty. Music and sound effects have their own lot, after lot 2, from real recordings with a free licence; the game is silent until then, and their settings come with them.
 
 ## Reporting a problem
 
-From lot 2, players can report wrong or missing information, sensitive content, a text mistake or a game problem from the pause sheet, any card and the settings. No account is needed, and no name or email is asked.
+Just before the public release, players will be able to report wrong or missing information, sensitive content, a text mistake or a game problem from the pause sheet, any card and the settings. No account is needed, and no name or email is asked.
 
 ## Look
 
