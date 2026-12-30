@@ -82,6 +82,13 @@ export async function begin(page: Page, level = 1, step = 'gate') {
   await jump(page, step);
 }
 
+/**
+ * The game waits for the player. Time runs for real in a duel: a first turn takes 4 seconds, and
+ * more when the opponent acts before, or on a slow machine
+ */
+export const heroTurn = (page: Page) =>
+  expect(page.getByText('À toi, Thésée')).toBeVisible({ timeout: 15_000 });
+
 /** Plays movements and waits faster, to reach the end of a duel in a few seconds */
 export const speedUp = (page: Page, rate = 40) =>
   page.addInitScript((faster) => {

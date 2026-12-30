@@ -1,6 +1,6 @@
 // The pace of the story: black screens, crossfades and words. Every other test plays it faster
 import type { Locator, Page } from '@playwright/test';
-import { begin, expect, expectGoodScreen, jump, openSetup, test } from './helpers.ts';
+import { begin, expect, expectGoodScreen, heroTurn, jump, openSetup, test } from './helpers.ts';
 
 test.use({ pace: 'real' });
 
@@ -121,7 +121,7 @@ test('a duel is announced with both names, and time waits', async ({ page }) => 
   if (await curtain(page).count()) expect(await energy()).toEqual(before);
   await expect(curtain(page)).toHaveCount(0);
   await expect(page.getByRole('heading', { name: 'Taurus' })).toBeFocused();
-  await expect(page.getByText('À toi, Thésée')).toBeAttached();
+  await heroTurn(page);
 });
 
 test('a scene already read shows its text at once', async ({ page }) => {
