@@ -4,7 +4,7 @@ Everything visual in the game is **drawn in code** (SVG + CSS), with **no image 
 
 ## Principles
 
-1. **Drawn in code.** Scenes, characters, ornaments and UI are SVG and CSS. No bitmaps except optional texture, which is also generated in code (SVG `feTurbulence`).
+1. **Drawn in code.** Scenes, characters, ornaments and UI are SVG and CSS. No bitmaps except optional texture, which is also generated in code (SVG `feTurbulence`), and the icon for iPhone, made from its SVG (ADR 0011).
 2. **One style per mythology, the same everywhere inside it.** Each mythology takes its look from its own culture's art. A player recognizes the mythology at a glance.
 3. **One game.** Layouts and icons are shared by every mythology. Only the skin changes.
 4. **Cartoon characters, consistent by construction.** Each character is one rig (a reusable drawing with parameters), never a series of separate pictures.
