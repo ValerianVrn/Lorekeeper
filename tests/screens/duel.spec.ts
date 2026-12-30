@@ -1,5 +1,5 @@
 import type { Page } from '@playwright/test';
-import { begin, expect, expectGoodScreen, heroTurn, speedUp, test } from './helpers.ts';
+import { acted, begin, expect, expectGoodScreen, heroTurn, speedUp, test } from './helpers.ts';
 
 async function openDuel(page: Page) {
   await begin(page);
@@ -39,7 +39,7 @@ test('a duel goes on until one side falls', async ({ page }) => {
     const name = names.find((_, index) => index >= turn % names.length) ?? 'Attaquer';
     const chosen = (await button(page, name).getAttribute('aria-disabled')) === 'true';
     await button(page, chosen ? 'Attaquer' : name).click();
-    await page.locator('.duel:not(.choosing)').or(over).waitFor();
+    await acted(page, over);
   }
   await expect(over).toBeVisible();
 });
@@ -63,7 +63,7 @@ test('an object says its name, then what it does, before it is used', async ({ p
   const use = button(page, 'Utiliser');
   for (let turn = 0; turn < 20; turn++) {
     await button(page, 'Attaquer').click();
-    await page.locator('.duel:not(.choosing)').waitFor();
+    await acted(page);
     await heroTurn(page);
     await thread.click();
     if ((await use.getAttribute('aria-disabled')) === 'false') break;
@@ -80,7 +80,7 @@ test('an object can be read while the opponent acts, and time stops', async ({ p
   await openDuel(page);
   await heroTurn(page);
   await button(page, 'Attaquer').click();
-  await page.locator('.duel:not(.choosing)').waitFor();
+  await acted(page);
   await button(page, 'Fil d’Ariane').click();
   const lives = await page.locator('.lives').innerText();
   await page.waitForTimeout(3500);
@@ -122,7 +122,7 @@ test('a hint shows while a big blow is being prepared, and only then', async ({ 
       seen.hint++;
     } else seen.none++;
     await button(page, 'Se protéger').click();
-    await page.locator('.duel:not(.choosing)').or(over).waitFor();
+    await acted(page, over);
   }
   expect(seen.hint).toBeGreaterThan(0);
   expect(seen.none).toBeGreaterThan(0);
@@ -136,8 +136,10 @@ test('a duel can be played with the keyboard', async ({ page, isMobile }) => {
   // Full screen, guide, pause, then the actions
   for (let press = 0; press < 4; press++) await page.keyboard.press('Tab');
   await expect(button(page, 'Attaquer')).toBeFocused();
+  const health = page.locator('.life.opponent .health');
+  const before = await health.innerText();
   await page.keyboard.press('Enter');
-  await expect(page.locator('.choosing')).toHaveCount(0);
+  await expect(health).not.toHaveText(before);
   await heroTurn(page);
   await expect(button(page, 'Attaquer')).toBeFocused();
 });

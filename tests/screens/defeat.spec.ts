@@ -1,5 +1,14 @@
 import type { Page } from '@playwright/test';
-import { begin, expect, expectGoodScreen, heroTurn, leaveSetup, speedUp, test } from './helpers.ts';
+import {
+  acted,
+  begin,
+  expect,
+  expectGoodScreen,
+  heroTurn,
+  leaveSetup,
+  speedUp,
+  test,
+} from './helpers.ts';
 
 const press = (page: Page, name: string) => page.getByRole('button', { name }).click();
 
@@ -24,7 +33,7 @@ async function lose(page: Page) {
     const left = Number(await page.locator('.life.opponent .health').innerText());
     const ready = (await trick.getAttribute('aria-disabled')) === 'false';
     await press(page, left > 150 ? 'Attaquer' : ready ? 'Ruser' : 'Se protéger');
-    await page.locator('.duel:not(.choosing)').or(fallen).waitFor();
+    await acted(page, fallen);
   }
   await expect(fallen).toBeFocused();
 }
