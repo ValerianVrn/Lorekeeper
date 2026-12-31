@@ -64,7 +64,7 @@ Lots 2d to 2f are being designed with the author: nothing of them is built befor
 **What to play**
 
 - La route d'Athènes as a new player, in a private window: the page of the power opens after the first blow received, and the club appears after Périphétès
-- Then Orphée, Le Minotaure and Méduse, in any order, looking at the level beside « Jouer » before and after each tale. Persée's page opens at the first turn against Méduse
+- Then Orphée and Le Minotaure, in the order you like, and Méduse, which opens after two tales, looking at the level beside « Jouer » before and after each tale. Persée's page opens at the first turn against Méduse
 - La route d'Athènes again, in Easy, once stronger: its level has not moved
 - Your own save too: what was won keeps its level
 - For Hard, `?niveau=12` rather than `?niveau=9`: with the three battles finished, Hard is now of level 12
