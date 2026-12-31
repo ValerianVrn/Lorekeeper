@@ -27,7 +27,7 @@ const answers = [
   {
     choice: 'Marcher vers le bruit',
     title: 'Le bruit de tes pas',
-    labels: { hero: [], opponent: ['Il agit en premier', 'Fatigué − 20 %'] },
+    labels: { hero: [], opponent: ['Il agit en premier', 'Fatigué − 25 %'] },
   },
 ];
 for (const { choice, title, labels } of answers)

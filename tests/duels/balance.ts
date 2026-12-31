@@ -1,0 +1,137 @@
+// The build fails when a duel leaves the limits of spec.md, section 3.7. Every duel in `content/` is covered.
+import { describe, expect, test } from 'vitest';
+import type { Duel } from '../../content/schema.ts';
+import { duelSetup, type Preparation } from '../../src/battle.ts';
+import { greece, type LoadedBattle } from '../../src/content.ts';
+import { suits } from '../../src/game.ts';
+import { DIFFICULTIES, type Difficulty, STATS, STYLES } from '../../src/rules/constants.ts';
+import type { DuelEffect } from '../../src/rules/duel.ts';
+import { pointsAt, recommendedLevel, taleLevel } from '../../src/rules/stats.ts';
+import {
+  expectedItems,
+  LATE,
+  LIMITS,
+  oneStat,
+  PLAYERS,
+  pathsTo,
+  spreadPoints,
+  TALE_LEVELS,
+} from './limits.ts';
+import { careful, distracted, type Player, playMany } from './players.ts';
+
+const duels = greece.episodes.flatMap((episode) =>
+  episode.kind === 'battle'
+    ? episode.duels.map((duel) => ({ name: `${episode.id}, ${duel.id}`, episode, duel }))
+    : [],
+);
+
+/** Test files that share the duels, so that they run side by side: balance-1.test.ts and the others */
+export const PARTS = 4;
+
+export function checkDuels(part: number) {
+  describe.each(duels.filter((_, index) => index % PARTS === part - 1))('$name', checkDuel);
+}
+
+function checkDuel({ episode, duel }: (typeof duels)[number]) {
+  const paths = pathsTo(episode, duel);
+  const met = taleLevel(episode.episodesBefore);
+  const playDuel = duelPlayer(episode, duel);
+
+  test('has a path to it', () => expect(paths.length).toBeGreaterThan(0));
+
+  describe.each(paths)('after $name', ({ effects }) => {
+    describe.each(TALE_LEVELS)('at tale level %i', (tale) => {
+      describe.each(DIFFICULTIES)('%s', (difficulty) => {
+        test.each(['careful', 'distracted', 'attackOnly'] as const)('%s player', (name) => {
+          const { wins, turns } = playDuel(tale, difficulty, PLAYERS[name], { effects });
+          const [least, most] = LIMITS[difficulty][name];
+          expect(wins).toBeGreaterThanOrEqual(least);
+          expect(wins).toBeLessThanOrEqual(most);
+          if (name === 'careful') {
+            expect(turns).toBeGreaterThanOrEqual(6);
+            expect(turns).toBeLessThanOrEqual(16);
+          }
+        });
+      });
+    });
+
+    // Where a new player meets it, then late in the game
+    describe.each([met, LATE])('at tale level %i, around it', (tale) => {
+      const at = (difficulty: Difficulty) => recommendedLevel(tale, difficulty);
+
+      test.each(STATS)('points in %s win at least 30% in Medium', (stat) => {
+        const points = oneStat(at('medium'), stat);
+        const { wins } = playDuel(tale, 'medium', careful, { effects, points });
+        expect(wins).toBeGreaterThanOrEqual(30);
+      });
+
+      test.each(['ambrosia', 'maron-wine', 'moly'])('%s wins at most 95%% in Hard', (id) => {
+        const { wins } = playDuel(tale, 'hard', careful, { effects, consumables: [id] });
+        expect(wins).toBeLessThanOrEqual(95);
+      });
+
+      const worn = Object.keys(greece.items).filter((id) => suits(greece, id, episode.hero));
+      test.each(worn)('%s wins at most 95%% in Hard', (id) => {
+        const { wins } = playDuel(tale, 'hard', careful, { effects, items: [id] });
+        expect(wins).toBeLessThanOrEqual(95);
+      });
+
+      test('in Hard, each level of training helps', () => {
+        const wins = [3, 1, 0].map(
+          (under) => playDuel(tale, 'hard', careful, { effects, level: at('hard') - under }).wins,
+        );
+        expect(wins[0]).toBeLessThan(wins[1] ?? 0);
+        expect(wins[1]).toBeLessThan(wins[2] ?? 0);
+        // Winning Easy, then Medium, of a first tale leads to level 6 (spec.md, section 3.5)
+        if (tale === 1) expect(wins[0]).toBeLessThan(10);
+      });
+
+      test('coming back stronger helps', () => {
+        for (const difficulty of DIFFICULTIES) {
+          const now = playDuel(tale, difficulty, careful, { effects }).wins;
+          const level = at(difficulty) + 5;
+          const later = playDuel(tale, difficulty, careful, { effects, level }).wins;
+          expect(later).toBeGreaterThanOrEqual(now);
+        }
+      });
+
+      test('in Easy, each defeat makes the next try easier', () => {
+        const tries = [0, 1, 3, 5].map(
+          (defeats) => playDuel(tale, 'easy', distracted, { effects, defeats }).wins,
+        );
+        expect(tries).toEqual([...tries].sort((a, b) => a - b));
+        expect(tries.at(-1)).toBeGreaterThan(90);
+      });
+    });
+  });
+
+  test('stays within 10 points of the style', () => {
+    const style = STYLES[greece.opponents[duel.opponent]?.style ?? 'heavy'];
+    for (const difficulty of DIFFICULTIES) {
+      const { prepare = style.prepare } = duel.tuning[difficulty];
+      expect(Math.abs(prepare - style.prepare)).toBeLessThanOrEqual(0.1);
+    }
+  });
+}
+
+interface Variant extends Partial<Omit<Preparation, 'difficulty'>> {
+  effects: DuelEffect[];
+  defeats?: number;
+}
+
+function duelPlayer(episode: LoadedBattle, duel: Duel) {
+  return (tale: number, difficulty: Difficulty, player: Player, variant: Variant) => {
+    const recommended = recommendedLevel(tale, difficulty);
+    const { effects, defeats = 0, level = recommended, ...rest } = variant;
+    const preparation: Preparation = {
+      level,
+      difficulty,
+      points: spreadPoints(pointsAt(level)),
+      items: expectedItems(episode)[difficulty],
+      consumables: [],
+      ...rest,
+    };
+    const extra = { seed: 1, recommended, effects, defeats };
+    return playMany(duelSetup(greece, episode, duel, preparation, extra), player);
+  };
+}

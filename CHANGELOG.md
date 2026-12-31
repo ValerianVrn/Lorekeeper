@@ -68,6 +68,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- Duels stay as hard at every level: one reference measures them, opponents become faster as the hero does, and the seven duels are tuned again at tale levels 1 to 30. Training on the deck before Taurus now gives health instead of the first move, a tired opponent has 25% less health instead of 20%, and an enraged one is a little weaker
 - On a tall phone, no face touches the edge of the picture any more
 - Menus, settings, « Comment jouer » and the hints of the first duel no longer say « tu »: only the story does
 - On a phone, a poster fills the whole width

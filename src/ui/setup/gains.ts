@@ -35,7 +35,13 @@ export function statGains(
   stat: Stat,
 ): Gains {
   const measure = (change: Partial<Preparation>) => {
-    const setup = duelSetup(greece, episode, duel, { ...preparation, ...change }, { seed: 1 });
+    const setup = duelSetup(
+      greece,
+      episode,
+      duel,
+      { ...preparation, ...change },
+      { seed: 1, recommended: preparation.level },
+    );
     return MEASURES[stat](createDuel(setup));
   };
   const percent = (now: number, before: number) => Math.round(100 * (now / before - 1));

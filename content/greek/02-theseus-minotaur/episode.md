@@ -28,7 +28,7 @@ Each choice has a clue in the text just before it. Both answers can win; one sui
 | Scene | Clue | Choice | Effect |
 |---|---|---|---|
 | 1 | The pilot says that no one has ever thrown Taurus, the general who wins every game | « Répéter la promesse devant le pilote » | He goes on talking: Taurus's big blows are announced clearly. Card: La voile blanche |
-| | | « T'entraîner à la lutte sur le pont » | Thésée starts the duel with a full energy bar |
+| | | « T'entraîner à la lutte sur le pont » | Thésée is harder to beat: a little more health |
 | 2 | Minos looks at a vase painted with his son's name. Taurus laughs at the captives | « Demander à Minos qui était Androgée » | Minos quiets the crowd: Taurus starts with less energy. Card: Androgée |
 | | | « Répondre à Taurus » | Taurus is enraged: he hits harder and protects himself less |
 | 3 | Ariane's hands shake. She says Dédale is the only one who knows the way | « Jurer, et demander ce qui t'attend » | She tells what Dédale knows: the Minotaur always scrapes the ground before charging. His big blows are announced clearly. Card: Dédale |

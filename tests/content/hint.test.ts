@@ -15,7 +15,7 @@ const calm = createDuel(
     episode,
     duel,
     { level: 1, difficulty: 'easy', points: {}, items: [], consumables: [] },
-    { seed: 1 },
+    { seed: 1, recommended: 1 },
   ),
 );
 const hint = (state: DuelState) =>

@@ -47,7 +47,7 @@ test('the duel recalls what the last answers changed, beside the right fighter',
   ]);
   expect(duelLabels(minotaur, choose(inside, 'walk-to-noise'))).toMatchObject([
     { who: 'opponent', text: 'Il agit en premier', good: false },
-    { who: 'opponent', text: 'Fatigué −\u00a020\u00a0%', good: true },
+    { who: 'opponent', text: 'Fatigué −\u00a025\u00a0%', good: true },
   ]);
 });
 

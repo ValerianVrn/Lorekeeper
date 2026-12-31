@@ -1,7 +1,8 @@
 # Le Minotaure: fact check
 
 - Date: 2026-12-30 for the texts between scenes and the scenes changed with them; 2026-12-28 for everything else
-- Fingerprint of the texts checked: `95864dc86421`
+- Fingerprint of the texts checked: `36d87568d5b9`
+- On 2026-12-31, one invented sentence of « Sur le pont » and the label of that answer changed with the effect of the training. No fact is in them
 - By a reviewer who did not write the episode. Every passage below, except in "Texts between scenes", was opened and read again on 2026-12-28, in English translation, with the Greek of Plutarch 19 on [Remacle](https://remacle.org/bloodwolf/historiens/Plutarque/thesee.htm)
 
 ## Sources
