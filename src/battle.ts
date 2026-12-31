@@ -3,14 +3,7 @@ import type { Duel } from '../content/schema.ts';
 import type { LoadedBattle, Mythology } from './content.ts';
 import { type Difficulty, RETRY_HEALTH } from './rules/constants.ts';
 import type { DuelEffect, DuelSetup } from './rules/duel.ts';
-import {
-  heroStats,
-  opponentLevel,
-  opponentStats,
-  type Points,
-  recommendedLevel,
-  taleLevel,
-} from './rules/stats.ts';
+import { heroStats, opponentLevel, opponentStats, type Points } from './rules/stats.ts';
 
 /** What the player brings to an episode */
 export interface Preparation {
@@ -33,18 +26,22 @@ export function duelSetup(
   episode: Pick<LoadedBattle, 'hero' | 'episodesBefore'>,
   duel: Duel,
   preparation: Preparation,
-  extra: { seed: number; effects?: readonly DuelEffect[]; defeats?: number },
+  /** `recommended`: the level this difficulty asks for */
+  extra: { seed: number; recommended: number; effects?: readonly DuelEffect[]; defeats?: number },
 ): DuelSetup {
   const { level, difficulty, points, items, consumables } = preparation;
   const hero = pick(mythology.heroes, episode.hero);
   const opponent = pick(mythology.opponents, duel.opponent);
-  const recommended = recommendedLevel(taleLevel(episode.episodesBefore), difficulty);
   const worn = items.map((id) => pick(mythology.items, id));
   const retry = Math.min(RETRY_HEALTH.most, RETRY_HEALTH.perDefeat * (extra.defeats ?? 0));
   return {
     stats: heroStats(hero.profile, level, points, worn),
     ability: hero.ability,
-    opponent: opponentStats(opponent, opponentLevel(recommended, level), duel.tuning[difficulty]),
+    opponent: opponentStats(
+      opponent,
+      opponentLevel(extra.recommended, level),
+      duel.tuning[difficulty],
+    ),
     hard: difficulty === 'hard',
     seed: extra.seed,
     effects: extra.effects ?? [],

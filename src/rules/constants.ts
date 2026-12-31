@@ -92,7 +92,7 @@ export const WINE = { attack: 1.8, damageTaken: 1.3 };
 /** 3.4 */
 export const STYLES = {
   swift: { speed: 150, attack: 0.62, prepare: 0.38, bigBlow: 2.5 },
-  heavy: { speed: 115, attack: 0.55, prepare: 0.45, bigBlow: 2.8 },
+  heavy: { speed: 120, attack: 0.55, prepare: 0.45, bigBlow: 2.8 },
   guarded: { speed: 140, attack: 0.38, prepare: 0.24, bigBlow: 2.4 },
 };
 export type Style = keyof typeof STYLES;
@@ -107,13 +107,21 @@ export const HARD_ANSWER = { multiplier: 0.6 };
 
 /** 3.5 */
 export const RECOMMENDED_ABOVE_TALE: Record<Difficulty, number> = { easy: 0, medium: 3, hard: 8 };
+/** 3.4: what a balanced hero has in Vie, Force or Défense at a level, with their points spread out */
+export const REFERENCE = { start: 135, perLevel: 19.4 };
+/**
+ * Vitesse grows with the level, as the points of a balanced hero do, for opponents and for what an item
+ * adds: (from + level) / full. The Vitesse of a style is reached at level 8. It stops at the level where
+ * the points of the hero do
+ */
+export const SPEED_GROWS = { from: 90, full: 98, until: 30 };
 export const OPPONENT_FOLLOWS = 0.75;
 
 /** 3.6, effects of choices */
 export const MORE_HEALTH = 0.1;
 /** Larger than MORE_HEALTH: it always comes with an opponent who strikes first */
-export const LESS_HEALTH = 0.2;
-export const ENRAGED = { strength: 1.2, defense: 0.85 };
+export const LESS_HEALTH = 0.25;
+export const ENRAGED = { strength: 1.1, defense: 0.85 };
 export const LESS_DEFENSE = 0.85;
 
 export const CARD_KINDS = ['story', 'scenario', 'medium', 'hard', 'cycle'] as const;

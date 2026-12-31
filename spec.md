@@ -52,17 +52,19 @@ A bar fills in 3 seconds × 150 / Vitesse. When the player's bar is full, **ever
 
 ### 3.3 Actions
 
-**Blow = Base(opponent's level) / 4 × attacker's Force / target's Défense × multiplier × luck**
+**Ref(L) = 135 + 19.4 × L**: what a balanced hero has at that level in Vie, Force or Défense, with their points spread out. A whole duel is measured by it, so that it stays the same at every level.
+
+**Blow = Ref(opponent's level) / 4 × attacker's Force / target's Défense × multiplier × luck**
 
 **Luck** is drawn evenly between 0.85 and 1.15 for each blow, on both sides, so that no fixed sequence wins and each point helps a little. Coup pour coup has none of its own: it sends back the blow as it was received. The opponent's choice of move varies too.
 
 | Action | Effect |
 |---|---|
 | Attack | A blow, × 1 |
-| Trick | The next attack is × (1 + Ruse / Base(opponent's level)). A hit taken before it halves this bonus, once, unless the player was protected. Not possible while a whole trick is waiting. Against a guard, the bonus is lost (3.4) |
+| Trick | The next attack is × (1 + Ruse / Ref(opponent's level)). A hit taken before it halves this bonus, once, unless the player was protected. Not possible while a whole trick is waiting. Against a guard, the bonus is lost (3.4) |
 | Protect | Damage taken × 0.22 until the player's next turn |
-| Coup pour coup | Last blow received × 1.5 × Divin / Base(opponent's level), at most × 2.5, ignoring protection. That blow is then used up. Recharges in 4 turns |
-| Les sandales ailées | A blow that comes before the hero's next turn misses him, and gives back 0.45 × Divin / Base(opponent's level) of his energy, at most a full bar. Recharges in 4 turns |
+| Coup pour coup | Last blow received × 1.5 × Divin / Ref(opponent's level), at most × 2.5, ignoring protection. That blow is then used up. Recharges in 4 turns |
+| Les sandales ailées | A blow that comes before the hero's next turn misses him, and gives back 0.45 × Divin / Ref(opponent's level) of his energy, at most a full bar. Recharges in 4 turns |
 | Ambroisie | Uses the turn. +20% of Vie |
 | Vin de Maron | Uses the turn. Next attack × 1.8, damage taken × 1.3 until then |
 | Moly | Uses the turn. Cancels the big blow being prepared |
@@ -71,14 +73,12 @@ A bar fills in 3 seconds × 150 / Vitesse. When the player's bar is full, **ever
 
 ### 3.4 Opponents
 
-**Ref(L) = 135 + 23 × L**: what a balanced player has at that level with their points spread out.
-
-An opponent has Défense = Ref × *r*, Vie = Ref × *v* / *r* and Force = Ref × *f*. **Resistance *r*** changes what the player sees, not the difficulty: less health, but each blow takes less. It is 1.8 for a human, whose health is then about the hero's, and 1.5 for a monster, who keeps clearly more. Coup pour coup is divided by *r* too. Checked on the three duels of the Minotaur tale: win rates stay within two points. Their style gives the rest:
+An opponent has Défense = Ref × *r*, Vie = Ref × *v* / *r* and Force = Ref × *f*. **Resistance *r*** changes what the player sees, not the difficulty: less health, but each blow takes less. It is 1.8 for a human, whose health is then about the hero's, and 1.5 for a monster, who keeps clearly more. Coup pour coup is divided by *r* too. Checked on the three duels of the Minotaur tale: win rates stay within two points. Their style gives the rest. The Vitesse of a style is × (90 + L) / 98, up to level 30: opponents become faster as the hero's own points make him faster, and he keeps the same small lead.
 
 | Style | Vitesse | Attack / prepare / protect | Big blow | Added in Hard | *v*, *f* Easy | Medium | Hard |
 |---|---|---|---|---|---|---|---|
 | Swift (Taurus) | 150 | 62 / 38 / 0 % | × 2.5 | 30% of attacks followed by a second, × 0.7 | 1.2, 0.85 | 1.3, 0.75 | 1.05, 0.95 |
-| Heavy (Minotaur) | 115 | 55 / 45 / 0 % | × 2.8 | Half of the charges prepare another, never three | 1.4, 0.8 | 1.4, 1.1 | 1.4, 1.4 |
+| Heavy (Minotaur) | 120 | 55 / 45 / 0 % | × 2.8 | Half of the charges prepare another, never three | 1.4, 0.8 | 1.4, 1.1 | 1.4, 1.4 |
 | Guarded (Deucalion) | 140 | 38 / 24 / 38 % | × 2.4 | While protected, answers a normal attack with a blow × 0.6 | 1.2, 1 | 1.8, 0.85 | 1.8, 1.15 |
 
 - A protected opponent takes 35% from normal attacks until their next turn. A tricked attack gets through, but loses the bonus of the trick: it counts as a normal blow, × 1. The trick is better kept until the guard is lowered. An ability ignores the guard.
@@ -99,7 +99,7 @@ This is the rule of the game today. Lot 2c replaces it: `docs/lots-2b-2c.md`.
 - Going from level L to the next costs 100 × L XP.
 - First win: Easy 600, Medium 900, Hard 1,200. Then 50%, and 25% for every later win at the same difficulty. 20% less per level above the recommended one. Never under 25% of the first win, whatever the replays and the level: training always pays. An answer that only looks closer, without changing a duel, adds 10% of the first win.
 - Story episode: 200 XP the first time, and 20 for each of its five clues, once each. Consumables: one for finishing it the first time, one at two clues, one at four. Played again, it only pays for the clues, and the steps, not reached before.
-- **Items** give a share of Base(L), rounded to 5: common 10%, rare 20%, unique 30%, so +20, +40, +60 at level 4. On Vitesse: +10, +15, +20. A second item on the same stat counts half.
+- **Items** give a share of Base(L), rounded to 5: common 10%, rare 20%, unique 30%, so +20, +40, +60 at level 4. On Vitesse: +10, +15, +20 at level 8, growing as the Vitesse of opponents does (3.4). A second item on the same stat counts half.
 - Rare and unique items also have one small effect in duels, taken from their myth, such as a first protection that takes no time. It must change a decision, not only add damage. The stat is lowered if needed, so that the whole stays worth its rarity in automated duels. Common items only add to a stat. Each effect works once in a duel:
 
 | Item | Effect | Stat | Careful player in Hard, after either answer |
@@ -112,15 +112,15 @@ This is the rule of the game today. Lot 2c replaces it: `docs/lots-2b-2c.md`.
 | Harpè d'adamant, unique | An attack ends the duel when the opponent has 20% of their health or less | Divin 30%, unchanged | 43 · 55%, against 35 · 52% with the stat alone |
 | Lyre d'Orphée, unique | The first object used takes no time | Ruse 20% instead of 30% | 50 · 74%, against 45 · 78% for a plain 30%. With Ambroisie, 76 · 95% against 58 · 90% |
 
-  Measured at level 9, wearing that item only: the first two on the Minotaur of lot 1a, after either answer (51 · 25% with nothing), the next two on Périphétès, without an answer that helps, then acting first (42 · 80% with nothing), the last two on Méduse at level 12, in the same way (31 · 48%), and the Lyre on the Minotaur at level 11, on the worst and the best path (35 · 63%; with Ambroisie alone, 48 · 80%). With the full 30%, the horn wins 95 · 77%: too much for one item.
+  Measured before lot 2c, at level 9, wearing that item only: the first two on the Minotaur of lot 1a, after either answer (51 · 25% with nothing), the next two on Périphétès, without an answer that helps, then acting first (42 · 80% with nothing), the last two on Méduse at level 12, in the same way (31 · 48%), and the Lyre on the Minotaur at level 11, on the worst and the best path (35 · 63%; with Ambroisie alone, 48 · 80%). With the full 30%, the horn wins 95 · 77%: too much for one item.
 - Item slots: one at level 1, two at level 3, three at level 10. Two consumables per run, at most five of each owned.
 - The first win at a difficulty gives its item; later wins give one consumable, chosen among three.
 - In Easy, each retry has +10% health, up to +50%.
-- **Effects of choices**, always told by an outcome scene (section 4): *full bar*, energy at 100% at the start; *less energy*, the opponent's bar starts 50% late; *more health*, 10%; *less health*, 20%, because it always comes with an opponent who strikes first; *enraged*, Force × 1.2 and Défense × 0.85; *less defense*, Défense × 0.85; *plain hints*, each big blow is announced plainly with its icon, instead of being hinted at.
+- **Effects of choices**, always told by an outcome scene (section 4): *full bar*, energy at 100% at the start; *less energy*, the opponent's bar starts 50% late; *more health*, 10%; *less health*, 25%, because it always comes with an opponent who strikes first; *enraged*, Force × 1.1 and Défense × 0.85; *less defense*, Défense × 0.85; *plain hints*, each big blow is announced plainly with its icon, instead of being hinted at.
 
 ### 3.7 Balance limits
 
-Automated players play each duel 1,000 times, with a fixed random seed, at the recommended level, with points spread out and the items expected at that point: none in Easy, one common in Medium, a common and a rare in Hard. The build fails outside these limits:
+Automated players play each duel 1,000 times, with a fixed random seed, at the recommended level of **tale levels 1, 5, 10, 20 and 30**, after every path of answers, with points spread out and the items expected at that point: none in Easy, one common in Medium, a common and a rare in Hard. The build fails outside these limits:
 
 | Automated player | Easy | Medium | Hard |
 |---|---|---|---|
@@ -129,6 +129,8 @@ Automated players play each duel 1,000 times, with a fixed random seed, at the r
 | Only attacks | at most 80% | at most 35% | at most 10% |
 
 A careful duel lasts 6 to 16 player turns.
+
+At the tale level where a new player meets the duel, and at tale level 20, they also check that every one-stat build wins at least 30% in Medium with a careful player, that no single item or consumable makes them win more than 95% in Hard, that each level of training helps in Hard, and that three levels under the first Hard of the game the careful player wins under 10%.
 
 **What was checked** with a throwaway simulation: with the table in 3.4, results stay about the same from level 1 to 40, and their average is within the limits. A single level can fall outside, mostly against swift opponents (Taurus in Medium at level 4: careful 72%), which is why each duel is tuned. Tuning only *v* and *f* for the three other profiles, against the opponents that suited them least, reached the careful and attack-only limits in 11 cases out of 12; the last was one point over. Over all 49 Greek episodes, a player who wins every difficulty once is 1 to 3 levels under Hard during the first nine tales, then level with it or up to 2 above. One who only plays Easy reaches level 17.
 
@@ -159,6 +161,12 @@ A careful duel lasts 6 to 16 player turns.
 - Two answers that help too differently cannot share a duel: an *enraged* Procuste against one surprised in his sleep (*full bar*) stayed 25 to 30 points apart in Hard, whatever *v* and *f*. With *less defense* instead, they are 15 apart. Change an effect before the numbers.
 - A figure who cannot be awake, or must not be fought hand to hand, can still give a duel: in Méduse, the snakes strike and the big blow is a look, with the same rules. The opponent has a `gaze` flag, for the drawing only.
 - « Item expected at that point » is now the one the tale itself gives, so that a new tale never changes the tuning of an older one.
+
+**What lot 2c found**, when every duel had to hold from tale level 1 to 30:
+
+- One correction shared by every duel was enough, without a table of numbers by level. The hero grew in ways that opponents did not follow: his points made him faster, his tricks and his power were measured by Base, which grows more slowly than his Ruse and Divin with their points, and opponents grew by 23 a level where a balanced hero grows by about 19. With one Ref for everything and a Vitesse that grows on both sides, the careful player's results stay within a few points from level 1 to 30.
+- A hero who plays exactly three turns for two of his opponent's makes results jump from one level to the next. The heavy style went from 115 to 120 to stay away from it.
+- Two answers that each let the hero act early add up too much against a swift opponent. Training on the deck before Taurus now gives health instead of the first move.
 
 **An item that makes the opponent lose their energy** when the hero protects himself was tried for the Lyre d'Orphée: it gains nothing, because the big blow only comes one turn later, once the guard is over (28 · 58% against the Minotaur, less than with nothing). Stopping time for the hero is worth more than sending it back for the opponent.
 

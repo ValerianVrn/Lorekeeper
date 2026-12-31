@@ -218,9 +218,9 @@ duels:
     place: gorgon-rocks
     aids: [bronze-mirror]
     tuning:
-      easy: { health: 2.4, strength: 0.39 }
-      medium: { health: 1.7, strength: 0.66 }
-      hard: { health: 1.7, strength: 0.84, prepare: 0.33 }
+      easy: { health: 2.7, strength: 0.44, prepare: 0.43 }
+      medium: { health: 2.2, strength: 0.728, prepare: 0.45 }
+      hard: { health: 2.3, strength: 0.863, prepare: 0.45 }
     next: winged-horse
 
 ending: perseus-dawn

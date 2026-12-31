@@ -14,6 +14,7 @@ import {
   recommendedPower,
   taleLevel,
 } from '../../src/rules/stats.ts';
+import { spreadPoints } from '../duels/limits.ts';
 
 const sandals = { stat: 'speed', rarity: 'common' } as const;
 
@@ -62,6 +63,22 @@ test('items give a share of the level, and a second one on the same stat counts 
   expect(bonus(4, common, unique)).toBe(70);
 });
 
+test('Vitesse grows with the level, for opponents and items alike, up to level 30', () => {
+  const swift = (level: number) =>
+    opponentStats({ style: 'swift', nature: 'human' }, level, { health: 1, strength: 1 }).speed;
+  expect(swift(8)).toBe(150);
+  expect(swift(30)).toBeCloseTo(183.67);
+  expect(swift(38)).toBe(swift(30));
+  // The points of a balanced hero keep him a little faster than a swift opponent
+  for (let level = 1; level <= 38; level++) {
+    const lead = heroStats('balanced', level, spreadPoints(pointsAt(level))).speed / swift(level);
+    expect(lead).toBeGreaterThan(1.06);
+    expect(lead).toBeLessThan(1.1);
+  }
+  const worn = (level: number) => heroStats('balanced', level, {}, [sandals]).speed - 150;
+  expect([1, 8, 30, 38].map(worn)).toEqual([9, 10, 12, 12]);
+});
+
 test('levels, slots and recommended power', () => {
   expect([0, 1, 2, 3, 4, 9, 24].map(taleLevel)).toEqual([1, 3, 4, 5, 6, 9, 14]);
   expect([1, 2, 3, 9, 10].map(itemSlots)).toEqual([1, 1, 2, 2, 3]);
@@ -71,11 +88,11 @@ test('levels, slots and recommended power', () => {
   expect(opponentLevel(4, 8)).toBe(7);
 });
 
-test('the Minotaur in Medium has the health of the approved drawing', () => {
+test('a monster of level 4 has more health than a human, who takes less from each blow', () => {
   const tuning = { health: 1.4, strength: 1.1 };
   const monster = opponentStats({ style: 'heavy', nature: 'monster' }, 4, tuning);
-  expect(monster).toMatchObject({ health: 212, defense: 227 * 1.5 });
+  expect(monster).toMatchObject({ health: 198, defense: 212.6 * 1.5 });
   // The same duel, seen with less health and smaller blows
   const human = opponentStats({ style: 'heavy', nature: 'human' }, 4, tuning);
-  expect(human).toMatchObject({ health: 177, defense: 227 * 1.8, strength: monster.strength });
+  expect(human).toMatchObject({ health: 165, defense: 212.6 * 1.8, strength: monster.strength });
 });

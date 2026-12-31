@@ -16,6 +16,7 @@ import {
 } from '../game.ts';
 import { CLUE_XP } from '../rules/constants.ts';
 import { noticedXp } from '../rules/progress.ts';
+import { recommendedLevel, taleLevel } from '../rules/stats.ts';
 import {
   answer,
   backToLastChoice,
@@ -308,7 +309,12 @@ export function Play({ episode, cycle, onLeave }: Props) {
     if (!battle) return null;
     const { duel } = step;
     const ready = prepared(saved);
-    const extra = { seed: Date.now(), effects: duelEffects(episode, run), defeats: run.defeats };
+    const extra = {
+      seed: Date.now(),
+      recommended: recommendedLevel(taleLevel(battle.episodesBefore), ready.preparation.difficulty),
+      effects: duelEffects(episode, run),
+      defeats: run.defeats,
+    };
     const finish = (winner: 'hero' | 'opponent', left: string[]) => {
       if (winner === 'hero') {
         const won = winDuel(run, duel);

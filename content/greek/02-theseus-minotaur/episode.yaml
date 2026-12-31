@@ -35,7 +35,7 @@ scenes:
       - id: train
         clue: promise.text
         effects:
-          - { kind: full-bar, who: hero }
+          - { kind: more-health, who: hero }
         next: deck-training
 
   - id: pilot-talks
@@ -302,9 +302,9 @@ duels:
     place: games
     aids: []
     tuning:
-      easy: { health: 2.1, strength: 0.417, prepare: 0.48 }
-      medium: { health: 1.8, strength: 0.623, prepare: 0.48 }
-      hard: { health: 1.6, strength: 0.76, prepare: 0.43 }
+      easy: { health: 2.6, strength: 0.42, prepare: 0.47 }
+      medium: { health: 1.95, strength: 0.727, prepare: 0.47 }
+      hard: { health: 2.45, strength: 0.629, prepare: 0.47 }
     next: ariadne
   - id: duel-minotaur
     part: 4
@@ -312,9 +312,9 @@ duels:
     place: labyrinth
     aids: [ariadne-thread]
     tuning:
-      easy: { health: 2.5, strength: 0.494 }
-      medium: { health: 2.3, strength: 0.696 }
-      hard: { health: 2.05, strength: 1, prepare: 0.36 }
+      easy: { health: 2.55, strength: 0.572, prepare: 0.54 }
+      medium: { health: 2.6, strength: 0.79 }
+      hard: { health: 2.6, strength: 0.917, prepare: 0.39 }
     next: way-out
   - id: duel-deucalion
     part: 5
@@ -322,9 +322,9 @@ duels:
     place: gate
     aids: []
     tuning:
-      easy: { health: 1.9, strength: 0.587 }
-      medium: { health: 1.75, strength: 0.984, prepare: 0.29 }
-      hard: { health: 1.75, strength: 1.5, prepare: 0.33 }
+      easy: { health: 2, strength: 0.7, prepare: 0.33 }
+      medium: { health: 2.25, strength: 0.917, prepare: 0.26 }
+      hard: { health: 1.9, strength: 1.59, prepare: 0.29 }
     next: naxos
 
 ending: black-sail

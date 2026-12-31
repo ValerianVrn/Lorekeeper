@@ -23,7 +23,7 @@ import {
   WINE,
 } from './constants.ts';
 import { draw } from './random.ts';
-import { base, type OpponentStats } from './stats.ts';
+import { type OpponentStats, reference } from './stats.ts';
 
 export type Side = 'hero' | 'opponent';
 
@@ -212,7 +212,7 @@ export function advance(state: DuelState, seconds: number): DuelState {
   };
 }
 
-const scale = (state: DuelState) => base(state.setup.opponent.level);
+const scale = (state: DuelState) => reference(state.setup.opponent.level);
 /** Before luck and rounding */
 const blow = (state: DuelState, strength: number, defense: number, multiplier: number) =>
   (scale(state) / 4) * (strength / defense) * multiplier;

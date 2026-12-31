@@ -13,8 +13,10 @@ import {
   type Profile,
   type Rarity,
   RECOMMENDED_ABOVE_TALE,
+  REFERENCE,
   RESISTANCES,
   SLOT_LEVELS,
+  SPEED_GROWS,
   STATS,
   STYLES,
   type Stat,
@@ -33,8 +35,11 @@ export interface StatItem {
 const round5 = (value: number) => Math.round(value / 5) * 5;
 
 export const base = (level: number) => 135 + 15 * level;
-/** What a balanced player has at that level, with their points spread out */
-export const reference = (level: number) => 135 + 23 * level;
+/** What a balanced player has at that level, with their points spread out: a duel is measured by it */
+export const reference = (level: number) => REFERENCE.start + REFERENCE.perLevel * level;
+
+const speedGrowth = (level: number) =>
+  (SPEED_GROWS.from + Math.min(level, SPEED_GROWS.until)) / SPEED_GROWS.full;
 
 export function profileStat(profile: Profile, level: number, stat: Stat): number {
   return stat === 'speed' ? HERO_SPEED : round5(PROFILES[profile][stat] * base(level));
@@ -45,7 +50,9 @@ export function itemBonus(level: number, stat: Stat, items: readonly StatItem[])
   return items
     .filter((item) => item.stat === stat)
     .map(({ rarity, share = ITEM_SHARE[rarity] }) =>
-      stat === 'speed' ? ITEM_SPEED[rarity] : round5(share * base(level)),
+      stat === 'speed'
+        ? Math.round(ITEM_SPEED[rarity] * speedGrowth(level))
+        : round5(share * base(level)),
     )
     .sort((a, b) => b - a)
     .reduce((sum, value, index) => sum + (index === 0 ? value : value / 2), 0);
@@ -151,7 +158,7 @@ export function opponentStats(kind: OpponentKind, level: number, tuning: Tuning)
     health: Math.round((ref * tuning.health) / resistance),
     strength: ref * tuning.strength,
     defense: ref * resistance,
-    speed,
+    speed: speed * speedGrowth(level),
     attack: attack + prepare - preparing,
     prepare: preparing,
   };
