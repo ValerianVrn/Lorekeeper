@@ -22,6 +22,7 @@ To make an episode, use the `make-episode` skill; for a new mythology, `new-myth
 
 - Main events, characters and endings follow the myth. Dialogue and small scenes may be invented; cards may not.
 - Player-facing text is written directly in French, kept separate from the code so other languages can be added. Docs, code and commits are in English.
+- Never « tu », nor an order to the player, outside the story: menus, settings, hero setup, techniques, abilities, goals and rewards are neutral (« Réduit les dégâts reçus », not « Tu reçois moins de dégâts »). Only the narrator says « tu » (`intent.md`, « Speaking to the player »). This holds for mockups and proposals too.
 - Mobile first.
 - All art is drawn in code (SVG and CSS): no image generation, bitmaps, paid assets or tools. One exception: the iPhone icon (ADR 0011).
 - Every animation stops under `prefers-reduced-motion` and the in-game setting.
