@@ -26,6 +26,28 @@ test('the first turn waits for the player, with buttons that say no number', asy
   expect(await page.locator('.lives').innerHTML()).toBe(lives);
 });
 
+test('both fighters have the same room for their bars, on each side of the pause', async ({
+  page,
+}) => {
+  await openDuel(page);
+  await heroTurn(page);
+  const box = async (selector: string) => {
+    const found = await page.locator(selector).boundingBox();
+    if (!found) throw new Error(`Not on the screen: ${selector}`);
+    return found;
+  };
+  const [hero, opponent, pause] = [
+    await box('.life.hero'),
+    await box('.life.opponent'),
+    await box('.duel-tools'),
+  ];
+  const { width } = page.viewportSize() ?? { width: 0 };
+  expect(Math.abs(hero.width - opponent.width)).toBeLessThan(1.5);
+  expect(Math.abs(hero.x - (width - opponent.x - opponent.width))).toBeLessThan(1.5);
+  expect(pause.x).toBeGreaterThanOrEqual(hero.x + hero.width - 1);
+  expect(pause.x + pause.width).toBeLessThanOrEqual(opponent.x + 1);
+});
+
 test('a duel goes on until one side falls', async ({ page }) => {
   await speedUp(page);
   await openDuel(page);
