@@ -8,14 +8,17 @@ import { Banquet } from './greek/banquet.tsx';
 import { BlackSail } from './greek/black-sail.tsx';
 import { GREEK_CARDS } from './greek/cards.tsx';
 import { Cephisus } from './greek/cephisus.tsx';
+import { Cerberus } from './greek/cerberus.tsx';
 import { Cercyon } from './greek/cercyon.tsx';
 import { Cliffs } from './greek/cliffs.tsx';
+import { Cocytus } from './greek/cocytus.tsx';
 import { Deck } from './greek/deck.tsx';
 import { Delos } from './greek/delos.tsx';
 import { Deucalion } from './greek/deucalion.tsx';
 import { Dionysus } from './greek/dionysus.tsx';
 import { Graea, Nymph, Pegasus } from './greek/edge-of-the-world.tsx';
 import { Eleusis } from './greek/eleusis.tsx';
+import { Eurydice, EurydiceShade } from './greek/eurydice.tsx';
 import { Games } from './greek/games.tsx';
 import { Gate } from './greek/gate.tsx';
 import { Athena, Hermes } from './greek/gods.tsx';
@@ -23,6 +26,7 @@ import { GorgonRocks } from './greek/gorgon-rocks.tsx';
 import { GorgonSister, Medusa } from './greek/gorgons.tsx';
 import { GreyLand } from './greek/grey-land.tsx';
 import { GuestRoom } from './greek/guest-room.tsx';
+import { HadesHall } from './greek/hades-hall.tsx';
 import { Harbour } from './greek/harbour.tsx';
 import { Isthmus } from './greek/isthmus.tsx';
 import { KingAndSon } from './greek/king-and-son.tsx';
@@ -32,6 +36,8 @@ import { Minos } from './greek/minos.tsx';
 import { Minotaur } from './greek/minotaur.tsx';
 import { Naxos } from './greek/naxos.tsx';
 import { NymphGarden } from './greek/nymph-garden.tsx';
+import { Orpheus } from './greek/orpheus.tsx';
+import { OrpheusHill, OrpheusPoster } from './greek/orpheus-posters.tsx';
 import { Palace } from './greek/palace.tsx';
 import { AthenianBoy, AthenianGirl, Pilot } from './greek/people.tsx';
 import { Periphetes } from './greek/periphetes.tsx';
@@ -43,12 +49,15 @@ import { Sciron } from './greek/sciron.tsx';
 import { Seriphos } from './greek/seriphos.tsx';
 import { Danae, Polydectes } from './greek/seriphos-people.tsx';
 import { StoneField } from './greek/stone-field.tsx';
+import { Taenarum } from './greek/taenarum.tsx';
 import { Taurus } from './greek/taurus.tsx';
 import { Theseus } from './greek/theseus.tsx';
 import { TheseusPoster } from './greek/theseus-poster.tsx';
+import { ThracianMeadow } from './greek/thracian-meadow.tsx';
 import { Torch } from './greek/torch.tsx';
 import { Troezen } from './greek/troezen.tsx';
 import { WAY_UP } from './greek/way-up.tsx';
+import { GrassSnake, Hymenaeus, Naiad } from './greek/wedding-guests.tsx';
 import { WoodRoad } from './greek/wood-road.tsx';
 import { ZeusPoster } from './greek/zeus-poster.tsx';
 import type { MomentArt } from './moment.ts';
@@ -60,18 +69,25 @@ export const FIGURES: Record<string, Figure> = {
   athena: Athena,
   'athenian-boy': AthenianBoy,
   'athenian-girl': AthenianGirl,
+  cerberus: Cerberus,
   cercyon: Cercyon,
   danae: Danae,
   deucalion: Deucalion,
   dionysus: Dionysus,
+  eurydice: Eurydice,
+  'eurydice-shade': EurydiceShade,
   'gorgon-sister': GorgonSister,
   graea: Graea,
+  'grass-snake': GrassSnake,
   hermes: Hermes,
+  hymenaeus: Hymenaeus,
   medea: Medea,
   medusa: Medusa,
   minos: Minos,
   minotaur: Minotaur,
+  naiad: Naiad,
   nymph: Nymph,
+  orpheus: Orpheus,
   pegasus: Pegasus,
   periphetes: Periphetes,
   perseus: Perseus,
@@ -90,6 +106,7 @@ export const PLACES: Record<string, FunctionComponent> = {
   banquet: Banquet,
   cephisus: Cephisus,
   cliffs: Cliffs,
+  cocytus: Cocytus,
   deck: Deck,
   delos: Delos,
   eleusis: Eleusis,
@@ -98,6 +115,7 @@ export const PLACES: Record<string, FunctionComponent> = {
   'gorgon-rocks': GorgonRocks,
   'grey-land': GreyLand,
   'guest-room': GuestRoom,
+  'hades-hall': HadesHall,
   harbour: Harbour,
   isthmus: Isthmus,
   labyrinth: Labyrinth,
@@ -106,6 +124,8 @@ export const PLACES: Record<string, FunctionComponent> = {
   palace: Palace,
   seriphos: Seriphos,
   'stone-field': StoneField,
+  taenarum: Taenarum,
+  'thracian-meadow': ThracianMeadow,
   troezen: Troezen,
   'wood-road': WoodRoad,
 };
@@ -119,6 +139,8 @@ export interface PosterArt {
 export const POSTERS: Record<string, PosterArt> = {
   'black-sail': { Drawing: BlackSail, phone: '-24 104 440 800', wide: '-640 -10 1100 619' },
   'king-and-son': { Drawing: KingAndSon, phone: '-24 104 440 800', wide: '-640 -10 1100 619' },
+  orpheus: { Drawing: OrpheusPoster, phone: '0 -62 1200 850', wide: '0 -14 1200 675' },
+  'orpheus-hill': { Drawing: OrpheusHill, phone: '-24 104 440 800', wide: '-640 -10 1100 619' },
   perseus: { Drawing: PerseusPoster, phone: '0 -62 1200 850', wide: '0 -14 1200 675' },
   'perseus-dawn': { Drawing: PerseusDawn, phone: '-24 104 440 800', wide: '-640 -10 1100 619' },
   theseus: { Drawing: TheseusPoster, phone: '0 -62 1200 850', wide: '0 -14 1200 675' },

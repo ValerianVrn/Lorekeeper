@@ -1,6 +1,7 @@
 // Black figures on clay, as on Attic vases: simpler than the scenes, each drawn in 236 by 275, under the band.
 import type { FunctionComponent } from 'preact';
 import { MEDUSA_CARDS } from './cards-medusa.tsx';
+import { ORPHEUS_CARDS } from './cards-orpheus.tsx';
 import { ROAD_CARDS } from './cards-road.tsx';
 import { BLACK, CLAY, Fighter, Limb, Name, Profile, RED, Scratched, WHITE } from './vase.tsx';
 
@@ -341,6 +342,7 @@ export const GREEK_CARDS: Record<string, FunctionComponent> = {
   'white-sail': WhiteSail,
   ...ROAD_CARDS,
   ...MEDUSA_CARDS,
+  ...ORPHEUS_CARDS,
 };
 
 /** A card without its name, which the screen writes: clay, key pattern, drawing */
