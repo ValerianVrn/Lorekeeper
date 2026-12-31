@@ -51,7 +51,7 @@ import { Danae, Polydectes } from './greek/seriphos-people.tsx';
 import { StoneField } from './greek/stone-field.tsx';
 import { Taenarum } from './greek/taenarum.tsx';
 import { Taurus } from './greek/taurus.tsx';
-import { Theseus } from './greek/theseus.tsx';
+import { Theseus, TheseusWithClub } from './greek/theseus.tsx';
 import { TheseusPoster } from './greek/theseus-poster.tsx';
 import { ThracianMeadow } from './greek/thracian-meadow.tsx';
 import { Torch } from './greek/torch.tsx';
@@ -98,6 +98,7 @@ export const FIGURES: Record<string, Figure> = {
   sciron: Sciron,
   taurus: Taurus,
   theseus: Theseus,
+  'theseus-club': TheseusWithClub,
   torch: Torch,
   villager: Villager,
 };

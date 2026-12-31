@@ -95,6 +95,8 @@ const duel = z.strictObject({
   id,
   part: z.number().int().positive(),
   opponent: id,
+  /** Another drawing of the hero in the duel, when he holds something he had not at the start */
+  figure: id.optional(),
   place: id,
   /** Objects given for this duel only */
   aids: z.array(id),

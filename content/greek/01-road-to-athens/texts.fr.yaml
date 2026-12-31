@@ -89,7 +89,7 @@ isthmus:
     name: L’Isthme
     link: "Tu gardes la massue de Périphétès : elle sera ton arme. Quelques jours plus tard, la route passe sur une étroite bande de terre, entre deux mers."
   title: Les pins de Sinis
-  picture: "Entre deux mers, un pin plié jusqu’au sol, sa corde coupée. Une paysanne parle à Thésée."
+  picture: "Entre deux mers, un pin plié jusqu’au sol, sa corde coupée. Une paysanne parle à Thésée, qui tient la massue de fer."
   text:
     - "Ici, le brigand Sinis forçait les voyageurs à plier un pin avec lui. Puis il lâchait tout, et l’arbre les lançait en l’air. Ce matin, il t’a arrêté. Tu lui as rendu son propre piège, et la route est libre."
     - "Des voyageurs sortent de leurs cachettes, pressés de raconter. Une paysanne, elle, te montre ses champs retournés : une bête énorme les ravage."
@@ -103,7 +103,7 @@ cliff:
     name: Les roches de Sciron
     link: "Près du village de Crommyon, tu tues la bête : une énorme laie, la femelle du sanglier. Puis la route monte et se resserre, entre la falaise et la mer."
   title: Au bord du vide
-  picture: "Au bord d’une falaise, Sciron est assis devant une bassine d’eau. En bas, une tortue géante nage."
+  picture: "Au bord d’une falaise, Sciron est assis devant une bassine d’eau. Thésée, sa massue à la main, le regarde. En bas, une tortue géante nage."
   text:
     - "Un homme est assis sur un rocher, tout au bord du vide. Une bassine d’eau attend à ses pieds. C’est Sciron."
     - "« Personne ne passe sans me laver les pieds. »"
@@ -118,14 +118,14 @@ cliff:
 
 caught-foot:
   title: Le pied de Sciron
-  picture: "Thésée a saisi le pied de Sciron, qui ouvre de grands yeux."
+  picture: "Thésée, sa massue à la main, a saisi le pied de Sciron, qui ouvre de grands yeux."
   text:
     - "Tu te penches sur la bassine. Son dos touche le rocher, sa jambe se raidit : c’est maintenant. Tu saisis son pied avant le coup."
     - "Sciron ouvre de grands yeux. D’habitude, les gens regardent la mer. À toi de frapper."
 
 from-his-rock:
   title: Loin du bord
-  picture: "Sciron a quitté son rocher et marche vers Thésée, adossé à la falaise."
+  picture: "Sciron a quitté son rocher et marche vers Thésée, adossé à la falaise, sa massue à la main."
   text:
     - "« Lave-les toi-même. » Tu recules jusqu’à la paroi, loin de la pierre mouillée. Pour t’atteindre, Sciron doit quitter son rocher."
     - "Sans rien derrière lui, il tient moins bien debout. Il lance quand même son premier coup de pied."
@@ -133,7 +133,7 @@ from-his-rock:
 duel-sciron:
   announce: "Il jette les voyageurs du haut de la falaise"
   title: Sciron
-  picture: "Thésée face à Sciron, au bord de la falaise."
+  picture: "Thésée, sa massue à la main, face à Sciron, au bord de la falaise."
   hints:
     - Il cherche un appui derrière lui.
     - Sa jambe se replie.
@@ -152,7 +152,7 @@ eleusis:
     name: Éleusis
     link: "La falaise est derrière toi, et plus personne n’y tombera. Le lendemain soir, la route descend dans une plaine couverte de blé, vers Éleusis."
   title: Le lutteur
-  picture: "Au soleil couchant, dans les blés, une foule entoure un cercle de terre. Cercyon, un lutteur au crâne rasé, y attend Thésée."
+  picture: "Au soleil couchant, dans les blés, une foule entoure un cercle de terre. Cercyon, un lutteur au crâne rasé, y attend Thésée, qui tient encore sa massue."
   text:
     - "Au milieu des blés, des gens entourent un cercle de terre battue. Personne ne parle. Cercyon te fait signe d’entrer. Il oblige chaque passant à lutter contre lui, et aucun n’a survécu."
     - "« Pose ta massue. Tes bras contre les miens. »"
@@ -184,7 +184,7 @@ host:
     detail: "Un peu après Éleusis"
     link: "Tu repars, mais la nuit tombe vite. Au bord de la route, une porte s’ouvre sur un bon feu, et un homme t’invite à entrer."
   title: Les deux lits
-  picture: "Une chambre éclairée par un feu. Procuste, souriant, un marteau à la main, montre un lit trop petit et un lit trop grand."
+  picture: "Une chambre éclairée par un feu. Procuste, souriant, un marteau à la main, montre un lit trop petit et un lit trop grand à Thésée, qui tient sa massue."
   text:
     - "« Un lit, un feu, rien à payer ! On m’appelle Procuste. » Il sourit beaucoup. Ses yeux te mesurent, de la tête aux pieds."
     - "Il y a deux lits, un tout petit et un immense, avec des sangles. Aucun n’est à ta taille. Au mur pendent des chapeaux, un sac, un bâton. Bien des voyageurs sont entrés ici. Pourtant, la maison est vide."
@@ -205,7 +205,7 @@ unmasked:
 
 awake:
   title: Dans le noir
-  picture: "Dans la chambre sombre, Thésée se redresse. Procuste recule, surpris."
+  picture: "Dans la chambre sombre, Thésée se redresse, sa massue à la main. Procuste recule, surpris."
   text:
     - "Tu fermes les yeux, tu respires lentement. Le plancher craque. Une sangle glisse sur ton bras. Il veut t’attacher, pour te mettre de force à la taille du lit."
     - "Tu bondis avant qu’il serre le nœud. À toi de frapper."
@@ -213,7 +213,7 @@ awake:
 duel-procrustes:
   announce: "Ses invités doivent entrer dans son lit"
   title: Procuste
-  picture: "Thésée face à Procuste, son marteau à la main, dans la chambre aux deux lits."
+  picture: "Thésée, sa massue à la main, face à Procuste, armé de son marteau, dans la chambre aux deux lits."
   hints:
     - Il lève son marteau.
     - Ses yeux te mesurent.
@@ -234,7 +234,7 @@ river:
     detail: "À l’aube"
     link: "Plus un brigand entre Trézène et Athènes. Tu marches le reste de la nuit. À l’aube, un fleuve te sépare encore de la ville."
   title: La première main tendue
-  picture: "À l’aube, au bord du fleuve, un vieil homme couronné de feuilles de figuier tend un bol d’eau à Thésée. Au loin, Athènes sur son rocher."
+  picture: "À l’aube, au bord du fleuve, un vieil homme couronné de feuilles de figuier tend un bol d’eau à Thésée, qui tient sa massue. Au loin, Athènes sur son rocher."
   text:
     - "Sous un figuier, un vieil homme te tend un bol d’eau claire. Il est de la famille des Phytalides. Tu as tué, même si c’étaient des brigands : avant d’entrer dans la ville, tu demandes à être purifié."
     - "L’eau coule sur tes mains. Depuis ton départ, personne ne t’avait accueilli sans mentir."

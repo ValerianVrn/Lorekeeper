@@ -4,6 +4,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
+/* What a hero strikes with turns around the hand that holds it */
+.weapon {
+  transform-box: fill-box;
+  transform-origin: 50% 71%;
+}
 .rage {
   opacity: 0;
 }
