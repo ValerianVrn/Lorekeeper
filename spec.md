@@ -15,7 +15,12 @@ A game where adding an episode, a cycle or a mythology is **content work only**:
 | 1a | The Minotaur duel, three difficulties, with the gate scene and the hero setup. Example players at levels 1, 4, 6 and 9 | Are duels fun? |
 | 1b | The whole Minotaur episode, all screens except My save and Report, XP, items, consumables, cards, save on the device, offline | Does it work for someone who knows nothing about the game? |
 | 2 | La route d'Athènes, Méduse, Orphée aux Enfers, made with section 4 exactly as written | Progression, story episodes, and the quality of the recipe |
-| Audio | After lot 2: music for each mythology, places and duels, and sound effects, from real recordings with a free licence. Until then the game is silent, without sound settings | Does sound add something? |
+| 2b | The power of a hero explained, and Thésée's club: `docs/lots-2b-2c.md` | Is the power clear? |
+| 2c | The level of tales follows the player, and duels are fair at every level: same file | Is the next tale still a challenge? |
+| 2d | Techniques, opponents with habits, other goals. Not designed in detail yet | To define with the author |
+| 2e | A sky of constellations instead of points. Not designed in detail yet | To define with the author |
+| 2f | Weapons that change a normal attack. Not designed yet | To define with the author |
+| Audio | After lot 2f: music for each mythology, places and duels, and sound effects, from real recordings with a free licence. Until then the game is silent, without sound settings | Does sound add something? |
 | 3 | The rest of Greece, one cycle after another | Each cycle, by playing it |
 | 4 | Norse, Egyptian, Celtic: for each, the list of cycles first, then one episode, then its cycles | The list, the look, then each cycle |
 | Online | Just before the public release: save codes, reports. They need storage paid by use, and until then only the author plays | Do they work, and are they worth it? |
@@ -82,6 +87,8 @@ An opponent has Défense = Ref × *r*, Vie = Ref × *v* / *r* and Force = Ref ×
 - A new style may be added when the myth asks for it, with one clear thing to learn.
 
 ### 3.5 Levels and difficulty
+
+This is the rule of the game today. Lot 2c replaces it: `docs/lots-2b-2c.md`.
 
 - **Tale level**, from the number *N* of episodes needed to reach this one: the whole part of 0.5 + √(0.25 + 8.4 × N). It gives 1, 3, 4, 5, 6 for N = 0 to 4, then 9 for 9 and 14 for 24.
 - **Recommended level**: the tale level in Easy, + 3 in Medium, + 8 in Hard. Recommended power is 825 + 100 × that level: 925, 1,225 and 1,725 for a first tale. Hard asks for training: winning Easy then Medium leads to level 6 after a first tale and 9 after three, which is when the first Hard becomes fair.

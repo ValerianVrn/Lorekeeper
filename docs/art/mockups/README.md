@@ -1,6 +1,6 @@
 # Mockups
 
-**Start with `full-path.html`**: the latest drawing of every screen. The files below are older; their characters and scenery are still references, their screen layouts are not. `orpheus.html` is the latest for story episodes, and holds the approved drawings of Orphée, Eurydice, Hadès and Perséphone.
+**Start with `full-path.html`**: the latest drawing of every screen. The files below are older; their characters and scenery are still references, their screen layouts are not. `techniques-and-sky.html` is approved only for « A hero's power, and why » and « Thésée keeps the club » (lot 2b); its techniques and its sky are still being designed, not to build. `orpheus.html` is the latest for story episodes, and holds the approved drawings of Orphée, Eurydice, Hadès and Perséphone.
 
 Approved mockups from the design canvas, 2026-12-23. They are **reference drawings**, not game code: port their SVG into Preact components as described in `docs/art-direction.md`.
 
