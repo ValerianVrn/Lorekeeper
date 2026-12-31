@@ -23,17 +23,10 @@ import {
   type Wins,
   winXp,
 } from './rules/progress.ts';
-import {
-  itemSlots,
-  placedPoints,
-  pointsAt,
-  profileStat,
-  recommendedLevel,
-  taleLevel,
-} from './rules/stats.ts';
+import { itemSlots, placedPoints, pointsAt, profileStat, startingLevel } from './rules/stats.ts';
 import { answered, type Run } from './run.ts';
 import type { Outfit, PreparedRun, Save, SavedRun } from './save/save.ts';
-import { cycleCards } from './unlocks.ts';
+import { cycleCards, isFinished } from './unlocks.ts';
 
 const without = <Entry>(table: Record<string, Entry>, id: string) => {
   const { [id]: _, ...others } = table;
@@ -58,13 +51,22 @@ export const suits = ({ items }: Pick<Mythology, 'items'>, id: string, hero: str
   return Boolean(item) && (!item?.heroes || item.heroes.includes(hero));
 };
 
+/** Other tales finished, battle or story, in any mythology and any difficulty */
+const otherTales = (save: Save, episode: string) =>
+  [...new Set([...Object.keys(save.wins), ...Object.keys(save.stories)])].filter(
+    (id) => id !== episode && isFinished(save, id),
+  ).length;
+
+/** The level of a difficulty: fixed by its first win, or the one it would have if the tale started now */
+export const levelOf = (save: Save, episode: string, difficulty: Difficulty): number =>
+  save.levels[episode]?.[difficulty] ??
+  startingLevel(otherTales(save, episode), difficulty, save.level);
+
 /** The hardest difficulty that is open and suits the player's level */
-export function suggestedDifficulty(save: Save, { id, episodesBefore }: LoadedBattle): Difficulty {
+export function suggestedDifficulty(save: Save, { id }: Pick<LoadedBattle, 'id'>): Difficulty {
   const wins = winsOf(save, id);
   const ready = DIFFICULTIES.filter(
-    (difficulty) =>
-      isOpen(wins, difficulty) &&
-      recommendedLevel(taleLevel(episodesBefore), difficulty) <= save.level,
+    (difficulty) => isOpen(wins, difficulty) && levelOf(save, id, difficulty) <= save.level,
   );
   return ready.at(-1) ?? 'easy';
 }
@@ -198,13 +200,12 @@ export function finishRun(
   save: Save,
   mythology: Mythology,
   episode: LoadedBattle,
-  { run, preparation }: PreparedRun,
+  { run, preparation, level: recommended }: PreparedRun,
 ): [Save, Rewards] {
   const { difficulty } = preparation;
   const wins = winsOf(save, episode.id);
   const earlierWins = wins[difficulty] ?? 0;
   const before = { level: save.level, xp: save.xp };
-  const recommended = recommendedLevel(taleLevel(episode.episodesBefore), difficulty);
   const reasons: XpReason[] = [
     { xp: winXp(difficulty, { earlierWins, levelsAbove: save.level - recommended }) },
     ...answered(episode, run)
@@ -220,6 +221,11 @@ export function finishRun(
     ...dropRun(save, episode.id),
     ...after,
     wins: { ...save.wins, [episode.id]: { ...wins, [difficulty]: earlierWins + 1 } },
+    // The first win fixes the level for good
+    levels: {
+      ...save.levels,
+      [episode.id]: { [difficulty]: recommended, ...save.levels[episode.id] },
+    },
   };
   const earned = [...cardsWon(episode, run, difficulty), ...cycleCards(played, mythology)];
   const cards = earned.filter((id) => !save.cards.includes(id));

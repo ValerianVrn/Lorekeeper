@@ -8,6 +8,7 @@ import {
   finishStory,
   keepOutfit,
   keepRun,
+  levelOf,
   markRead,
   preparationFor,
   type Rewards,
@@ -16,7 +17,6 @@ import {
 } from '../game.ts';
 import { CLUE_XP } from '../rules/constants.ts';
 import { noticedXp } from '../rules/progress.ts';
-import { recommendedLevel, taleLevel } from '../rules/stats.ts';
 import {
   answer,
   backToLastChoice,
@@ -195,13 +195,17 @@ export function Play({ episode, cycle, onLeave }: Props) {
           episode={battle}
           preparation={preparation}
           onChange={change}
-          resuming={Boolean(shown)}
+          runLevel={shown && saved?.level}
           onCollection={() => browse(true)}
           onBack={() => (saved ? show('defeat') : onLeave())}
           onBegin={() => {
             if (saved) return show(undefined);
             const run = startRun(episode);
-            update((last) => keepRun(last, episode.id, { run, preparation }));
+            // Set now, and kept through defeats and pauses
+            update((last) => {
+              const level = levelOf(last, episode.id, preparation.difficulty);
+              return keepRun(last, episode.id, { run, preparation, level });
+            });
             moveTo(run);
           }}
         />
@@ -311,7 +315,7 @@ export function Play({ episode, cycle, onLeave }: Props) {
     const ready = prepared(saved);
     const extra = {
       seed: Date.now(),
-      recommended: recommendedLevel(taleLevel(battle.episodesBefore), ready.preparation.difficulty),
+      recommended: ready.level,
       effects: duelEffects(episode, run),
       defeats: run.defeats,
     };
@@ -359,7 +363,7 @@ export function Play({ episode, cycle, onLeave }: Props) {
 }
 
 /** A battle episode never begins without what the hero brings to it */
-function prepared({ run, preparation }: SavedRun): PreparedRun {
-  if (!preparation) throw new Error('A battle without its preparation');
-  return { run, preparation };
+function prepared({ run, preparation, level }: SavedRun): PreparedRun {
+  if (!preparation || !level) throw new Error('A battle without its preparation');
+  return { run, preparation, level };
 }

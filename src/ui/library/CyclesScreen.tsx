@@ -1,8 +1,14 @@
 import { useState } from 'preact/hooks';
 import { Icon } from '../../art/icons.tsx';
 import { type CardEntry, cardsOf, cardText, howWon } from '../../cards.ts';
-import { type LoadedEpisode, type Mythology, type Shown, ui } from '../../content.ts';
-import { dropRun, storyOf, winsOf } from '../../game.ts';
+import {
+  type LoadedBattle,
+  type LoadedEpisode,
+  type Mythology,
+  type Shown,
+  ui,
+} from '../../content.ts';
+import { dropRun, levelOf, storyOf, suggestedDifficulty, winsOf } from '../../game.ts';
 import { CLUES } from '../../rules/constants.ts';
 import { bestWin } from '../../rules/progress.ts';
 import {
@@ -150,7 +156,7 @@ function OpenCycle(props: OpenProps) {
       {episode && (
         <button type="button" class="button main" onClick={() => onPlay(episode)}>
           {ui(run ? 'cycles.resume' : 'cycles.play')}
-          {run?.preparation && <Laurels difficulty={run.preparation.difficulty} silent />}
+          {episode.kind === 'battle' && <NextLevel episode={episode} />}
         </button>
       )}
       {episode && run && (
@@ -180,6 +186,20 @@ function OpenCycle(props: OpenProps) {
           )}
         </Sheet>
       )}
+    </>
+  );
+}
+
+/** The difficulty that « Jouer » proposes, or the one of the run that was left, and its level */
+function NextLevel({ episode }: { episode: LoadedBattle }) {
+  const { save } = useGame();
+  const run = save.runs[episode.id];
+  const difficulty = run?.preparation?.difficulty ?? suggestedDifficulty(save, episode);
+  const level = run?.level ?? levelOf(save, episode.id, difficulty);
+  return (
+    <>
+      <Laurels difficulty={difficulty} silent />
+      <span class="next-level">{ui('cycles.level', { level })}</span>
     </>
   );
 }

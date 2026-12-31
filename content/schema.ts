@@ -136,6 +136,7 @@ const shared = {
 const battle = z.strictObject({
   ...shared,
   kind: z.literal('battle'),
+  /** Tales finished when a new player meets it: the balance is checked further there. The game itself counts those of the player */
   episodesBefore: z.number().int().nonnegative(),
   duels: z.array(duel).min(1),
   /** Item given by the first win at each difficulty */

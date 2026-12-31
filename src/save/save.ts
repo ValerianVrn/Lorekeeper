@@ -1,12 +1,13 @@
 // The player's progress: one versioned document. A change of format raises VERSION, adds a step in
 // `migrate` and an example of the old format in tests/save (spec.md, section 5).
 import type { Preparation } from '../battle.ts';
+import { DIFFICULTIES, type Difficulty } from '../rules/constants.ts';
 import type { Progress, StoryProgress, Wins } from '../rules/progress.ts';
-import type { Points } from '../rules/stats.ts';
+import { type Points, recommendedLevel } from '../rules/stats.ts';
 import type { Run } from '../run.ts';
 import type { Lesson } from '../ui/duel/lessons.ts';
 
-export const VERSION = 3;
+export const VERSION = 4;
 
 export const TEXT_SIZES = ['small', 'normal', 'large'] as const;
 export type TextSize = (typeof TEXT_SIZES)[number];
@@ -31,6 +32,8 @@ export interface SavedRun {
   run: Run;
   /** What the player brought to it. A story episode needs nothing */
   preparation?: Preparation;
+  /** The recommended level, set when the tale was started. A story episode has none */
+  level?: number;
 }
 export type PreparedRun = Required<SavedRun>;
 
@@ -45,6 +48,8 @@ export interface Save extends Progress {
   cards: string[];
   /** By episode, then the number of wins at each difficulty */
   wins: Record<string, Wins>;
+  /** By episode, the level of each difficulty won, fixed by its first win */
+  levels: Record<string, Partial<Record<Difficulty, number>>>;
   /** Story episodes finished, with the clues noticed in them */
   stories: Record<string, StoryProgress>;
   /** Scenes read, by episode */
@@ -66,6 +71,7 @@ export const newSave = (): Save => ({
   gifts: 0,
   cards: [],
   wins: {},
+  levels: {},
   stories: {},
   read: {},
   lessons: [],
@@ -90,8 +96,44 @@ function migrate(found: { version?: unknown; settings?: unknown }): Partial<Save
   }
   // 3: story episodes, finished without a difficulty
   if (save.version === 2) save = { ...save, version: 3, stories: {} } as typeof save;
+  if (save.version === 3) save = withLevels(save as Record<string, unknown>);
   if (save.version !== VERSION) throw new Error(`Unknown version: ${String(save.version)}`);
   return save as Partial<Save>;
+}
+
+/** Tales had a fixed level before version 4 */
+const OLD_LEVELS: Record<string, number> = {
+  'road-to-athens': 1,
+  'theseus-minotaur': 3,
+  medusa: 4,
+};
+
+/** 4: what was won, or left in the middle, keeps the level it had */
+function withLevels(save: Record<string, unknown>) {
+  const { wins = {}, runs = {} } = save as Partial<Pick<Save, 'wins' | 'runs'>>;
+  const levelOf = (episode: string, difficulty: Difficulty) =>
+    recommendedLevel(OLD_LEVELS[episode] ?? 1, difficulty);
+  return {
+    ...save,
+    version: 4,
+    levels: Object.fromEntries(
+      Object.entries(wins).map(([episode, won]) => [
+        episode,
+        Object.fromEntries(
+          DIFFICULTIES.filter((difficulty) => won[difficulty]).map((difficulty) => [
+            difficulty,
+            levelOf(episode, difficulty),
+          ]),
+        ),
+      ]),
+    ),
+    runs: Object.fromEntries(
+      Object.entries(runs).map(([episode, run]) => [
+        episode,
+        run.preparation ? { ...run, level: levelOf(episode, run.preparation.difficulty) } : run,
+      ]),
+    ),
+  };
 }
 
 /** Every part must be of the kind the game expects, or the whole save is set aside */

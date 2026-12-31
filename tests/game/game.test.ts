@@ -5,6 +5,7 @@ import {
   finishRun,
   keepOutfit,
   keepRun,
+  levelOf,
   markRead,
   preparationFor,
   spend,
@@ -26,6 +27,7 @@ const saved = (
     answers: answers.map(([scene, choice]) => ({ scene, choice })),
   },
   preparation: { ...preparationFor(save, greece, episode), difficulty },
+  level: levelOf(save, episode.id, difficulty),
 });
 const finish = (difficulty: Difficulty, save: Save, answers?: [string, string][]) =>
   finishRun(save, greece, episode, saved(difficulty, save, answers));
@@ -67,7 +69,8 @@ test('Easy then Medium leads to level 6, with the cards of Medium and no card tw
 test('a replay gives less XP and a consumable to choose, five of each at most', () => {
   const [first] = finish('easy', newSave());
   const [again, rewards] = finish('easy', first);
-  expect(rewards).toMatchObject({ reasons: [{ xp: 240 }], cards: [], gifts: 1 });
+  // Half of the first win, less 20% for each of the three levels above, but never under a quarter
+  expect(rewards).toMatchObject({ reasons: [{ xp: 150 }], cards: [], gifts: 1 });
   expect(rewards.item).toBeUndefined();
   const taken = takeGift(again, 'moly');
   expect(taken).toMatchObject({ gifts: 0, consumables: { moly: 1 } });
@@ -102,7 +105,8 @@ test('the reasons add up to the XP won, whatever the replays, the level and the 
         for (const looks of [0, 1, 3]) {
           const wins = { [episode.id]: { easy: 1, medium: 1, hard: 1, [difficulty]: earlier } };
           const answers = Array.from({ length: looks }, () => closer).flat();
-          const start = { ...newSave(), level, xp: 35, wins };
+          const levels = { [episode.id]: { [difficulty]: recommended } };
+          const start = { ...newSave(), level, xp: 35, wins, levels };
           const [save, { reasons, before, after }] = finish(difficulty, start, answers);
           const sum = reasons.reduce((all, { xp }) => all + xp, 0);
           expect(sum).toBe(total(save) - total(start));

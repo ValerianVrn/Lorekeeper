@@ -76,7 +76,7 @@ A line of text suggesting that the opponent is preparing a big blow.
 The player's rank, shared by all protagonists and raised with XP.
 
 **Tale level**:
-The strength of an episode in Easy. From lot 2c, it follows the number of other episodes finished.
+The strength of an episode in Easy. It follows the number of other episodes finished, until a first win fixes it.
 
 **XP**:
 What the player earns from episodes to raise their level.

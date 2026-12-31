@@ -15,8 +15,8 @@ A game where adding an episode, a cycle or a mythology is **content work only**:
 | 1a | The Minotaur duel, three difficulties, with the gate scene and the hero setup. Example players at levels 1, 4, 6 and 9 | Are duels fun? |
 | 1b | The whole Minotaur episode, all screens except My save and Report, XP, items, consumables, cards, save on the device, offline | Does it work for someone who knows nothing about the game? |
 | 2 | La route d'Athènes, Méduse, Orphée aux Enfers, made with section 4 exactly as written | Progression, story episodes, and the quality of the recipe |
-| 2b | The power of a hero explained, and Thésée's club: `docs/lots-2b-2c.md` | Is the power clear? |
-| 2c | The level of tales follows the player, and duels are fair at every level: same file | Is the next tale still a challenge? |
+| 2b | The power of a hero explained, and Thésée's club | Is the power clear? |
+| 2c | The level of tales follows the player, and duels are fair at every level | Is the next tale still a challenge? |
 | 2d | Techniques, opponents with habits, other goals. Not designed in detail yet | To define with the author |
 | 2e | A sky of constellations instead of points. Not designed in detail yet | To define with the author |
 | 2f | Weapons that change a normal attack. Not designed yet | To define with the author |
@@ -88,10 +88,11 @@ An opponent has Défense = Ref × *r*, Vie = Ref × *v* / *r* and Force = Ref ×
 
 ### 3.5 Levels and difficulty
 
-This is the rule of the game today. Lot 2c replaces it: `docs/lots-2b-2c.md`.
-
-- **Tale level**, from the number *N* of episodes needed to reach this one: the whole part of 0.5 + √(0.25 + 8.4 × N). It gives 1, 3, 4, 5, 6 for N = 0 to 4, then 9 for 9 and 14 for 24.
-- **Recommended level**: the tale level in Easy, + 3 in Medium, + 8 in Hard. Recommended power is 825 + 100 × that level: 925, 1,225 and 1,725 for a first tale. Hard asks for training: winning Easy then Medium leads to level 6 after a first tale and 9 after three, which is when the first Hard becomes fair.
+- **Tale level**, from the number *N* of *other* tales the player has finished, battle or story, in any mythology and at any difficulty: the whole part of 0.5 + √(0.25 + 8.4 × N). It gives 1, 3, 4, 5, 6 for N = 0 to 4, then 9 for 9 and 14 for 24. Playing a tale again does not count twice. The reasons are in ADR 0012.
+- **Recommended level**: the tale level in Easy, + 3 in Medium, + 8 in Hard. In Easy it is never above the player's own level. Recommended power is 825 + 100 × that level: 925, 1,225 and 1,725 for a first tale. Hard asks for training: winning Easy then Medium leads to level 6 after a first tale.
+- **It is set when the player starts the tale**, and stays the same in that run, through defeats, retries and pauses. A run given up and started again takes the level of that day.
+- **The first win at a difficulty fixes its level for good.** The other difficulties of the same tale keep following the rule until they are won.
+- The list of tales, the hero setup and the suggested difficulty use the fixed level, or the one the tale would have if it started now.
 - **Opponent's level** = recommended level + 0.75 × the levels the player has above it. Coming back stronger always helps, but an old tale never becomes empty.
 
 ### 3.6 Progress and items
@@ -132,7 +133,7 @@ A careful duel lasts 6 to 16 player turns.
 
 At the tale level where a new player meets the duel, and at tale level 20, they also check that every one-stat build wins at least 30% in Medium with a careful player, that no single item or consumable makes them win more than 95% in Hard, that each level of training helps in Hard, and that three levels under the first Hard of the game the careful player wins under 10%.
 
-**What was checked** with a throwaway simulation: with the table in 3.4, results stay about the same from level 1 to 40, and their average is within the limits. A single level can fall outside, mostly against swift opponents (Taurus in Medium at level 4: careful 72%), which is why each duel is tuned. Tuning only *v* and *f* for the three other profiles, against the opponents that suited them least, reached the careful and attack-only limits in 11 cases out of 12; the last was one point over. Over all 49 Greek episodes, a player who wins every difficulty once is 1 to 3 levels under Hard during the first nine tales, then level with it or up to 2 above. One who only plays Easy reaches level 17.
+**What was checked** with a throwaway simulation: with the table in 3.4, results stay about the same from level 1 to 40, and their average is within the limits. A single level can fall outside, mostly against swift opponents (Taurus in Medium at level 4: careful 72%), which is why each duel is tuned. Tuning only *v* and *f* for the three other profiles, against the opponents that suited them least, reached the careful and attack-only limits in 11 cases out of 12; the last was one point over. Over the 49 Greek tales in the order of the list, a player who wins every difficulty once is 2 to 5 levels under the Hard of the next tale until the twentieth, except the very first ones, then at most 2 under and 1 above (`tests/game/progress.test.ts`).
 
 **What lot 1a found**, with the real rules, one-stat builds and a balanced hero:
 
@@ -226,7 +227,7 @@ tests/          rules, automated duels, content, screens
 
 ### Episode format
 
-An episode has a `kind`: `battle` or `story`. A story episode has no duel, no `items` by difficulty and no `episodesBefore`; it has its strong `moment` and, sometimes, one `item`. `noticed` marks the answer that uses a clue. The schema refuses anything but five clues in five choices.
+An episode has a `kind`: `battle` or `story`. A story episode has no duel, no `items` by difficulty and no `episodesBefore`; `episodesBefore` says how many tales are finished when a new player meets a battle: only the balance tests and lent players use it. A story episode has its strong `moment` and, sometimes, one `item`. `noticed` marks the answer that uses a clue. The schema refuses anything but five clues in five choices.
 
 Texts are referenced by key, so that a language can be added without touching the structure: the texts of the scene `labyrinth` are under `labyrinth` in `texts.fr.yaml`. An answer that changes a duel has a `labels` list there: what the duel recalls, one label for each effect. A scene in a new place or moment has an `opening` there: the `name` on the black screen, a few words of `detail`, and the `link`. A duel has an `announce`: a few words about the opponent. The schema is `content/schema.ts`.
 
@@ -261,7 +262,7 @@ item: orpheus-lyre
 
 ### Saves
 
-One versioned document: level, XP, points, items, consumables, cards, finished episodes by difficulty, story episodes with their clues, scenes read, settings, unfinished runs. A newer game must read every older version; each change of format comes with a test on a saved example. The game asks the browser to keep the data and suggests installing after the first finished episode. An unreadable save is never erased silently: it is kept aside and the player is told.
+One versioned document: level, XP, points, items, consumables, cards, finished episodes by difficulty, the level of each difficulty won, story episodes with their clues, scenes read, settings, unfinished runs with their level. A newer game must read every older version; each change of format comes with a test on a saved example. The game asks the browser to keep the data and suggests installing after the first finished episode. An unreadable save is never erased silently: it is kept aside and the player is told.
 
 ### Online part, just before the public release
 

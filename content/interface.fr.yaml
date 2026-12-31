@@ -117,6 +117,8 @@ cycles:
   play: Jouer
   resume: Reprendre
   again: Recommencer
+  # Beside « Jouer » and « Reprendre », after the laurels of the difficulty
+  level: "niveau {level}"
   new: Nouveau
   locked: Le conte précédent est à finir d’abord
   needed: Contes à finir pour l’ouvrir

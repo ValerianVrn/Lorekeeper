@@ -180,6 +180,11 @@
   height: 100%;
   background: #ffc65c;
 }
+/* What « Jouer » proposes */
+.next-level {
+  margin-left: 0.5rem;
+  font-weight: 400;
+}
 /* The cards of the chosen tale, large enough for a thumb */
 .tale-cards {
   display: grid;

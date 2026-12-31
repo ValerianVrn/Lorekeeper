@@ -106,12 +106,17 @@ export const canAddPoint = (level: number, points: Points, stat: Stat) =>
 
 export const itemSlots = (level: number) => SLOT_LEVELS.filter((from) => level >= from).length;
 
-/** The level of an episode, from the number of episodes needed to reach it */
-export const taleLevel = (episodesBefore: number) =>
-  Math.floor(0.5 + Math.sqrt(0.25 + 8.4 * episodesBefore));
+/** The level of a tale, from the number of other tales the player has finished */
+export const taleLevel = (others: number) => Math.floor(0.5 + Math.sqrt(0.25 + 8.4 * others));
 
 export const recommendedLevel = (tale: number, difficulty: Difficulty) =>
   tale + RECOMMENDED_ABOVE_TALE[difficulty];
+
+/** The one of a tale started now: Easy never asks for more than the player has */
+export const startingLevel = (others: number, difficulty: Difficulty, playerLevel: number) => {
+  const level = recommendedLevel(taleLevel(others), difficulty);
+  return difficulty === 'easy' ? Math.min(level, playerLevel) : level;
+};
 
 export const recommendedPower = (level: number) => 825 + 100 * level;
 

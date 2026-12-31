@@ -15,6 +15,7 @@ export interface Trial {
 /** What each tale gives to win once in Easy, then in Medium, when a player of this level would have */
 function wonAt(level: number) {
   const wins: Record<string, Wins> = {};
+  const levels: Save['levels'] = {};
   const items: string[] = [];
   const cards: string[] = [];
   // A story episode is left to play: it asks for no level
@@ -26,11 +27,12 @@ function wonAt(level: number) {
     // Medium leads two levels higher
     const medium = level >= from('medium') + 2;
     wins[episode.id] = { easy: 1, ...(medium && { medium: 1 }) };
+    levels[episode.id] = { easy: from('easy'), ...(medium && { medium: from('medium') }) };
     items.push(episode.items.easy, ...(medium ? [episode.items.medium] : []));
     const kinds = ['story', ...(medium ? ['medium'] : [])];
     cards.push(...episode.cards.filter(({ kind }) => kinds.includes(kind)).map(({ id }) => id));
   }
-  return { wins, items, cards };
+  return { wins, levels, items, cards };
 }
 
 /** What someone of this level would usually own (spec.md, sections 3.5 and 3.7) */
