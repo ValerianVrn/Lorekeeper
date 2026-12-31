@@ -1,17 +1,20 @@
-import { useState } from 'preact/hooks';
+import { useLayoutEffect, useState } from 'preact/hooks';
 import type { Duel } from '../../content/schema.ts';
 import { duelSetup, type Preparation } from '../battle.ts';
-import { greece, type LoadedEpisode, ui } from '../content.ts';
+import { greece, type LoadedBattle, type LoadedEpisode, ui } from '../content.ts';
 import {
   dropRun,
   finishRun,
+  finishStory,
   keepOutfit,
   keepRun,
   markRead,
   preparationFor,
   type Rewards,
   spend,
+  storyOf,
 } from '../game.ts';
+import { CLUE_XP } from '../rules/constants.ts';
 import { noticedXp } from '../rules/progress.ts';
 import {
   answer,
@@ -24,6 +27,7 @@ import {
   startRun,
   winDuel,
 } from '../run.ts';
+import type { PreparedRun, SavedRun } from '../save/save.ts';
 import { type Arrival, arrivalAt, Curtain } from './Curtain.tsx';
 import { CollectionScreen } from './collection/CollectionScreen.tsx';
 import { DefeatScreen } from './DefeatScreen.tsx';
@@ -47,11 +51,17 @@ interface Props {
   onLeave: (finished?: true) => void;
 }
 
-/** One episode, from the hero setup to the rewards. A run that was left goes on where it was */
+/**
+ * One episode, from the hero setup to the rewards. A story episode has no setup: it opens on its
+ * first scene. A run that was left goes on where it was
+ */
 export function Play({ episode, cycle, onLeave }: Props) {
   const { save, update, covered } = useGame();
   /** Before the run begins. Once it has, the save holds it */
-  const [draft, prepare] = useState<Preparation>(() => preparationFor(save, greece, episode));
+  const battle = episode.kind === 'battle' ? episode : undefined;
+  const [draft, prepare] = useState<Preparation | undefined>(
+    () => battle && preparationFor(save, greece, battle),
+  );
   /** Over the run: a sheet, or the setup changed after a defeat */
   const [over, show] = useState<'pause' | 'defeat' | 'setup'>();
   /** The duel just lost: in Hard, the run has already ended */
@@ -63,13 +73,17 @@ export function Play({ episode, cycle, onLeave }: Props) {
   const wide = useWide();
 
   const saved = save.runs[episode.id];
+  const [first] = useState(() => saved?.run ?? (battle ? undefined : startRun(episode)));
+  useLayoutEffect(() => {
+    if (!saved && first) update((last) => keepRun(last, episode.id, { run: first }));
+  }, []);
   /** What is on the screen. The save goes first: the screen follows behind the curtain */
-  const [shown, setShown] = useState<Run | undefined>(saved?.run);
+  const [shown, setShown] = useState<Run | undefined>(first);
   /** Black screen that names the next place or duel, then opens on it */
   const [curtain, draw] = useState<{ arrival: Arrival; to: Run; black: boolean } | undefined>(
     () => {
-      const arrival = saved && arrivalAt(episode, saved.run.step);
-      return arrival && { arrival, to: saved.run, black: true };
+      const arrival = first && arrivalAt(episode, first.step);
+      return arrival && { arrival, to: first, black: true };
     },
   );
   /** Behind a curtain, everything is new */
@@ -79,7 +93,8 @@ export function Play({ episode, cycle, onLeave }: Props) {
   const [browsing, browse] = useState(false);
   /** A duel has no room for what an answer gave: its bars are there */
   const duelling = episode.duels.some(({ id }) => id === (curtain?.to ?? shown)?.step);
-  const difficulty = (saved?.preparation ?? draft).difficulty;
+  const preparation = saved?.preparation ?? draft;
+  const difficulty = preparation?.difficulty;
 
   const readIds = save.read[episode.id] ?? [];
   /** The story never closes a pause opened just before it moved on */
@@ -128,10 +143,21 @@ export function Play({ episode, cycle, onLeave }: Props) {
   );
 
   function screen() {
+    if (battle && preparation) {
+      const before = preparing(battle, preparation);
+      if (before) return before;
+    }
+    if (!saved || !shown) return null;
+    return playing(saved, shown);
+  }
+
+  /** Before the story, or between two tries at a duel */
+  function preparing(battle: LoadedBattle, preparation: Preparation) {
+    const { difficulty } = preparation;
     const restart = () => {
       update((last) => {
         const next = dropRun(last, episode.id);
-        prepare({ ...preparationFor(next, greece, episode), difficulty });
+        prepare({ ...preparationFor(next, greece, battle), difficulty });
         return next;
       });
       setShown(undefined);
@@ -164,8 +190,8 @@ export function Play({ episode, cycle, onLeave }: Props) {
       };
       return (
         <SetupScreen
-          episode={episode}
-          preparation={saved?.preparation ?? draft}
+          episode={battle}
+          preparation={preparation}
           onChange={change}
           resuming={Boolean(shown)}
           onCollection={() => browse(true)}
@@ -173,27 +199,27 @@ export function Play({ episode, cycle, onLeave }: Props) {
           onBegin={() => {
             if (saved) return show(undefined);
             const run = startRun(episode);
-            update((last) => keepRun(last, episode.id, { run, preparation: draft }));
+            update((last) => keepRun(last, episode.id, { run, preparation }));
             moveTo(run);
           }}
         />
       );
     }
+    return undefined;
+  }
 
-    if (!saved) return null;
-    const run = shown;
-    const { preparation } = saved;
-    /** Saved at once. What it gives moves the screen on, when it is time */
-    function goTo(next: Run) {
-      update((last) => {
-        const current = last.runs[episode.id];
-        if (!current) return last;
-        const seen = markRead(last, episode.id, current.run.step);
-        return keepRun(seen, episode.id, { ...current, run: next });
-      });
-      return () => moveTo(next);
-    }
+  /** Saved at once. What it gives moves the screen on, when it is time */
+  function goTo(next: Run) {
+    update((last) => {
+      const current = last.runs[episode.id];
+      if (!current) return last;
+      const seen = markRead(last, episode.id, current.run.step);
+      return keepRun(seen, episode.id, { ...current, run: next });
+    });
+    return () => moveTo(next);
+  }
 
+  function playing(saved: SavedRun, run: Run) {
     const step = currentStep(episode, run);
     if (step.type === 'end')
       return (
@@ -203,7 +229,10 @@ export function Play({ episode, cycle, onLeave }: Props) {
           covered={Boolean(curtain)}
           onContinue={() =>
             update((last) => {
-              const [next, earned] = finishRun(last, greece, episode, saved);
+              const [next, earned] =
+                episode.kind === 'story'
+                  ? finishStory(last, greece, episode, run)
+                  : finishRun(last, greece, episode, prepared(saved));
               reward(earned);
               return next;
             })
@@ -219,7 +248,11 @@ export function Play({ episode, cycle, onLeave }: Props) {
       </>
     );
     const pause = over === 'pause' && (
-      <PauseSheet within={step.type} onResume={() => show(undefined)} onQuit={() => onLeave()} />
+      <PauseSheet
+        within={step.type === 'duel' ? 'duel' : 'scene'}
+        onResume={() => show(undefined)}
+        onQuit={() => onLeave()}
+      />
     );
 
     if (step.type === 'scene') {
@@ -234,10 +267,12 @@ export function Play({ episode, cycle, onLeave }: Props) {
             paused={over === 'pause' || covered}
             tools={tools}
             onAnswer={(choice) => {
-              giveGains({
-                card: choice.card && !save.cards.includes(choice.card) ? choice.card : undefined,
-                xp: choice.noticed ? noticedXp(difficulty) : undefined,
-              });
+              const card =
+                choice.card && !save.cards.includes(choice.card) ? choice.card : undefined;
+              // A clue pays once: played again, the eye only recalls it
+              const known = storyOf(save, episode.id).clues.includes(scene.id);
+              const xp = difficulty ? noticedXp(difficulty) : CLUE_XP;
+              giveGains({ card, ...(choice.noticed && (known ? { known } : { xp })) });
               return goTo(answer(run, choice));
             }}
             onContinue={() => scene.next && goTo({ ...run, step: scene.next })()}
@@ -249,13 +284,15 @@ export function Play({ episode, cycle, onLeave }: Props) {
       );
     }
 
+    if (step.type === 'moment' || !battle) return null;
     const { duel } = step;
+    const ready = prepared(saved);
     const extra = { seed: Date.now(), effects: duelEffects(episode, run), defeats: run.defeats };
     const finish = (winner: 'hero' | 'opponent', left: string[]) => {
       if (winner === 'hero') {
         const won = winDuel(run, duel);
         update((last) => {
-          const [next, rest] = spend(last, saved, left);
+          const [next, rest] = spend(last, ready, left);
           return keepRun(next, episode.id, { ...rest, run: won });
         });
         moveTo(won);
@@ -264,11 +301,11 @@ export function Play({ episode, cycle, onLeave }: Props) {
       const beaten = { ...run, defeats: run.defeats + 1 };
       update((last) => {
         // In Hard, one defeat ends the run, and what was used is lost
-        if (difficulty === 'hard') return dropRun(spend(last, saved, left)[0], episode.id);
+        if (difficulty === 'hard') return dropRun(spend(last, ready, left)[0], episode.id);
         return keepRun(last, episode.id, { ...saved, run: beaten });
       });
       setShown(beaten);
-      prepare(preparation);
+      prepare(ready.preparation);
       lose(duel);
       setTries(tries + 1);
       show('defeat');
@@ -280,7 +317,7 @@ export function Play({ episode, cycle, onLeave }: Props) {
           covered={Boolean(curtain)}
           episode={episode}
           duel={duel}
-          setup={duelSetup(greece, episode, duel, preparation, extra)}
+          setup={duelSetup(greece, battle, duel, ready.preparation, extra)}
           labels={duelLabels(episode, run)}
           paused={over === 'pause' || covered}
           tools={tools}
@@ -292,4 +329,10 @@ export function Play({ episode, cycle, onLeave }: Props) {
       </>
     );
   }
+}
+
+/** A battle episode never begins without what the hero brings to it */
+function prepared({ run, preparation }: SavedRun): PreparedRun {
+  if (!preparation) throw new Error('A battle without its preparation');
+  return { run, preparation };
 }

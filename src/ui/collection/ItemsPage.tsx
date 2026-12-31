@@ -1,6 +1,6 @@
-import { OBJECTS, type ObjectId } from '../../art/icons.tsx';
+import { Icon, OBJECTS, type ObjectId } from '../../art/icons.tsx';
 import { type Mythology, ui } from '../../content.ts';
-import { DIFFICULTIES } from '../../rules/constants.ts';
+import { CLUES, DIFFICULTIES } from '../../rules/constants.ts';
 import { itemBonus } from '../../rules/stats.ts';
 import { LeftGifts, ownedText } from '../ending/Gifts.tsx';
 import { useGame } from '../game.tsx';
@@ -86,16 +86,29 @@ function Items({ title, ids, content }: { title: string; ids: string[]; content:
   );
 }
 
-/** Where a missing item is won: the tale and its difficulty */
+/** Where a missing item is won: the tale, with its difficulty or its clues */
 function Where({ id, content }: { id: string; content: Mythology }) {
-  for (const { items, text } of content.episodes)
+  for (const episode of content.episodes) {
+    const title = episode.text('title');
+    if (episode.kind === 'story') {
+      if (episode.item !== id) continue;
+      return (
+        <span>
+          {title}
+          <small class="all-clues">
+            <Icon name="eye" /> {ui('collection.all-clues', { count: CLUES })}
+          </small>
+        </span>
+      );
+    }
     for (const difficulty of DIFFICULTIES)
-      if (items[difficulty] === id)
+      if (episode.items[difficulty] === id)
         return (
           <span>
-            {text('title')}
+            {title}
             <Laurels difficulty={difficulty} />
           </span>
         );
+  }
   return null;
 }

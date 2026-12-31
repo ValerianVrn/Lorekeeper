@@ -12,11 +12,15 @@ import {
 } from '../../src/game.ts';
 import type { Difficulty } from '../../src/rules/constants.ts';
 import { startRun } from '../../src/run.ts';
-import { newSave, type Save, type SavedRun } from '../../src/save/save.ts';
+import { newSave, type PreparedRun, type Save } from '../../src/save/save.ts';
 
 const episode = greece.episodes.find(({ id }) => id === 'theseus-minotaur');
-if (!episode) throw new Error('No episode');
-const saved = (difficulty: Difficulty, save: Save, answers: [string, string][] = []): SavedRun => ({
+if (episode?.kind !== 'battle') throw new Error('No episode');
+const saved = (
+  difficulty: Difficulty,
+  save: Save,
+  answers: [string, string][] = [],
+): PreparedRun => ({
   run: {
     ...startRun(episode),
     answers: answers.map(([scene, choice]) => ({ scene, choice })),
@@ -38,7 +42,7 @@ test('a first win gives its XP, item and cards, and opens the next difficulty', 
     cards: ['minotaur', 'white-sail'],
     item: 'aegeus-sandals',
     opened: 'medium',
-    gift: false,
+    gifts: 0,
   });
   expect(rewards.stats.map(({ stat }) => stat)).not.toContain('speed');
   expect(rewards.stats[0]).toEqual({ stat: 'health', before: 150, after: 195 });
@@ -63,7 +67,7 @@ test('Easy then Medium leads to level 6, with the cards of Medium and no card tw
 test('a replay gives less XP and a consumable to choose, five of each at most', () => {
   const [first] = finish('easy', newSave());
   const [again, rewards] = finish('easy', first);
-  expect(rewards).toMatchObject({ reasons: [{ xp: 240 }], cards: [], gift: true });
+  expect(rewards).toMatchObject({ reasons: [{ xp: 240 }], cards: [], gifts: 1 });
   expect(rewards.item).toBeUndefined();
   const taken = takeGift(again, 'moly');
   expect(taken).toMatchObject({ gifts: 0, consumables: { moly: 1 } });

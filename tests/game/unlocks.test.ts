@@ -16,6 +16,7 @@ const CYCLES: Cycles = [
 const tales = { cycles: CYCLES, episodes: ['a', 'b', 'c', 'd'].map(made) };
 const progress = (finished: string[], sensitive = true) => ({
   wins: Object.fromEntries(finished.map((id) => [id, { easy: 1 }])),
+  stories: {},
   settings: { calm: false, text: 'normal' as const, sensitive },
 });
 const states = (finished: string[], sensitive?: boolean) =>
@@ -56,6 +57,13 @@ test('a tale begun, or finished, stays open when another one comes before it', (
     'locked',
   ]);
   expect(states(['c'])).toEqual(['soon', 'open', 'locked', 'open']);
+});
+
+test('a finished story episode counts like the others', () => {
+  const story = { ...progress(['a']), stories: { b: { finished: 1, clues: [] } } };
+  expect(finishedTales(story, tales)).toBe(2);
+  expect(cycleStates(story, tales)[1]?.open).toBe(true);
+  expect(CYCLES[0] && talesOf(CYCLES[0], story, tales)[3]?.state).toBe('open');
 });
 
 test('in Greece, the road to Athens comes first, and the numbers can be reached', () => {

@@ -50,6 +50,7 @@ import { Torch } from './greek/torch.tsx';
 import { Troezen } from './greek/troezen.tsx';
 import { WoodRoad } from './greek/wood-road.tsx';
 import { ZeusPoster } from './greek/zeus-poster.tsx';
+import type { MomentArt } from './moment.ts';
 
 export const FIGURES: Record<string, Figure> = {
   aegeus: Aegeus,
@@ -122,5 +123,8 @@ export const POSTERS: Record<string, PosterArt> = {
   theseus: { Drawing: TheseusPoster, phone: '0 -62 1200 850', wide: '0 -14 1200 675' },
   zeus: { Drawing: ZeusPoster, phone: '0 -62 1200 850', wide: '0 -14 1200 675' },
 };
+
+/** Drawings of the strong moments of story episodes */
+export const MOMENTS: Record<string, MomentArt> = {};
 
 export const CARDS = GREEK_CARDS;

@@ -170,8 +170,8 @@ The same steps for every episode, done by agents without the author. The list of
 | 6 | **Fact check** | `factcheck.md` | Done in a fresh session that did not write the texts: every card and every claim against its source; nothing left in doubt |
 | 7 | **Play** | Automated playthrough of every path, screenshots of every screen | All checks of section 7 pass |
 
-- **Outcome scene:** each answer that changes a duel leads to its own short scene: one picture and 25 to 45 words, showing what the choice caused. When the duel comes next, the scene ends on its first move and says why it starts that way. When the duel comes later, the scene leads back to the story, and the label in the duel recalls it. It never says what the other answer would have given.
-- **Link:** each change of place or time, and each scene after a duel, begins with one or two sentences, 10 to 30 words, on the black screen that names the place. They answer: where are we, how much time has passed, why are we here, and what did the victory change. Example: « Minos a salué ta victoire. Mais le tribut reste dû : demain, vous entrerez tous dans le Labyrinthe. » Links may invent small moments, never an event of the myth, and are part of the fact check. When the scene before can end on two answers, the link must follow from both.
+- **Outcome scene:** each answer that changes a duel, and every answer of a story episode, leads to its own short scene: one picture and 25 to 45 words, showing what the choice caused. When the duel comes next, the scene ends on its first move and says why it starts that way. When the duel comes later, the scene leads back to the story, and the label in the duel recalls it. It never says what the other answer would have given.
+- **Link:** each change of place or time, each scene after a duel, and the strong moment of a story, begins with one or two sentences, 10 to 30 words, on the black screen that names the place. They answer: where are we, how much time has passed, why are we here, and what did the victory change. Example: « Minos a salué ta victoire. Mais le tribut reste dû : demain, vous entrerez tous dans le Labyrinthe. » Links may invent small moments, never an event of the myth, and are part of the fact check. When the scene before can end on two answers, the link must follow from both.
 - **Order:** 1 and 2 first; then 3, 4 and 5 can run together; then 6 and 7.
 - **Pull requests:** one for steps 1 and 2, one or several for drawings, one for anything the rules lack, then one that holds steps 3, 4, 6 and 7: the tale is playable as soon as its `episode.yaml` exists, and the checks ask for its texts, its numbers and its `factcheck.md` together.
 - **When stuck:** a doubtful fact is left out of cards. If the myth does not fit the rules, or needs a new rule or screen, that episode stops and the question goes to the author; the others continue.
@@ -208,6 +208,8 @@ tests/          rules, automated duels, content, screens
 
 ### Episode format
 
+An episode has a `kind`: `battle` or `story`. A story episode has no duel, no `items` by difficulty and no `episodesBefore`; it has its strong `moment` and, sometimes, one `item`. `noticed` marks the answer that uses a clue. The schema refuses anything but five clues in five choices.
+
 Texts are referenced by key, so that a language can be added without touching the structure: the texts of the scene `labyrinth` are under `labyrinth` in `texts.fr.yaml`. An answer that changes a duel has a `labels` list there: what the duel recalls, one label for each effect. A scene in a new place or moment has an `opening` there: the `name` on the black screen, a few words of `detail`, and the `link`. A duel has an `announce`: a few words about the opponent. The schema is `content/schema.ts`.
 
 ```yaml
@@ -226,9 +228,22 @@ scenes:
         next: heard
 ```
 
+```yaml
+kind: story
+moment:
+  id: climb                   # its texts: title, picture, hold, words, pauses, last
+  part: 7
+  drawing: climb              # in MOMENTS, src/art/registry.tsx
+  words: [0, 0.27, 0.93]      # how far the hero is when each of them comes, from 0 to 1
+  last: [0, 2, 5.5]           # then what happens at the end: when each comes, in seconds
+  seconds: 10
+  next: end
+item: orpheus-lyre
+```
+
 ### Saves
 
-One versioned document: level, XP, points, items, consumables, cards, finished episodes by difficulty, scenes read, settings, unfinished runs. A newer game must read every older version; each change of format comes with a test on a saved example. The game asks the browser to keep the data and suggests installing after the first finished episode. An unreadable save is never erased silently: it is kept aside and the player is told.
+One versioned document: level, XP, points, items, consumables, cards, finished episodes by difficulty, story episodes with their clues, scenes read, settings, unfinished runs. A newer game must read every older version; each change of format comes with a test on a saved example. The game asks the browser to keep the data and suggests installing after the first finished episode. An unreadable save is never erased silently: it is kept aside and the player is told.
 
 ### Online part, just before the public release
 
@@ -266,7 +281,9 @@ They come one after the other, and a tap shows them all: the XP, line by line; t
 
 Playable drawing: `docs/art/mockups/orpheus.html`, approved.
 
-- **A clue noticed** shows the eye sign with « +20 XP » just after the answer. The text and, when it can, the picture hold the detail that leads to it.
+- **A clue noticed** shows the eye sign with « +20 XP » just after the answer, or « Déjà remarqué » when an earlier run has paid it. It is kept for good when the tale is finished.
+- **Each answer** has its own outcome scene, of 25 to 45 words.
+- **A clue** is a detail of the text and, when it can, of the picture, that leads to the answer.
 - **Rewards:** a row of five eyes, lit one by one, with what they earn above the second, the fourth and the fifth. Clues noticed in an earlier run are there from the start, darker. The consumables won are then chosen freely among the three kinds, the same one several times if wanted: a tap takes one, a tap on its circle gives it back. The limit of five and the choice kept for later work as after a battle.
 - **Strong moment:** one button fills while it is held, and the picture and the words move with it, for about 20 s. Let go, and everything waits. A tap shorter than 0.25 s goes on alone until the next tap; Space and Enter do the same. With reduced motion, the picture changes without swaying. The engine offers it to every story episode; only the drawing and the words belong to one.
 

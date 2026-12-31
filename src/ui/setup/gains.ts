@@ -1,6 +1,6 @@
 import type { Duel } from '../../../content/schema.ts';
 import { duelSetup, type Preparation } from '../../battle.ts';
-import { greece, type LoadedEpisode } from '../../content.ts';
+import { greece, type LoadedBattle } from '../../content.ts';
 import type { Stat } from '../../rules/constants.ts';
 import {
   abilityShare,
@@ -29,7 +29,7 @@ export interface Gains {
 
 /** How much the points, then the items, change what a stat does for the hero, in percent */
 export function statGains(
-  episode: LoadedEpisode,
+  episode: LoadedBattle,
   duel: Duel,
   preparation: Preparation,
   stat: Stat,

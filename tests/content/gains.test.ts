@@ -6,7 +6,7 @@ import { statGains } from '../../src/ui/setup/gains.ts';
 
 const episode = greece.episodes.find(({ id }) => id === 'theseus-minotaur');
 const [duel] = episode?.duels ?? [];
-if (!episode || !duel) throw new Error('No duel');
+if (episode?.kind !== 'battle' || !duel) throw new Error('No duel');
 
 const gains = (stat: Stat, change: Partial<Preparation> = {}) =>
   statGains(

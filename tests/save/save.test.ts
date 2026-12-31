@@ -33,6 +33,12 @@ test.each(Array.from({ length: VERSION }, (_, index) => index + 1))(
   },
 );
 
+test('a save from before the story episodes keeps everything, and has none finished', () => {
+  const old = JSON.parse(example(2));
+  expect(parseSave(example(2))).toEqual({ ...old, version: VERSION, stories: {} });
+  expect(parseSave(example(3)).stories).toEqual({ orpheus: { finished: 1, clues: ['wedding'] } });
+});
+
 test('what is stored comes back the same', () => {
   const storage = device();
   expect(loadSave(storage)).toEqual({ save: newSave(), unreadable: false });
@@ -48,6 +54,7 @@ test.each([
   '{"version":99}',
   '{"version":1,"level":2}',
   '{"version":2,"level":2}',
+  '{"version":3,"level":2}',
   JSON.stringify({ ...newSave(), level: 'x' }),
 ])('an unreadable save is kept aside, and the player is told: %s', (text) => {
   const storage = device();

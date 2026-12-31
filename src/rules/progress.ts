@@ -1,12 +1,15 @@
 // What a finished episode earns, from spec.md, section 3.6. Pure numbers: no save, no content.
 import {
+  CLUE_XP,
   DIFFICULTIES,
   type Difficulty,
   FIRST_WIN_XP,
+  GIFT_CLUES,
   LEAST_XP_SHARE,
   LEVEL_XP,
   NOTICED_XP,
   REPLAY_SHARES,
+  STORY_XP,
   XP_LOST_PER_LEVEL,
 } from './constants.ts';
 
@@ -43,6 +46,26 @@ export function winXp(
   const strong = 1 - XP_LOST_PER_LEVEL * Math.max(0, levelsAbove);
   return toFive(FIRST_WIN_XP[difficulty] * Math.max(LEAST_XP_SHARE, replay * strong));
 }
+
+/** What the player has reached in a story episode, kept for good */
+export interface StoryProgress {
+  /** Times it was finished */
+  finished: number;
+  /** Clues noticed in a finished run, by the scene that holds them */
+  clues: string[];
+}
+
+export const noStory = (): StoryProgress => ({ finished: 0, clues: [] });
+
+const giftsAt = ({ finished, clues }: StoryProgress) =>
+  finished === 0 ? 0 : 1 + GIFT_CLUES.filter((needed) => clues.length >= needed).length;
+
+/** For what was not reached before: finishing it, each clue, and each step of the clues */
+export const storyGains = (before: StoryProgress, after: StoryProgress) => ({
+  finished: before.finished === 0 ? STORY_XP : 0,
+  clues: CLUE_XP * (after.clues.length - before.clues.length),
+  gifts: giftsAt(after) - giftsAt(before),
+});
 
 export type Wins = Partial<Record<Difficulty, number>>;
 

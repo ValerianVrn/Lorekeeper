@@ -4,7 +4,7 @@
 // of each path: careful, distracted, only attacks, turns. The balance tests check the rest.
 import { readFileSync } from 'node:fs';
 import { parse } from 'yaml';
-import type { Duel, Episode } from '../content/schema.ts';
+import type { Battle, Duel } from '../content/schema.ts';
 import { duelSetup } from '../src/battle.ts';
 import type { Mythology } from '../src/content.ts';
 import { type Difficulty, STYLES } from '../src/rules/constants.ts';
@@ -19,7 +19,7 @@ const mythology = folder.split('/')[0];
 const tables = Object.fromEntries(
   ['heroes', 'opponents', 'items', 'aids'].map((name) => [name, read(`${mythology}/${name}`)]),
 ) as Pick<Mythology, 'heroes' | 'opponents' | 'items' | 'aids'>;
-const episode = read(`${folder}/episode`) as Episode;
+const episode = read(`${folder}/episode`) as Battle;
 const duel = episode.duels.find((each) => each.id === id) as Duel;
 const style = STYLES[tables.opponents[duel.opponent]?.style ?? 'heavy'];
 const at = recommendedLevel(taleLevel(episode.episodesBefore), difficulty);

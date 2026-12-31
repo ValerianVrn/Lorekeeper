@@ -12,7 +12,8 @@ import { useGame } from '../game.tsx';
 import { Laurels } from '../Laurels.tsx';
 import { KIND_ICONS, MythCard } from '../MythCard.tsx';
 import { isCalm, useTitleFocus } from '../use.ts';
-import { Gifts, mustChoose } from './Gifts.tsx';
+import { Clues } from './Clues.tsx';
+import { Gifts, mustChoose, roomLeft, SeveralGifts } from './Gifts.tsx';
 import './rewards.css';
 
 interface Props {
@@ -21,10 +22,11 @@ interface Props {
   onContinue: () => void;
 }
 
-/** Milliseconds: to fill the bar with one XP, for a level to ring, between two lines, stats and cards */
+/** Milliseconds: to fill the bar with one XP, for a level to ring, between two lines, eyes, stats and cards */
 const FILL = 2.5;
 const RING = 550;
 const LINE = 350;
+const EYE = 480;
 const STAT = 130;
 const CARD = 600;
 
@@ -34,7 +36,7 @@ const POP: Keyframe[] = [
 ];
 
 /** What is already there, in this order */
-const TURNS = ['level', 'stats', 'cards', 'item', 'end'] as const;
+const TURNS = ['level', 'clues', 'stats', 'cards', 'item', 'end'] as const;
 type Turn = (typeof TURNS)[number];
 
 /** The level and what it takes to fill it, from one level to the next */
@@ -59,8 +61,11 @@ export function RewardsScreen({ episode, rewards, onContinue }: Props) {
   const [gifts] = useState(save.gifts);
   const [reading, read] = useState<string>();
   const card = allCards(greece).find(({ id }) => id === reading);
-  const [chosen, choose] = useState<string>();
-  const { before, after, reasons, stats, points, item, opened } = rewards;
+  const [chosen, choose] = useState<string[]>([]);
+  const { before, after, reasons, stats, points, item, opened, clues } = rewards;
+  /** A story episode can give several at once. Those left from another tale can be chosen here too */
+  const places = Math.min(gifts, Math.max(1, rewards.gifts));
+  const missing = clues ? chosen.length < Math.min(places, roomLeft(save)) : !chosen.length;
   const entries = allCards(greece);
   const cards = rewards.cards.flatMap((id) => entries.find((entry) => entry.id === id) ?? []);
   const grown = after.level > before.level;
@@ -69,6 +74,7 @@ export function RewardsScreen({ episode, rewards, onContinue }: Props) {
   const [turn, setTurn] = useState<Turn>(isCalm() ? 'end' : 'level');
   const [level, setLevel] = useState(turn === 'end' ? after.level : before.level);
   const [told, tellReason] = useState(turn === 'end' ? reasons.length : 0);
+  const [lit, light] = useState((turn === 'end' ? clues?.now : clues?.before) ?? 0);
   const [won, winCard] = useState(turn === 'end' ? cards.length : 0);
   const bar = useRef<HTMLElement>(null);
   const count = useRef<HTMLSpanElement>(null);
@@ -127,6 +133,16 @@ export function RewardsScreen({ episode, rewards, onContinue }: Props) {
       reached = next;
       await flow.wait(document.body, 250);
     }
+    setTurn('clues');
+    if (clues)
+      for (let count = clues.before + 1; count <= clues.now; count++) {
+        light(count);
+        await flow.wait(document.body, EYE);
+      }
+    if (item && clues && wonList.current) {
+      reveal(wonList.current);
+      await flow.wait(document.body, CARD);
+    }
     setTurn('stats');
     await Promise.all(
       [...(grownList.current?.children ?? [])].map((stat, index) =>
@@ -141,7 +157,7 @@ export function RewardsScreen({ episode, rewards, onContinue }: Props) {
     }
     setTurn('item');
     reveal(wonList.current);
-    if (wonList.current) await flow.play(wonList.current, POP, 500);
+    if (wonList.current && !clues) await flow.play(wonList.current, POP, 500);
     setTurn('end');
     if (end.current) flow.play(end.current, FADE_IN, 400);
   };
@@ -177,13 +193,24 @@ export function RewardsScreen({ episode, rewards, onContinue }: Props) {
         </p>
       </div>
 
-      <ul class="reasons" aria-label={ui('rewards.reasons')}>
-        {reasons.map((reason, index) => (
-          <li key={index} class={index >= told ? 'unsaid' : undefined}>
-            <Reason reason={reason} episode={episode} rewards={rewards} />
-          </li>
-        ))}
-      </ul>
+      {reasons.length > 0 && (
+        <ul class="reasons" aria-label={ui('rewards.reasons')}>
+          {reasons.map((reason, index) => (
+            <li key={index} class={index >= told ? 'unsaid' : undefined}>
+              <Reason reason={reason} episode={episode} rewards={rewards} />
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {clues && episode.kind === 'story' && (
+        <Clues before={clues.before} lit={lit} item={episode.item} />
+      )}
+      {clues && item && (
+        <ul class={lit < clues.now ? 'won unsaid' : 'won'} ref={wonList}>
+          <WonItem id={item} />
+        </ul>
+      )}
 
       {grown && (
         <ul
@@ -221,7 +248,7 @@ export function RewardsScreen({ episode, rewards, onContinue }: Props) {
         </ul>
       )}
 
-      {(item || opened) && (
+      {!clues && (item || opened) && (
         <ul class={`won${seen('item')}`} ref={wonList}>
           {item && <WonItem id={item} />}
           {opened && (
@@ -235,7 +262,11 @@ export function RewardsScreen({ episode, rewards, onContinue }: Props) {
 
       {gifts > 0 && (
         <div class={`given${seen('end')}`}>
-          <Gifts chosen={chosen} onChoose={choose} />
+          {clues ? (
+            <SeveralGifts places={places} chosen={chosen} onChange={choose} />
+          ) : (
+            <Gifts chosen={chosen[0]} onChoose={(id) => choose([id])} />
+          )}
         </div>
       )}
 
@@ -243,9 +274,9 @@ export function RewardsScreen({ episode, rewards, onContinue }: Props) {
         <button
           type="button"
           class="button main"
-          disabled={gifts > 0 && mustChoose(save) && !chosen}
+          disabled={gifts > 0 && mustChoose(save) && missing}
           onClick={() => {
-            if (chosen) update((last) => takeGift(last, chosen));
+            update((last) => chosen.reduce(takeGift, last));
             onContinue();
           }}
         >
@@ -256,26 +287,35 @@ export function RewardsScreen({ episode, rewards, onContinue }: Props) {
   );
 }
 
-/** Laurels for the tale, or an eye and the answer that looked closer */
+/** Laurels or a book for the tale, or an eye for what looked closer: the answer, or the clues of a story episode */
 function Reason(props: { reason: XpReason; episode: LoadedEpisode; rewards: Rewards }) {
   const { reason, episode, rewards } = props;
-  const { answer, xp } = reason;
-  const difficulty = ui(`difficulty.${rewards.difficulty}`);
+  const { answer, clues, xp } = reason;
+  const { difficulty, replayed } = rewards;
+  const words = () => {
+    if (answer) return episode.text(`${answer.scene}.${answer.choice}.choice`);
+    if (clues) {
+      const kind = replayed ? 'new-clues' : 'clues';
+      return ui(clues === 1 ? `rewards.${kind}-one` : `rewards.${kind}`);
+    }
+    if (!difficulty) return ui('rewards.finished-story');
+    return ui(replayed ? 'rewards.replayed' : 'rewards.finished', {
+      difficulty: ui(`difficulty.${difficulty}`),
+    });
+  };
   return (
     <>
-      {answer ? (
+      {answer || clues ? (
         <Icon name="eye" />
-      ) : (
+      ) : difficulty ? (
         // The words beside them say the difficulty
         <span class="reason-laurels" aria-hidden="true">
-          <Laurels difficulty={rewards.difficulty} silent />
+          <Laurels difficulty={difficulty} silent />
         </span>
+      ) : (
+        <Icon name="book" />
       )}
-      <span>
-        {answer
-          ? episode.text(`${answer.scene}.${answer.choice}.choice`)
-          : ui(rewards.gift ? 'rewards.replayed' : 'rewards.finished', { difficulty })}
-      </span>
+      <span>{words()}</span>
       <b>{ui('rewards.xp', { xp: thousands(xp) })}</b>
     </>
   );

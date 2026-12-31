@@ -157,6 +157,14 @@
 .tale-count.all {
   color: #ffd35c;
 }
+.tale-clues {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+.tale-clues .icon {
+  color: #ffc65c;
+}
 .tale-count .icon {
   color: inherit;
 }

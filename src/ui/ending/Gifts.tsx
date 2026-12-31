@@ -21,6 +21,13 @@ export const ownedText = (count: number) =>
 const keptText = (count: number, where: 'later' | 'here') =>
   ui(`gifts.${where}${count === 1 ? '-one' : ''}`, { count: thousands(count) });
 
+/** How many can still be taken, all kinds together */
+export const roomLeft = (save: Save) =>
+  kinds.reduce(
+    (room, id) => room + MOST_OWNED - Math.min(MOST_OWNED, save.consumables[id] ?? 0),
+    0,
+  );
+
 interface Props {
   chosen: string | undefined;
   onChoose: (id: string) => void;
@@ -64,6 +71,77 @@ export function Gifts({ chosen, onChoose, here = false }: Props) {
         })}
       </ul>
       {kept > 0 && <p class="kept">{keptText(kept, here ? 'here' : 'later')}</p>}
+    </section>
+  );
+}
+
+interface SeveralProps {
+  /** One place for each */
+  places: number;
+  chosen: readonly string[];
+  onChange: (chosen: string[]) => void;
+}
+
+/** The consumables of a story episode: a tap takes one, the same kind again if wanted, and a tap on its circle gives it back */
+export function SeveralGifts({ places, chosen, onChange }: SeveralProps) {
+  const { save } = useGame();
+  const taken = (id: string) => chosen.filter((each) => each === id).length;
+  const owned = (id: string) => (save.consumables[id] ?? 0) + taken(id);
+  const room = Math.min(places, roomLeft(save));
+  /** What no place of the reserves can hold waits for later, with those of earlier tales */
+  const kept = save.gifts - room;
+  return (
+    <section class="gifts several" aria-labelledby="gifts-title">
+      <h2 id="gifts-title">
+        {room === 0
+          ? ui('gifts.full')
+          : ui(room === 1 ? 'gifts.title' : 'gifts.several', { count: room })}
+      </h2>
+      {room > 0 && (
+        <ul class="places">
+          {Array.from({ length: room }, (_, place) => {
+            const id = chosen[place];
+            const Shape = id && OBJECTS[id as ObjectId];
+            return (
+              <li key={place}>
+                <button
+                  type="button"
+                  disabled={!id}
+                  aria-label={
+                    id
+                      ? ui('gifts.give-back', { name: greece.text(`aids.${id}.name`) })
+                      : ui('gifts.free')
+                  }
+                  onClick={() => onChange(chosen.filter((_, index) => index !== place))}
+                >
+                  {Shape && <Shape />}
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+      <ul>
+        {kinds.map((id) => {
+          const Shape = OBJECTS[id as ObjectId];
+          return (
+            <li key={id}>
+              <button
+                type="button"
+                class={taken(id) ? 'gift taken' : 'gift'}
+                disabled={chosen.length >= room || owned(id) >= MOST_OWNED}
+                onClick={() => onChange([...chosen, id])}
+              >
+                <Shape />
+                {greece.text(`aids.${id}.name`)}
+                <small>{greece.text(`aids.${id}.effect`)}</small>
+                <b class="owned">{ownedText(owned(id))}</b>
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+      {kept > 0 && <p class="kept">{keptText(kept, 'later')}</p>}
     </section>
   );
 }
