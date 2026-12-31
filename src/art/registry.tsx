@@ -48,6 +48,7 @@ import { Theseus } from './greek/theseus.tsx';
 import { TheseusPoster } from './greek/theseus-poster.tsx';
 import { Torch } from './greek/torch.tsx';
 import { Troezen } from './greek/troezen.tsx';
+import { WAY_UP } from './greek/way-up.tsx';
 import { WoodRoad } from './greek/wood-road.tsx';
 import { ZeusPoster } from './greek/zeus-poster.tsx';
 import type { MomentArt } from './moment.ts';
@@ -125,6 +126,6 @@ export const POSTERS: Record<string, PosterArt> = {
 };
 
 /** Drawings of the strong moments of story episodes */
-export const MOMENTS: Record<string, MomentArt> = {};
+export const MOMENTS: Record<string, MomentArt> = { 'way-up': WAY_UP };
 
 export const CARDS = GREEK_CARDS;

@@ -6,6 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- The strong moment of a story episode: a drawing that moves while a button is held, or alone after a tap, with the keyboard too. The first one is the walk of Orphée back from the Underworld
 - Story episodes in the engine: no hero setup and no difficulty, five clues that pay once and are kept for good, a row of five eyes and several consumables to choose at the end, and a new format of save
 - Design of Orphée aux Enfers
 - Méduse, the first tale of the Persée cycle, with a new hero: Sériphos, the Grées, the nymphs, the field of stone, a duel against the snakes and the gaze of a sleeping Gorgon, eight cards and three items
