@@ -7,6 +7,7 @@
     - { id: theseus-minotaur }
     - { id: phaedra, sensitive: true }
 - id: loves
+  poster: orpheus
   episodes:
     - { id: orpheus }
     - { id: echo }

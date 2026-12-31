@@ -31,7 +31,7 @@ Five, each with one clue. The answer that uses it shows the eye sign and « +20 
 
 | Scene | Clue, in the text | In the picture | Answer that uses it | Other answer |
 |---|---|---|---|---|
-| 1 La torche | The torch should burn, and only smokes; the god does not smile | Smoke, no flame | « Demander à Hyménée pourquoi sa torche fume »: he shook it all morning, it is a bad omen | « Chanter encore, pour Eurydice »: stones roll up to make benches |
+| 1 La torche | The torch should burn, and only smokes; the god does not smile | Smoke, no flame | « Demander pourquoi la torche fume »: he shook it all morning, it is a bad omen | « Chanter encore, pour Eurydice »: stones roll up to make benches |
 | 2 Dans l'herbe | There is no wind, and yet the grass moves near her foot | A snake slips away | « Chercher ce qui bouge dans l'herbe »: a snake, two red dots at her ankle. Card: Aristée | « Lui prendre la main »: a Naïade tells what happened, the trees give them shade |
 | 3 Ténare | Midsummer, and in front of one crack his breath turns to mist | One crack breathes a cold mist | « Entrer là où l'air est glacé »: it goes down, without an end. Card: Le cap Ténare | « Demander de l'aide à Poséidon »: he sings for the god of the sea, and an old fisherman shows him the way |
 | 4 Cerbère | A string rings by accident, and one of the three heads stops growling | One head has its eyes closed | « Jouer pour les deux autres têtes »: three mouths stay open, silent. Card: Cerbère | « Passer sans faire de bruit »: the dog smells him; he hums without thinking, and it forgets to bark |

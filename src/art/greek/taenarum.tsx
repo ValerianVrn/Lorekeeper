@@ -57,78 +57,89 @@ export function Taenarum() {
         stroke-width="5"
         stroke-linecap="round"
       />
-      {/* The temple like a cave */}
-      <path d="M470 440V262L574 206L678 262V440Z" fill="#c48a5c" />
-      <path d="M448 268L574 198L700 268Z" fill="#e4bb8a" />
-      <path d="M476 262L574 208L672 262Z" fill="#a8683e" />
-      <path d="M452 268H696V284H452Z" fill="#f0d2a4" />
-      <path d="M520 440V336C522 304 546 290 574 290C602 290 626 304 628 336V440Z" fill="#1f1512" />
-      {[480, 636].map((x) => (
-        <g key={x}>
-          <path d={`M${x} 284H${x + 34}V296H${x}ZM${x} 428H${x + 34}V442H${x}Z`} fill="#f0d2a4" />
-          <path d={`M${x + 5} 296H${x + 29}L${x + 31} 428H${x + 3}Z`} fill="#dba878" />
-          <path d={`M${x + 12} 300V426M${x + 21} 300V426`} stroke="#a8683e" stroke-width="3" />
+      {/* Close to the middle, whole on a phone */}
+      <g transform="translate(-54 0)">
+        {/* The temple like a cave */}
+        <path d="M470 440V262L574 206L678 262V440Z" fill="#c48a5c" />
+        <path d="M448 268L574 198L700 268Z" fill="#e4bb8a" />
+        <path d="M476 262L574 208L672 262Z" fill="#a8683e" />
+        <path d="M452 268H696V284H452Z" fill="#f0d2a4" />
+        <path
+          d="M520 440V336C522 304 546 290 574 290C602 290 626 304 628 336V440Z"
+          fill="#1f1512"
+        />
+        {[480, 636].map((x) => (
+          <g key={x}>
+            <path d={`M${x} 284H${x + 34}V296H${x}ZM${x} 428H${x + 34}V442H${x}Z`} fill="#f0d2a4" />
+            <path d={`M${x + 5} 296H${x + 29}L${x + 31} 428H${x + 3}Z`} fill="#dba878" />
+            <path d={`M${x + 12} 300V426M${x + 21} 300V426`} stroke="#a8683e" stroke-width="3" />
+          </g>
+        ))}
+        {/* Poséidon, in stone, on his pedestal */}
+        <g>
+          <path d="M534 470H614V430H534ZM526 470H622V482H526Z" fill="#b9ae9c" />
+          <path d="M534 430H614V440H534Z" fill="#e4dac6" />
+          <path
+            d="M554 430C552 400 552 380 558 362C548 356 544 344 548 330C554 316 594 316 600 330C604 344 600 356 592 362C598 380 598 400 594 430Z"
+            fill="#d8cdb8"
+          />
+          <path
+            d="M584 430C590 400 590 380 582 362C596 356 600 344 598 330C604 344 600 356 592 362C598 380 598 400 594 430Z"
+            fill="#a89c88"
+          />
+          <path d="M596 334L630 308" stroke="#d8cdb8" stroke-width="13" stroke-linecap="round" />
+          <path
+            d="M552 336L536 366L548 384"
+            fill="none"
+            stroke="#d8cdb8"
+            stroke-width="12"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <circle cx="574" cy="302" r="16" fill="#d8cdb8" />
+          <path
+            d="M560 304C562 326 570 334 574 334C580 334 588 326 590 304C584 312 566 312 560 304Z"
+            fill="#a89c88"
+          />
+          <path
+            d="M558 296C562 284 586 284 590 296"
+            fill="none"
+            stroke="#a89c88"
+            stroke-width="5"
+          />
+          <path
+            d="M634 430V252M618 250V268C618 280 650 280 650 268V250M612 254L618 244L624 254M628 250L634 238L640 250M644 254L650 244L656 254"
+            fill="none"
+            stroke="#e8d08a"
+            stroke-width="5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M560 372C566 388 584 390 594 380M556 396C568 406 584 404 594 398"
+            fill="none"
+            stroke="#a89c88"
+            stroke-width="3"
+          />
         </g>
-      ))}
-      {/* Poséidon, in stone, on his pedestal */}
-      <g>
-        <path d="M534 470H614V430H534ZM526 470H622V482H526Z" fill="#b9ae9c" />
-        <path d="M534 430H614V440H534Z" fill="#e4dac6" />
         <path
-          d="M554 430C552 400 552 380 558 362C548 356 544 344 548 330C554 316 594 316 600 330C604 344 600 356 592 362C598 380 598 400 594 430Z"
-          fill="#d8cdb8"
-        />
-        <path
-          d="M584 430C590 400 590 380 582 362C596 356 600 344 598 330C604 344 600 356 592 362C598 380 598 400 594 430Z"
-          fill="#a89c88"
-        />
-        <path d="M596 334L630 308" stroke="#d8cdb8" stroke-width="13" stroke-linecap="round" />
-        <path
-          d="M552 336L536 366L548 384"
-          fill="none"
-          stroke="#d8cdb8"
-          stroke-width="12"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        />
-        <circle cx="574" cy="302" r="16" fill="#d8cdb8" />
-        <path
-          d="M560 304C562 326 570 334 574 334C580 334 588 326 590 304C584 312 566 312 560 304Z"
-          fill="#a89c88"
-        />
-        <path d="M558 296C562 284 586 284 590 296" fill="none" stroke="#a89c88" stroke-width="5" />
-        <path
-          d="M634 430V252M618 250V268C618 280 650 280 650 268V250M612 254L618 244L624 254M628 250L634 238L640 250M644 254L650 244L656 254"
-          fill="none"
-          stroke="#e8d08a"
-          stroke-width="5"
-          stroke-linecap="round"
+          d="M392 510C396 456 412 420 424 372C432 348 446 352 448 380C452 424 462 460 460 510Z"
+          fill="url(#taenarum-crack)"
+          stroke="#dcecee"
+          stroke-width="4"
           stroke-linejoin="round"
         />
         <path
-          d="M560 372C566 388 584 390 594 380M556 396C568 406 584 404 594 398"
-          fill="none"
-          stroke="#a89c88"
-          stroke-width="3"
+          d="M398 470l-8 -12M404 440l-10 -8M412 412l-10 -6M456 462l10 -10M453 432l10 -8M449 404l10 -8"
+          stroke="#f3fbfb"
+          stroke-width="4"
+          stroke-linecap="round"
         />
       </g>
       {/* Cracks in the rock. Only one of them is cold */}
       <path
-        d="M296 372C300 340 316 318 328 306C332 328 328 352 332 376ZM352 330C360 300 376 284 386 268C392 296 384 316 388 336ZM720 420C726 380 742 352 756 336C762 366 756 392 760 424Z"
+        d="M296 372C300 340 316 318 328 306C332 328 328 352 332 376ZM352 330C360 300 376 284 386 268C392 296 384 316 388 336ZM690 420C696 380 712 352 726 336C732 366 726 392 730 424Z"
         fill="#4a2c1e"
-      />
-      <path
-        d="M392 510C396 456 412 420 424 372C432 348 446 352 448 380C452 424 462 460 460 510Z"
-        fill="url(#taenarum-crack)"
-        stroke="#dcecee"
-        stroke-width="4"
-        stroke-linejoin="round"
-      />
-      <path
-        d="M398 470l-8 -12M404 440l-10 -8M412 412l-10 -6M456 462l10 -10M453 432l10 -8M449 404l10 -8"
-        stroke="#f3fbfb"
-        stroke-width="4"
-        stroke-linecap="round"
       />
       <path
         d="M-600 520C-400 500 -200 516 20 506C180 500 260 500 420 504S700 494 900 504S1300 496 1500 508V600H-600Z"
@@ -140,7 +151,13 @@ export function Taenarum() {
         stroke="#e0b880"
         stroke-width="4"
       />
-      <g class="glow" fill="none" stroke="#eaf6f7" stroke-linecap="round">
+      <g
+        class="glow"
+        transform="translate(-54 0)"
+        fill="none"
+        stroke="#eaf6f7"
+        stroke-linecap="round"
+      >
         {COLD.map((d, index) => (
           <path key={d} d={d} stroke-width={16 - 3 * index} opacity={0.62 - 0.1 * index} />
         ))}

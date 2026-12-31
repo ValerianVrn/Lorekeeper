@@ -233,6 +233,31 @@ export const OBJECTS = {
       <path d="M22 72L40 80" fill="none" stroke="#170e0a" stroke-width="4" />
     </>,
   ),
+  'orpheus-lyre': object(
+    undefined,
+    <>
+      <path
+        d="M30 58C8 38 16 16 30 6M70 58C92 38 84 16 70 6M20 18H80"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="7"
+        stroke-linecap="round"
+      />
+      <path
+        d="M41 18V60M50 18V60M59 18V60"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="3.500"
+      />
+      <path d="M50 50C74 50 84 60 84 72C84 88 70 96 50 96C30 96 16 88 16 72C16 60 26 50 50 50Z" />
+      <path
+        d="M50 58V88M28 72H72M36 62L64 84M64 62L36 84"
+        fill="none"
+        stroke="#170e0a"
+        stroke-width="3.500"
+      />
+    </>,
+  ),
   'periphetes-club': object(
     undefined,
     <>

@@ -217,8 +217,8 @@ test('speech is as large as the rest of the text', async ({ page }) => {
 test.describe('with reduced motion', () => {
   test.use({ contextOptions: { reducedMotion: 'reduce' } });
 
-  for (const [{ title, duels }, text] of TALES.flatMap((tale) =>
-    ['normal', 'large'].map((size) => [tale, size] as const),
+  for (const [{ title, duels }, text] of TALES.filter(({ kind }) => kind === 'battle').flatMap(
+    (tale) => ['normal', 'large'].map((size) => [tale, size] as const),
   ))
     test(`${title}: both fighters face each other, whole and still, in ${text} text`, async ({
       page,
