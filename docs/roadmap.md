@@ -48,21 +48,48 @@ The whole Minotaur episode, in three rounds: the tale and its screens; then rule
 
 `?niveau=9` at the end of the address lends a player of that level, whose progress is kept apart: **to remove before the public release** (`src/save/trial.ts`).
 
-**Answers still open**, judged again at the end of lot 2: the way to Hard stays long until lot 2 brings other tales; a defeat in Hard still starts the tale again.
+**Answers still open** are with the questions of lot 2, below.
 
-### Lot 2: started on 2026-12-30
+### Lot 2: built on 2026-12-31, to play by the author
 
-In this order, made with the recipe of `spec.md`, section 4:
+Made with the recipe of `spec.md`, section 4. Everything is on `develop`:
 
-1. ~~Consumables after a replay: a full kind says « 5/5 », and what cannot be taken is kept for later~~
-2. ~~**La route d'Athènes**, the first tale of the Thésée cycle, which now teaches the game. Le Minotaure becomes the second one, with its duels tuned again~~
-3. ~~**Méduse**, with a new hero, Persée, and his ability~~
-4. ~~**Orphée aux Enfers**: the research~~
-5. Making Orphée aux Enfers, whose way of playing is now decided (`spec.md`, section 5, "Story episodes")
+1. Consumables after a replay: a full kind says « 5/5 », and what cannot be taken is kept for later
+2. **La route d'Athènes**, the first tale of the Thésée cycle, which now teaches the game. Le Minotaure is the second one, with its duels tuned again
+3. **Méduse**, with a new hero, Persée, and his ability
+4. **Orphée aux Enfers**, the first story episode, in the cycle Amours mythiques, open from the start
 
-Save codes and reports have their own lot, just before the public release.
+Save codes and reports have their own lot, just before the public release. The audio lot and lot 3 start only once the author has validated this one.
 
-**Questions for the author**, to judge by playing: does a duel against Méduse asleep, whose snakes fight for her, feel right (`content/greek/09-medusa/episode.md`)? Nothing is blocked.
+**What to play**
+
+- La route d'Athènes, then Le Minotaure, as a new player: erase the progress, or open a private window
+- Orphée aux Enfers once, reading at ease; then again, looking for the clues that were missed
+- Méduse, once two tales are finished, with the Lyre d'Orphée and a consumable if it was won
+- `?niveau=9` at the end of the address for Medium and Hard
+
+**What to judge**
+
+- Does the game teach itself with the road to Athens? Is the climb from tale to tale right?
+- Orphée: is each clue fair, neither obvious nor hidden? Does the walk back up move you, and does it last long enough?
+- Is a story episode worth playing again? Are its rewards worth it beside a battle?
+- Do the drawings and texts of the three new tales hold up beside Le Minotaure?
+
+**Questions for the author.** Nothing is blocked.
+
+- Does a duel against Méduse asleep, whose snakes fight for her, feel right (`content/greek/09-medusa/episode.md`)?
+- From lot 1b: the way to Hard is shorter now that there are other tales; is it right? Should a defeat in Hard still start the tale again?
+- Orphée is open from the start, and a new player may begin with it, before the game has taught a duel. It works; is it wanted?
+
+**Settled alone, for story episodes** (easy to change; those of each tale are in its `episode.md`)
+
+- A clue already paid shows the eye with « Déjà remarqué » when the tale is played again.
+- Clues are kept for good when the tale is finished: a run started again before its end loses them.
+- The strong moment can be skipped once it has been lived.
+- A card can only come with the answer that uses a clue, because the other answer must show no sign. So one run with the five clues wins the six cards of Orphée.
+- In the list, a finished story episode shows its clues (3/5) where a battle shows its laurels.
+- Hadès and Perséphone are drawn a little smaller than in the approved drawing, so that their faces are whole on the smallest phone.
+- With Ambroisie, the Lyre d'Orphée is strong: the careful player goes from 48 · 80% to 76 · 95% against the Minotaur in Hard.
 
 ### Results of the balance
 
