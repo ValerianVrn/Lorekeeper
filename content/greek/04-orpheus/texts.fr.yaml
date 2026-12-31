@@ -17,7 +17,7 @@ torch:
   title: La torche
   picture: "Eurydice, inquiète, regarde Hyménée, le dieu des mariages. Sa torche ne fait que de la fumée."
   text:
-    - "Hyménée, le dieu des mariages, est venu vous bénir. Il lève sa torche. À chaque noce, elle brûle d’une belle flamme claire."
+    - "Hyménée, le dieu des mariages, est venu vous bénir. Il lève une grande torche. À chaque noce, elle brûle d’une belle flamme claire."
     - "Pas aujourd’hui. Il la secoue, et elle ne crache qu’une fumée grise. Les invités s’essuient les yeux en riant. Le dieu, lui, ne rit pas."
     - "Eurydice te serre la main. « Chante encore. Ils aiment tous ta voix. »"
   ask-torch:
@@ -60,7 +60,7 @@ two-marks:
   picture: "Orphée écarte l’herbe. Un serpent s’enfuit."
   text:
     - "Tu écartes les tiges. Un serpent file entre tes doigts et disparaît. Sur la cheville d’Eurydice, tu vois deux petits points rouges."
-    - "Elle a marché près de lui sans le voir. Vous étiez mariés depuis quelques heures."
+    - "Elle a marché sur le serpent sans le voir. Vous étiez mariés depuis quelques heures."
 
 in-the-shade:
   title: L’ombre
@@ -77,8 +77,8 @@ cape:
   title: Au bout de la terre
   picture: "Orphée devant la falaise du cap Ténare. Une statue de Poséidon garde un temple creusé comme une grotte. D’une fente du rocher sort un air froid."
   text:
-    - "Un temple creusé comme une grotte. Devant lui, Poséidon, le dieu de la mer, en pierre. Et partout, des fentes noires dans le rocher."
-    - "L’une d’elles descend jusqu’aux Enfers, le pays des morts. Mais laquelle ?"
+    - "Un temple creusé comme une grotte. Devant lui, Poséidon, le dieu de la mer, en pierre. Et partout, des fentes noires s’ouvrent dans le rocher."
+    - "L’une d’elles descend jusqu’aux Enfers, le pays des morts. Mais laquelle choisir ?"
     - "Tu passes de l’une à l’autre. C’est le plein été, la pierre brûle. Devant la plus étroite, ton souffle se change en buée."
   enter-cold:
     choice: Entrer là où l’air est glacé
@@ -137,7 +137,7 @@ throne:
   picture: "Orphée devant Hadès et Perséphone, assis sur leurs trônes. Ils se tiennent la main."
   text:
     - "Au fond du palais, Hadès et Perséphone règnent sur les morts. Personne ne les a jamais fait changer d’avis."
-    - "« Je ne viens rien voler, dis-tu. Je viens chercher ma femme. Sans elle, je ne repartirai pas. »"
+    - "« Je ne viens rien voler, dis-tu. Je viens seulement chercher ma femme. Sans elle, je ne repartirai pas. »"
     - "Le roi te regarde sans un mot. Sa main n’a pas quitté celle de la reine."
     - "Tu accordes ta lyre. Que vas-tu chanter ?"
   sing-love:
@@ -216,11 +216,11 @@ cards:
     source: "Hymne homérique à Hermès ; Hygin, Astronomie, 2.7"
   aristaeus:
     name: Aristée
-    text: "Ce fils d’Apollon apprit aux hommes à élever les abeilles. Dans la version de Virgile, Eurydice le fuyait quand elle passa près du serpent sans le voir. Virgile change aussi la fin : c’est une folie soudaine qui pousse Orphée à se retourner."
+    text: "Ce fils d’Apollon apprit aux hommes à élever les abeilles. Dans la version de Virgile, Eurydice le fuyait quand elle passa près du serpent sans le voir. Virgile explique aussi autrement la faute d’Orphée : une folie soudaine le pousse à se retourner."
     source: "Virgile, Géorgiques, 4.453 à 4.527 ; Diodore, 4.81"
   taenarum:
     name: Le cap Ténare
-    text: "Selon Virgile et Ovide, Orphée descendit aux Enfers par cette pointe du sud de la Grèce. Le voyageur Pausanias y vit un temple semblable à une grotte, avec une statue de Poséidon devant. Selon certains poètes, Héraclès remonta le chien des Enfers par là."
+    text: "Selon Virgile et Ovide, Orphée descendit aux Enfers par cette pointe du sud de la Grèce. Le voyageur Pausanias y décrit un temple semblable à une grotte, avec une statue de Poséidon devant. Selon certains poètes, Héraclès remonta le chien des Enfers par là."
     source: "Pausanias, Description de la Grèce, 3.25 ; Virgile, Géorgiques, 4 ; Ovide, Métamorphoses, 10"
   cerberus:
     name: Cerbère

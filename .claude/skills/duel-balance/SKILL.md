@@ -11,6 +11,7 @@ Formulas, starting values and limits: `spec.md` section 3. An episode only sets 
 
 1. **Enter the starting values**: the hero's profile, each opponent's style and nature (human or monster, which sets their resistance), the style table, the tale level from 3.5.
 2. **New ability:** write its rule and tests first, then find its strength. It is right when the careful player wins clearly more often in Hard with it than without it, and using it every time it is ready is not always the best move.
+   **New item effect:** compare it, for the careful player in Hard, with nothing and with a plain item of the same rarity, on every duel, alone and with a consumable. Beware of an effect that only moves a blow to the next turn: it wins nothing (`spec.md` 3.7, the Lyre d'Orphée).
 3. **Run the automated duels** (`npx vitest run tests/duels`, which covers every duel in `content/`) at the three difficulties, and read all three players: careful, distracted, only attacks.
 4. **Tune.** `npm run tune -- greek/01-road-to-athens duel-sciron hard` searches *v*, *f* and `prepare` on every path in a few seconds, and prints the values with the most room. Pick one, then run the tests. To understand a result, or go further by hand:
 

@@ -189,7 +189,7 @@ function Aristaeus() {
   );
 }
 
-/** The temple like a cave at the end of the land, and the way down inside it */
+/** The temple like a cave at the end of the land, and the statue of Poséidon */
 function Taenarum() {
   return (
     <>
@@ -210,11 +210,19 @@ function Taenarum() {
       />
       <path d="M84 234V186C84 162 100 156 118 156C136 156 152 162 152 186V234Z" fill={WHITE} />
       <path d="M92 234V190C92 172 104 166 118 166C132 166 144 172 144 190V234Z" fill={BLACK} />
-      {/* Steps that go down */}
+      {/* The god of the sea stands there. Nobody saw a way down: Pausanias says there is none in the cave */}
       <path
-        d="M96 226H140M100 214H136M104 202H132M108 191H128M112 182H124"
+        d="M106 234C104 214 104 204 108 194C102 190 102 182 106 178C112 174 124 174 130 178C134 182 134 190 128 194C132 204 132 214 130 234Z"
+        fill={CLAY}
+      />
+      <circle cx="118" cy="171" r="6.500" fill={CLAY} />
+      <Limb d="M118 176V178" width={2} />
+      <path
+        d="M128 182L138 188M138 234V176M133 180V174M143 180V174M133 181H143"
         stroke={CLAY}
-        stroke-width="2.600"
+        stroke-width="3"
+        fill="none"
+        stroke-linecap="round"
       />
       <Scratched d="M30 176C40 170 40 188 36 200M204 176C196 170 196 188 200 200M20 230C28 224 34 226 40 234M216 230C208 224 202 226 196 234M70 88C84 82 96 82 104 84M150 84C162 88 172 94 178 100" />
       <path
@@ -261,7 +269,7 @@ function Cerberus() {
         stroke-linecap="round"
       />
       <path
-        d="M96 128C84 112 92 100 80 88M112 118C104 100 114 88 104 74M80 142C66 132 70 118 58 108"
+        d="M98 156C90 124 94 104 80 88M116 150C104 112 116 92 104 74M82 162C70 140 74 122 58 108"
         fill="none"
         stroke={RED}
         stroke-width="6"
