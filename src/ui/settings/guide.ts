@@ -59,6 +59,7 @@ export const GUIDE: Record<GuideTab, Entry[]> = {
     { id: 'kibisis', object: 'kibisis' },
     { id: 'hades-cap', object: 'hades-cap' },
     { id: 'adamant-harpe', object: 'adamant-harpe' },
+    { id: 'orpheus-lyre', object: 'orpheus-lyre' },
     { id: 'add', icon: 'add' },
     { id: 'pause', shape: 'pause' },
     { id: 'settings', icon: 'settings' },

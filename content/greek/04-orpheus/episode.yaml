@@ -1,0 +1,218 @@
+# Orphée aux Enfers. Its design is in episode.md, its texts in texts.fr.yaml.
+# Part 8, Orphée alone, is the picture that ends the story.
+id: orpheus
+kind: story
+hero: orpheus
+parts: 8
+start: singer
+
+scenes:
+  - id: singer
+    part: 1
+    picture:
+      place: thracian-meadow
+      figures:
+        - { id: orpheus, expression: neutral, x: -16, y: 188 }
+        - { id: eurydice, expression: neutral, x: 340, y: 196 }
+    next: torch
+  - id: torch
+    part: 1
+    picture:
+      place: thracian-meadow
+      figures:
+        - { id: eurydice, expression: worried, x: -16, y: 196 }
+        - { id: hymenaeus, expression: worried, x: 280, y: 190 }
+    choices:
+      - id: ask-torch
+        clue: torch.text
+        noticed: true
+        next: bad-omen
+      - id: sing-again
+        clue: torch.text
+        next: rolling-stones
+  - id: bad-omen
+    part: 1
+    outcome: true
+    picture:
+      place: thracian-meadow
+      dark: 0.15
+      figures:
+        - { id: orpheus, expression: worried, x: -16, y: 188 }
+        - { id: hymenaeus, expression: worried, x: 280, y: 190 }
+    next: bitten
+  - id: rolling-stones
+    part: 1
+    outcome: true
+    picture:
+      place: thracian-meadow
+      figures:
+        - { id: orpheus, expression: neutral, x: -16, y: 188 }
+        - { id: eurydice, expression: surprised, x: 340, y: 196 }
+    next: bitten
+
+  - id: bitten
+    part: 2
+    picture:
+      place: thracian-meadow
+      dark: 0.2
+      figures:
+        - { id: naiad, expression: worried, x: -10, y: 194 }
+        - { id: grass-snake, expression: neutral, x: 330, y: 480, scale: 0.72 }
+    choices:
+      - id: search-grass
+        clue: bitten.text
+        noticed: true
+        card: aristaeus
+        next: two-marks
+      - id: hold-hand
+        clue: bitten.text
+        next: in-the-shade
+  - id: two-marks
+    part: 2
+    outcome: true
+    picture:
+      place: thracian-meadow
+      dark: 0.35
+      figures:
+        - { id: orpheus, expression: surprised, x: -16, y: 188 }
+        - { id: grass-snake, expression: neutral, x: 330, y: 470, scale: 0.9 }
+    next: cape
+  - id: in-the-shade
+    part: 2
+    outcome: true
+    picture:
+      place: thracian-meadow
+      dark: 0.35
+      figures:
+        - { id: orpheus, expression: worried, x: -16, y: 188 }
+        - { id: naiad, expression: worried, x: 335, y: 194 }
+    next: cape
+
+  - id: cape
+    part: 3
+    picture:
+      place: taenarum
+      figures:
+        - { id: orpheus, expression: worried, x: -16, y: 188, scale: 0.94 }
+    choices:
+      - id: enter-cold
+        clue: cape.text
+        noticed: true
+        card: taenarum
+        next: cold-stairs
+      - id: pray
+        clue: cape.text
+        next: old-fisherman
+  - id: cold-stairs
+    part: 3
+    outcome: true
+    picture:
+      place: taenarum
+      dark: 0.45
+      figures:
+        - { id: orpheus, expression: surprised, x: -16, y: 188, scale: 0.94 }
+    next: hound
+  - id: old-fisherman
+    part: 3
+    outcome: true
+    picture:
+      place: taenarum
+      figures:
+        - { id: orpheus, expression: neutral, x: -16, y: 188, scale: 0.94 }
+    next: hound
+
+  - id: hound
+    part: 4
+    picture:
+      place: cocytus
+      figures:
+        - { id: cerberus, expression: worried, x: 284, y: 228, scale: 0.92 }
+    choices:
+      - id: play-for-three
+        clue: hound.text
+        noticed: true
+        card: cerberus
+        next: three-mouths
+      - id: walk-softly
+        clue: hound.text
+        next: humming
+  - id: three-mouths
+    part: 4
+    outcome: true
+    picture:
+      place: cocytus
+      figures:
+        - { id: orpheus, expression: neutral, x: -40, y: 188 }
+        - { id: cerberus, expression: surprised, x: 284, y: 228, scale: 0.92 }
+    next: throne
+  - id: humming
+    part: 4
+    outcome: true
+    picture:
+      place: cocytus
+      figures:
+        - { id: orpheus, expression: worried, x: -40, y: 188 }
+        - { id: cerberus, expression: neutral, x: 284, y: 228, scale: 0.92 }
+    next: throne
+
+  - id: throne
+    part: 5
+    picture:
+      place: hades-hall
+      figures:
+        - { id: orpheus, expression: neutral, x: -20, y: 200, scale: 0.92 }
+    choices:
+      - id: sing-love
+        clue: throne.text
+        noticed: true
+        card: still-wheel
+        next: joined-hands
+      - id: sing-injustice
+        clue: throne.text
+        next: stolen-years
+  - id: joined-hands
+    part: 5
+    outcome: true
+    picture:
+      place: hades-hall
+      figures:
+        - { id: orpheus, expression: neutral, x: -20, y: 200, scale: 0.92 }
+    next: condition
+  - id: stolen-years
+    part: 5
+    outcome: true
+    picture:
+      place: hades-hall
+      figures:
+        - { id: orpheus, expression: worried, x: -20, y: 200, scale: 0.92 }
+    next: condition
+
+  - id: condition
+    part: 6
+    picture:
+      place: hades-hall
+      figures:
+        - { id: eurydice-shade, expression: neutral, x: -14, y: 208, scale: 0.92 }
+    next: climb
+
+duels: []
+
+moment:
+  id: climb
+  part: 7
+  drawing: way-up
+  words: [0, 0.27, 0.52, 0.74, 0.93]
+  last: [0, 2, 5.5]
+  seconds: 10
+  next: end
+
+ending: orpheus-hill
+item: orpheus-lyre
+
+cards:
+  - { id: orpheus, kind: story }
+  - { id: lyre-in-the-sky, kind: story }
+  - { id: aristaeus, kind: scenario }
+  - { id: taenarum, kind: scenario }
+  - { id: cerberus, kind: scenario }
+  - { id: still-wheel, kind: scenario }

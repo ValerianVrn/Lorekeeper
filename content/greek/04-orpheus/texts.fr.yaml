@@ -1,0 +1,232 @@
+# French texts of Orphée aux Enfers, called by key from episode.yaml
+title: Orphée aux Enfers
+
+# `opening` is the black screen before a new place or moment: its name, a few words, and the link
+# that says how we got there
+
+singer:
+  opening: { name: La Thrace, detail: "Un pays de montagnes, au nord de la Grèce" }
+  title: Le chanteur
+  picture: "Dans une clairière fleurie, Orphée tient sa lyre. À côté de lui, Eurydice porte son voile de mariée. Les arbres se penchent vers eux."
+  text:
+    - "Tu t’appelles Orphée. Ta mère est une Muse, une déesse du chant. Ta lyre, un petit instrument à cordes, te vient du dieu Apollon."
+    - "Quand tu chantes, les bêtes sauvages se couchent à tes pieds. Les arbres se penchent pour mieux entendre. Même les pierres se mettent en route."
+    - "Mais aujourd’hui, tu ne chantes que pour une personne. Elle s’appelle Eurydice, et tu l’épouses ce matin."
+
+torch:
+  title: La torche
+  picture: "Eurydice, inquiète, regarde Hyménée, le dieu des mariages. Sa torche ne fait que de la fumée."
+  text:
+    - "Hyménée, le dieu des mariages, est venu vous bénir. Il lève sa torche. À chaque noce, elle brûle d’une belle flamme claire."
+    - "Pas aujourd’hui. Il la secoue, et elle ne crache qu’une fumée grise. Les invités s’essuient les yeux en riant. Le dieu, lui, ne rit pas."
+    - "Eurydice te serre la main. « Chante encore. Ils aiment tous ta voix. »"
+  ask-torch:
+    choice: Demander pourquoi la torche fume
+  sing-again:
+    choice: Chanter encore, pour Eurydice
+
+bad-omen:
+  title: Un mauvais présage
+  picture: "Hyménée, son étrange torche à la main, parle tout bas à Orphée."
+  text:
+    - "« Je la secoue depuis l’aube », souffle Hyménée. « Elle refuse de prendre. »"
+    - "Tu comprends : c’est un mauvais présage, un signe de malheur. Il évite de regarder la mariée. Tu ne dis rien à Eurydice."
+
+rolling-stones:
+  title: Les pierres du chemin
+  picture: "Orphée chante. Eurydice, émerveillée, regarde ce que fait sa chanson."
+  text:
+    - "Tu chantes. Les pierres du chemin roulent jusqu’à vous et se rangent en cercle, comme des bancs. Un vieux loup s’assoit entre deux invités."
+    - "Eurydice éclate de rire. Personne ne pense plus à la torche."
+
+bitten:
+  opening:
+    name: Dans l’herbe
+    detail: "Le même jour"
+    link: "Après le repas, Eurydice part se promener dans la prairie avec ses amies, les Naïades. Ce sont les nymphes des sources. Soudain, un cri."
+  title: Un cri
+  picture: "Une Naïade en larmes. Près d’elle, quelque chose se glisse dans l’herbe."
+  text:
+    - "Tu cours vers elles. Les Naïades sont à genoux dans les fleurs. Au milieu d’elles, Eurydice est couchée, les yeux fermés. On dirait qu’elle dort."
+    - "« Elle marchait, elle riait, et elle est tombée ! »"
+    - "Tu l’appelles. Elle ne répond pas. Elle ne respire plus. Il n’y a pas un souffle de vent, et pourtant, tout près de son pied, l’herbe bouge encore."
+  search-grass:
+    choice: Chercher ce qui bouge dans l’herbe
+  hold-hand:
+    choice: Lui prendre la main
+
+two-marks:
+  title: Le serpent
+  picture: "Orphée écarte l’herbe. Un serpent s’enfuit."
+  text:
+    - "Tu écartes les tiges. Un serpent file entre tes doigts et disparaît. Sur la cheville d’Eurydice, tu vois deux petits points rouges."
+    - "Elle a marché près de lui sans le voir. Vous étiez mariés depuis quelques heures."
+
+in-the-shade:
+  title: L’ombre
+  picture: "Orphée et une Naïade, en larmes, restent auprès d’Eurydice."
+  text:
+    - "Sa main est encore tiède. « Un serpent, dit une Naïade. Il l’a mordue à la cheville. »"
+    - "Tu restes là jusqu’au soir. Sans un bruit, les arbres se rapprochent, et vous couvrent de leur ombre."
+
+cape:
+  opening:
+    name: Le cap Ténare
+    detail: "Tout au sud de la Grèce"
+    link: "Tu pleures Eurydice pendant des jours. Puis tu décides d’aller la chercher chez les morts. On dit qu’un chemin y descend, au bout de la Grèce."
+  title: Au bout de la terre
+  picture: "Orphée devant la falaise du cap Ténare. Une statue de Poséidon garde un temple creusé comme une grotte. D’une fente du rocher sort un air froid."
+  text:
+    - "Un temple creusé comme une grotte. Devant lui, Poséidon, le dieu de la mer, en pierre. Et partout, des fentes noires dans le rocher."
+    - "L’une d’elles descend jusqu’aux Enfers, le pays des morts. Mais laquelle ?"
+    - "Tu passes de l’une à l’autre. C’est le plein été, la pierre brûle. Devant la plus étroite, ton souffle se change en buée."
+  enter-cold:
+    choice: Entrer là où l’air est glacé
+  pray:
+    choice: Demander de l’aide à Poséidon
+
+cold-stairs:
+  title: La descente
+  picture: "Orphée entre dans l’ombre de la falaise. Une buée froide l’entoure."
+  text:
+    - "Tu te glisses dans la fente. Le bruit des vagues s’éteint. Il fait froid, puis très froid, et le sol descend toujours."
+    - "Aucun vivant n’a de raison de passer par ici. Tu continues."
+
+old-fisherman:
+  title: Le vieux pêcheur
+  picture: "Au soleil, Orphée chante devant la mer, près de la statue de Poséidon."
+  text:
+    - "Tu chantes pour le dieu de la mer, et les vagues se couchent. Un vieux pêcheur pose ses filets pour t’écouter."
+    - "« C’est là », dit-il enfin, en montrant la fente la plus étroite. « On y descend. On n’en remonte pas. »"
+
+hound:
+  opening:
+    name: Le fleuve
+    detail: "Dans les Enfers"
+    link: "Tu descends longtemps dans le noir. En bas coule un fleuve. Charon, le passeur des morts, écoute ta chanson, et te prend dans sa barque."
+  title: Le chien à trois têtes
+  picture: "Sur la rive noire, Cerbère, le chien à trois têtes, à la crinière de serpents. Deux têtes grognent. La troisième ferme les yeux."
+  text:
+    - "Sur l’autre rive, des ombres se serrent, aussi nombreuses que les oiseaux dans les arbres. Ce sont les morts."
+    - "Un chien énorme leur barre la sortie. Il a trois têtes, et des serpents pour crinière. C’est Cerbère. Il t’a vu."
+    - "Tu recules. Ta lyre heurte un rocher, une corde sonne. Aussitôt, une des trois têtes cesse de grogner et ferme les yeux."
+  play-for-three:
+    choice: Jouer pour les deux autres têtes
+  walk-softly:
+    choice: Passer sans faire de bruit
+
+three-mouths:
+  title: Trois gueules ouvertes
+  picture: "Orphée joue. Les trois têtes de Cerbère l’écoutent, la gueule ouverte."
+  text:
+    - "Tu joues tout doucement, comme pour un enfant. Le grognement s’arrête. Les trois gueules restent ouvertes, mais plus un son n’en sort."
+    - "Même les serpents se balancent en mesure. Tu passes si près que tu sens son haleine."
+
+humming:
+  title: Une chanson pour toi seul
+  picture: "Orphée passe près de Cerbère. Deux têtes dorment, la troisième oublie d’aboyer."
+  text:
+    - "Tu avances sur la pointe des pieds. Pour te donner du courage, tu fredonnes la chanson de tes noces, si bas que tu l’entends à peine."
+    - "Cerbère, lui, l’entend. Il ouvre une gueule, et oublie d’aboyer."
+
+throne:
+  opening:
+    name: Le palais d’Hadès
+    link: "Derrière toi, le chien n’a pas bougé. Tu marches parmi les ombres, jusqu’au palais du roi des morts. Lui seul peut te rendre Eurydice."
+  title: Le palais d’Hadès
+  picture: "Orphée devant Hadès et Perséphone, assis sur leurs trônes. Ils se tiennent la main."
+  text:
+    - "Au fond du palais, Hadès et Perséphone règnent sur les morts. Personne ne les a jamais fait changer d’avis."
+    - "« Je ne viens rien voler, dis-tu. Je viens chercher ma femme. Sans elle, je ne repartirai pas. »"
+    - "Le roi te regarde sans un mot. Sa main n’a pas quitté celle de la reine."
+    - "Tu accordes ta lyre. Que vas-tu chanter ?"
+  sing-love:
+    choice: L’amour, qui les a unis eux aussi
+  sing-injustice:
+    choice: L’injustice d’une mort si jeune
+
+joined-hands:
+  title: La chanson
+  picture: "Orphée chante. Hadès et Perséphone se tiennent la main."
+  text:
+    - "« L’amour vous a unis, vous aussi. » Perséphone baisse les yeux vers leurs mains."
+    - "Autour de toi, les ombres pleurent. Sisyphe, condamné à pousser un rocher pour toujours, s’est assis dessus pour écouter."
+
+stolen-years:
+  title: La chanson
+  picture: "Orphée chante, la gorge serrée. Hadès et Perséphone l’écoutent."
+  text:
+    - "Tu chantes les années qu’on a prises à Eurydice. Hadès ne bouge pas : ici, tout le monde est mort trop tôt."
+    - "Mais ta voix emplit la salle. Autour de toi, les ombres pleurent, et Perséphone aussi."
+
+condition:
+  title: La condition
+  picture: "Eurydice, pâle comme une ombre, se tient devant les trônes d’Hadès et de Perséphone."
+  text:
+    - "Le silence dure. Puis Hadès fait un signe, et les ombres s’écartent."
+    - "Eurydice est là, toute pâle. Elle marche lentement : sa cheville lui fait encore mal."
+    - "« Elle te suivra jusqu’au jour, dit le roi. Toi, marche devant. Si tu te retournes avant d’être sorti de mon royaume, tu la perds. »"
+    - "Tu voudrais la serrer dans tes bras. Tu regardes devant toi, et tu te mets en route."
+
+# The strong moment. `words` come one after the other while he walks, `pauses` when he stops, and
+# `last` once he has turned round
+climb:
+  opening:
+    name: Le chemin du retour
+    link: "Derrière le palais, un sentier monte vers le monde des vivants. Tu passes le premier. Tu n’entends que ses pas."
+  title: Le chemin du retour
+  picture: "Dans un tunnel, Orphée monte vers le jour. Eurydice, pâle, marche derrière lui."
+  hold: Avancer
+  words:
+    - "Le sentier monte, raide et muet. Eurydice marche derrière toi. Ne te retourne pas."
+    - "Un pas derrière toi. Puis un autre, plus lent. Sa blessure la fait boiter."
+    - "Tu voudrais lui parler. Tu n’oses pas."
+    - "Là-haut, une tache pâle : le jour !"
+    - "Derrière toi, plus aucun bruit."
+  pauses:
+    - "Tu t’arrêtes. Elle s’arrête aussi."
+    - "Tu tends l’oreille. Elle attend."
+    - "Tu serres ta lyre, et tu fixes la pente."
+    - "Encore quelques pas."
+  last:
+    - "Tu te retournes."
+    - "Elle est là. Elle y était depuis le début."
+    - "« Adieu », dit-elle, si bas que tu l’entends à peine."
+
+ending:
+  opening:
+    name: Seul
+    link: "Tu as eu peur de l’avoir perdue, et tu voulais tant la voir. Tes bras se referment sur le vide. Tu redescends en courant."
+  title: Orphée, seul
+  picture: "Au crépuscule, sur une colline, Orphée joue de la lyre. Des arbres se penchent vers lui, une biche et un lièvre l’écoutent."
+  text:
+    - "Au bord du fleuve, Charon secoue la tête. Cette fois, il ne te fera pas passer. Tu restes sept jours sur la rive, puis tu remontes seul vers la Thrace."
+    - "Tu ne prendras jamais d’autre femme. Mais un soir, sur une colline nue, tu reprends ta lyre."
+    - "Alors les arbres quittent la forêt, un par un, et viennent te faire de l’ombre. Tu chantes Eurydice, et toute la forêt écoute."
+
+# Facts only, each with its source
+cards:
+  orpheus:
+    name: Orphée
+    text: "Fils de la Muse Calliope et d’Œagre, il faisait bouger les pierres et les arbres par son chant. Selon Apollodore, les Ménades, les suivantes du dieu Dionysos, le tuèrent. Chez Ovide, son ombre retrouve Eurydice aux Enfers, et il peut enfin se retourner vers elle sans la perdre."
+    source: "Apollodore, Bibliothèque, 1.3.2 ; Ovide, Métamorphoses, 11.61 à 11.66"
+  lyre-in-the-sky:
+    name: La Lyre dans le ciel
+    text: "Hermès fabriqua la première lyre avec la carapace d’une tortue. Il la donna à Apollon, qui l’offrit à Orphée. Après la mort du chanteur, dit-on, les Muses la placèrent parmi les étoiles : c’est la constellation de la Lyre."
+    source: "Hymne homérique à Hermès ; Hygin, Astronomie, 2.7"
+  aristaeus:
+    name: Aristée
+    text: "Ce fils d’Apollon apprit aux hommes à élever les abeilles. Dans la version de Virgile, Eurydice le fuyait quand elle passa près du serpent sans le voir. Virgile change aussi la fin : c’est une folie soudaine qui pousse Orphée à se retourner."
+    source: "Virgile, Géorgiques, 4.453 à 4.527 ; Diodore, 4.81"
+  taenarum:
+    name: Le cap Ténare
+    text: "Selon Virgile et Ovide, Orphée descendit aux Enfers par cette pointe du sud de la Grèce. Le voyageur Pausanias y vit un temple semblable à une grotte, avec une statue de Poséidon devant. Selon certains poètes, Héraclès remonta le chien des Enfers par là."
+    source: "Pausanias, Description de la Grèce, 3.25 ; Virgile, Géorgiques, 4 ; Ovide, Métamorphoses, 10"
+  cerberus:
+    name: Cerbère
+    text: "Le chien des Enfers a trois têtes, et des serpents dans le poil. Selon Virgile, il resta la gueule ouverte devant Orphée, sans aboyer. Dans une tragédie d’Euripide, un roi rêve d’avoir la voix d’Orphée pour passer, lui aussi, devant le chien."
+    source: "Virgile, Géorgiques, 4 ; Euripide, Alceste, 357 à 362 ; Ovide, Métamorphoses, 10"
+  still-wheel:
+    name: Les condamnés
+    text: "Aux Enfers, certains morts sont punis pour toujours. Ovide raconte que le chant d’Orphée arrêta tout : la roue d’Ixion cessa de tourner, et Sisyphe s’assit sur son rocher. Pour la première fois, les Érinyes, déesses de la vengeance, pleurèrent."
+    source: "Ovide, Métamorphoses, 10.40 à 10.47"

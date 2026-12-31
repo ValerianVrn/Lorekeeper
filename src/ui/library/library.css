@@ -191,6 +191,10 @@
   background: #0b0705d9;
   list-style: none;
 }
+/* A sixth card does not take a row of its own */
+.tale-cards:has(> :nth-child(6):last-child) {
+  grid-template-columns: repeat(6, 1fr);
+}
 .tale-cards button {
   position: relative;
   display: block;
@@ -340,5 +344,15 @@
   .poster.first .poster-low {
     width: 34rem;
     text-align: left;
+  }
+}
+
+/* A low window, such as a laptop: a cycle with five tales still shows its whole title */
+@media (min-width: 900px) and (max-height: 800px) {
+  .library .poster-low {
+    padding-bottom: 4.5rem;
+  }
+  .library h2 {
+    font-size: 2.5rem;
   }
 }

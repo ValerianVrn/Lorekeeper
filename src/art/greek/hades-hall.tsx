@@ -48,7 +48,6 @@ export function HadesHall() {
         <Shade x={-60} y={326} scale={1} />
         <Shade x={60} y={300} scale={1.1} />
         <Shade x={130} y={330} scale={0.9} />
-        <Shade x={196} y={318} scale={1} />
         <Shade x={700} y={320} scale={1} />
         <Shade x={780} y={310} scale={1.1} />
         <Shade x={900} y={326} scale={0.95} />
@@ -56,7 +55,8 @@ export function HadesHall() {
         <Shade x={1130} y={328} scale={0.95} />
       </g>
       <rect class="torchlight" x="-600" width="2100" height="600" fill="url(#hades-hall-fire)" />
-      <g stroke-linejoin="round" stroke-linecap="round">
+      {/* Small enough for whole faces on the smallest phone */}
+      <g transform="translate(89 120) scale(.8)" stroke-linejoin="round" stroke-linecap="round">
         <path d="M214 520H690V600H214ZM246 490H660V520H246Z" fill="#6d331c" />
         <path d="M214 520H690M246 490H660" stroke="#dd8d57" stroke-width="3" />
 

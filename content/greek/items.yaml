@@ -45,3 +45,9 @@ adamant-harpe:
   rarity: unique
   # « A single stroke »
   effect: last-stroke
+orpheus-lyre:
+  stat: cunning
+  rarity: unique
+  share: 0.2
+  # When he sang below, everything stopped to listen: the wheel, the rock, the dog
+  effect: swift-aid
