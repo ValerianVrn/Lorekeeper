@@ -50,11 +50,90 @@ The whole Minotaur episode, in three rounds: the tale and its screens; then rule
 
 **Answers still open** are with the questions of lot 2, below.
 
-### Lots 2b and 2c: approved on 2026-12-31, to build
+### Lots 2b and 2c: ready, to be played by the author
 
-Defined in `docs/lots-2b-2c.md`. 2c starts when 2b is on `develop`, without waiting for the author, who plays both together.
+Defined in `docs/lots-2b-2c.md`, whose rules are now in `spec.md`, `docs/screens.md` and `docs/greek-cycles.md`. Everything is on `develop`:
+
+1. **2b, the power of a hero:** its page, its gold button with three states, and « Coup pour coup » instead of « Juste retour »
+2. **2b, the club:** Thésée holds it from the Isthmus to the river before Athens, and swings it in his duels
+3. **2c, the balance:** the seven duels hold at tale levels 1, 5, 10, 20 and 30
+4. **2c, the level of tales**, the new format of save, and « Jouer », which shows the difficulty and the level it proposes
 
 Lots 2d to 2f are being designed with the author: nothing of them is built before their own definition is approved.
+
+**What to play**
+
+- La route d'Athènes as a new player, in a private window: the page of the power opens after the first blow received, and the club appears after Périphétès
+- Then Orphée and Le Minotaure, in the order you like, and Méduse, which opens after two tales, looking at the level beside « Jouer » before and after each tale. Persée's page opens at the first turn against Méduse
+- La route d'Athènes again, in Easy, once stronger: its level has not moved
+- Your own save too: what was won keeps its level
+- For Hard, `?niveau=12` rather than `?niveau=9`: with the three battles finished, Hard is now of level 12
+
+**What to judge**
+
+- Is it clear what the power is, why this hero has it and when to use it? Does the club look right?
+- After a few tales, is the next one still a challenge? Does an old one feel easier?
+
+**Questions for the author**
+
+- **Training at a high level.** Three levels under the recommended one, the careful player wins 0 to 21% of the Hard duels where they are first met, and under 10% in La route d'Athènes, as asked. At tale level 20, the same three levels are worth less: 8 to 52% (table below), over the 10% if that limit is read for this level too. It comes from the stats, which grow by the same amount at each level: three levels are a fifth of the hero's strength at level 9, and a tenth at level 28. Keeping under 10% there needs opponents that grow stronger when the player is behind, and one level costs 2,500 XP at that point, against 300 to 1,200 for a win. Nothing was changed. The tests check that each level of training helps, at both levels. Is that enough?
+- **Vitesse late in the game.** Opponents now become faster with their level, as a hero with points spread out does. A player who never puts a point in Vitesse still wins 75 to 96% in Medium at the start, but 38 to 83% in Medium and 7 to 50% in Hard at tale level 20. Should the game say it, or is it for the player to find?
+- A player who finishes the 29 story episodes before any battle meets a Hard about ten levels above. Easy follows them, so nothing is blocked.
+- Those of lot 2, below, are still open.
+
+**Settled alone** (easy to change)
+
+- The page of a power speaks of the hero by his name, not « tu »: `intent.md` keeps « tu » for the story, although the drawing had it.
+- « Compris » or Escape closes the page, and it counts as seen. In an older save, the lesson on the ability counts too.
+- The page and the hero setup show Thésée without the club: he does not have it yet when the page opens, nor in Le Minotaure. The face to face before a duel frames his head only, and the club would be cut there.
+- At the river, Thésée and the old man changed sides, so that the club is whole on a phone.
+- The guide shows the power of every hero, met or not.
+- The level is shown as a number beside « Jouer », and as the recommended power in the hero setup, as before.
+- « T'entraîner à la lutte sur le pont » gives 10% more health instead of the first move: together with « Demander à Minos qui était Androgée », acting first was worth too much at every level. One sentence of its scene changed.
+- An opponent who is tired has 25% less health instead of 20%, one who is enraged hits 1.1 times harder instead of 1.2, and the heavy style has a Vitesse of 120 instead of 115. The reasons are in `spec.md`, 3.7.
+- The items with an effect were not measured again one by one: only their limit in Hard was, and it holds.
+- The automated duels are about three times as many. They are shared between four test files that run side by side: about 45 s on a machine with four cores, instead of 20 s.
+
+**Results of the balance.** Share of 1,000 automated duels won, from the worst to the best, over every path of answers **and the five tale levels together**, with points spread out and the items the tale itself gives:
+
+| Player | Duel | Easy | Medium | Hard |
+|---|---|---|---|---|
+| Careful (limits 95 to 100, 80 to 97, 55 to 85) | Périphétès | 100 | 84 to 91 | 56 to 83 |
+| | Sciron | 99 to 100 | 86 to 92 | 63 to 73 |
+| | Procuste | 100 | 85 to 91 | 63 to 84 |
+| | Taurus | 97 to 100 | 82 to 93 | 61 to 79 |
+| | The Minotaur | 99 to 100 | 81 to 95 | 63 to 82 |
+| | Deucalion | 99 to 100 | 87 to 88 | 72 to 75 |
+| | Méduse | 96 to 100 | 83 to 95 | 62 to 78 |
+| Distracted (60 to 95, 25 to 65, 5 to 50) | Périphétès | 67 to 87 | 44 to 61 | 22 to 37 |
+| | Sciron | 72 to 76 | 33 to 38 | 12 to 18 |
+| | Procuste | 74 to 85 | 31 to 45 | 6 to 14 |
+| | Taurus | 61 to 82 | 45 to 63 | 15 to 27 |
+| | The Minotaur | 67 to 90 | 27 to 52 | 10 to 26 |
+| | Deucalion | 79 to 84 | 35 to 43 | 11 to 16 |
+| | Méduse | 62 to 82 | 32 to 49 | 12 to 25 |
+| Only attacks (at most 80, 35, 10) | Périphétès | 18 to 71 | 0 to 13 | 0 to 1 |
+| | Sciron | 56 to 77 | 18 to 27 | 1 to 2 |
+| | Procuste | 43 to 74 | 5 to 18 | 0 |
+| | Taurus | 21 to 75 | 1 to 24 | 0 to 4 |
+| | The Minotaur | 10 to 68 | 1 to 5 | 0 to 1 |
+| | Deucalion | 45 to 73 | 6 to 16 | 0 |
+| | Méduse | 7 to 78 | 0 to 26 | 0 to 2 |
+| Careful, turns (6 to 16) | All seven | 10.0 to 14.6 | 7.8 to 13.0 | 6.4 to 11.6 |
+
+Around it, where a new player meets the duel (tale level 1, 3 or 4), then at tale level 20:
+
+| Duel | Careful in Hard, three levels under | Weakest one-stat build in Medium (at least 30) |
+|---|---|---|
+| Périphétès | 0 to 1 · 13 to 30 | 72 · 74 |
+| Sciron | 0 · 24 to 25 | 76 · 67 |
+| Procuste | 8 to 10 · 31 to 47 | 75 · 70 |
+| Taurus | 0 to 2 · 12 to 25 | 64 · 49 |
+| The Minotaur | 0 to 2 · 8 to 19 | 70 · 57 |
+| Deucalion | 13 to 16 · 38 to 40 | 75 · 73 |
+| Méduse | 10 to 21 · 31 to 52 | 64 · 66 |
+
+**Progress over the 49 tales**, in the order of the list. With every difficulty won on the way, the player ends at level 29. They are 8 levels under the first Hard, 2 to 5 under the next one until the twentieth tale, then between 2 under and 1 above. Easy is never above the player, with only stories, only battles in Easy, or everything.
 
 ### Lot 2: played by the author on 2026-12-31
 
@@ -100,6 +179,8 @@ Save codes and reports have their own lot, just before the public release.
 - With Ambroisie, the Lyre d'Orphée is strong: the careful player goes from 48 · 80% to 76 · 95% against the Minotaur in Hard.
 
 ### Results of the balance
+
+These are the results of lots 1 and 2, before the duels were tuned again in lot 2c.
 
 **Lot 2, the Thésée cycle.** Share of 1,000 automated duels won, from the worst to the best path of answers, at the recommended level, with the items the tale itself gives. La route d'Athènes is played at levels 1, 4 and 9, Le Minotaure, now the second tale, at 3, 6 and 11:
 

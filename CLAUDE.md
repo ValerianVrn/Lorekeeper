@@ -2,7 +2,7 @@
 
 A free web RPG to learn the world's mythologies by playing them: illustrated scenes, choices, duels, items and a card collection.
 
-**Current stage: lots 2b and 2c**, defined in `docs/lots-2b-2c.md`: the power of a hero and Thésée's club, then the level of tales. Lot 2 has been played by the author. Lots 2d to 2f (techniques, sky, weapons) are still being designed: build nothing of them. Lot 3 comes after them.
+**Current stage: lots 2b and 2c are built**, and wait for the author, who plays them together (`docs/roadmap.md` says what to play and what to judge): the power of a hero and Thésée's club, then the level of tales. Lots 2d to 2f (techniques, sky, weapons) are still being designed: build nothing of them. Lot 3 comes after them.
 
 ## Key documents
 
@@ -47,7 +47,7 @@ This replaces the author's global rule "never merge a PR unless I approve it", f
 - `npm run check`: everything the `build` check verifies, on one machine (GitHub shares the screens between several, and skips them when only `.md` files or drawings in `docs/` change). Run it before each pull request.
 - `npm run dev`: the game on this machine. `npm run format`: fixes the layout of the code.
 - `npm test`: rules, automated duels, content. `npm run screens`: the built game in a real browser (`npm run build` first).
-- `npm run tune -- greek/01-road-to-athens duel-sciron hard`: searches the numbers of a duel.
+- `npm run tune -- greek/01-road-to-athens duel-sciron hard`: searches the numbers of a duel, at five tale levels together.
 - `npm run icon`: makes the iPhone icon again, after a change of `docs/art/icon.svg`.
 - `npm run docs`: every link and path in the documents exists.
 
