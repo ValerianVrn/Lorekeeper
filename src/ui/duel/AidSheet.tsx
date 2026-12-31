@@ -5,12 +5,14 @@ import { greece, ui } from '../../content.ts';
 interface Props {
   id: string;
   canUse: boolean;
+  /** An item worn makes this one take no time */
+  swift: boolean;
   onUse: () => void;
   onClose: () => void;
 }
 
 /** What an object does, before it is used up */
-export function AidSheet({ id, canUse, onUse, onClose }: Props) {
+export function AidSheet({ id, canUse, swift, onUse, onClose }: Props) {
   const sheet = useRef<HTMLDialogElement>(null);
   useEffect(() => sheet.current?.showModal(), []);
   const Shape = OBJECTS[id as ObjectId];
@@ -26,7 +28,7 @@ export function AidSheet({ id, canUse, onUse, onClose }: Props) {
         {greece.text(`aids.${id}.name`)}
       </h2>
       <p>{greece.text(`aids.${id}.effect`)}.</p>
-      <p class="muted">{ui('duel.once')}</p>
+      <p class="muted">{ui(swift ? 'duel.once-swift' : 'duel.once')}</p>
       <button type="button" class="button main" aria-disabled={!canUse} onClick={use}>
         {ui('duel.use')}
       </button>
