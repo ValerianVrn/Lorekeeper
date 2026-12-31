@@ -60,6 +60,17 @@ _Avoid_: Turn, action points
 The one power unique to a protagonist, taken from their myth, which must recharge after use.
 _Avoid_: Special, skill. The player reads « Pouvoir »
 
+**Technique**:
+A move learned from a tale, which any protagonist can take into a duel and use once in it.
+_Avoid_: Ability (it belongs to one protagonist), skill
+
+**Habit**:
+The way of fighting particular to one opponent, which some techniques answer and one cannot.
+_Avoid_: Style (shared by several opponents), pattern
+
+**Goal**:
+What wins a duel: beating the opponent, or something else, such as reaching them.
+
 **Link**:
 One or two sentences shown with the name of a new place or moment, telling how the story got there.
 _Avoid_: Transition (the movement on screen)

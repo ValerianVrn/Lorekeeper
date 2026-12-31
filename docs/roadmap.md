@@ -36,7 +36,7 @@ Then, in order:
 
 `spec.md`, section 2, says what each lot adds and what the author judges.
 
-- **1a** one duel · **1b** the whole Minotaur episode · **2** three more episodes, made with the recipe · **2b** the power of a hero and the club · **2c** the level of tales · **2d** techniques · **2e** the sky · **2f** weapons · **audio** music and sounds · **3** the rest of Greece, cycle by cycle · **4** Norse, Egyptian and Celtic, one after another
+- **1a** one duel · **1b** the whole Minotaur episode · **2** three more episodes, made with the recipe · **2b** the power of a hero and the club · **2c** the level of tales · **2d** techniques · **2e** constellations · **2f** weapons · **audio** music and sounds · **3** the rest of Greece, cycle by cycle · **4** Norse, Egyptian and Celtic, one after another
 
 ### Lot 1a: validated by the author
 
@@ -50,6 +50,22 @@ The whole Minotaur episode, in three rounds: the tale and its screens; then rule
 
 **Answers still open** are with the questions of lot 2, below.
 
+### Lot 2d: approved, being built
+
+Defined in `docs/lot-2d.md`. The author asked for it to start before playing 2b and 2c; their remarks on those come first if they touch the same screens.
+
+### Lot 2e: decided so far, not to build
+
+Drawn in `docs/art/mockups/lot-2e/constellations.html`: the constellations are approved, the lighter hero setup waits for the author's opinion.
+
+- « Constellations » replace the points, for every mythology; each one draws its own shapes in stars (Yggdrasil for the North)
+- One map for the player, shared by all heroes and all mythologies, opened from the hero setup or the home page, between tales. A finished tale opens a constellation; levels give the stars to light
+- A lit star stays lit, with an undo until the page is left. A rare item, « Eau du Léthé », puts out one constellation and gives its stars back
+- A complete constellation gives an ability. About half help outside duels: L'œil des Grées tells how an opponent fights before the first duel, Fil d'Ariane allows one choice of a tale to be made again
+- Each hero has their own starting stats, instead of the same ones for Thésée and Persée
+- The hero setup only shows the result, with what items add in blue. No slider
+- To define: every constellation, star and ability, with the names checked in the sources, the numbers, and what happens to points already placed
+
 ### Lots 2b and 2c: ready, to be played by the author
 
 Defined in `docs/lots-2b-2c.md`, whose rules are now in `spec.md`, `docs/screens.md` and `docs/greek-cycles.md`. Everything is on `develop`:
@@ -59,7 +75,7 @@ Defined in `docs/lots-2b-2c.md`, whose rules are now in `spec.md`, `docs/screens
 3. **2c, the balance:** the seven duels hold at tale levels 1, 5, 10, 20 and 30
 4. **2c, the level of tales**, the new format of save, and « Jouer », which shows the difficulty and the level it proposes
 
-Lots 2d to 2f are being designed with the author: nothing of them is built before their own definition is approved.
+Lots 2e and 2f are being designed with the author: nothing of them is built before their own definition is approved.
 
 **What to play**
 

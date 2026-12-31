@@ -17,8 +17,8 @@ A game where adding an episode, a cycle or a mythology is **content work only**:
 | 2 | La route d'Athènes, Méduse, Orphée aux Enfers, made with section 4 exactly as written | Progression, story episodes, and the quality of the recipe |
 | 2b | The power of a hero explained, and Thésée's club | Is the power clear? |
 | 2c | The level of tales follows the player, and duels are fair at every level | Is the next tale still a challenge? |
-| 2d | Techniques, opponents with habits, other goals. Not designed in detail yet | To define with the author |
-| 2e | A sky of constellations instead of points. Not designed in detail yet | To define with the author |
+| 2d | A trial of six techniques, opponents with habits, and a duel whose goal is to reach Méduse: `docs/lot-2d.md` | Is choosing two techniques fun? Does it change how a duel is played? |
+| 2e | Constellations instead of points, and a lighter hero setup. What is decided is in `docs/roadmap.md`; not defined in detail yet | To define with the author |
 | 2f | Weapons that change a normal attack. Not designed yet | To define with the author |
 | Audio | After lot 2f: music for each mythology, places and duels, and sound effects, from real recordings with a free licence. Until then the game is silent, without sound settings | Does sound add something? |
 | 3 | The rest of Greece, one cycle after another | Each cycle, by playing it |
