@@ -248,6 +248,8 @@ export class Stage {
     const { x, y } = this.anchors.opponent;
     const strong = kind === 'tricked';
     this.lunge(this.on.hero, 195);
+    const weapon = this.on.hero.querySelector('.weapon');
+    if (weapon) this.swing(weapon);
     const hit = 395;
     this.slash(x - 40, y, hit, strong ? '#ffe39a' : '#fff6dc', strong ? 1.35 : 1);
     if (strong) {
@@ -435,6 +437,24 @@ export class Stage {
         { ...move(distance), offset: 0.5 },
         { ...move(distance), offset: 0.64 },
         move(0),
+      ],
+      0,
+      780,
+      { easing: 'ease-in-out' },
+    );
+  }
+
+  /** Raised, then down on the opponent when the blow lands */
+  private swing(weapon: Element) {
+    const turn = (degrees: number) => ({ transform: `rotate(${degrees}deg)` });
+    this.go(
+      weapon,
+      [
+        turn(0),
+        { ...turn(-24), offset: 0.3, easing: 'cubic-bezier(.7, 0, 1, .5)' },
+        { ...turn(62), offset: 0.52 },
+        { ...turn(62), offset: 0.64 },
+        turn(0),
       ],
       0,
       780,

@@ -22,6 +22,8 @@ What happens, what the player chooses and what they win. The script is `texts.fr
 | 8 | Le banquet | Médée has the king offer him a cup | Médée; why he does not say his name | Plutarch 12 |
 | 9 | Le roi et son fils (ending) | Égée knows the sword, and dashes down the cup | How he became the heir | Plutarch 12; *Epitome* 1.6 |
 
+**The club.** From the Isthmus to the Céphise, Thésée holds the club of Périphétès, in the scenes and in the duels against Sciron and Procuste, where a normal attack swings it (figure `theseus-club`). He puts it down to wrestle Cercyon, and does not have it at the banquet, where the sword matters. The face to face that announces a duel shows only his head, without it.
+
 **Between them.** 1 to 2: he leaves on foot at dawn, and walks two days. 2 to 3: he takes the club and goes north, to the strip of land that leads out of the Péloponnèse. 3 to 4: the sow of Crommyon is on the way, whichever answer was given; then the road climbs above the sea. 4 to 5: the road goes down into the plain. 5 to 6: night falls, and he looks for a bed. 6 to 7: he walks on to the river, at the gates of Athens. 7 to 8: purified, he may enter the city; the king invites the stranger everyone speaks of.
 
 ## Choices

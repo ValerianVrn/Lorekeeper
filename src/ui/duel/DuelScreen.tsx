@@ -117,7 +117,7 @@ export function DuelScreen(props: Props) {
   const { state, choosing, over } = view;
 
   const Place = PLACES[duel.place];
-  const Hero = FIGURES[episode.hero];
+  const Hero = FIGURES[duel.figure ?? episode.hero];
   const Opponent = FIGURES[duel.opponent];
   const lesson = choosing ? nextLesson(state, known) : undefined;
   const presents = choosing && powerIsNew(state, known);

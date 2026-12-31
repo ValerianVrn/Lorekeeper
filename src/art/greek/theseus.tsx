@@ -1,4 +1,6 @@
 import type { FigureProps, Look } from '../figure.ts';
+import { Club } from './club.tsx';
+import { Fist } from './face.tsx';
 
 const LOOKS: Record<FigureProps['expression'], Look> = {
   neutral: {
@@ -32,14 +34,25 @@ const LOOKS: Record<FigureProps['expression'], Look> = {
   },
 };
 
+/** With the club of Périphétès, from the wood of Épidaure to the river before Athens */
+export const TheseusWithClub = (props: FigureProps) => <Theseus {...props} club />;
+
 /** Bust, drawn in 320 by 440 */
-export function Theseus({ expression, talking = false }: FigureProps) {
+export function Theseus({ expression, talking = false, club }: FigureProps & { club?: boolean }) {
   const look = LOOKS[expression];
   const iris = Math.min(7, look.eye - 1);
   const lid = (left: number, middle: number) =>
     `M${left} 139 Q${middle} ${137 - look.eye} ${left + 28} 139`;
   return (
     <g class="breathe">
+      {club && (
+        <g transform="translate(26 40)">
+          <g class="weapon">
+            <Club />
+            <Fist x={280} y={350} skin="#c98b5e" line="#8e5a36" />
+          </g>
+        </g>
+      )}
       <path d="M136 214 L184 214 L188 272 L132 272 Z" fill="#a86d45" />
       <path d="M140 240 Q160 252 180 240 L184 272 L136 272 Z" fill="#94603c" />
       <path d="M40 440 C42 342 70 294 130 270 L190 270 C250 294 278 342 280 440 Z" fill="#efe3c8" />

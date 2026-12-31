@@ -1,4 +1,5 @@
 # La route d'Athènes. Its design is in episode.md, its texts in texts.fr.yaml.
+# From Périphétès to the river, Thésée holds the club: the figure theseus-club. Not to wrestle Cercyon.
 # Part 9, the king and his son, is the picture that ends the story.
 id: road-to-athens
 kind: battle
@@ -89,7 +90,7 @@ scenes:
     picture:
       place: isthmus
       figures:
-        - { id: theseus, expression: neutral, x: -16, y: 183 }
+        - { id: theseus-club, expression: neutral, x: -16, y: 183 }
         - { id: villager, expression: surprised, x: 345, y: 183 }
     choices:
       - id: hear-travellers
@@ -106,7 +107,7 @@ scenes:
     picture:
       place: cliffs
       figures:
-        - { id: theseus, expression: worried, x: -16, y: 183 }
+        - { id: theseus-club, expression: worried, x: -16, y: 183 }
         - { id: sciron, expression: neutral, x: 345, y: 212 }
     choices:
       - id: kneel
@@ -126,7 +127,7 @@ scenes:
     picture:
       place: cliffs
       figures:
-        - { id: theseus, expression: determined, x: -16, y: 168 }
+        - { id: theseus-club, expression: determined, x: -16, y: 168 }
         - { id: sciron, expression: surprised, x: 350, y: 200, scale: 0.95 }
     next: duel-sciron
 
@@ -136,8 +137,8 @@ scenes:
     picture:
       place: cliffs
       figures:
-        - { id: theseus, expression: neutral, x: -16, y: 176 }
         - { id: sciron, expression: determined, x: 250, y: 150, scale: 1.08 }
+        - { id: theseus-club, expression: neutral, x: -16, y: 176 }
     next: duel-sciron
 
   - id: eleusis
@@ -145,8 +146,8 @@ scenes:
     picture:
       place: eleusis
       figures:
-        - { id: theseus, expression: determined, x: -16, y: 183 }
         - { id: cercyon, expression: neutral, x: 320, y: 173 }
+        - { id: theseus-club, expression: determined, x: -16, y: 183 }
     choices:
       - id: tire-him
         clue: eleusis.text
@@ -185,7 +186,7 @@ scenes:
     picture:
       place: guest-room
       figures:
-        - { id: theseus, expression: neutral, x: -16, y: 183 }
+        - { id: theseus-club, expression: neutral, x: -16, y: 183 }
         - { id: procrustes, expression: neutral, x: 345, y: 181 }
     choices:
       - id: ask-others
@@ -215,7 +216,7 @@ scenes:
       place: guest-room
       dark: 0.4
       figures:
-        - { id: theseus, expression: determined, x: 0, y: 172 }
+        - { id: theseus-club, expression: determined, x: 0, y: 172 }
         - { id: procrustes, expression: surprised, x: 340, y: 166 }
     next: duel-procrustes
 
@@ -224,8 +225,8 @@ scenes:
     picture:
       place: cephisus
       figures:
-        - { id: phytalid, expression: neutral, x: -16, y: 205 }
-        - { id: theseus, expression: neutral, x: 345, y: 183 }
+        - { id: phytalid, expression: neutral, x: 345, y: 205 }
+        - { id: theseus-club, expression: neutral, x: -16, y: 183 }
     choices:
       - id: share-meal
         clue: river.text
@@ -271,6 +272,7 @@ duels:
   - id: duel-sciron
     part: 4
     opponent: sciron
+    figure: theseus-club
     place: cliffs
     aids: []
     tuning:
@@ -281,6 +283,7 @@ duels:
   - id: duel-procrustes
     part: 6
     opponent: procrustes
+    figure: theseus-club
     place: guest-room
     aids: []
     tuning:
