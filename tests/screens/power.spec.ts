@@ -4,6 +4,7 @@ import {
   expect,
   expectGoodScreen,
   heroTurn,
+  jump,
   leaveSetup,
   openSetup,
   speedUp,
@@ -56,6 +57,7 @@ test('the power can be read again from the hero setup and from the pause of a du
   await button(page, 'Compris').click();
   await expect(power).toHaveCount(0);
   await leaveSetup(page);
+  await jump(page, 'gate');
   await button(page, 'Attacher le fil').click();
   await button(page, 'Pause').click();
   // Nothing about a duel in a scene
