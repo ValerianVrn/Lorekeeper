@@ -148,10 +148,12 @@ export async function openSetup(page: Page, level: number, tale?: string) {
   await play(page, 'Jouer', tale);
 }
 
-/** From the setup to the door of the Labyrinth, or to another step, with a player of that level */
+/** From the setup, if the tale has one, to the door of the Labyrinth or to another step, with a player of that level */
 export async function begin(page: Page, level = 1, step = 'gate', tale?: string) {
   await openSetup(page, level, tale);
-  await leaveSetup(page);
+  const story = TALES.some(({ kind, title }) => kind === 'story' && title === tale);
+  if (story) await expect(page.locator('.scene')).toBeVisible();
+  else await leaveSetup(page);
   await jump(page, step);
 }
 

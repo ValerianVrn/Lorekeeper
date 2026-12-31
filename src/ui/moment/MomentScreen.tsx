@@ -40,7 +40,13 @@ export function MomentScreen({ episode, moment, covered, paused, tools, known, o
   /** Followed at each frame, without drawing the screen again */
   const walk = useRef(startWalk());
   /** Pressed now, or going on alone after a tap */
-  const [going, go] = useState<'held' | 'alone'>();
+  const [going, setGoing] = useState<'held' | 'alone'>();
+  /** The same at once, for a frame that was already asked for */
+  const walking = useRef(false);
+  const go = (how: 'held' | 'alone' | undefined) => {
+    walking.current = how !== undefined;
+    setGoing(how);
+  };
   const [said, say] = useState(() => text(`${moment.id}.words.0`));
   const [ended, end] = useState<'last' | 'dark'>();
   const pressed = useRef<{ at: number; stopping: boolean }>(undefined);
@@ -103,6 +109,7 @@ export function MomentScreen({ episode, moment, covered, paused, tools, known, o
     let frame = 0;
     let before = performance.now();
     const tick = (now: number) => {
+      if (!walking.current && walk.current.last === undefined) return;
       // After a long wait, such as another tab, time has not passed
       const seconds = Math.min(0.1, Math.max(0, now - before) / 1000);
       before = now;
