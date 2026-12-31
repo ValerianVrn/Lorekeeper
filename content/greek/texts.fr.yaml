@@ -74,14 +74,23 @@ cards:
 heroes:
   theseus:
     name: Thésée
-    ability: Juste retour
-    ability-effect: Renvoie une partie du dernier coup reçu
-    ability-used: "Juste retour : son coup lui revient."
+    ability: Coup pour coup
+    ability-used: "Coup pour coup : son coup lui revient."
+    # The page of a power (docs/screens.md, 9b): why this hero has it, then when to use it, and what it does
+    power:
+      title: Pouvoir de Thésée
+      why: "Sur la route d’Athènes, Thésée punit les brigands par leur propre violence."
+      when: Un grand coup vient de toucher Thésée
+      does: "Il le rend, même à travers une garde"
   perseus:
     name: Persée
     ability: Les sandales ailées
-    ability-effect: "Esquive un coup reçu avant le prochain tour, et rend de l’énergie"
     ability-used: "Les sandales battent des ailes."
+    power:
+      title: Pouvoir de Persée
+      why: "Pour l’aider à vaincre Méduse, les nymphes ont donné à Persée des sandales ailées."
+      when: Un grand coup va tomber sur Persée
+      does: "Il s’envole, l’évite, et rejoue plus vite"
   # Heroes of story episodes never fight: only a name
   orpheus:
     name: Orphée

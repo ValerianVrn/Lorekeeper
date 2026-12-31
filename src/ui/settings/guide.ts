@@ -5,12 +5,14 @@ export const GUIDE_TABS = ['stats', 'duel', 'symbols'] as const;
 export type GuideTab = (typeof GUIDE_TABS)[number];
 
 export interface Entry {
-  /** Its texts are under `guide.<tab>.<id>`, or those of the object itself */
+  /** Its texts are under `guide.<tab>.<id>`, or those of the object or of the hero */
   id: string;
   icon?: IconName;
   object?: ObjectId;
   /** Drawn by the guide itself, as on the screens */
-  shape?: 'gem' | 'health' | 'energy' | 'words' | 'laurels' | 'rarities' | 'pause';
+  /** The power of the hero of that id, with the words of its own page */
+  hero?: true;
+  shape?: 'gem' | 'power' | 'health' | 'energy' | 'words' | 'laurels' | 'rarities' | 'pause';
 }
 
 export const GUIDE: Record<GuideTab, Entry[]> = {
@@ -30,8 +32,10 @@ export const GUIDE: Record<GuideTab, Entry[]> = {
     { id: 'attack', icon: 'strength' },
     { id: 'trick', icon: 'cunning' },
     { id: 'protect', icon: 'defense' },
-    { id: 'ability', icon: 'juste-retour' },
-    { id: 'dodge', icon: 'winged-sandals' },
+    { id: 'power', shape: 'power' },
+    { id: 'theseus', icon: 'juste-retour', hero: true },
+    { id: 'perseus', icon: 'winged-sandals', hero: true },
+    { id: 'big-blow', icon: 'big-blow' },
     { id: 'hint', shape: 'words' },
     { id: 'eye', icon: 'eye' },
     { id: 'thread', object: 'ariadne-thread' },
@@ -66,6 +70,7 @@ export const GUIDE: Record<GuideTab, Entry[]> = {
     { id: 'help', icon: 'help' },
     { id: 'expand', icon: 'expand' },
     { id: 'shrink', icon: 'shrink' },
+    { id: 'arrow', icon: 'arrow' },
     { id: 'left', icon: 'left' },
     { id: 'right', icon: 'right' },
     { id: 'flag', icon: 'flag' },

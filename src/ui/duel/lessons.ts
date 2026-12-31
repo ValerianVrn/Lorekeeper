@@ -1,4 +1,5 @@
 // The first duel introduces the actions one at a time, each when it becomes useful. Nothing is locked.
+// The ability has a page of its own (src/ui/power).
 import type { AbilityId } from '../../rules/constants.ts';
 import { canAct, type DuelState, type HeroAction } from '../../rules/duel.ts';
 
@@ -7,6 +8,10 @@ export type Lesson = HeroAction | Exclude<AbilityId, 'juste-retour'>;
 
 export const abilityLesson = (ability: AbilityId): Lesson =>
   ability === 'juste-retour' ? 'ability' : ability;
+
+/** The page of the power opens the first time it can be used, whatever else is still to learn */
+export const powerIsNew = (state: DuelState, known: readonly Lesson[]) =>
+  canAct(state, 'ability') && !known.includes(abilityLesson(state.setup.ability));
 
 /** The button a lesson is about */
 export const actionOf = (lesson: Lesson): HeroAction =>
@@ -22,8 +27,6 @@ export function nextLesson(state: DuelState, known: readonly Lesson[]): Lesson |
   if (opponent.preparing) return isNew('protect') ? 'protect' : undefined;
   if (isNew('attack')) return 'attack';
   if (isNew('trick')) return 'trick';
-  const ability = abilityLesson(state.setup.ability);
-  if (isNew(ability)) return ability;
   // An object that heals is shown once it would give back something worth a turn
   const helps = hero.aids.find(
     ({ id, effect }) =>

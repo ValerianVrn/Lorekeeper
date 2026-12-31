@@ -1,6 +1,7 @@
 import { expect, test } from 'vitest';
 import {
   abilityDamage,
+  abilityMoment,
   advance,
   attackDamage,
   blowTaken,
@@ -71,7 +72,7 @@ test('luck changes each blow by 15% at most, on both sides, and evens out', () =
   }
 });
 
-test('Juste retour has no luck of its own', () => {
+test('Coup pour coup has no luck of its own', () => {
   const [hit] = opponentDoes(createDuel(setup()), 'blow');
   const blows = manyBlows((seed) => heroAct({ ...hit, seed }, 'ability'));
   expect(new Set(blows)).toEqual(new Set([abilityDamage(hit)]));
@@ -131,7 +132,7 @@ test('a big blow is always prepared a turn before', () => {
   expect(after.opponent.preparing).toBe(false);
 });
 
-test('Juste retour sends back the last blow, uses it up, and is ready four turns later', () => {
+test('Coup pour coup sends back the last blow, uses it up, and is ready four turns later', () => {
   const duel = createDuel(setup());
   expect(canAct(duel, 'ability')).toBe(false);
   const [hit] = opponentDoes(duel, 'blow');
@@ -395,4 +396,38 @@ test('with the harpè, one attack is enough once the opponent is almost beaten',
   for (let seed = 0; seed < 50; seed++)
     expect(heroAct({ ...left(0.2), seed }, 'attack')[0].winner).toBe('hero');
   expect(attackDamage(left(0.25))).toBe(attackDamage(duel));
+});
+
+test('the best moment of Coup pour coup is when it takes more than an attack', () => {
+  const duel = createDuel(setup());
+  const struck = (lastBlow: number) => ({ ...duel, hero: { ...duel.hero, lastBlow } });
+  expect(abilityMoment(duel)).toBe('rest');
+  expect(abilityMoment(struck(10))).toBe('ready');
+  expect(abilityMoment(struck(200))).toBe('best');
+  // Behind a guard, an attack takes less
+  const between = Math.ceil((attackDamage(duel) * 0.6) / abilityDamage(struck(1000))) * 1000;
+  const guarded = struck(between);
+  expect(abilityMoment({ ...guarded, opponent: { ...guarded.opponent, protected: true } })).toBe(
+    'best',
+  );
+  expect(abilityMoment({ ...struck(200), hero: { ...struck(200).hero, recharge: 2 } })).toBe(
+    'rest',
+  );
+  // An attack that ends the duel is as good
+  const last = struck(200);
+  expect(abilityMoment({ ...last, opponent: { ...last.opponent, health: 5 } })).toBe('ready');
+});
+
+test('the best moment of the winged sandals is a big blow that comes before the next turn', () => {
+  const duel = createDuel(setup({ ability: 'winged-sandals' }));
+  const facing = (energy: number, preparing: boolean) => ({
+    ...duel,
+    opponent: { ...duel.opponent, energy, preparing },
+  });
+  expect(abilityMoment(facing(0.9, false))).toBe('ready');
+  expect(abilityMoment(facing(0.9, true))).toBe('best');
+  // Slower than the hero: he plays again first
+  expect(abilityMoment(facing(0, true))).toBe('ready');
+  const { hero } = duel;
+  expect(abilityMoment({ ...facing(0.9, true), hero: { ...hero, dodging: true } })).toBe('rest');
 });

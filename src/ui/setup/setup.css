@@ -36,13 +36,31 @@
   font-size: 1.65rem;
   color: #e8a274;
 }
-.banner .ability {
-  margin-top: 0.4rem;
-  font-weight: 600;
-  color: #ffab6b;
-}
-.banner .muted {
+/* The power, which opens its page */
+.banner-power {
+  width: 100%;
+  min-height: 2.75rem;
+  margin-top: 0.2rem;
+  padding: 0.1rem 0;
+  border: 0;
+  background: none;
   font-size: 0.95rem;
+  line-height: 1.2;
+  text-align: left;
+}
+.banner-power b {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-bottom: 0.15rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #ffc65c;
+}
+.banner-power b .icon {
+  width: 1.2rem;
+  height: 1.2rem;
+  color: inherit;
 }
 /* One line at the top: the way back on the left, the collection and the guide on the right */
 .banner-tools {
@@ -428,13 +446,21 @@ button.slot {
   }
   .banner-text {
     width: 72%;
-    padding-block: 2.8rem 0.2rem;
+    padding-block: 2.55rem 0;
   }
   .banner h1 {
     font-size: 1.45rem;
   }
-  .banner .ability {
+  .banner-power {
     margin-top: 0;
+    padding: 0;
+  }
+  .banner-power b {
+    margin: 0;
+  }
+  /* What it does is enough there: the page says the rest */
+  .banner-power .when {
+    display: none;
   }
   .banner-tools {
     top: 0.1rem;
@@ -483,8 +509,11 @@ button.slot {
   .banner h1 {
     font-size: 2.6rem;
   }
-  .banner .muted {
+  .banner-power {
     font-size: 1.1rem;
+  }
+  .banner-power b {
+    font-size: 1.35rem;
   }
   .banner-tools {
     inset: 1rem 1.2rem auto;

@@ -18,6 +18,8 @@ export async function fight(page: Page): Promise<'won' | 'lost'> {
   expect(cut).toBe(0);
   for (let turn = 0; turn < 150; turn++) {
     await won.or(lost).or(page.locator('.duel.choosing')).waitFor();
+    const understood = page.getByRole('button', { name: 'Compris' });
+    if (await understood.isVisible()) await understood.click();
     if (await won.isVisible()) return 'won';
     if (await lost.isVisible()) return 'lost';
     const warned = (await page.locator('.hint span').count()) > 0;

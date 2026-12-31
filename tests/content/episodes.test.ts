@@ -12,6 +12,7 @@ import {
   opponentsSchema,
   textsSchema,
 } from '../../content/schema.ts';
+import { ICON_NAMES } from '../../src/art/icons.tsx';
 import { CARDS, FIGURES, MOMENTS, PLACES, POSTERS } from '../../src/art/registry.tsx';
 import { EMBLEMS } from '../../src/art/shared/emblems.tsx';
 import { greece, type Mythology, mythologies } from '../../src/content.ts';
@@ -39,8 +40,20 @@ describe.each(MYTHOLOGIES)('%s', (name, mythology) => {
     textsSchema.parse(file(`${name}/texts.fr.yaml`));
     const { text } = mythology;
     for (const id in mythology.heroes)
-      for (const key of ['name', 'ability', 'ability-effect', 'ability-used'])
+      for (const key of [
+        'name',
+        'ability',
+        'ability-used',
+        'power.title',
+        'power.why',
+        'power.when',
+        'power.does',
+      ])
         text(`heroes.${id}.${key}`);
+    for (const { power } of Object.values(mythology.heroes)) {
+      expect(PLACES).toHaveProperty(power.place);
+      expect(ICON_NAMES).toContain(power.when);
+    }
     for (const id in mythology.opponents) text(`opponents.${id}.name`);
     for (const id in mythology.items)
       for (const key of ['name', 'short']) text(`items.${id}.${key}`);

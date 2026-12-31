@@ -54,14 +54,14 @@ A bar fills in 3 seconds × 150 / Vitesse. When the player's bar is full, **ever
 
 **Blow = Base(opponent's level) / 4 × attacker's Force / target's Défense × multiplier × luck**
 
-**Luck** is drawn evenly between 0.85 and 1.15 for each blow, on both sides, so that no fixed sequence wins and each point helps a little. Juste retour has none of its own: it sends back the blow as it was received. The opponent's choice of move varies too.
+**Luck** is drawn evenly between 0.85 and 1.15 for each blow, on both sides, so that no fixed sequence wins and each point helps a little. Coup pour coup has none of its own: it sends back the blow as it was received. The opponent's choice of move varies too.
 
 | Action | Effect |
 |---|---|
 | Attack | A blow, × 1 |
 | Trick | The next attack is × (1 + Ruse / Base(opponent's level)). A hit taken before it halves this bonus, once, unless the player was protected. Not possible while a whole trick is waiting. Against a guard, the bonus is lost (3.4) |
 | Protect | Damage taken × 0.22 until the player's next turn |
-| Juste retour | Last blow received × 1.5 × Divin / Base(opponent's level), at most × 2.5, ignoring protection. That blow is then used up. Recharges in 4 turns |
+| Coup pour coup | Last blow received × 1.5 × Divin / Base(opponent's level), at most × 2.5, ignoring protection. That blow is then used up. Recharges in 4 turns |
 | Les sandales ailées | A blow that comes before the hero's next turn misses him, and gives back 0.45 × Divin / Base(opponent's level) of his energy, at most a full bar. Recharges in 4 turns |
 | Ambroisie | Uses the turn. +20% of Vie |
 | Vin de Maron | Uses the turn. Next attack × 1.8, damage taken × 1.3 until then |
@@ -73,7 +73,7 @@ A bar fills in 3 seconds × 150 / Vitesse. When the player's bar is full, **ever
 
 **Ref(L) = 135 + 23 × L**: what a balanced player has at that level with their points spread out.
 
-An opponent has Défense = Ref × *r*, Vie = Ref × *v* / *r* and Force = Ref × *f*. **Resistance *r*** changes what the player sees, not the difficulty: less health, but each blow takes less. It is 1.8 for a human, whose health is then about the hero's, and 1.5 for a monster, who keeps clearly more. Juste retour is divided by *r* too. Checked on the three duels of the Minotaur tale: win rates stay within two points. Their style gives the rest:
+An opponent has Défense = Ref × *r*, Vie = Ref × *v* / *r* and Force = Ref × *f*. **Resistance *r*** changes what the player sees, not the difficulty: less health, but each blow takes less. It is 1.8 for a human, whose health is then about the hero's, and 1.5 for a monster, who keeps clearly more. Coup pour coup is divided by *r* too. Checked on the three duels of the Minotaur tale: win rates stay within two points. Their style gives the rest:
 
 | Style | Vitesse | Attack / prepare / protect | Big blow | Added in Hard | *v*, *f* Easy | Medium | Hard |
 |---|---|---|---|---|---|---|---|
@@ -304,6 +304,8 @@ Playable drawing: `docs/art/mockups/orpheus.html`, approved.
 - Duel buttons show an icon and a name, without numbers. A number appears on a fighter when a blow lands.
 - « Comment jouer » opens from the hero setup, a duel and the settings. A test checks that every icon of the interface is in it.
 - The first duel introduces the actions one at a time.
+- **The power of a hero** (« Pouvoir » is the word the player reads for an ability) has one page, full screen: the hero, « Pouvoir de Thésée » and its name, one sentence of the myth that gives the reason, two pictures with a few words, when to use it then what it does, and « Compris ». It opens in a duel, with time stopped, just before the first turn it can be used, once per hero; it can be read again from the hero setup and from the pause of a duel. The hero setup and « Comment jouer » use the same words and pictures.
+- **Its button in a duel** is gold, with « Pouvoir » above its name, and has three states that differ by their border as well as their light: at rest (thin and dull: it recharges, or would do nothing), ready (gold), best moment (it glows; a thicker border when nothing moves). The best moment of Coup pour coup is when it would take more health than an attack now; the one of Les sandales ailées, when a big blow is prepared and comes before the hero's next turn.
 
 ## 6. Quality
 

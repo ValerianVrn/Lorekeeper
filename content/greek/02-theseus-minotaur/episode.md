@@ -4,7 +4,7 @@ What happens, what the player chooses and what they win. The French texts below 
 
 - Cycle: Thésée, second episode, after *La route d'Athènes*, which teaches the game. It was built first, and was the first tale until lot 2
 - Kind: battle, three duels, about 25 to 30 minutes the first time (to check in lot 1b)
-- Protagonist: Thésée. Ability: **Juste retour**, sends part of the last blow he took back to his opponent
+- Protagonist: Thésée. Ability: **Coup pour coup**, sends part of the last blow he took back to his opponent
 - Sensitive: no. The two dark moments, the tribute and Égée's death, are always told briefly
 
 ## Scenes
@@ -56,7 +56,7 @@ What a blow does depends on stats; formulas are in `spec.md`, section 3; Taurus 
 |---|---|---|---|
 | Style | Fast, regular blows, few big ones | Slow. Huge blows after a preparatory turn | Protects himself often, with his guards |
 | What it teaches | Attack, and protect at the right time | Read the hint, then protect or finish him first | Prepare a trick, and keep it until the shields part |
-| Best use of Juste retour | On his regular blows | On a charge the player survived | When his protection is up: it ignores it |
+| Best use of Coup pour coup | On his regular blows | On a charge the player survived | When his protection is up: it ignores it |
 | Hints | « Il baisse les épaules » | « Il gratte le sol », « Son souffle s'accélère » | « Les boucliers se resserrent » |
 | Added in Hard | Two quick blows in a row | A second charge just after the first | He sends back a badly prepared attack |
 | How it ends | Thrown to the ground, in front of Crete. He is not killed | Killed; the text stays on the silence that follows | Killed at the gate; one sentence |

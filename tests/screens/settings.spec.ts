@@ -141,7 +141,7 @@ test('the largest text fits every screen', async ({ page }) => {
   await expectGoodScreen(page);
   await button(page, 'Reprendre').click();
   await page.getByText('À toi, Thésée').waitFor();
-  for (const action of ['Attaquer', 'Ruser', 'Se protéger', 'Juste retour'])
+  for (const action of ['Attaquer', 'Ruser', 'Se protéger', 'Coup pour coup'])
     await expect(button(page, action)).toBeInViewport({ ratio: 1 });
   await expectGoodScreen(page);
 });

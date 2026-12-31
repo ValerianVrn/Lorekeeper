@@ -251,6 +251,7 @@ export function Play({ episode, cycle, onLeave }: Props) {
     const pause = over === 'pause' && (
       <PauseSheet
         within={step.type === 'duel' ? 'duel' : 'scene'}
+        hero={step.type === 'duel' ? episode.hero : undefined}
         onResume={() => show(undefined)}
         onQuit={() => onLeave()}
       />

@@ -6,18 +6,27 @@ import { FIGURES, PLACES } from '../../art/registry.tsx';
 import { greece, type LoadedEpisode, ui } from '../../content.ts';
 import { ABILITIES } from '../../rules/constants.ts';
 import {
+  abilityMoment,
   canAct,
   type DuelSetup,
   type DuelState,
   type HeroAction,
   type Side,
 } from '../../rules/duel.ts';
+import { PowerPage } from '../power/PowerPage.tsx';
 import { isCalm, useTitleFocus, useWide } from '../use.ts';
 import { AidSheet } from './AidSheet.tsx';
 import './duel.css';
 import { LifeBar } from './LifeBar.tsx';
 import type { Label } from './labels.ts';
-import { actionOf, type Lesson, nextLesson, sameLesson } from './lessons.ts';
+import {
+  abilityLesson,
+  actionOf,
+  type Lesson,
+  nextLesson,
+  powerIsNew,
+  sameLesson,
+} from './lessons.ts';
 import { duelHint, duelLine } from './line.ts';
 import { type Anchor, Stage } from './stage.ts';
 import { useDuel } from './useDuel.ts';
@@ -111,6 +120,10 @@ export function DuelScreen(props: Props) {
   const Hero = FIGURES[episode.hero];
   const Opponent = FIGURES[duel.opponent];
   const lesson = choosing ? nextLesson(state, known) : undefined;
+  const presents = choosing && powerIsNew(state, known);
+  /** At rest while time runs, it only says whether it is recharged */
+  const usable = canAct(state, 'ability') ? 'ready' : 'rest';
+  const moment = choosing ? abilityMoment(state) : usable;
   const won = over && state.winner === 'hero';
 
   const end = (winner: Side) =>
@@ -213,7 +226,7 @@ export function DuelScreen(props: Props) {
             </b>
           )}
         </p>
-        {lesson && <p class="lesson">{lessonText(lesson, episode)}</p>}
+        {lesson && <p class="lesson">{lessonText(lesson)}</p>}
       </div>
       <p class="hidden" aria-live="polite">
         {duelLine(episode, duel, view)}
@@ -248,15 +261,21 @@ export function DuelScreen(props: Props) {
                 <button
                   key={action}
                   type="button"
-                  class={`action${taught(lesson, action)}${ready ? ' ready' : ''}`}
+                  class={`action${taught(lesson, action)}${ready ? ' ready' : ''}${isAbility ? ` power ${moment}` : ''}`}
                   aria-disabled={!choosing || !canAct(state, action)}
                   data-off={!canAct(state, action) || undefined}
                   onClick={() => choose(action)}
                 >
                   <Icon name={isAbility ? ability : ICONS[action]} />
-                  {isAbility
-                    ? greece.text(`heroes.${episode.hero}.ability`)
-                    : ui(`duel.${action}.name`)}
+                  {isAbility ? (
+                    <span>
+                      <small>{ui('power.name')}</small>{' '}
+                      {greece.text(`heroes.${episode.hero}.ability`)}
+                      {moment === 'best' && <span class="hidden">, {ui('power.best')}</span>}
+                    </span>
+                  ) : (
+                    ui(`duel.${action}.name`)
+                  )}
                   {isAbility && state.hero.recharge > 0 && (
                     <span class="recharge">
                       <i class="recharged" style={{ width: `${100 * waited}%` }} />
@@ -286,6 +305,9 @@ export function DuelScreen(props: Props) {
             })}
           </div>
         </div>
+      )}
+      {presents && (
+        <PowerPage hero={episode.hero} onClose={() => onLearn(abilityLesson(setup.ability))} />
       )}
       {reading && (
         <AidSheet
@@ -376,14 +398,11 @@ const lives = ({ hero, opponent }: DuelState, names: Record<Side, string>) =>
     'opponent-most': opponent.most,
   });
 
-function lessonText(lesson: Lesson, episode: LoadedEpisode): string {
+function lessonText(lesson: Lesson): string {
   if (typeof lesson === 'object')
     return ui('duel.first.aid', {
       name: greece.text(`aids.${lesson.use}.name`),
       effect: greece.text(`aids.${lesson.use}.effect`),
     });
-  return ui(`duel.first.${actionOf(lesson)}`, {
-    ability: greece.text(`heroes.${episode.hero}.ability`),
-    effect: greece.text(`heroes.${episode.hero}.ability-effect`),
-  });
+  return ui(`duel.first.${actionOf(lesson)}`);
 }

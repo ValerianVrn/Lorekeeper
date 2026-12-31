@@ -253,6 +253,22 @@ export const abilityDamage = (state: DuelState) =>
     ? Math.round((state.hero.lastBlow * abilityShare(state)) / state.setup.opponent.resistance)
     : 0;
 
+/** Will the opponent act before the hero's next turn, if the hero acts now? Both energy bars are visible */
+export function opponentComesFirst(state: DuelState): boolean {
+  const { hero, opponent } = secondsLeft({ ...state, hero: { ...state.hero, energy: 0 } });
+  return opponent < hero - 1e-9;
+}
+
+/** On the hero's turn: the ability can do nothing, it can be used, or no moment is better for it */
+export function abilityMoment(state: DuelState): 'rest' | 'ready' | 'best' {
+  if (!canAct(state, 'ability')) return 'rest';
+  const best =
+    state.setup.ability === 'winged-sandals'
+      ? state.opponent.preparing && opponentComesFirst(state)
+      : Math.min(state.opponent.health, abilityDamage(state)) > attackDamage(state);
+  return best ? 'best' : 'ready';
+}
+
 /** What a blow of the opponent takes from the hero now, before luck */
 export function blowTaken(state: DuelState, multiplier: number): number {
   const { hero, opponent, setup } = state;
