@@ -6,6 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- Drawings of Orphée aux Enfers: Orphée, Eurydice alive and among the dead, Hyménée, a Naïade, Cerbère, four places, the poster of the Amours mythiques, the end of the tale and six cards
 - The strong moment of a story episode: a drawing that moves while a button is held, or alone after a tap, with the keyboard too. The first one is the walk of Orphée back from the Underworld
 - Story episodes in the engine: no hero setup and no difficulty, five clues that pay once and are kept for good, a row of five eyes and several consumables to choose at the end, and a new format of save
 - Design of Orphée aux Enfers
