@@ -5,7 +5,7 @@ import { Face, Head, Lashes, MAN } from './face.tsx';
 const OLD = { skin: '#b9a893', shade: '#94836f', line: '#6f604f' };
 const YOUNG = { skin: '#d7ac84', shade: '#b48660', line: '#94683f' };
 
-/** One of the Grées: old since her birth, a cloak of swan feathers. Surprised, she holds up the only eye of the three. Bust, drawn in 320 by 440 */
+/** One of the Grées: old since her birth, a cloak of swan feathers. Surprised, she holds up the only eye of the three, and has their only tooth. Bust, drawn in 320 by 440 */
 export function Graea({ expression }: FigureProps) {
   const holds = expression === 'surprised';
   return (
@@ -89,7 +89,8 @@ export function Graea({ expression }: FigureProps) {
           stroke-width="3"
           stroke-linecap="round"
         />
-        {expression !== 'neutral' && <path d="M164 191 h8 v9 h-7 Z" fill="#f6ecd2" />}
+        {/* One tooth for the three, too */}
+        {holds && <path d="M164 191 h8 v9 h-7 Z" fill="#f6ecd2" />}
       </g>
       {holds && (
         <g>

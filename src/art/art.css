@@ -24,7 +24,10 @@
     transform-origin: center;
     animation: mouth 0.62s infinite;
   }
+  /* Moves above its foot, wherever it is drawn */
   .flame {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
     animation: flame 0.9s ease-in-out infinite;
   }
   .torchlight {

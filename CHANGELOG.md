@@ -92,6 +92,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- In a duel on a phone, the pause button is between the health bars, which now have the same room on each side
+- The Grées share one tooth on the pictures too: only the one who holds the eye has it
+- The fire of the room with two beds moves above its logs instead of sliding
 - A screen reader hears the opponent's health in a duel
 - Contradictions of the Minotaur tale: the night before the Labyrinth, where the companions wait, where Deucalion falls, and the crossing
 - After a victory, closing the pause sheet no longer makes the beaten opponent fall again
