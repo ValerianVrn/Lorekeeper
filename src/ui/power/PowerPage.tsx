@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef } from 'preact/hooks';
+import { useId, useLayoutEffect, useRef } from 'preact/hooks';
 import { FIGURES, PLACES } from '../../art/registry.tsx';
 import { greece, ui } from '../../content.ts';
 import { PowerSteps } from './PowerSteps.tsx';
@@ -7,7 +7,8 @@ import { PowerSteps } from './PowerSteps.tsx';
 export function PowerPage({ hero, onClose }: { hero: string; onClose: () => void }) {
   const page = useRef<HTMLDialogElement>(null);
   const id = useId();
-  useEffect(() => page.current?.showModal(), []);
+  // Before anything under it can be pressed
+  useLayoutEffect(() => page.current?.showModal(), []);
   const text = (key: string) => greece.text(`heroes.${hero}.${key}`);
   const Place = PLACES[greece.heroes[hero]?.power.place ?? ''];
   const Hero = FIGURES[hero];
