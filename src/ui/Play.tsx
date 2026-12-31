@@ -37,6 +37,7 @@ import { EndingScreen } from './ending/EndingScreen.tsx';
 import { RewardsScreen } from './ending/RewardsScreen.tsx';
 import { Gains, useGains } from './Gains.tsx';
 import { useGame } from './game.tsx';
+import { MomentScreen } from './moment/MomentScreen.tsx';
 import { PauseButton, PauseSheet } from './PauseSheet.tsx';
 import { SceneScreen } from './SceneScreen.tsx';
 import { SetupScreen } from './setup/SetupScreen.tsx';
@@ -284,7 +285,26 @@ export function Play({ episode, cycle, onLeave }: Props) {
       );
     }
 
-    if (step.type === 'moment' || !battle) return null;
+    if (step.type === 'moment') {
+      const { moment } = step;
+      return (
+        <>
+          <MomentScreen
+            key={visit}
+            episode={episode}
+            moment={moment}
+            covered={Boolean(curtain)}
+            paused={over === 'pause' || covered}
+            tools={tools}
+            known={readIds.includes(moment.id)}
+            onEnd={() => goTo({ ...run, step: moment.next })()}
+          />
+          {pause}
+        </>
+      );
+    }
+
+    if (!battle) return null;
     const { duel } = step;
     const ready = prepared(saved);
     const extra = { seed: Date.now(), effects: duelEffects(episode, run), defeats: run.defeats };

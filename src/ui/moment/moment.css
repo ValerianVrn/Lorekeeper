@@ -1,0 +1,115 @@
+/* The strong moment of a story episode: the drawing fills the screen, the words and the button are over it */
+.moment {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100dvh;
+  min-height: 22rem;
+  overflow: hidden;
+  background: #070809;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.moment-drawing,
+.moment-dark {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.moment-dark {
+  background: #050302;
+  opacity: 0;
+  pointer-events: none;
+}
+.moment-dark.on {
+  opacity: 1;
+}
+.moment > .bar {
+  position: relative;
+  border-color: transparent;
+  background: linear-gradient(#050302d9 40%, #05030200);
+}
+.moment-low {
+  position: relative;
+  display: grid;
+  gap: 0.8rem;
+  padding: 5rem 1.1rem max(1.2rem, env(safe-area-inset-bottom));
+  background: linear-gradient(#05030200, #050302f2 45%);
+}
+.moment-words {
+  display: grid;
+  align-content: end;
+  min-height: 5.2rem;
+  font-size: 1.25rem;
+  line-height: 1.3;
+  text-align: center;
+  text-wrap: balance;
+}
+.hold {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 3.75rem;
+  padding: 0;
+  overflow: hidden;
+  border: 2px solid #ffc65c;
+  border-radius: 8px;
+  background: #1d1006;
+  font-size: 1.25rem;
+  font-weight: 600;
+  /* A long press is ours: no scroll, no selection */
+  touch-action: none;
+}
+.hold i {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #8a4f14, #b87a22);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+.hold span {
+  position: relative;
+  color: #fff;
+  text-shadow:
+    0 0 5px #000,
+    0 0 3px #000;
+}
+.hold.down {
+  box-shadow: 0 0 22px #ffc65c88;
+}
+.moment .skip {
+  background: #120504aa;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .moment-dark {
+    transition: opacity 1.6s;
+  }
+  .hold {
+    transition:
+      transform 0.2s,
+      box-shadow 0.2s;
+  }
+  .hold.down {
+    transform: scale(0.98);
+  }
+}
+
+@media (min-width: 900px) {
+  .moment-low {
+    justify-items: center;
+    padding-bottom: 5vh;
+  }
+  .moment-words {
+    max-width: 40rem;
+    font-size: 1.5rem;
+  }
+  .hold,
+  .moment .skip {
+    width: 26rem;
+  }
+}

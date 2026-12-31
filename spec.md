@@ -233,7 +233,7 @@ kind: story
 moment:
   id: climb                   # its texts: title, picture, hold, words, pauses, last
   part: 7
-  drawing: climb              # in MOMENTS, src/art/registry.tsx
+  drawing: way-up             # in MOMENTS, src/art/registry.tsx
   words: [0, 0.27, 0.93]      # how far the hero is when each of them comes, from 0 to 1
   last: [0, 2, 5.5]           # then what happens at the end: when each comes, in seconds
   seconds: 10
