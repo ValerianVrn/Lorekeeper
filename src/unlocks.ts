@@ -3,7 +3,8 @@ import type { Cycle } from '../content/schema.ts';
 import type { LoadedEpisode, Mythology } from './content.ts';
 import type { Save } from './save/save.ts';
 
-type Progress = Pick<Save, 'wins' | 'settings'> & Partial<Pick<Save, 'runs'>>;
+type Finished = Pick<Save, 'wins' | 'stories'>;
+type Progress = Finished & Pick<Save, 'settings'> & Partial<Pick<Save, 'runs'>>;
 type Tales = Pick<Mythology, 'cycles' | 'episodes'>;
 
 export type TaleState = 'soon' | 'locked' | 'open';
@@ -21,11 +22,12 @@ export interface CycleState {
   finished: number;
 }
 
-export const isFinished = ({ wins }: Pick<Save, 'wins'>, episode: string) =>
+export const isFinished = ({ wins, stories }: Finished, episode: string) =>
+  (stories[episode]?.finished ?? 0) > 0 ||
   Object.values(wins[episode] ?? {}).some((count) => count > 0);
 
 /** Finished episodes of the mythology, whichever they are */
-export const finishedTales = (save: Pick<Save, 'wins'>, { cycles }: Tales) =>
+export const finishedTales = (save: Finished, { cycles }: Tales) =>
   cycles.flatMap(({ episodes }) => episodes).filter(({ id }) => isFinished(save, id)).length;
 
 export const allTales = ({ cycles }: Tales) => cycles.flatMap(({ episodes }) => episodes).length;

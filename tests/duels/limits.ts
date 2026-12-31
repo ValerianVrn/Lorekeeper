@@ -1,6 +1,6 @@
 // The limits of spec.md, section 3.7, and what an automated player brings to a duel. Shared by the
 // balance tests and by `npm run tune`
-import type { Duel, Episode } from '../../content/schema.ts';
+import type { Battle, Duel, Episode } from '../../content/schema.ts';
 import { type Difficulty, STATS, type Stat } from '../../src/rules/constants.ts';
 import type { DuelEffect } from '../../src/rules/duel.ts';
 import { mostPoints, type Points, pointsAt } from '../../src/rules/stats.ts';
@@ -15,7 +15,7 @@ export const PLAYERS = { careful, distracted, attackOnly };
 /** None in Easy, one common in Medium, a common and a rare in Hard: those the tale itself gives */
 export const expectedItems = ({
   items: { easy, medium },
-}: Episode): Record<Difficulty, string[]> => ({
+}: Battle): Record<Difficulty, string[]> => ({
   easy: [],
   medium: [easy],
   hard: [easy, medium],

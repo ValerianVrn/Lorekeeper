@@ -1,12 +1,13 @@
 // Loads the content files. A new episode or mythology is found by its folder, without a change here.
 import type {
   Aids,
+  Battle,
   Cycles,
-  Episode,
   Heroes,
   Items,
   MythologyFile,
   Opponents,
+  Story,
   Texts,
 } from '../content/schema.ts';
 import { reader } from './texts.ts';
@@ -29,7 +30,7 @@ function loadMythology(name: string) {
       const folder = path.slice('../content/'.length, -'/episode.yaml'.length);
       const own = read<Texts>(`${folder}/texts.fr.yaml`);
       return {
-        ...read<Episode>(`${folder}/episode.yaml`),
+        ...read<Battle | Story>(`${folder}/episode.yaml`),
         folder,
         /** The episode's own texts */
         text: reader(own),
@@ -49,6 +50,8 @@ function loadMythology(name: string) {
 
 export type Mythology = ReturnType<typeof loadMythology>;
 export type LoadedEpisode = Mythology['episodes'][number];
+export type LoadedBattle = Extract<LoadedEpisode, { kind: 'battle' }>;
+export type LoadedStory = Extract<LoadedEpisode, { kind: 'story' }>;
 
 export const greece = loadMythology('greek');
 export interface Shown extends MythologyFile {

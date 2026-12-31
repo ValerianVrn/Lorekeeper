@@ -12,7 +12,7 @@ import {
   opponentsSchema,
   textsSchema,
 } from '../../content/schema.ts';
-import { CARDS, FIGURES, PLACES, POSTERS } from '../../src/art/registry.tsx';
+import { CARDS, FIGURES, MOMENTS, PLACES, POSTERS } from '../../src/art/registry.tsx';
 import { EMBLEMS } from '../../src/art/shared/emblems.tsx';
 import { greece, type Mythology, mythologies } from '../../src/content.ts';
 
@@ -79,7 +79,9 @@ describe.each(MYTHOLOGIES)('%s', (name, mythology) => {
         episodeSchema.parse(file(`${episode.folder}/episode.yaml`));
         textsSchema.parse(file(`${episode.folder}/texts.fr.yaml`));
         expect(episode.folder.endsWith(id)).toBe(true);
-        expect(mythology.heroes).toHaveProperty(episode.hero);
+        // Only a hero who fights has a profile and an ability
+        if (episode.kind === 'battle') expect(mythology.heroes).toHaveProperty(episode.hero);
+        mythology.text(`heroes.${episode.hero}.name`);
       });
 
       test('every path reaches the end, and every step can be reached', () => {
@@ -92,7 +94,9 @@ describe.each(MYTHOLOGIES)('%s', (name, mythology) => {
         };
         follow(episode.start, []);
         expect([...reached].sort()).toEqual(
-          [...episode.scenes, ...episode.duels].map((step) => step.id).sort(),
+          stepsOf(episode)
+            .map((step) => step.id)
+            .sort(),
         );
       });
 
@@ -108,6 +112,7 @@ describe.each(MYTHOLOGIES)('%s', (name, mythology) => {
           expect(PLACES).toHaveProperty(duel.place);
           expect(FIGURES).toHaveProperty(duel.opponent);
         }
+        if (episode.kind === 'story') expect(MOMENTS).toHaveProperty(episode.moment.drawing);
       });
 
       test('scenes have 60 to 80 words, outcome scenes 25 to 45, every choice a text and a clue', () => {
@@ -126,12 +131,13 @@ describe.each(MYTHOLOGIES)('%s', (name, mythology) => {
         }
       });
 
-      test('each answer that changes a duel has its own outcome scene, and one label per effect', () => {
+      test('each answer that changes a duel, or any of a story episode, has its own outcome scene, and one label per effect', () => {
         const outcomes: string[] = [];
         for (const { id: scene, choices = [] } of episode.scenes)
           for (const choice of choices) {
-            if ('against' in choice || !choice.effects) continue;
-            outcomes.push(choice.next);
+            if ('against' in choice) continue;
+            if (episode.kind === 'story' || choice.effects) outcomes.push(choice.next);
+            if (!choice.effects) continue;
             const labels = text.all(`${scene}.${choice.id}.labels`);
             expect(labels).toHaveLength(choice.effects.length);
             for (const label of labels) expect(words(label)).toBeLessThan(6);
@@ -152,8 +158,9 @@ describe.each(MYTHOLOGIES)('%s', (name, mythology) => {
 
       test('a new place, and what follows a duel, say how we got there in 10 to 30 words', () => {
         const places = new Map(episode.scenes.map((scene) => [scene.id, scene.picture.place]));
-        const steps = [...episode.scenes, ...episode.duels];
-        for (const step of [...episode.scenes.map((scene) => scene.id), 'end']) {
+        const steps = stepsOf(episode);
+        const moment = episode.kind === 'story' ? [episode.moment.id] : [];
+        for (const step of [...episode.scenes.map((scene) => scene.id), ...moment, 'end']) {
           const key = `${step === 'end' ? 'ending' : step}.opening`;
           if (step === episode.start) {
             text(`${key}.name`);
@@ -182,7 +189,8 @@ describe.each(MYTHOLOGIES)('%s', (name, mythology) => {
         const cards = episode.cards.map((card) => card.id);
         expect(new Set(cards).size).toBe(cards.length);
         const kinds = episode.cards.map(({ kind }) => kind);
-        for (const kind of ['story', 'medium', 'hard']) expect(kinds).toContain(kind);
+        const wanted = episode.kind === 'story' ? ['story'] : ['story', 'medium', 'hard'];
+        for (const kind of wanted) expect(kinds).toContain(kind);
         const chosen = episode.scenes.flatMap(({ choices = [] }) =>
           choices.flatMap((choice) => ('card' in choice && choice.card ? [choice.card] : [])),
         );
@@ -198,9 +206,28 @@ describe.each(MYTHOLOGIES)('%s', (name, mythology) => {
           expect(sentences, card).toBeGreaterThanOrEqual(2);
           expect(sentences, card).toBeLessThanOrEqual(4);
         }
+        if (episode.kind === 'story') {
+          if (episode.item) expect(mythology.items[episode.item]?.rarity).toBe('unique');
+          return;
+        }
         const { easy, medium, hard } = episode.items;
         const rarities = [easy, medium, hard].map((item) => mythology.items[item]?.rarity);
         expect(rarities).toEqual(['common', 'rare', 'unique']);
+      });
+
+      test.runIf(episode.kind === 'story')('the strong moment has its few words, in order', () => {
+        if (episode.kind !== 'story') return;
+        const { id: moment, words: times, last } = episode.moment;
+        for (const key of ['title', 'picture', 'hold']) text(`${moment}.${key}`);
+        const [said, stopped, end] = ['words', 'pauses', 'last'].map((key) =>
+          text.all(`${moment}.${key}`),
+        );
+        expect(said).toHaveLength(times.length);
+        // Stopping at the last words brings the end
+        expect(stopped).toHaveLength(times.length - 1);
+        expect(end).toHaveLength(last.length);
+        for (const line of [said, stopped, end].flat())
+          expect(words(line ?? '')).toBeLessThanOrEqual(16);
       });
 
       test('duels have an opponent, their objects and enough short hints', () => {
@@ -231,10 +258,16 @@ test('a content folder without its files is noticed', () => {
   }
 });
 
+const stepsOf = (episode: Episode) => [
+  ...episode.scenes,
+  ...episode.duels,
+  ...(episode.kind === 'story' ? [episode.moment] : []),
+];
+
 function nextSteps(episode: Episode, id: string): string[] {
   const scene = episode.scenes.find((candidate) => candidate.id === id);
   if (scene?.choices) return scene.choices.flatMap((c) => ('next' in c ? [c.next] : []));
-  const step = scene ?? episode.duels.find((duel) => duel.id === id);
+  const step = stepsOf(episode).find((candidate) => candidate.id === id);
   if (!step?.next) throw new Error(`${id} does not exist, or leads nowhere`);
   return [step.next];
 }

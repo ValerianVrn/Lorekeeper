@@ -3,6 +3,7 @@ import { z } from 'zod';
 import {
   ABILITIES,
   type AbilityId,
+  CLUES,
   ITEM_EFFECTS,
   type Nature,
   PROFILES,
@@ -58,7 +59,10 @@ const choice = z.union([
     effects: z.array(effect).optional(),
     /** Scenario card won by this answer, when the episode is finished */
     card: id.optional(),
-    /** Looks closer instead of changing a duel: a little more XP at the end */
+    /**
+     * Looks closer instead of changing a duel: a little more XP at the end. In a story episode, the
+     * answer that uses a clue
+     */
     noticed: z.literal(true).optional(),
     next: id,
   }),
@@ -70,7 +74,7 @@ const scene = z
   .strictObject({
     id,
     part: z.number().int().positive(),
-    /** Short scene that shows what a choice caused, when it changes a duel */
+    /** Short scene that shows what a choice caused: a changed duel, or any answer of a story episode */
     outcome: z.literal(true).optional(),
     picture,
     choices: z.array(choice).min(2).optional(),
@@ -98,21 +102,70 @@ const duel = z.strictObject({
   next: id,
 });
 
-export const episodeSchema = z.strictObject({
+/** One drawn moment that moves while a button is held. Its words are under its id, in the texts */
+const moment = z
+  .strictObject({
+    id,
+    part: z.number().int().positive(),
+    /** Drawing that moves, from the registry */
+    drawing: id,
+    /** Where each of its `words` comes, from 0 to 1. At the last one, everything goes slower */
+    words: z.array(z.number().min(0).max(1)).min(2),
+    /** What happens at the end, whatever the player does: when each of its `last` words comes, and how long it takes, in seconds */
+    last: z.array(z.number().nonnegative()).min(1),
+    seconds: z.number().positive(),
+    next: id,
+  })
+  .refine(({ words, last, seconds }) => rises(words) && rises([...last, seconds]), {
+    message: 'Words come one after the other',
+  });
+const rises = ([first = 0, ...others]: number[]) =>
+  first === 0 && others.every((value, index) => value > (others[index - 1] ?? first));
+
+const shared = {
   id,
   hero: id,
-  episodesBefore: z.number().int().nonnegative(),
   parts: z.number().int().positive(),
   start: id,
   scenes: z.array(scene).min(1),
-  duels: z.array(duel),
   /** Drawing of the end of the story */
   ending: id,
+};
+const battle = z.strictObject({
+  ...shared,
+  kind: z.literal('battle'),
+  episodesBefore: z.number().int().nonnegative(),
+  duels: z.array(duel).min(1),
   /** Item given by the first win at each difficulty */
   items: z.strictObject({ easy: id, medium: id, hard: id }),
   /** In the order of the collection. The cycle's own card is in cycles.yaml */
   cards: z.array(z.strictObject({ id, kind: z.enum(['story', 'scenario', 'medium', 'hard']) })),
 });
+const story = z
+  .strictObject({
+    ...shared,
+    kind: z.literal('story'),
+    duels: z.array(duel).max(0),
+    moment,
+    /** Unique item given by all the clues, when the myth has a famous one */
+    item: id.optional(),
+    cards: z.array(z.strictObject({ id, kind: z.enum(['story', 'scenario']) })),
+  })
+  .refine(
+    ({ scenes }) => {
+      const clues = scenes.map(
+        ({ choices = [] }) => choices.filter((each) => 'noticed' in each && each.noticed).length,
+      );
+      return Math.max(...clues) === 1 && clues.filter(Boolean).length === CLUES;
+    },
+    { message: `A story episode has ${CLUES} clues, in as many choices` },
+  )
+  .refine(
+    ({ scenes }) =>
+      scenes.every(({ choices = [] }) => choices.every((each) => !('effects' in each))),
+    { message: 'A story episode has no duel to change' },
+  );
+export const episodeSchema = z.discriminatedUnion('kind', [battle, story]);
 
 export const heroesSchema = z.record(
   id,
@@ -186,7 +239,10 @@ export const textsSchema: z.ZodType<Texts> = z.lazy(() =>
   z.record(z.string(), z.union([z.string(), z.array(z.string()), textsSchema])),
 );
 
-export type Episode = z.infer<typeof episodeSchema>;
+export type Battle = z.infer<typeof battle>;
+export type Story = z.infer<typeof story>;
+export type Episode = Battle | Story;
+export type Moment = z.infer<typeof moment>;
 export type Scene = z.infer<typeof scene>;
 export type Choice = z.infer<typeof choice>;
 export type Duel = z.infer<typeof duel>;

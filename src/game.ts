@@ -1,7 +1,8 @@
 // What the player owns, and what a run changes in it. Pure: each function gives a new save.
 import type { Preparation } from './battle.ts';
-import type { LoadedEpisode, Mythology } from './content.ts';
+import type { LoadedBattle, LoadedEpisode, LoadedStory, Mythology } from './content.ts';
 import {
+  CLUES,
   CONSUMABLES_PER_RUN,
   DIFFICULTIES,
   type Difficulty,
@@ -14,8 +15,11 @@ import {
   addXp,
   isOpen,
   nextDifficulty,
+  noStory,
   noticedXp,
   type Progress,
+  type StoryProgress,
+  storyGains,
   type Wins,
   winXp,
 } from './rules/progress.ts';
@@ -28,7 +32,7 @@ import {
   taleLevel,
 } from './rules/stats.ts';
 import { answered, type Run } from './run.ts';
-import type { Outfit, Save, SavedRun } from './save/save.ts';
+import type { Outfit, PreparedRun, Save, SavedRun } from './save/save.ts';
 import { cycleCards } from './unlocks.ts';
 
 const without = <Entry>(table: Record<string, Entry>, id: string) => {
@@ -39,10 +43,14 @@ const without = <Entry>(table: Record<string, Entry>, id: string) => {
 export const winsOf = (save: Save, episode: string): Wins => save.wins[episode] ?? {};
 
 /** Tales finished, replays included */
-export const totalWins = ({ wins }: Pick<Save, 'wins'>) =>
-  Object.values(wins)
-    .flatMap((each) => Object.values(each))
-    .reduce((sum, count) => sum + count, 0);
+export const totalWins = ({ wins, stories }: Pick<Save, 'wins' | 'stories'>) =>
+  [
+    ...Object.values(wins).flatMap((each) => Object.values(each)),
+    ...Object.values(stories).map(({ finished }) => finished),
+  ].reduce((sum, count) => sum + count, 0);
+
+export const storyOf = (save: Save, episode: string): StoryProgress =>
+  save.stories[episode] ?? noStory();
 
 /** Does this item work for this hero? */
 export const suits = ({ items }: Pick<Mythology, 'items'>, id: string, hero: string) => {
@@ -51,7 +59,7 @@ export const suits = ({ items }: Pick<Mythology, 'items'>, id: string, hero: str
 };
 
 /** The hardest difficulty that is open and suits the player's level */
-export function suggestedDifficulty(save: Save, { id, episodesBefore }: LoadedEpisode): Difficulty {
+export function suggestedDifficulty(save: Save, { id, episodesBefore }: LoadedBattle): Difficulty {
   const wins = winsOf(save, id);
   const ready = DIFFICULTIES.filter(
     (difficulty) =>
@@ -65,7 +73,7 @@ export function suggestedDifficulty(save: Save, { id, episodesBefore }: LoadedEp
 export function preparationFor(
   save: Save,
   mythology: Pick<Mythology, 'items'>,
-  episode: LoadedEpisode,
+  episode: LoadedBattle,
 ): Preparation {
   const { level } = save;
   const last: Outfit = save.outfits[episode.hero] ?? { points: {}, items: [], consumables: [] };
@@ -106,7 +114,11 @@ export function keepOutfit(
 }
 
 /** Consumables leave the stock when the duel that used them is over for good: a retry gives them back */
-export function spend(save: Save, saved: SavedRun, left: readonly string[]): [Save, SavedRun] {
+export function spend(
+  save: Save,
+  saved: PreparedRun,
+  left: readonly string[],
+): [Save, PreparedRun] {
   const remaining = [...left];
   const consumables = { ...save.consumables };
   const kept = saved.preparation.consumables.filter((id) => {
@@ -130,15 +142,22 @@ export const markRead = (save: Save, episode: string, scene: string): Save => {
   return { ...save, read: { ...save.read, [episode]: [...read, scene] } };
 };
 
-/** One part of the XP won, and the answer that earned it. Without one, it is for finishing the tale */
+/** One part of the XP won, and what earned it. Without an answer or clues, it is for finishing the tale */
 export interface XpReason {
   xp: number;
   answer?: { scene: string; choice: string };
+  /** New clues noticed in a story episode */
+  clues?: number;
 }
 
 /** Kept apart from the texts and drawings of the rewards screen, which shows all of it */
 export interface Rewards {
-  difficulty: Difficulty;
+  /** Of a battle episode */
+  difficulty?: Difficulty;
+  /** Of a story episode: clues noticed before this run, then with it */
+  clues?: { before: number; now: number };
+  /** The tale had already been finished, at this difficulty if it has one */
+  replayed: boolean;
   /** The XP won is their sum */
   reasons: XpReason[];
   before: Progress;
@@ -151,13 +170,15 @@ export interface Rewards {
   item?: string;
   /** Difficulty opened by this win */
   opened?: Difficulty;
-  /** A consumable to choose, for a win that is not the first */
-  gift: boolean;
+  /** Consumables won, to choose */
+  gifts: number;
 }
 
-function cardsWon(episode: LoadedEpisode, run: Run, difficulty: Difficulty): string[] {
+function cardsWon(episode: LoadedEpisode, run: Run, difficulty?: Difficulty): string[] {
   const chosen = answered(episode, run).flatMap(({ choice }) => choice.card ?? []);
-  const reached = DIFFICULTIES.slice(0, DIFFICULTIES.indexOf(difficulty) + 1);
+  const reached: string[] = difficulty
+    ? DIFFICULTIES.slice(0, DIFFICULTIES.indexOf(difficulty) + 1)
+    : [];
   return episode.cards
     .filter(({ id, kind }) => {
       if (kind === 'story') return true;
@@ -166,12 +187,18 @@ function cardsWon(episode: LoadedEpisode, run: Run, difficulty: Difficulty): str
     .map(({ id }) => id);
 }
 
-/** Everything a finished episode gives, in one step: closing the game on the next screen loses nothing */
+const addReasons = (before: Progress, reasons: readonly XpReason[]) =>
+  addXp(
+    before,
+    reasons.reduce((sum, { xp }) => sum + xp, 0),
+  );
+
+/** Everything a finished battle episode gives, in one step: closing the game on the next screen loses nothing */
 export function finishRun(
   save: Save,
   mythology: Mythology,
-  episode: LoadedEpisode,
-  { run, preparation }: SavedRun,
+  episode: LoadedBattle,
+  { run, preparation }: PreparedRun,
 ): [Save, Rewards] {
   const { difficulty } = preparation;
   const wins = winsOf(save, episode.id);
@@ -187,10 +214,7 @@ export function finishRun(
         answer: { scene, choice: choice.id },
       })),
   ];
-  const after = addXp(
-    before,
-    reasons.reduce((sum, { xp }) => sum + xp, 0),
-  );
+  const after = addReasons(before, reasons);
 
   const played: Save = {
     ...dropRun(save, episode.id),
@@ -213,6 +237,7 @@ export function finishRun(
     },
     {
       difficulty,
+      replayed: !first,
       reasons,
       before,
       after,
@@ -225,7 +250,63 @@ export function finishRun(
       cards,
       ...(isNew && { item }),
       ...(first && next && { opened: next }),
-      gift: !first,
+      gifts: first ? 0 : 1,
+    },
+  ];
+}
+
+/** The scenes of a run where the answer used the clue */
+export const cluesIn = (episode: LoadedStory, run: Run): string[] =>
+  answered(episode, run).flatMap(({ scene, choice }) => (choice.noticed ? [scene] : []));
+
+/** The same for a story episode: only what was never reached before pays */
+export function finishStory(
+  save: Save,
+  mythology: Mythology,
+  episode: LoadedStory,
+  run: Run,
+): [Save, Rewards] {
+  const known = storyOf(save, episode.id);
+  const reached: StoryProgress = {
+    finished: known.finished + 1,
+    clues: [...new Set([...known.clues, ...cluesIn(episode, run)])],
+  };
+  const gains = storyGains(known, reached);
+  const found = reached.clues.length - known.clues.length;
+  const reasons: XpReason[] = [
+    ...(gains.finished ? [{ xp: gains.finished }] : []),
+    ...(gains.clues ? [{ xp: gains.clues, clues: found }] : []),
+  ];
+  const before = { level: save.level, xp: save.xp };
+  const after = addReasons(before, reasons);
+  const played: Save = {
+    ...dropRun(save, episode.id),
+    ...after,
+    stories: { ...save.stories, [episode.id]: reached },
+  };
+  const earned = [...cardsWon(episode, run), ...cycleCards(played, mythology)];
+  const cards = earned.filter((id) => !save.cards.includes(id));
+  const { item } = episode;
+  const wins = item && reached.clues.length === CLUES && !save.items.includes(item);
+  return [
+    {
+      ...played,
+      cards: [...save.cards, ...cards],
+      items: wins ? [...save.items, item] : save.items,
+      gifts: save.gifts + gains.gifts,
+    },
+    {
+      clues: { before: known.clues.length, now: reached.clues.length },
+      replayed: known.finished > 0,
+      reasons,
+      before,
+      after,
+      // They belong to a hero who fights
+      stats: [],
+      points: POINTS_PER_LEVEL * (after.level - before.level),
+      cards,
+      ...(wins && { item }),
+      gifts: gains.gifts,
     },
   ];
 }

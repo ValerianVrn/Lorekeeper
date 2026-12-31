@@ -35,6 +35,13 @@ _Avoid_: Session
 **Rewind**:
 The return to a choice after picking something that contradicts the myth.
 
+**Clue**:
+A detail of a scene that leads to the better answer. In a story episode there are five, and each is paid once.
+_Avoid_: Hint (it is about duels)
+
+**Strong moment**:
+The one drawn moment of a story episode that is lived by holding a button.
+
 ## Duels
 
 **Duel**:

@@ -1,12 +1,12 @@
 // The player's progress: one versioned document. A change of format raises VERSION, adds a step in
 // `migrate` and an example of the old format in tests/save (spec.md, section 5).
 import type { Preparation } from '../battle.ts';
-import type { Progress, Wins } from '../rules/progress.ts';
+import type { Progress, StoryProgress, Wins } from '../rules/progress.ts';
 import type { Points } from '../rules/stats.ts';
 import type { Run } from '../run.ts';
 import type { Lesson } from '../ui/duel/lessons.ts';
 
-export const VERSION = 2;
+export const VERSION = 3;
 
 export const TEXT_SIZES = ['small', 'normal', 'large'] as const;
 export type TextSize = (typeof TEXT_SIZES)[number];
@@ -26,11 +26,13 @@ export interface Outfit {
   consumables: string[];
 }
 
-/** A run that was left, with what the player brought to it */
+/** A run that was left */
 export interface SavedRun {
   run: Run;
-  preparation: Preparation;
+  /** What the player brought to it. A story episode needs nothing */
+  preparation?: Preparation;
 }
+export type PreparedRun = Required<SavedRun>;
 
 export interface Save extends Progress {
   version: typeof VERSION;
@@ -43,6 +45,8 @@ export interface Save extends Progress {
   cards: string[];
   /** By episode, then the number of wins at each difficulty */
   wins: Record<string, Wins>;
+  /** Story episodes finished, with the clues noticed in them */
+  stories: Record<string, StoryProgress>;
   /** Scenes read, by episode */
   read: Record<string, string[]>;
   /** Actions and objects a duel has already introduced */
@@ -62,6 +66,7 @@ export const newSave = (): Save => ({
   gifts: 0,
   cards: [],
   wins: {},
+  stories: {},
   read: {},
   lessons: [],
   settings: { calm: false, text: 'normal' },
@@ -83,6 +88,8 @@ function migrate(found: { version?: unknown; settings?: unknown }): Partial<Save
     const { sound: _, ...settings } = (save.settings ?? {}) as Record<string, unknown>;
     save = { ...save, version: 2, ...(save.settings !== undefined && { settings }) };
   }
+  // 3: story episodes, finished without a difficulty
+  if (save.version === 2) save = { ...save, version: 3, stories: {} } as typeof save;
   if (save.version !== VERSION) throw new Error(`Unknown version: ${String(save.version)}`);
   return save as Partial<Save>;
 }

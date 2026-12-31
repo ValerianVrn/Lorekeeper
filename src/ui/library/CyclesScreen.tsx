@@ -2,9 +2,16 @@ import { useState } from 'preact/hooks';
 import { Icon } from '../../art/icons.tsx';
 import { type CardEntry, cardsOf, cardText, howWon } from '../../cards.ts';
 import { type LoadedEpisode, type Mythology, type Shown, ui } from '../../content.ts';
-import { dropRun, winsOf } from '../../game.ts';
+import { dropRun, storyOf, winsOf } from '../../game.ts';
+import { CLUES } from '../../rules/constants.ts';
 import { bestWin } from '../../rules/progress.ts';
-import { type CycleState, cycleStates, finishedTales, type Tale } from '../../unlocks.ts';
+import {
+  type CycleState,
+  cycleStates,
+  finishedTales,
+  isFinished,
+  type Tale,
+} from '../../unlocks.ts';
 import { CardScreen } from '../collection/CardScreen.tsx';
 import { useGame } from '../game.tsx';
 import { Laurels } from '../Laurels.tsx';
@@ -109,7 +116,7 @@ function OpenCycle(props: OpenProps) {
     chosen ??
     (
       open.find(({ id }) => save.runs[id]) ??
-      open.find(({ id }) => !bestWin(winsOf(save, id))) ??
+      open.find(({ id }) => !isFinished(save, id)) ??
       open[0] ??
       tales[0]
     )?.id;
@@ -143,7 +150,7 @@ function OpenCycle(props: OpenProps) {
       {episode && (
         <button type="button" class="button main" onClick={() => onPlay(episode)}>
           {ui(run ? 'cycles.resume' : 'cycles.play')}
-          {run && <Laurels difficulty={run.preparation.difficulty} silent />}
+          {run?.preparation && <Laurels difficulty={run.preparation.difficulty} silent />}
         </button>
       )}
       {episode && run && (
@@ -187,7 +194,6 @@ interface TileProps {
 
 function TaleTile({ tale, content, cards, picked, onPick }: TileProps) {
   const { save } = useGame();
-  const best = bestWin(winsOf(save, tale.id));
   const name = content.text(`tales.${tale.id}`);
   if (tale.state !== 'open')
     return (
@@ -207,7 +213,7 @@ function TaleTile({ tale, content, cards, picked, onPick }: TileProps) {
   return (
     <button type="button" class="tale" aria-pressed={picked} onClick={onPick}>
       {name}
-      {best ? <Laurels difficulty={best} silent /> : <small>{ui('cycles.new')}</small>}
+      <Best tale={tale} />
       <span class={won === cards.length ? 'tale-count all' : 'tale-count'}>
         <Icon name="cards" />
         <span class="hidden">{ui('library.cards')}</span> {won}/{cards.length}
@@ -216,6 +222,21 @@ function TaleTile({ tale, content, cards, picked, onPick }: TileProps) {
         </span>
       </span>
     </button>
+  );
+}
+
+/** Laurels of the best difficulty, or the clues noticed in a story episode */
+function Best({ tale }: { tale: Tale }) {
+  const { save } = useGame();
+  if (!isFinished(save, tale.id)) return <small>{ui('cycles.new')}</small>;
+  const best = bestWin(winsOf(save, tale.id));
+  if (best) return <Laurels difficulty={best} silent />;
+  return (
+    <span class="tale-clues">
+      <Icon name="eye" />
+      <span class="hidden">{ui('library.clues')}</span> {storyOf(save, tale.id).clues.length}/
+      {CLUES}
+    </span>
   );
 }
 

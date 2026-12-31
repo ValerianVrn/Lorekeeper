@@ -251,6 +251,41 @@
   color: var(--muted);
   overflow-wrap: anywhere;
 }
+/* The consumables of a story episode go in circles, one by one */
+.gifts .places {
+  display: flex;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-bottom: 0.8rem;
+}
+.places button {
+  display: grid;
+  place-items: center;
+  width: 3.1rem;
+  height: 3.1rem;
+  padding: 0;
+  border: 2px solid #ffc65c;
+  border-radius: 50%;
+  background: #4b2b08;
+}
+.places button:disabled {
+  border: 2px dashed #a88243;
+  background: none;
+  cursor: default;
+}
+.gift.taken {
+  border-color: #ffc65c;
+  background: #4b2b08;
+}
+.gift.taken small {
+  color: var(--text);
+}
+.gift.taken:disabled > * {
+  opacity: 1;
+}
+.gift.taken .owned {
+  color: #ffc65c;
+}
 /* The chosen one lights up, and the others step back */
 .chosen .gift[aria-pressed="false"] {
   background: #100a07;

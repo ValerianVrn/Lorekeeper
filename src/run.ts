@@ -1,9 +1,9 @@
 // One playthrough of an episode: where the player is, and what their choices changed.
-import type { Choice, Duel, Episode, Scene } from '../content/schema.ts';
+import type { Choice, Duel, Episode, Moment, Scene } from '../content/schema.ts';
 import type { DuelEffect } from './rules/duel.ts';
 
 export interface Run {
-  /** Id of the scene or duel being played, or `end` */
+  /** Id of the scene, duel or strong moment being played, or `end` */
   step: string;
   /** Every answer given, in order. Only ids: the save keeps them */
   answers: { scene: string; choice: string }[];
@@ -13,7 +13,11 @@ export interface Run {
   defeats: number;
 }
 
-export type Step = { type: 'scene'; scene: Scene } | { type: 'duel'; duel: Duel } | { type: 'end' };
+export type Step =
+  | { type: 'scene'; scene: Scene }
+  | { type: 'duel'; duel: Duel }
+  | { type: 'moment'; moment: Moment }
+  | { type: 'end' };
 /** A choice that follows the myth */
 export type Way = Exclude<Choice, { against: true }>;
 
@@ -30,6 +34,8 @@ export function currentStep(episode: Episode, run: Run): Step {
   if (scene) return { type: 'scene', scene };
   const duel = episode.duels.find(({ id }) => id === run.step);
   if (duel) return { type: 'duel', duel };
+  if (episode.kind === 'story' && episode.moment.id === run.step)
+    return { type: 'moment', moment: episode.moment };
   throw new Error(`Unknown step: ${run.step}`);
 }
 
@@ -101,6 +107,7 @@ export function skipFrom(
     }
     if (step === scene.next) return undefined;
     if (next) return { step, to: known ? 'choice' : 'new' };
-    return { step, to: step === 'end' ? 'end' : 'duel' };
+    if (step === 'end') return { step, to: 'end' };
+    return { step, to: episode.duels.some(({ id }) => id === step) ? 'duel' : 'new' };
   }
 }

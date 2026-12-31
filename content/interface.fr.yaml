@@ -72,7 +72,7 @@ guide:
     dodge:
       { name: Esquive, text: "Un coup reçu avant le prochain tour est évité, et rend de l’énergie" }
     hint: { name: Le texte, text: "Un grand coup se prépare. À lire avec attention" }
-    eye: { name: Œil, text: "Un choix aide à lire l’adversaire, ou rapporte de l’XP" }
+    eye: { name: Œil, text: "Un détail remarqué : il aide en duel, ou rapporte de l’XP" }
   symbols:
     tab: Symboles
     laurels: { name: Lauriers, text: "Un : Facile. Deux : Moyen. Trois : Difficile" }
@@ -81,6 +81,7 @@ guide:
     path: { name: Chemin, text: Cartes gagnées par un choix }
     cup: { name: Coupe, text: Cartes gagnées en Moyen ou en Difficile }
     crown: { name: Couronne, text: Carte d’un cycle entier }
+    flask: { name: Fiole, text: Un consommable à gagner }
     lock: { name: Cadenas, text: Pas encore ouvert }
     rarities: { name: Cadre d’un objet, text: "Commun, rare, unique" }
     add: { name: Place libre, text: Un objet ou un consommable à choisir }
@@ -110,6 +111,7 @@ library:
   # Read by a screen reader beside the icons
   cards: Cartes
   tales: Contes terminés
+  clues: Détails remarqués
 cycles:
   play: Jouer
   resume: Reprendre
@@ -127,6 +129,8 @@ collection:
   items: Objets
   consumables: Consommables
   everywhere: Pour tous les contes grecs
+  # How a story episode gives its item
+  all-clues: "Les {count} détails remarqués"
   only-with: "Seulement avec {hero}"
   back: Retour
   back-to-cards: Revenir à la collection
@@ -171,12 +175,26 @@ rewards:
   reasons: Ce qui rapporte de l’XP
   finished: "Conte fini en {difficulty}"
   replayed: "Rejoué en {difficulty}"
+  # A story episode has no difficulty: its clues are counted together
+  finished-story: Conte terminé
+  clues-one: Détail remarqué
+  clues: Détails remarqués
+  new-clues-one: Nouveau détail remarqué
+  new-clues: Nouveaux détails remarqués
+  # Read by a screen reader, for the row of eyes
+  clues-found: "{count} détails remarqués sur {all}"
+  clue-prize: "À {count} détails : {prize}"
+  consumable: un consommable
   level: "Niveau {level}"
   points: points
   cards: Nouvelles cartes
   opened: Débloqué
 gifts:
   title: Un consommable au choix
+  several: "{count} consommables au choix"
+  # The circles where those of a story episode are placed
+  free: Place libre
+  give-back: "Rendre : {name}"
   # Nothing can be taken: five of each at most
   full: Réserves pleines
   # Those that wait, said after a tale, then in the collection itself
@@ -260,6 +278,8 @@ scene:
   back: Revenir au choix
   # Read by a screen reader before the name of a card, just after the answer that gives it
   card-won: "Carte gagnée :"
+  # A clue that an earlier run has already paid
+  known: Déjà remarqué
 duel:
   turn: À toi, {hero}
   lives: "{hero} : {health} sur {most}. {opponent} : {opponent-health} sur {opponent-most}."

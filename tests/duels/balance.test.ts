@@ -2,7 +2,7 @@
 import { describe, expect, test } from 'vitest';
 import type { Duel } from '../../content/schema.ts';
 import { duelSetup, type Preparation } from '../../src/battle.ts';
-import { greece, type LoadedEpisode } from '../../src/content.ts';
+import { greece, type LoadedBattle } from '../../src/content.ts';
 import { suits } from '../../src/game.ts';
 import { DIFFICULTIES, type Difficulty, STATS, STYLES } from '../../src/rules/constants.ts';
 import type { DuelEffect } from '../../src/rules/duel.ts';
@@ -11,7 +11,9 @@ import { expectedItems, LIMITS, oneStat, PLAYERS, pathsTo, spreadPoints } from '
 import { careful, distracted, type Player, playMany } from './players.ts';
 
 const duels = greece.episodes.flatMap((episode) =>
-  episode.duels.map((duel) => ({ name: `${episode.id}, ${duel.id}`, episode, duel })),
+  episode.kind === 'battle'
+    ? episode.duels.map((duel) => ({ name: `${episode.id}, ${duel.id}`, episode, duel }))
+    : [],
 );
 
 describe.each(duels)('$name', ({ episode, duel }) => {
@@ -91,7 +93,7 @@ interface Variant extends Partial<Omit<Preparation, 'difficulty'>> {
 }
 
 function duelPlayer(
-  episode: LoadedEpisode,
+  episode: LoadedBattle,
   duel: Duel,
   levelFor: (difficulty: Difficulty) => number,
 ) {

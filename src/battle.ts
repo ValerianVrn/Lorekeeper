@@ -1,6 +1,6 @@
 // Puts together what a duel needs: the player's hero, the episode's numbers, and earlier choices.
 import type { Duel } from '../content/schema.ts';
-import type { LoadedEpisode, Mythology } from './content.ts';
+import type { LoadedBattle, Mythology } from './content.ts';
 import { type Difficulty, RETRY_HEALTH } from './rules/constants.ts';
 import type { DuelEffect, DuelSetup } from './rules/duel.ts';
 import {
@@ -30,7 +30,7 @@ const pick = <Entry>(table: Record<string, Entry>, id: string): Entry => {
 
 export function duelSetup(
   mythology: Pick<Mythology, 'heroes' | 'opponents' | 'items' | 'aids'>,
-  episode: Pick<LoadedEpisode, 'hero' | 'episodesBefore'>,
+  episode: Pick<LoadedBattle, 'hero' | 'episodesBefore'>,
   duel: Duel,
   preparation: Preparation,
   extra: { seed: number; effects?: readonly DuelEffect[]; defeats?: number },

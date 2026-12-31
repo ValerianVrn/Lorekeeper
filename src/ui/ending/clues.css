@@ -1,0 +1,105 @@
+/* The five eyes of a story episode, on a line, with what they earn above some of them */
+.clues {
+  position: relative;
+  width: 100%;
+  padding-top: 0.2rem;
+}
+.clues ul {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+}
+.clues li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+/* From the eye before */
+.clues li + li::before {
+  content: "";
+  position: absolute;
+  right: 50%;
+  bottom: 1.2rem;
+  width: 100%;
+  height: 5px;
+  background: #4a2c1c;
+}
+.clues li.lit::before {
+  background: #ffc65c;
+}
+.clues li.known::before {
+  background: #a88243;
+}
+.clue,
+.prize {
+  position: relative;
+  display: grid;
+  place-items: center;
+  border: 2px solid #6a3b24;
+  background: #160c07;
+  color: #a88b74;
+}
+.clue {
+  width: 2.65rem;
+  height: 2.65rem;
+  border-radius: 50%;
+}
+.prize {
+  width: 3.3rem;
+  height: 3.3rem;
+  border-style: dashed;
+  border-radius: 10px;
+}
+.clues .icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  color: inherit;
+}
+.prize .object {
+  width: 2.5rem;
+  height: 2.5rem;
+  filter: grayscale(1) brightness(0.6);
+}
+.lit > .clue {
+  border-color: #ffc65c;
+  background: #ffc65c;
+  color: #241004;
+}
+.known > .clue {
+  border-color: #a88243;
+  background: #7a5a24;
+  color: #fff0d0;
+}
+.lit > .prize,
+.known > .prize {
+  border: 2px solid #ffc65c;
+  background: #4b2b08;
+  color: #ffc65c;
+}
+.known > .prize {
+  border-color: #a88243;
+  opacity: 0.65;
+}
+.lit > .prize .object,
+.known > .prize .object {
+  filter: none;
+  color: #ffd35c;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .clue,
+  .prize,
+  .clues li + li::before {
+    transition: 0.35s;
+  }
+  .lit > .clue {
+    animation: light 0.3s;
+  }
+}
+@keyframes light {
+  from {
+    transform: scale(0);
+  }
+}

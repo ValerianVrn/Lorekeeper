@@ -1,6 +1,7 @@
 # The Minotaur episode. Its design is in episode.md, its texts in texts.fr.yaml.
 # Part 7, the return under the black sail, is the picture that ends the story.
 id: theseus-minotaur
+kind: battle
 hero: theseus
 # La route d’Athènes comes first (spec.md, section 3.5)
 episodesBefore: 1

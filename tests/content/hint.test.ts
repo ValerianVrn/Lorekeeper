@@ -7,7 +7,7 @@ import { duelHint } from '../../src/ui/duel/line.ts';
 const episode = greece.episodes.find(({ id }) => id === 'theseus-minotaur');
 // The Minotaur, the only one who can charge twice in a row
 const duel = episode?.duels.find(({ id }) => id === 'duel-minotaur');
-if (!episode || !duel) throw new Error('No duel');
+if (episode?.kind !== 'battle' || !duel) throw new Error('No duel');
 
 const calm = createDuel(
   duelSetup(

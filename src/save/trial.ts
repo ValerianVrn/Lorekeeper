@@ -17,7 +17,9 @@ function wonAt(level: number) {
   const wins: Record<string, Wins> = {};
   const items: string[] = [];
   const cards: string[] = [];
+  // A story episode is left to play: it asks for no level
   for (const episode of greece.episodes) {
+    if (episode.kind === 'story') continue;
     const from = (difficulty: Difficulty) =>
       recommendedLevel(taleLevel(episode.episodesBefore), difficulty);
     if (level < from('medium')) continue;

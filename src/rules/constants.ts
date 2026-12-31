@@ -62,6 +62,12 @@ export const XP_LOST_PER_LEVEL = 0.2;
 export const LEAST_XP_SHARE = 0.25;
 /** Added for each answer that looks closer instead of changing a duel */
 export const NOTICED_XP = 0.1;
+/** A story episode: finished for the first time, then each clue, once */
+export const STORY_XP = 200;
+export const CLUE_XP = 20;
+export const CLUES = 5;
+/** One consumable for finishing it the first time, then one at each of these numbers of clues */
+export const GIFT_CLUES = [2, 4];
 
 /** 3.2 */
 export const FILL_SECONDS = 3;

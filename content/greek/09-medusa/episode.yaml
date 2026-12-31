@@ -1,6 +1,7 @@
 # Méduse. Its design is in episode.md, its texts in texts.fr.yaml.
 # Part 9, above the sea, is the picture that ends the story.
 id: medusa
+kind: battle
 hero: perseus
 # The cycle of Persée opens after two tales, whichever they are
 episodesBefore: 2

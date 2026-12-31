@@ -9,6 +9,8 @@ import './gains.css';
 interface Given {
   card?: string | undefined;
   xp?: number | undefined;
+  /** A clue already noticed in an earlier run, which pays no more */
+  known?: boolean | undefined;
 }
 interface Shown extends Given {
   leaving?: boolean;
@@ -22,7 +24,7 @@ const LEAVE = 400;
 export function useGains(): [Shown, (given: Given) => void] {
   const [shown, show] = useState<Shown>({});
   useEffect(() => {
-    if (!shown.card && !shown.xp) return;
+    if (!shown.card && !shown.xp && !shown.known) return;
     const next = () => show(shown.leaving ? {} : { ...shown, leaving: true });
     const timer = setTimeout(next, shown.leaving ? LEAVE : STAY);
     return () => clearTimeout(timer);
@@ -36,7 +38,7 @@ interface Props extends Shown {
 }
 
 /** A small sign over the picture: the card with its name, or an eye with the XP */
-export function Gains({ card, xp, leaving, first }: Props) {
+export function Gains({ card, xp, known, leaving, first }: Props) {
   return (
     <div class={leaving ? 'gains leaving' : 'gains'} aria-live="polite">
       {card && (
@@ -46,10 +48,10 @@ export function Gains({ card, xp, leaving, first }: Props) {
           {cardText(card, 'name')}
         </p>
       )}
-      {xp && (
+      {(xp || known) && (
         <p class={first ? 'gain first' : 'gain'}>
           <Icon name="eye" />
-          {ui('rewards.xp', { xp })}
+          {xp ? ui('rewards.xp', { xp }) : ui('scene.known')}
         </p>
       )}
     </div>

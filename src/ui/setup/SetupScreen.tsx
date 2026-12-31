@@ -2,7 +2,7 @@ import { useState } from 'preact/hooks';
 import { Icon } from '../../art/icons.tsx';
 import { FIGURES, PLACES } from '../../art/registry.tsx';
 import type { Preparation } from '../../battle.ts';
-import { greece, type LoadedEpisode, ui } from '../../content.ts';
+import { greece, type LoadedBattle, ui } from '../../content.ts';
 import { winsOf } from '../../game.ts';
 import { DIFFICULTIES, STATS, type Stat } from '../../rules/constants.ts';
 import { isOpen } from '../../rules/progress.ts';
@@ -31,7 +31,7 @@ import { UnusedSheet } from './UnusedSheet.tsx';
 import './setup.css';
 
 interface Props {
-  episode: LoadedEpisode;
+  episode: LoadedBattle;
   preparation: Preparation;
   onChange: (preparation: Preparation) => void;
   /** After a defeat in Easy: the difficulty stays, and the duel starts again */
