@@ -2,6 +2,8 @@
 
 Approved by the author on 2026-12-31. This file says what to build; when a part is built, its rules move to `spec.md`, `docs/screens.md` and `docs/greek-cycles.md` in the same pull request.
 
+Built on 2026-12-31. The rules are now in those files, which are right if this one disagrees; the results and what is open are in `docs/roadmap.md`.
+
 ## Lot 2b: the power and the club
 
 Drawn in `docs/art/mockups/techniques-and-sky.html`, its last two parts: « A hero's power, and why » and « Thésée keeps the club ». The rest of that page belongs to later lots and is not approved.
