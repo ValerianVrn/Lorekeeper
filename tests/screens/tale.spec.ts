@@ -1,4 +1,4 @@
-import { expect, leaveSetup, speedUp, test } from './helpers.ts';
+import { expect, leaveSetup, poster, speedUp, test } from './helpers.ts';
 import { playTale } from './tale.ts';
 
 test('a new player goes from the first launch to the rewards', async ({ page }) => {
@@ -8,7 +8,7 @@ test('a new player goes from the first launch to the rewards', async ({ page }) 
   await page.goto('/');
   await page.getByRole('button').first().click();
   await page.getByRole('button', { name: 'Entrer' }).click();
-  await page.getByRole('button', { name: 'Jouer' }).click();
+  await poster(page, 'La route d’Athènes').getByRole('button', { name: 'Jouer' }).click();
   await page.getByRole('button', { name: /^Facile/ }).click();
   await leaveSetup(page);
   const { seen } = await playTale(page);

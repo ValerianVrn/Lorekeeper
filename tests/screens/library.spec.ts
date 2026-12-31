@@ -76,7 +76,7 @@ test('a new player finds the road to Athens open, and the Minotaur behind it', a
   const tale = (name: string) => page.locator('.tale').filter({ hasText: name });
   await expect(tale('La route d’Athènes')).toHaveAttribute('aria-pressed', 'true');
   await expect(tale('Le Minotaure')).toContainText('Le conte précédent est à finir d’abord');
-  await expect(page.locator('.tale-cards li')).toHaveCount(9);
+  await expect(poster(page, 'La route d’Athènes').locator('.tale-cards li')).toHaveCount(9);
   await expectGoodScreen(page);
 });
 
