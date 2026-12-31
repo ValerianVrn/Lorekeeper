@@ -6,6 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- The power of a hero has its own page: why this hero has it, when to use it and what it does. It opens once in a duel, and again from the hero setup and the pause. Its button is gold and glows at the best moment. The power of Thésée is now called « Coup pour coup »
 - Design of lots 2b and 2c: the power of a hero, the club of Thésée, and the level of tales that follows the player
 - Orphée aux Enfers, the first story episode: the wedding and its torch, the snake, cape Ténare, Cerbère, the song before Hadès, the walk back up, five clues, six cards and the Lyre d'Orphée. The cycle Amours mythiques has its poster
 - One more effect for unique items: the first object used in a duel takes no time

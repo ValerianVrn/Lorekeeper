@@ -52,7 +52,8 @@ const lendPlayer = () => {
       ...(medium && { 'theseus-minotaur': { easy: 1, ...(hard && { medium: 1 }) } }),
     },
     read: {},
-    lessons: [],
+    // The powers are known: a test of their page starts without them
+    lessons: ['ability', 'winged-sandals'],
     settings: { calm: false, text: 'normal', sensitive: true },
     runs: {},
   };

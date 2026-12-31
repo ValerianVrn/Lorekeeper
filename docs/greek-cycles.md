@@ -62,11 +62,11 @@ Every number above can be reached with sensitive content off.
 
 ## Abilities
 
-One protagonist, one ability, valid in all their episodes. It comes from their myth, does one thing that fits in one sentence, gets stronger with Divin, and must recharge. Durations and strengths are set with automated duels. Thésée's and Persée's are final; the others may change after those two have been played.
+One protagonist, one ability, valid in all their episodes. It comes from their myth, does one thing that fits in one sentence, gets stronger with Divin, and must recharge. The player reads « Pouvoir ». Durations and strengths are set with automated duels. Thésée's and Persée's are final; the others may change after those two have been played.
 
 | Protagonist | Ability | Effect | From the myth |
 |---|---|---|---|
-| Thésée | Juste retour | Sends part of the last blow he took back to his opponent | He punished the bandits with their own methods (Plutarch) |
+| Thésée | Coup pour coup | Sends part of the last blow he took back to his opponent | He punished the bandits with their own methods (Plutarch) |
 | Persée | Les sandales ailées | Dodges a blow that comes before his next turn, and gives energy back | Winged sandals received before facing Méduse |
 | Héraclès | L'étreinte | Stops his opponent's energy for a while | He strangled the lion and crushed Antée in his arms |
 | Apollon | Les flèches | Wounds that hurt again each time the opponent acts | He killed Python with his arrows |

@@ -415,6 +415,31 @@
   background: #5a3506;
   box-shadow: 0 0 18px #ffc65c88;
 }
+/* The power is gold. Its border says as much as its light: thin at rest, then wider and wider */
+.action.power small {
+  display: block;
+  font-size: 0.8em;
+  font-weight: 400;
+  line-height: 1;
+  color: #ffc65c;
+}
+.duel .action.power {
+  border-color: #a87a2c;
+}
+.duel .action.power .icon {
+  color: #ffc65c;
+}
+.duel .action.power.ready {
+  border: 2px solid #ffc65c;
+  background: #2b1705;
+  box-shadow: none;
+}
+.duel .action.power.best {
+  border: 4px solid #ffd98a;
+  padding: calc(0.4rem - 3px) calc(0.8rem - 3px);
+  background: #5a3506;
+  box-shadow: 0 0 18px #ffc65caa;
+}
 .duel .taught {
   border-color: #ffd9a0;
   box-shadow: 0 0 0 2px #ffd9a0;
@@ -453,8 +478,16 @@
   .trick-sign.none {
     transform: scale(0.5);
   }
+  .duel .action.power.best {
+    animation: beckon 1.6s ease-in-out infinite;
+  }
   .preparing > g {
     animation: tremble 0.9s ease-in-out infinite;
+  }
+}
+@keyframes beckon {
+  50% {
+    box-shadow: 0 0 30px 5px #ffc65c;
   }
 }
 @keyframes tremble {
@@ -556,6 +589,9 @@
     min-height: 4rem;
     padding: 0.4rem 1.1rem;
     font-size: 1.35rem;
+  }
+  .duel .action.power.best {
+    padding: calc(0.4rem - 3px) calc(1.1rem - 3px);
   }
   .action .icon {
     width: 1.8rem;

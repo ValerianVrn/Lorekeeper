@@ -155,3 +155,9 @@
 .setting:disabled > :last-child {
   opacity: 0.5;
 }
+.power-sample {
+  height: 1.6rem;
+  border: 2px solid #ffc65c;
+  background: #5a3506;
+  box-shadow: 0 0 10px #ffc65c88;
+}

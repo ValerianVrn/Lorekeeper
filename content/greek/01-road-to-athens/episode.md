@@ -4,7 +4,7 @@ What happens, what the player chooses and what they win. The script is `texts.fr
 
 - Cycle: Thésée, first episode, before *Le Minotaure*. It is the first tale a new player meets, so it teaches the game
 - Kind: battle, three duels, about 25 minutes the first time
-- Protagonist: Thésée. Ability: **Juste retour**, as in *Le Minotaure*. It comes from this very journey: he punished each brigand with their own violence (Plutarch 11)
+- Protagonist: Thésée. Ability: **Coup pour coup**, as in *Le Minotaure*. It comes from this very journey: he punished each brigand with their own violence (Plutarch 11)
 - Sensitive: no. Violence is told by its consequence, in one sentence
 
 ## Scenes
@@ -55,7 +55,7 @@ The first choice of the game teaches what answers give: a card, or XP. The secon
 |---|---|---|---|
 | Style | Heavy, human | Swift, human | Guarded, human |
 | What it teaches | Each action, one at a time; read the hint, then protect | Blows come fast and spoil tricks: attack, and protect at the right time | Prepare a trick, and keep it until he lowers his guard |
-| Best use of Juste retour | On a great blow the player survived | On his regular kicks | While he hides: it ignores his guard |
+| Best use of Coup pour coup | On a great blow the player survived | On his regular kicks | While he hides: it ignores his guard |
 | Hints | « Il plante sa mauvaise jambe » | « Il cherche un appui derrière lui » | « Il lève son marteau » |
 | Guard | None | None | He pulls the small bed in front of him |
 | Added in Hard | The club comes back at once | A second kick | He strikes back over the bed |

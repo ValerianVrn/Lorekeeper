@@ -22,6 +22,8 @@ import {
 import { thousands } from '../../texts.ts';
 import { useGame } from '../game.tsx';
 import { Laurels } from '../Laurels.tsx';
+import { PowerPage } from '../power/PowerPage.tsx';
+import { PowerSteps } from '../power/PowerSteps.tsx';
 import { CollectionButton, LayerButton } from '../Tools.tsx';
 import { useTitleFocus } from '../use.ts';
 import { statGains } from './gains.ts';
@@ -48,6 +50,7 @@ export function SetupScreen(props: Props) {
   const wins = winsOf(useGame().save, episode.id);
   const [explaining, explain] = useState(false);
   const [warning, warn] = useState(false);
+  const [reading, read] = useState(false);
 
   const hero = `heroes.${episode.hero}`;
   const ability = greece.text(`${hero}.ability`);
@@ -74,8 +77,13 @@ export function SetupScreen(props: Props) {
           <h1 ref={title} tabIndex={-1}>
             {greece.text(`${hero}.name`)}
           </h1>
-          <p class="ability">{ability}</p>
-          <p class="muted">{greece.text(`${hero}.ability-effect`)}</p>
+          <button type="button" class="banner-power" onClick={() => read(true)}>
+            <b>
+              <span class="hidden">{ui('power.name')}</span> {ability}
+              <Icon name="right" />
+            </b>
+            <PowerSteps hero={episode.hero} />
+          </button>
         </div>
         <div class="banner-tools">
           <button type="button" class="pill" onClick={onBack}>
@@ -186,6 +194,7 @@ export function SetupScreen(props: Props) {
             : ui('setup.begin', { power: thousands(power(profile, level, points, worn)) })}
         </button>
       </div>
+      {reading && <PowerPage hero={episode.hero} onClose={() => read(false)} />}
       {warning && <UnusedSheet points={left} onStay={() => warn(false)} onBegin={onBegin} />}
     </main>
   );

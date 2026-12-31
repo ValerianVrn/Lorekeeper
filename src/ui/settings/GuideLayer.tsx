@@ -6,6 +6,7 @@ import { RARITIES } from '../../rules/constants.ts';
 import { useGame } from '../game.tsx';
 import { Laurels } from '../Laurels.tsx';
 import { Layer } from '../Layer.tsx';
+import { PowerSteps } from '../power/PowerSteps.tsx';
 import { type Entry, GUIDE, GUIDE_TABS, type GuideTab } from './guide.ts';
 import './settings.css';
 
@@ -41,7 +42,7 @@ export function GuideLayer({ tab: first, onClose }: { tab: GuideTab; onClose: ()
                 </span>
                 {name}
               </dt>
-              <dd>{text}</dd>
+              <dd>{entry.hero ? <PowerSteps hero={entry.id} /> : text}</dd>
             </div>
           );
         })}
@@ -50,7 +51,9 @@ export function GuideLayer({ tab: first, onClose }: { tab: GuideTab; onClose: ()
   );
 }
 
-function words(tab: GuideTab, { id, object }: Entry): [string, string] {
+function words(tab: GuideTab, { id, object, hero }: Entry): [string, string] {
+  if (hero)
+    return [`${greece.text(`heroes.${id}.name`)} : ${greece.text(`heroes.${id}.ability`)}`, ''];
   if (object && greece.items[object]) {
     const { stat = 'health', effect } = greece.items[object] ?? {};
     const does = effect ? ui(`setup.item-effect.${effect}`) : ui(`stats.${stat}`);
@@ -62,6 +65,7 @@ function words(tab: GuideTab, { id, object }: Entry): [string, string] {
 
 const SHAPES: Record<NonNullable<Entry['shape']>, () => ComponentChildren> = {
   gem: () => <span class="gem" />,
+  power: () => <i class="sample power-sample" />,
   health: () => (
     <span class="life-sample">
       <i class="sample" />

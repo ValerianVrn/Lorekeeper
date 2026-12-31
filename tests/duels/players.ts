@@ -12,19 +12,12 @@ import {
   heroAct,
   nextTurn,
   opponentAct,
-  secondsLeft,
+  opponentComesFirst,
   trickMultiplier,
 } from '../../src/rules/duel.ts';
 import { draw } from '../../src/rules/random.ts';
 
 export type Player = (state: DuelState, chance: () => number) => HeroAction;
-
-/** Will the opponent act before the hero's next turn? Both energy bars are visible */
-const opponentComesFirst = (state: DuelState) => {
-  const afterThis = { ...state, hero: { ...state.hero, energy: 0 } };
-  const { hero, opponent } = secondsLeft(afterThis);
-  return opponent < hero - 1e-9;
-};
 
 const aid = (state: DuelState, effect: string) => {
   const found = state.hero.aids.find((carried) => carried.effect === effect);

@@ -15,9 +15,9 @@ test('the first turn waits for the player, with buttons that say no number', asy
   await expect(page.getByText('Attaquer enlève de la vie')).toBeVisible();
   for (const action of await page.locator('.actions button').allInnerTexts())
     expect(action).not.toMatch(/\d/);
-  await expect(button(page, 'Juste retour')).toHaveAttribute('aria-disabled', 'true');
+  await expect(button(page, 'Coup pour coup')).toHaveAttribute('aria-disabled', 'true');
   await expectGoodScreen(page);
-  for (const name of ['Attaquer', 'Juste retour'])
+  for (const name of ['Attaquer', 'Coup pour coup'])
     await expect(button(page, name)).toBeInViewport({ ratio: 1 });
 
   // Nothing moves while the player thinks

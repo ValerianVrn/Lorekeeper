@@ -68,9 +68,9 @@ guide:
       name: Ruser
       text: "Renforce la prochaine attaque. Un coup reçu avant l’affaiblit, une garde l’annule"
     protect: { name: Se protéger, text: Presque plus de dégâts jusqu’au prochain tour }
-    ability: { name: Pouvoir du héros, text: "Unique à chaque héros. Il se recharge" }
-    dodge:
-      { name: Esquive, text: "Un coup reçu avant le prochain tour est évité, et rend de l’énergie" }
+    power:
+      { name: Pouvoir, text: "Unique à chaque héros. Il se recharge, et brille au meilleur moment" }
+    big-blow: { name: Grand coup, text: "Il se prépare un tour avant, et fait très mal" }
     hint: { name: Le texte, text: "Un grand coup se prépare. À lire avec attention" }
     eye: { name: Œil, text: "Un détail remarqué : il aide en duel, ou rapporte de l’XP" }
   symbols:
@@ -90,6 +90,7 @@ guide:
     help: { name: Aide, text: Ouvre cette page }
     expand: { name: Plein écran, text: Le jeu prend tout l’écran }
     shrink: { name: Quitter le plein écran, text: Le jeu revient dans sa fenêtre }
+    arrow: { name: Flèche, text: "Dans un pouvoir : ce qui se passe, puis ce qu’il fait" }
     left: { name: Précédent, text: "L’écran d’avant, ou l’affiche précédente" }
     right: { name: Suivant, text: L’affiche suivante }
     flag: { name: Signaler, text: Bientôt }
@@ -309,8 +310,13 @@ duel:
     attack: "Attaquer enlève de la vie tout de suite."
     trick: "Ruser rend l’attaque suivante bien plus forte. Un coup reçu avant l’affaiblit."
     protect: "Un grand coup se prépare. Se protéger en arrête presque tout."
-    ability: "Nouvelle action : {ability}. {effect}."
     aid: "{name} : sert une seule fois et prend un tour. {effect}."
+# The page of a hero's power. Its words are with the hero
+power:
+  name: Pouvoir
+  understood: Compris
+  # Read by a screen reader, when no moment is better
+  best: c’est le meilleur moment
 pause:
   open: Pause
   title: Pause

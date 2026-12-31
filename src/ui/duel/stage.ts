@@ -369,7 +369,7 @@ export class Stage {
     );
   }
 
-  /** Juste retour: the light goes back along an arc */
+  /** Coup pour coup: the light goes back along an arc */
   private giveBack(damage: number): Timing {
     const { x: fromX, y: fromY } = this.anchors.hero;
     const { x, y } = this.anchors.opponent;

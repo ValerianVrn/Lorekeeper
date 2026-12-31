@@ -169,7 +169,12 @@ export const episodeSchema = z.discriminatedUnion('kind', [battle, story]);
 
 export const heroesSchema = z.record(
   id,
-  z.strictObject({ profile: keysOf<Profile>(PROFILES), ability: keysOf<AbilityId>(ABILITIES) }),
+  z.strictObject({
+    profile: keysOf<Profile>(PROFILES),
+    ability: keysOf<AbilityId>(ABILITIES),
+    /** The page that explains it: the place behind the hero, and the icon of when to use it */
+    power: z.strictObject({ place: id, when: id }),
+  }),
 );
 export const opponentsSchema = z.record(
   id,
