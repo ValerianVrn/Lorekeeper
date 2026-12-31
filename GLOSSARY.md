@@ -58,7 +58,7 @@ _Avoid_: Turn, action points
 
 **Ability**:
 The one power unique to a protagonist, taken from their myth, which must recharge after use.
-_Avoid_: Special, skill
+_Avoid_: Special, skill. The player reads « Pouvoir »
 
 **Link**:
 One or two sentences shown with the name of a new place or moment, telling how the story got there.
@@ -74,6 +74,9 @@ A line of text suggesting that the opponent is preparing a big blow.
 
 **Level**:
 The player's rank, shared by all protagonists and raised with XP.
+
+**Tale level**:
+The strength of an episode in Easy. From lot 2c, it follows the number of other episodes finished.
 
 **XP**:
 What the player earns from episodes to raise their level.

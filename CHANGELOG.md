@@ -6,6 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- Design of lots 2b and 2c: the power of a hero, the club of Thésée, and the level of tales that follows the player
 - Orphée aux Enfers, the first story episode: the wedding and its torch, the snake, cape Ténare, Cerbère, the song before Hadès, the walk back up, five clues, six cards and the Lyre d'Orphée. The cycle Amours mythiques has its poster
 - One more effect for unique items: the first object used in a duel takes no time
 - Drawings of Orphée aux Enfers: Orphée, Eurydice alive and among the dead, Hyménée, a Naïade, Cerbère, four places, the poster of the Amours mythiques, the end of the tale and six cards

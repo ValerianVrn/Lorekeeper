@@ -36,7 +36,7 @@ Then, in order:
 
 `spec.md`, section 2, says what each lot adds and what the author judges.
 
-- **1a** one duel · **1b** the whole Minotaur episode · **2** three more episodes, made with the recipe · **audio** music and sounds · **3** the rest of Greece, cycle by cycle · **4** Norse, Egyptian and Celtic, one after another
+- **1a** one duel · **1b** the whole Minotaur episode · **2** three more episodes, made with the recipe · **2b** the power of a hero and the club · **2c** the level of tales · **2d** techniques · **2e** the sky · **2f** weapons · **audio** music and sounds · **3** the rest of Greece, cycle by cycle · **4** Norse, Egyptian and Celtic, one after another
 
 ### Lot 1a: validated by the author
 
@@ -50,7 +50,13 @@ The whole Minotaur episode, in three rounds: the tale and its screens; then rule
 
 **Answers still open** are with the questions of lot 2, below.
 
-### Lot 2: built on 2026-12-31, to play by the author
+### Lots 2b and 2c: approved on 2026-12-31, to build
+
+Defined in `docs/lots-2b-2c.md`. 2c starts when 2b is on `develop`, without waiting for the author, who plays both together.
+
+Lots 2d to 2f are being designed with the author: nothing of them is built before their own definition is approved.
+
+### Lot 2: played by the author on 2026-12-31
 
 Made with the recipe of `spec.md`, section 4. Everything is on `develop`:
 
@@ -59,7 +65,9 @@ Made with the recipe of `spec.md`, section 4. Everything is on `develop`:
 3. **Méduse**, with a new hero, Persée, and his ability
 4. **Orphée aux Enfers**, the first story episode, in the cycle Amours mythiques, open from the start
 
-Save codes and reports have their own lot, just before the public release. The audio lot and lot 3 start only once the author has validated this one.
+"Very nice." The remarks that were small are done: health bars, the tooth of the Grées, the fire. The others became lots 2b to 2f, which come before the audio lot and lot 3, because the 45 other Greek tales will be built on these rules.
+
+Save codes and reports have their own lot, just before the public release.
 
 **What to play**
 

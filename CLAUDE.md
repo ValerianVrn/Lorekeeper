@@ -2,7 +2,7 @@
 
 A free web RPG to learn the world's mythologies by playing them: illustrated scenes, choices, duels, items and a card collection.
 
-**Current stage: lot 2 is built** and waits for the author to play it: La route d'Athènes, Méduse and Orphée aux Enfers, the first story episode (`docs/roadmap.md`). Lot 1b, the whole Minotaur episode, is validated. Nothing of lot 3 starts before the author validates lot 2.
+**Current stage: lots 2b and 2c**, defined in `docs/lots-2b-2c.md`: the power of a hero and Thésée's club, then the level of tales. Lot 2 has been played by the author. Lots 2d to 2f (techniques, sky, weapons) are still being designed: build nothing of them. Lot 3 comes after them.
 
 ## Key documents
 
