@@ -6,6 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- The level of a tale follows the number of other tales finished, in any mythology, so that any tale can be the next one and stays a challenge. The first win at a difficulty fixes its level for good, and Easy never asks for more than the player has. « Jouer » shows the level. The save has a new format, which reads the older ones
 - The power of a hero has its own page: why this hero has it, when to use it and what it does. It opens once in a duel, and again from the hero setup and the pause. Its button is gold and glows at the best moment. The power of Thésée is now called « Coup pour coup »
 - Thésée holds the club of Périphétès on the road, from the Isthmus to the river before Athens, and swings it in his duels
 - Design of lots 2b and 2c: the power of a hero, the club of Thésée, and the level of tales that follows the player

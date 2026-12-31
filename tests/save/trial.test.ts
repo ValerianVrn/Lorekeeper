@@ -20,6 +20,8 @@ test('a lent player owns what the tales give up to that level', () => {
     medusa: { easy: 1, medium: 1 },
   });
   expect(strong?.outfits.theseus?.items).toEqual(['ariadne-crown', 'hades-cap']);
+  // The levels they were won at, when a new player meets each tale
+  expect(strong?.levels.medusa).toEqual({ easy: 4, medium: 7 });
   // Each hero only wears what works for them
   expect(strong?.outfits.perseus?.items).toEqual(['kibisis', 'hades-cap']);
 });

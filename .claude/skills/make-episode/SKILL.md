@@ -26,7 +26,7 @@ Runs `spec.md` section 4 for one episode. The author has approved the list and i
 
 A story episode skips step 3, except for its unique item, whose effect is set with `duel-balance`. A story episode has no `episodesBefore` and no hero in `heroes.yaml`: only a name in the shared texts.
 
-3, 4 and 5 can run together once 2 is written. The tale is playable as soon as its `episode.yaml` is on `develop`: until then it shows « Bientôt », so steps 3, 4, 6 and 7 arrive in one pull request. When the tale is not the last of the list, the `episodesBefore` of those after it, and their duels, change in that same pull request. For a cycle, make its episodes in the order of the list; several can be in progress if they do not share a new hero.
+3, 4 and 5 can run together once 2 is written. The tale is playable as soon as its `episode.yaml` is on `develop`: until then it shows « Bientôt », so steps 3, 4, 6 and 7 arrive in one pull request. `episodesBefore` is the number of tales a new player has finished when they meet it; a new tale never changes the numbers of the others. For a cycle, make its episodes in the order of the list; several can be in progress if they do not share a new hero.
 
 ## When something does not fit
 

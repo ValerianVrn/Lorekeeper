@@ -23,7 +23,7 @@ const pick = <Entry>(table: Record<string, Entry>, id: string): Entry => {
 
 export function duelSetup(
   mythology: Pick<Mythology, 'heroes' | 'opponents' | 'items' | 'aids'>,
-  episode: Pick<LoadedBattle, 'hero' | 'episodesBefore'>,
+  episode: Pick<LoadedBattle, 'hero'>,
   duel: Duel,
   preparation: Preparation,
   /** `recommended`: the level this difficulty asks for */

@@ -86,7 +86,7 @@ test('a run that was left is offered again, or replaced after a warning', async 
   await button(page, 'Pause').click();
   await button(page, 'Quitter le conte').click();
   // With the laurels of its difficulty, which only a screen reader names
-  await expect(button(page, 'Reprendre')).toHaveText(/^ReprendreFacile$/);
+  await expect(button(page, 'Reprendre')).toHaveText(/^ReprendreFacileniveau 1$/);
   await expect(button(page, 'Reprendre').locator('.wreaths .icon:visible')).toHaveCount(1);
   await expectGoodScreen(page);
 
@@ -166,4 +166,34 @@ test('a poster fills the width: nothing of the next one shows', async ({ page })
     expect(pages[1]).toBeGreaterThanOrEqual(page.viewportSize()?.width ?? 0);
     if (next) await button(page, next).click();
   }
+});
+
+test('the level of a tale follows the tales finished, and stays the same once it has begun', async ({
+  page,
+}) => {
+  // The road to Athens is finished: Le Minotaure is the second tale, of level 3
+  await openSetup(page, 4);
+  await expect(button(page, 'Facile')).toContainText('1 125');
+  await button(page, 'Retour').click();
+  const go = poster(page).locator('.button.main');
+  await page.locator('.tale').filter({ hasText: 'Le Minotaure' }).click();
+  // Medium is open too, but asks for more than the player has
+  await expect(go).toHaveText(/^Jouer.*niveau 3$/);
+  await go.click();
+  await button(page, 'Facile').click();
+  await leaveSetup(page);
+  // Two more tales, finished in the meantime
+  await page.evaluate(() => {
+    const save = JSON.parse(localStorage.getItem('lorekeeper-trial-4') ?? '');
+    save.stories = { orpheus: { finished: 1, clues: [] }, echo: { finished: 1, clues: [] } };
+    localStorage.setItem('lorekeeper-trial-4', JSON.stringify(save));
+  });
+  await page.reload();
+  await button(page, 'Entrer').click();
+  await expect(go).toHaveText(/^Reprendre.*niveau 3$/);
+  // Easy is won: its level is fixed. Medium goes on
+  await button(page, 'Recommencer').click();
+  await page.getByRole('dialog').getByRole('button', { name: 'Recommencer' }).click();
+  await expect(button(page, 'Facile')).toContainText('1 125');
+  await expect(page.locator('.difficulty.medium')).toContainText('1 625');
 });

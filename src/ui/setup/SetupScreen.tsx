@@ -3,8 +3,8 @@ import { Icon } from '../../art/icons.tsx';
 import { FIGURES, PLACES } from '../../art/registry.tsx';
 import type { Preparation } from '../../battle.ts';
 import { greece, type LoadedBattle, ui } from '../../content.ts';
-import { winsOf } from '../../game.ts';
-import { DIFFICULTIES, STATS, type Stat } from '../../rules/constants.ts';
+import { levelOf, winsOf } from '../../game.ts';
+import { DIFFICULTIES, type Difficulty, STATS, type Stat } from '../../rules/constants.ts';
 import { isOpen } from '../../rules/progress.ts';
 import {
   canAddPoint,
@@ -14,10 +14,8 @@ import {
   pointsAt,
   power,
   reachablePoints,
-  recommendedLevel,
   recommendedPower,
   type StatItem,
-  taleLevel,
 } from '../../rules/stats.ts';
 import { thousands } from '../../texts.ts';
 import { useGame } from '../game.tsx';
@@ -36,18 +34,22 @@ interface Props {
   episode: LoadedBattle;
   preparation: Preparation;
   onChange: (preparation: Preparation) => void;
-  /** After a defeat in Easy: the difficulty stays, and the duel starts again */
-  resuming?: boolean;
+  /** After a defeat in Easy: the difficulty and its level stay, and the duel starts again */
+  runLevel?: number | undefined;
   onBack: () => void;
   onCollection: () => void;
   onBegin: () => void;
 }
 
 export function SetupScreen(props: Props) {
-  const { episode, preparation, onChange, resuming = false, onBack, onCollection, onBegin } = props;
+  const { episode, preparation, onChange, runLevel, onBack, onCollection, onBegin } = props;
   const { level, points, items, difficulty } = preparation;
   const title = useTitleFocus();
-  const wins = winsOf(useGame().save, episode.id);
+  const { save } = useGame();
+  const wins = winsOf(save, episode.id);
+  const resuming = runLevel !== undefined;
+  const levelAt = (each: Difficulty) =>
+    each === difficulty && resuming ? runLevel : levelOf(save, episode.id, each);
   const [explaining, explain] = useState(false);
   const [warning, warn] = useState(false);
   const [reading, read] = useState(false);
@@ -61,7 +63,6 @@ export function SetupScreen(props: Props) {
   });
   const stats = heroStats(profile, level, points, worn);
   const left = pointsAt(level) - placedPoints(points);
-  const tale = taleLevel(episode.episodesBefore);
   const [duel] = episode.duels;
   const place = (stat: Stat, wanted: number) => {
     const placed = Math.max(0, Math.min(wanted, reachablePoints(level, points, stat)));
@@ -172,7 +173,7 @@ export function SetupScreen(props: Props) {
               >
                 <Laurels difficulty={each} />
                 {open ? (
-                  <small>{thousands(recommendedPower(recommendedLevel(tale, each)))}</small>
+                  <small>{thousands(recommendedPower(levelAt(each)))}</small>
                 ) : (
                   <small class="shut">
                     <Icon name="lock" />
