@@ -6,6 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- Design of Orphée aux Enfers
 - Méduse, the first tale of the Persée cycle, with a new hero: Sériphos, the Grées, the nymphs, the field of stone, a duel against the snakes and the gaze of a sleeping Gorgon, eight cards and three items
 - Les sandales ailées, the ability of Persée: a dodge, with its icon, its wings and its line in « Comment jouer ». Two more item effects, and an opponent who strikes with a look
 - Research and design of Méduse
