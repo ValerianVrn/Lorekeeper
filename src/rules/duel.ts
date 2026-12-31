@@ -127,7 +127,7 @@ export type DuelEvent =
   /** `swift`: the turn is not used up */
   | { type: 'protect'; who: Side; swift?: true }
   | { type: 'prepare' }
-  | { type: 'aid'; id: string; effect: AidEffect; healed: number }
+  | { type: 'aid'; id: string; effect: AidEffect; healed: number; swift?: true }
   | { type: 'end'; winner: Side };
 
 type Step = [state: DuelState, events: DuelEvent[]];
@@ -353,6 +353,9 @@ export function heroAct(before: DuelState, action: HeroAction): Step {
   if (!canAct(before, action)) throw new Error(`Not possible now: ${JSON.stringify(action)}`);
   if (action === 'protect' && before.hero.itemEffects.includes('swift-guard'))
     return guardAtOnce(before);
+  // The first object, with the right item: the opponent stops to listen, and the turn is not used up
+  if (isAid(action) && before.hero.itemEffects.includes('swift-aid'))
+    return useAid(before, action.use, true);
   const hero = {
     ...before.hero,
     energy: 0,
@@ -416,8 +419,14 @@ export function heroAct(before: DuelState, action: HeroAction): Step {
     return hitOpponent(after, 'ability', abilityDamage(before));
   }
 
-  const aid = hero.aids.find(({ id }) => id === action.use) as Aid;
-  const healed = healing(before, aid.effect);
+  return useAid(state, action.use);
+}
+
+/** An object leaves the hero's hands. `swift`: it takes no time, and the hero acts right after */
+function useAid(state: DuelState, id: string, swift = false): Step {
+  const { hero, opponent } = state;
+  const aid = hero.aids.find((carried) => carried.id === id) as Aid;
+  const healed = healing(state, aid.effect);
   const used = hero.aids.indexOf(aid);
   return [
     {
@@ -428,13 +437,12 @@ export function heroAct(before: DuelState, action: HeroAction): Step {
         lastLoss: aid.effect === 'recover' ? 0 : hero.lastLoss,
         wine: hero.wine || aid.effect === 'strengthen',
         aids: hero.aids.filter((_, index) => index !== used),
+        itemEffects: hero.itemEffects.filter((effect) => !swift || effect !== 'swift-aid'),
       },
       opponent:
-        aid.effect === 'cancel'
-          ? { ...state.opponent, preparing: false, secondCharge: false }
-          : state.opponent,
+        aid.effect === 'cancel' ? { ...opponent, preparing: false, secondCharge: false } : opponent,
     },
-    [{ type: 'aid', id: aid.id, effect: aid.effect, healed }],
+    [{ type: 'aid', id: aid.id, effect: aid.effect, healed, ...(swift && { swift }) }],
   ];
 }
 

@@ -295,6 +295,27 @@ test('with the horn, the first guard takes no time, and covers the next action t
   expect(nextTurn(act(after, 'protect')).seconds).toBeGreaterThan(0);
 });
 
+test('with the lyre, the first object used takes no time, and the second one does', () => {
+  const aids = [
+    { id: 'moly', effect: 'cancel' as const },
+    { id: 'maron-wine', effect: 'strengthen' as const },
+    { id: 'ambrosia', effect: 'heal' as const },
+  ];
+  const ready = advance(createDuel(setup({ itemEffects: ['swift-aid'], aids })), 3);
+  const guarded = { ...ready, hero: { ...ready.hero, protected: true, recharge: 2 } };
+  const warned = { ...guarded, opponent: { ...guarded.opponent, preparing: true } };
+  const [used, events] = heroAct(warned, { use: 'moly' });
+  expect(events).toEqual([{ type: 'aid', id: 'moly', effect: 'cancel', healed: 0, swift: true }]);
+  expect(used.opponent.preparing).toBe(false);
+  // Nothing else has moved: his guard is still up, and he acts now
+  expect(used.hero).toMatchObject({ protected: true, recharge: 2, itemEffects: [] });
+  expect(used.turns).toBe(warned.turns);
+  expect(nextTurn(used)).toEqual({ who: 'hero', seconds: 0 });
+  const [again] = heroAct(used, { use: 'maron-wine' });
+  expect(again.turns).toBe(used.turns + 1);
+  expect(nextTurn(again).seconds).toBeGreaterThan(0);
+});
+
 test('an answer can lower the defense of the opponent, or make their big blows plain', () => {
   const plain = createDuel(setup());
   const duel = createDuel(

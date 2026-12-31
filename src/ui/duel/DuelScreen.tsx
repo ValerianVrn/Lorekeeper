@@ -291,6 +291,7 @@ export function DuelScreen(props: Props) {
         <AidSheet
           id={reading}
           canUse={choosing && canAct(state, { use: reading })}
+          swift={state.hero.itemEffects.includes('swift-aid')}
           onUse={() => choose({ use: reading })}
           onClose={() => read(undefined)}
         />

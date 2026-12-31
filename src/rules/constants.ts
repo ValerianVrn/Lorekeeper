@@ -42,6 +42,7 @@ export const ITEM_EFFECTS = [
   'charge-breaker',
   'double-trick',
   'last-stroke',
+  'swift-aid',
 ] as const;
 export type ItemEffect = (typeof ITEM_EFFECTS)[number];
 /** « last-stroke »: an attack ends the duel when the opponent has no more than this share left */

@@ -248,6 +248,7 @@ setup:
     charge-breaker: "Première attaque contre un grand coup préparé : elle l’annule"
     double-trick: "Première ruse : elle sert pour deux attaques"
     last-stroke: "Adversaire presque vaincu : une attaque suffit"
+    swift-aid: "Premier objet utilisé en duel : il ne prend pas de tour"
   # What each stat changes. The screen adds how much, in percent, from the rules
   effect:
     health: Santé
@@ -301,6 +302,7 @@ duel:
   use: Utiliser
   keep: Garder
   once: Sert une seule fois et prend un tour.
+  once-swift: "Sert une seule fois. Grâce à un objet porté, il ne prend pas de tour."
   fallen: Tu tombes.
   # The first duel introduces each action once, when it becomes useful
   first:
