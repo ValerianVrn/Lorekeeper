@@ -60,7 +60,7 @@ Defined in `docs/lot-2e.md`, whose rules are now in `spec.md` (3.1 to 3.9 and «
 
 - La route d'Athènes as a new player, in a private window: the rewards name L'Agenouillé, and « Constellations » appears on the first page
 - Your own save: two stars for each level wait to be lit, and one Eau du Léthé is there for each tale won in Difficile
-- `?niveau=9`, with 16 stars to light: L'Agenouillé gives one more place for items, La Couronne lets one choice be made again
+- `?niveau=9`, with 16 stars to light: L'Agenouillé gives one more place for items, La Couronne boréale lets one choice be made again
 - `?niveau=12` for Medium and Hard, with what the whole constellations give
 
 **What to judge**

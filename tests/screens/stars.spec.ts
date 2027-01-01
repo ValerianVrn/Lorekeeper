@@ -1,5 +1,12 @@
+import { readFileSync } from 'node:fs';
 import type { Page } from '@playwright/test';
+import { parse } from 'yaml';
+import type { Constellations } from '../../content/schema.ts';
 import { expect, expectGoodScreen, play, test } from './helpers.ts';
+
+const read = (file: string) => parse(readFileSync(`content/greek/${file}.yaml`, 'utf8'));
+const CONSTELLATIONS = read('constellations') as Constellations;
+const NAMES = read('texts.fr').constellations as Record<string, { name: string }>;
 
 const button = (page: Page, name: string | RegExp) =>
   page.getByRole('button', { name, exact: typeof name === 'string' });
@@ -29,6 +36,11 @@ test('a star is lit by a tap, gives its stat, and can be taken back until the ma
 }) => {
   await openMap(page, 4);
   await turnTo(page, 'L’Agenouillé');
+  // The ancient name, then the one of today
+  await expect(page.locator('.star-name p')).toHaveText([
+    'Hercule aujourd’hui',
+    'La route d’Athènes',
+  ]);
   await waiting(page, '6 étoiles à allumer');
   await expectGoodScreen(page);
   // One end of the figure first: the others touch no lit star yet
@@ -97,7 +109,7 @@ test('the pages turn with the arrows, the keys and a swipe; a closed one says it
   await openMap(page, 1);
   await expect(title(page)).toHaveText('L’Agenouillé');
   await button(page, 'Constellation suivante').click();
-  await expect(title(page)).toHaveText('La Couronne');
+  await expect(title(page)).toHaveText('La Couronne boréale');
   await expect(page.locator('.star-gift')).toHaveText('FerméeConte : Le Minotaure');
   await expect(star(page, /./)).toHaveCount(0);
   await expectGoodScreen(page);
@@ -119,6 +131,38 @@ test('the pages turn with the arrows, the keys and a swipe; a closed one says it
   await expectGoodScreen(page);
   await button(page, 'Rapprocher').click();
   await expect(title(page)).toHaveText('L’Agenouillé');
+});
+
+test('on the whole map, a tap in the middle of a figure opens it, and no name is cut or covers a star', async ({
+  page,
+}) => {
+  // Every tap goes at once
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await openMap(page, 1);
+  const names = CONSTELLATIONS.map(({ id }) => NAMES[id]?.name ?? '');
+  await button(page, 'Voir toutes les constellations').click();
+  const wrong = await page.evaluate(() => {
+    const box = (element: Element | null) => element?.getBoundingClientRect() ?? new DOMRect();
+    const low = box(document.querySelector('.star-low')).top;
+    const stars = [...document.querySelectorAll('.star-dot, .closed-star')].map(box);
+    return [...document.querySelectorAll('.constellation-name tspan')].flatMap((line) => {
+      const { left, right, top, bottom } = box(line);
+      const cut = left < 0 || right > innerWidth || top < 0 || bottom > low;
+      const covers = stars.some(
+        (star) =>
+          star.left < right && star.right > left && star.top < bottom - 2 && star.bottom > top + 2,
+      );
+      return cut || covers ? [line.textContent] : [];
+    });
+  });
+  expect(wrong).toEqual([]);
+  for (const [place, { id }] of CONSTELLATIONS.entries()) {
+    const figure = await page.locator(`[data-constellation="${id}"] .star-lines`).boundingBox();
+    if (!figure) throw new Error(`No figure: ${id}`);
+    await page.mouse.click(figure.x + figure.width / 2, figure.y + figure.height / 2);
+    await expect(title(page)).toHaveText(names[place] ?? '');
+    await button(page, 'Voir toutes les constellations').click();
+  }
 });
 
 test('the keyboard lights a star, and the hero setup shows what has grown', async ({ page }) => {
@@ -192,7 +236,7 @@ test('« Eau du Léthé » puts out a constellation after a question, and its st
   });
   await page.reload();
   await page.locator('.map-button').click();
-  await turnTo(page, 'La Couronne');
+  await turnTo(page, 'La Couronne boréale');
   // Nothing is lit there
   await expect(button(page, 'Eau du Léthé : 1')).toBeDisabled();
   await turnTo(page, 'L’Agenouillé');

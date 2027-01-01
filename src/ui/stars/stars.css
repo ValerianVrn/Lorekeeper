@@ -344,13 +344,17 @@
 }
 .star-name h2 {
   margin-top: 0.35rem;
-  font-size: 1.6rem;
+  font-size: min(1.6rem, 7.5vw);
+  text-wrap: balance;
   color: #f4e6c0;
   text-shadow: 0 0 14px #ffc65c55;
 }
 .star-name p {
   font-size: 1rem;
   color: #b9c1ec;
+}
+.star-name .today {
+  font-size: 0.85rem;
 }
 .star-name .closed h2 {
   color: #b3b6c8;

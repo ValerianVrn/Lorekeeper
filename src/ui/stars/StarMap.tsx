@@ -38,8 +38,16 @@ const DUST = Array.from({ length: 260 }, (_, index) => ({
   light: 0.2 + (index % 4) * 0.13,
 }));
 
-/** In rem: the bar, the name and the tale, then a star */
+/** In rem: the bar, the name and the tale, then a star. Longer words push the star down */
 const NAME = 8.2;
+const UNDER_NAME = 1.2;
+
+/** On the whole map, a long name takes two lines */
+const LONG_NAME = 14;
+function linesOf(name: string): string[] {
+  const cut = name.lastIndexOf(' ');
+  return name.length > LONG_NAME && cut > 0 ? [name.slice(0, cut), name.slice(cut + 1)] : [name];
+}
 
 /** Every constellation in one drawing: the camera goes from one to another */
 export function StarMap(props: Props) {
@@ -49,15 +57,13 @@ export function StarMap(props: Props) {
   const [size, setSize] = useState<Size>({ width: 360, height: 480 });
   const camera = useRef<View>(undefined);
   const shown = at === undefined ? undefined : constellations[at];
-  const target = shown ? closeView(shown, size) : wholeView(constellations, size);
 
   useLayoutEffect(() => {
     const room = frame.current;
     if (!room) return;
     const measure = () => {
       const { clientWidth: width, clientHeight: height } = room;
-      const rem = Number.parseFloat(getComputedStyle(document.documentElement).fontSize);
-      if (width && height) setSize({ width, height, name: NAME * rem });
+      if (width && height) setSize({ width, height });
     };
     measure();
     const observer = new ResizeObserver(measure);
@@ -68,8 +74,16 @@ export function StarMap(props: Props) {
   /** The window alone changes the view at once */
   const last = useRef(at);
   useLayoutEffect(() => {
-    const drawing = frame.current?.querySelector('svg');
-    if (!drawing) return;
+    const room = frame.current;
+    const drawing = room?.querySelector('svg');
+    if (!drawing || !room) return;
+    const rem = Number.parseFloat(getComputedStyle(document.documentElement).fontSize);
+    const words =
+      room.parentElement?.querySelector('.star-name')?.getBoundingClientRect().bottom ?? 0;
+    const under = words - room.getBoundingClientRect().top + UNDER_NAME * rem;
+    const target = shown
+      ? closeView(shown, { ...size, name: Math.max(NAME * rem, under) })
+      : wholeView(constellations, size);
     const look = (view: View) => {
       camera.current = view;
       drawing.setAttribute('viewBox', view.map((value) => value.toFixed(2)).join(' '));
@@ -271,6 +285,7 @@ interface NameProps {
 function Name({ of: { stars, 'name-shift': shift = 0 }, name, state, kind, onPress }: NameProps) {
   const { left, right, top, bottom } = edgesOf(stars);
   const middle = (left + right) / 2;
+  const lines = linesOf(name);
   return (
     // biome-ignore lint/a11y/useSemanticElements: a button cannot be drawn in an SVG
     <g
@@ -290,11 +305,15 @@ function Name({ of: { stars, 'name-shift': shift = 0 }, name, state, kind, onPre
         x={middle - Math.max(110, (right - left) / 2 + 20)}
         y={top - 25}
         width={Math.max(220, right - left + 40)}
-        height={bottom - top + 85}
+        height={bottom - top + 48 + 37 * lines.length}
         rx="30"
       />
       <text x={middle + shift} y={bottom + 48}>
-        {name}
+        {lines.map((line, index) => (
+          <tspan key={line} x={middle + shift} dy={index && '1em'}>
+            {line}
+          </tspan>
+        ))}
       </text>
     </g>
   );
