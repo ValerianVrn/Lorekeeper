@@ -71,15 +71,17 @@
 <text x="1031" y="1070" fill="#e9ecff" font-size="30">Le Lion</text>
 </g>
 <g id="dragon">
-<path d="M470 65L341 100M341 100L273 160M273 160L190 100M190 100L85 80M85 80L140 160M140 160L185 212" stroke="#7f8bd0" stroke-width="2.5" fill="none"/>
-<circle cx="470" cy="65" r="7" fill="#b3de95" stroke="#b3de95" stroke-width="3"/>
-<circle cx="341" cy="100" r="7" fill="#12142f" stroke="#ffb866" stroke-width="3"/>
-<circle cx="273" cy="160" r="7" fill="#12142f" stroke="#b3de95" stroke-width="3"/>
-<circle cx="190" cy="100" r="7" fill="#12142f" stroke="#ffb866" stroke-width="3"/>
-<circle cx="85" cy="80" r="10" fill="#12142f" stroke="#b3de95" stroke-width="3"/>
-<circle cx="140" cy="160" r="10" fill="#12142f" stroke="#fff0a6" stroke-width="3"/>
-<circle cx="185" cy="212" r="10" fill="#12142f" stroke="#b3de95" stroke-width="3"/>
-<text x="277.5" y="258" fill="#e9ecff" font-size="30">Le Dragon</text>
+<path d="M421 102L336 178M336 178L267 214M267 214L220 181M220 181L205 126M205 126L162 55M162 55L139 147M139 147L139 204M139 204L90 176M90 176L139 147" stroke="#7f8bd0" stroke-width="2.5" fill="none"/>
+<circle cx="421" cy="102" r="7" fill="#b3de95" stroke="#b3de95" stroke-width="3"/>
+<circle cx="336" cy="178" r="7" fill="#12142f" stroke="#ffb866" stroke-width="3"/>
+<circle cx="267" cy="214" r="7" fill="#12142f" stroke="#b3de95" stroke-width="3"/>
+<circle cx="220" cy="181" r="7" fill="#12142f" stroke="#ffb866" stroke-width="3"/>
+<circle cx="205" cy="126" r="7" fill="#12142f" stroke="#b3de95" stroke-width="3"/>
+<circle cx="162" cy="55" r="7" fill="#12142f" stroke="#ffb866" stroke-width="3"/>
+<circle cx="139" cy="147" r="10" fill="#12142f" stroke="#b3de95" stroke-width="3"/>
+<circle cx="139" cy="204" r="10" fill="#12142f" stroke="#fff0a6" stroke-width="3"/>
+<circle cx="90" cy="176" r="10" fill="#12142f" stroke="#b3de95" stroke-width="3"/>
+<text x="255.5" y="260" fill="#e9ecff" font-size="30">Le Dragon</text>
 </g>
 <g id="pegasus">
 <path d="M893 296L826 337M826 337L746 286M746 286L686 238M686 238L510 238M510 238L522 85M522 85L689 96M689 96L686 238M689 96L834 126M834 126L892 123M689 96L742 73M742 73L827 40" stroke="#7f8bd0" stroke-width="2.5" fill="none"/>
@@ -97,15 +99,16 @@
 <text x="701.5" y="383" fill="#e9ecff" font-size="30">Pégase</text>
 </g>
 <g id="argo">
-<path d="M1110 1290L1020 1350M1020 1350L940 1350M940 1350L870 1295M870 1295L880 1205M880 1205L955 1230M955 1230L985 1160M955 1230L1020 1350" stroke="#7f8bd0" stroke-width="2.5" fill="none"/>
-<circle cx="1110" cy="1290" r="7" fill="#ff9a86" stroke="#ff9a86" stroke-width="3"/>
-<circle cx="1020" cy="1350" r="7" fill="#12142f" stroke="#ffb866" stroke-width="3"/>
-<circle cx="940" cy="1350" r="7" fill="#12142f" stroke="#ff9a86" stroke-width="3"/>
-<circle cx="870" cy="1295" r="7" fill="#12142f" stroke="#ffb866" stroke-width="3"/>
-<circle cx="880" cy="1205" r="10" fill="#12142f" stroke="#ff9a86" stroke-width="3"/>
-<circle cx="955" cy="1230" r="10" fill="#12142f" stroke="#dcaeff" stroke-width="3"/>
-<circle cx="985" cy="1160" r="10" fill="#12142f" stroke="#ff9a86" stroke-width="3"/>
-<text x="990" y="1396" fill="#e9ecff" font-size="30">Le Navire Argo</text>
+<path d="M1046 1190L899 1222M899 1222L843 1237M843 1237L821 1185M821 1185L824 1093M824 1093L914 1119M914 1119L924 1057M924 1057L1004 1040M914 1119L899 1222" stroke="#7f8bd0" stroke-width="2.5" fill="none"/>
+<circle cx="1046" cy="1190" r="7" fill="#ff9a86" stroke="#ff9a86" stroke-width="3"/>
+<circle cx="899" cy="1222" r="7" fill="#12142f" stroke="#ffb866" stroke-width="3"/>
+<circle cx="843" cy="1237" r="7" fill="#12142f" stroke="#ff9a86" stroke-width="3"/>
+<circle cx="821" cy="1185" r="7" fill="#12142f" stroke="#ffb866" stroke-width="3"/>
+<circle cx="824" cy="1093" r="7" fill="#12142f" stroke="#ffb866" stroke-width="3"/>
+<circle cx="914" cy="1119" r="10" fill="#12142f" stroke="#ff9a86" stroke-width="3"/>
+<circle cx="924" cy="1057" r="10" fill="#12142f" stroke="#dcaeff" stroke-width="3"/>
+<circle cx="1004" cy="1040" r="10" fill="#12142f" stroke="#ff9a86" stroke-width="3"/>
+<text x="933.5" y="1283" fill="#e9ecff" font-size="30">Le Navire Argo</text>
 </g>
 <g id="twins">
 <path d="M780 880L720 830M720 830L620 765M620 765L580 830M580 830L640 890M640 890L695 935M695 935L755 985" stroke="#7f8bd0" stroke-width="2.5" fill="none"/>

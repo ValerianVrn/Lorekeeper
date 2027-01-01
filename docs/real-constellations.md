@@ -1,6 +1,6 @@
 # Real figures for the constellations
 
-Approved by the author on 2027-01-01. It corrects section 2 of `docs/lot-2e.md`, which limited every constellation to seven stars: the figures were poorer than the real ones, and the first four were drawn by eye. **Built**: its rules are in `spec.md`, 3.9, `docs/screens.md` and `docs/greek-cycles.md`. What was settled while building, and the results, are in `docs/roadmap.md`.
+Approved by the author on 2027-01-01. It corrects section 2 of `docs/lot-2e.md`, which limited every constellation to seven stars: the figures were poorer than the real ones, and the first four were drawn by eye. **Built**: its rules are in `spec.md`, 3.9, `docs/screens.md` and `docs/greek-cycles.md`. What was settled while building, and the results, are in `docs/roadmap.md`. Le Dragon and Le Navire Argo are defined again in `docs/lot-2e-corrections.md`.
 
 Drawing: `docs/art/mockups/lot-2e/real-constellations.svg`. A filled circle is the first star, a large one is worth two points.
 
