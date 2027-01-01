@@ -36,7 +36,8 @@ test('the power opens its page before the first turn it can be used, once', asyn
   await page.waitForTimeout(500);
   expect(await page.locator('.lives').innerHTML()).toBe(lives);
   await button(page, 'Compris').click();
-  await expect(power).toHaveCount(0);
+  // A closed dialog is hidden just before the game keeps that it was read: gone, it is kept
+  await expect(page.locator('.power-page')).toHaveCount(0);
   // Then the first lesson on the other actions
   await expect(page.getByText('But : Atteindre Méduse')).toBeVisible();
   await page.reload();
