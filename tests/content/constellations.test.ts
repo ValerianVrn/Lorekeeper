@@ -4,7 +4,7 @@ import { parse } from 'yaml';
 import { constellationsSchema } from '../../content/schema.ts';
 import { FIGURES } from '../../src/art/registry.tsx';
 import { greece } from '../../src/content.ts';
-import { STATS } from '../../src/rules/constants.ts';
+import { STATS, TECHNIQUE_IDS } from '../../src/rules/constants.ts';
 import { light } from '../../src/rules/stars.ts';
 
 const { constellations, cycles, episodes } = greece;
@@ -50,6 +50,32 @@ test('an ability comes with its tale, neither before nor after', () => {
   }
   const abilities = constellations.flatMap(({ ability }) => ability ?? []);
   expect(new Set(abilities).size).toBe(abilities.length);
+});
+
+test('the name of an ability belongs to nothing else, not even those still to come', () => {
+  const rows = readFileSync('docs/greek-cycles.md', 'utf8').split('\n## ');
+  const map = rows.find((part) => part.startsWith('Constellations\n'))?.split('\n') ?? [];
+  const planned = map
+    .filter((line) => /^\| .+ \| \d+ \|/.test(line))
+    .map((line) => line.split(' | ')[4]?.replaceAll("'", '’') ?? '');
+  expect(planned).toHaveLength(12);
+  const shown = constellations
+    .filter(({ ability }) => ability)
+    .map(({ id }) => greece.text(`constellations.${id}.ability`));
+  for (const name of shown) expect(planned).toContain(name);
+  const names = (kind: string, ids: object, key = 'name') =>
+    Object.keys(ids).map((id) => greece.text(`${kind}.${id}.${key}`));
+  const fighters = Object.entries(greece.heroes).filter(([, { ability }]) => ability);
+  const others = [
+    ...names('items', greece.items),
+    ...names('aids', greece.aids),
+    ...TECHNIQUE_IDS.map((id) => greece.text(`techniques.${id}.name`)),
+    ...names('heroes', Object.fromEntries(fighters), 'ability'),
+    ...names('opponents', greece.opponents, 'habit'),
+  ];
+  expect(others.length).toBeGreaterThan(25);
+  for (const name of new Set([...planned, ...shown])) expect(others).not.toContain(name);
+  expect(new Set(planned).size).toBe(planned.length);
 });
 
 describe.each(constellations)('$id', (constellation) => {

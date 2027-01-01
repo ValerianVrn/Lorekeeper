@@ -26,7 +26,7 @@ test('the first win: the end of the story, then everything it gives', async ({ p
   // Two stars for each level, and the part of the map that the tale opens
   await expect(page.locator('.grown-stars')).toHaveText(/^\+6 ?étoiles$/);
   await expect(page.locator('.new-constellation')).toHaveText(
-    'Nouvelle constellationLa Couronne boréale',
+    'Nouvelle constellationLa Couronne boréaleDemi-tour',
   );
   await expect(page.locator('.reasons li')).toHaveText([/Conte fini en Facile\+600 XP/]);
   await expect(page.locator('.won-cards li')).toHaveText([/^Le MinotaureConte terminé$/]);

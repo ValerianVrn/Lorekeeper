@@ -2,12 +2,13 @@ import type { ComponentChildren } from 'preact';
 import { useState } from 'preact/hooks';
 import { Icon, OBJECTS, PauseIcon, StarGem } from '../../art/icons.tsx';
 import { greece, ui } from '../../content.ts';
-import { worldOf } from '../../game.ts';
+import { openConstellations, worldOf } from '../../game.ts';
 import { RARITIES } from '../../rules/constants.ts';
 import { useGame } from '../game.tsx';
 import { Laurels } from '../Laurels.tsx';
 import { Layer } from '../Layer.tsx';
 import { PowerSteps } from '../power/PowerSteps.tsx';
+import { abilityText } from '../stars/abilities.ts';
 import { LittleConstellation } from '../stars/Little.tsx';
 import { type Entry, GUIDE, GUIDE_TABS, type GuideTab } from './guide.ts';
 import './settings.css';
@@ -17,6 +18,7 @@ export function GuideLayer({ tab: first, onClose }: { tab: GuideTab; onClose: ()
   const [tab, setTab] = useState(first);
   const { save } = useGame();
   const { items, techniques } = worldOf(save, greece);
+  const open = openConstellations(save, greece);
   return (
     <Layer title={ui('guide.title')} onClose={onClose}>
       <nav class="tabs">
@@ -37,6 +39,7 @@ export function GuideLayer({ tab: first, onClose }: { tab: GuideTab; onClose: ()
           // An item not won yet stays a surprise
           if (item && !items.includes(entry.id)) return null;
           if (entry.technique && !techniques.learned.some((id) => id === entry.id)) return null;
+          if (entry.ability && !open.some(({ ability }) => ability === entry.ability)) return null;
           const [name, text] = words(tab, entry);
           return (
             <div key={entry.id}>
@@ -55,7 +58,8 @@ export function GuideLayer({ tab: first, onClose }: { tab: GuideTab; onClose: ()
   );
 }
 
-function words(tab: GuideTab, { id, object, hero, technique }: Entry): [string, string] {
+function words(tab: GuideTab, { id, object, hero, technique, ability }: Entry): [string, string] {
+  if (ability) return [abilityText(ability, 'ability'), abilityText(ability, 'effect')];
   if (technique)
     return [greece.text(`techniques.${id}.name`), greece.text(`techniques.${id}.effect`)];
   if (hero)

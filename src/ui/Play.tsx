@@ -269,7 +269,7 @@ export function Play({ episode, cycle, onLeave }: Props) {
     return () => moveTo(next);
   }
 
-  /** « Fil d'Ariane »: what the scene teaches is not learned, since it has not been left */
+  /** « Demi-tour »: what the scene teaches is not learned, since it has not been left */
   function takeBack() {
     update((last) => {
       const current = last.runs[episode.id];

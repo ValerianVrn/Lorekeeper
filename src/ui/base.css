@@ -289,7 +289,7 @@ h1:focus {
 .choice.unlit {
   opacity: 0.12;
 }
-/* One thread, once in a tale */
+/* « Demi-tour », once in a tale */
 .choose-again {
   display: flex;
   align-items: center;
@@ -299,11 +299,18 @@ h1:focus {
   color: #ffdf9e;
 }
 .choose-again .icon {
+  width: 1.7rem;
+  height: 1.7rem;
   color: inherit;
+}
+.choose-again small {
+  display: block;
+  color: inherit;
+  opacity: 0.85;
 }
 @media (max-width: 899px) {
   .outcome:has(.choose-again) .picture {
-    height: clamp(9.5rem, 100dvh - 23.6rem, 84vw);
+    height: clamp(9.5rem, 100dvh - 24.8rem, 84vw);
   }
 }
 /* The words of the story. Before they appear, and before the buttons do, their room is kept */

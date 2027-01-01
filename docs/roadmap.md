@@ -149,7 +149,7 @@ Around it, where a new player meets the duel, then at tale level 20. The last tw
 | Deucalion | 11 to 16 · 29 to 36 | 80 · 81 | 78 · 82 | 84.6 · 86.2 | 89.1 · 89.1 |
 | Méduse | 8 to 25 · 29 to 48 | 82 · 76 | 89 · 89 | 88.9 · 87.8 | 89.1 · 86.9 |
 
-A careful player already knows the habits and plays every answer, so « Œil des Grées » and « Fil d'Ariane » change no number.
+A careful player already knows the habits and plays every answer, so « Œil des Grées » and « Demi-tour » change no number.
 
 **A whole game**, over the 49 tales in the order of the list, with every difficulty won once: level 29, 56 stars lit out of 90 (62%), never more than 3 waiting, and Easy never above the player.
 

@@ -305,7 +305,7 @@ scene:
   skip-to-end: jusqu’à la fin
   against: Ce n’est pas ce que fit {hero}
   back: Revenir au choix
-  # « Fil d'Ariane », once in a tale
+  # « Demi-tour », once in a tale
   choose-again: Refaire ce choix
   # Read by a screen reader before the name of a card, just after the answer that gives it
   card-won: "Carte gagnée :"

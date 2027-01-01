@@ -71,7 +71,7 @@ constellations:
   # `today` is the name of the real constellation, when the game keeps the ancient one
   kneeler:
     { name: L’Agenouillé, today: Hercule aujourd’hui, ability: Rocher de Trézène, effect: +1 objet }
-  crown: { name: La Couronne boréale, ability: Fil d’Ariane, effect: 1 choix refait par conte }
+  crown: { name: La Couronne boréale, ability: Demi-tour, effect: 1 choix refait par conte }
   lyre: { name: La Lyre, ability: Troisième technique, effect: +1 technique }
   perseus: { name: Persée, ability: Œil des Grées, effect: Styles révélés }
   cassiopeia: { name: Cassiopée }

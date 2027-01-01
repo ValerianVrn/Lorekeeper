@@ -1,6 +1,6 @@
 // What « Comment jouer » explains. A test checks that every icon of the game is here.
 import type { IconName, ObjectId } from '../../art/icons.tsx';
-import { TECHNIQUE_IDS } from '../../rules/constants.ts';
+import { type ConstellationAbility, TECHNIQUE_IDS } from '../../rules/constants.ts';
 
 export const GUIDE_TABS = ['stats', 'duel', 'symbols'] as const;
 export type GuideTab = (typeof GUIDE_TABS)[number];
@@ -13,6 +13,8 @@ export interface Entry {
   /** Drawn by the guide itself, as on the screens */
   /** The power of the hero of that id, with the words of its own page */
   hero?: true;
+  /** Given by a whole constellation: hidden until that one is open */
+  ability?: ConstellationAbility;
   /** Hidden until it is learned */
   technique?: true;
   shape?:
@@ -37,6 +39,7 @@ export const GUIDE: Record<GuideTab, Entry[]> = {
     { id: 'speed', icon: 'speed' },
     { id: 'star', shape: 'star' },
     { id: 'constellation', shape: 'constellation' },
+    { id: 'choose-again', icon: 'u-turn', ability: 'choose-again' },
     { id: 'undo', icon: 'undo' },
     { id: 'lethe', icon: 'lethe' },
   ],

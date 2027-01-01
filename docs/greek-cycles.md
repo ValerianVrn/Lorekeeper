@@ -100,7 +100,7 @@ The map of Greece, opened by the tales. Real stars, as many as each figure needs
 | Constellation | Stars | Opens with | Main, second, third stat | Ability | Shown as | From the myth |
 |---|---|---|---|---|---|---|
 | L'Agenouillé | 9 | La route d'Athènes | Force, Vitesse, Vie | Rocher de Trézène | +1 objet | Some say that he is Thésée, who lifts the stone that hid his father's sword (Hyginus, *Astronomica* 2.6) |
-| La Couronne boréale | 7 | Le Minotaure | Ruse, Divin, Défense | Fil d'Ariane | 1 choix refait par conte | Ariane's crown (2.5) |
+| La Couronne boréale | 7 | Le Minotaure | Ruse, Divin, Défense | Demi-tour | 1 choix refait par conte | Ariane's crown (2.5) |
 | La Lyre | 6 | Orphée aux Enfers | Divin, Ruse, Vie | Troisième technique | +1 technique | The lyre of Orphée (2.7) |
 | Persée | 8 | Méduse | Vitesse, Défense, Ruse | Œil des Grées | Styles révélés | He takes the one eye of the Grées (Apollodorus, *Library* 2.4.2) |
 | Cassiopée | 5 | Andromède | Défense, Divin, Vie | Vantardise | +20 % XP en Difficile | She boasted of a beauty above the Néréides (2.10) |

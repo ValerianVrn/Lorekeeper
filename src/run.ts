@@ -12,7 +12,7 @@ export interface Run {
   settled: number;
   /** Defeats in the current duel, which give a little health in Easy */
   defeats: number;
-  /** « Fil d'Ariane »: one answer of this run can still be taken back. Gone once it is used */
+  /** « Demi-tour »: one answer of this run can still be taken back. Gone once it is used */
   thread?: true;
 }
 
