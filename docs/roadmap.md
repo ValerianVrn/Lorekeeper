@@ -110,9 +110,9 @@ Defined in `docs/lot-2f.md`, whose rules are now in `spec.md` (section 5, « The
 - « Comment jouer » explains the three new icons. « Forge » and « Marché » say « Bientôt ».
 - The movements of « Forge » and « Marché » exist, and only the tests can start them.
 
-### Lot 2f, part 2, weapons, forge and market: being designed
+### Lot 2f, part 2, weapons, forge and market: defined, to build
 
-The decisions are in `docs/lot-2f.md`. Nothing of it is built before its definition is finished. The author changed one decision on 2027-01-01: weapons are shared by all the heroes of a mythology, since most heroes have only one or two tales with duels.
+Defined in `docs/lot-2f-weapons.md`, and built once part 1 is on `develop`. Weapons are won by finishing tales and shared by all the heroes of a mythology; bronze improves them at the forge, and buys at the market the items that wins in Medium and Hard put on sale. New tales pay well and replays little: the author wants weapons to be earned.
 
 ### Lot 2e: played by the author
 
@@ -329,7 +329,7 @@ Defined in `docs/lots-2b-2c.md`, whose rules are now in `spec.md`, `docs/screens
 3. **2c, the balance:** the seven duels hold at tale levels 1, 5, 10, 20 and 30
 4. **2c, the level of tales**, the new format of save, and « Jouer », which shows the difficulty and the level it proposes
 
-Part 2 of lot 2f is being designed with the author: nothing of it is built before its own definition is approved.
+Part 2 of lot 2f is defined in `docs/lot-2f-weapons.md`, to build.
 
 **What to play**
 
