@@ -97,8 +97,6 @@ duel-taurus:
     - Il prend une longue inspiration.
   attack: Il frappe.
   attack-softened: Il frappe. Tu tiens bon.
-  second: Il frappe encore.
-  second-softened: Il frappe encore. Tu tiens bon.
   big: Il te soulève de terre !
   big-softened: Il t’empoigne ! Tu tiens bon.
   victory: "Taurus roule dans le sable, devant toute la Crète."
@@ -261,8 +259,6 @@ duel-deucalion:
   big: Il jette tout son poids sur toi !
   big-softened: Il se jette sur toi ! Tu tiens bon.
   protect: Les boucliers se resserrent.
-  answer: Ton coup glisse, et il te le rend.
-  answer-softened: Ton coup glisse. Tu pares le sien.
   victory: Deucalion tombe devant la porte. La mer est à vous.
 
 naxos:

@@ -45,6 +45,10 @@ test('only the narrator says « tu », in the menus as in the shared texts', () 
     'greek.aids.ambrosia.used',
     'greek.aids.ariadne-thread.used',
     'greek.aids.maron-wine.used',
+    'greek.techniques.charge.used',
+    'greek.techniques.hold.used',
+    'greek.techniques.kick.used',
+    'greek.techniques.song.used',
   ];
   const found = texts.filter(([, text]) => familiar.test(text)).map(([key]) => key);
   expect(found.sort()).toEqual(narrator);

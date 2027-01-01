@@ -1,8 +1,9 @@
 # La route d'Athènes: fact check
 
 - Date: 2026-12-30
-- Fingerprint of the texts checked: `8008c5a62351`
+- Fingerprint of the texts checked: `fe2a9546f130`
 - On 2026-12-31, only the descriptions of ten pictures changed: Thésée holds the club from the Isthmus to the Céphise. Plutarch 8.1 was opened again: "made it his weapon and continued to use it"
+- On 2027-01-01, no text was added. Périphétès never prepares a second big blow any more: the three lines that announced it were removed
 - By a reviewer who did not write the episode. Every passage below was opened and read again on that day, in English translation, with the Greek of Plutarch 6 and 8 to 12 and of *Epitome* 1.6 on Perseus
 
 ## Sources

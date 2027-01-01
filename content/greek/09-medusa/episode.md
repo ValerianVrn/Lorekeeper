@@ -62,7 +62,6 @@ The story never hopes to spare Méduse: her cry and Euryale's say what it costs.
 | What it teaches | Keep the dodge, the mirror or the guard for the gaze; use the calm turns to attack |
 | Best use of the ability | On the gaze; or before a trick, so that no bite spoils it |
 | Hints | « Ses paupières tremblent », « Les serpents se tournent tous vers toi » |
-| Added in Hard | A second snake bites just after the first |
 | How it ends | The last snakes lie still. The blow is told in one sentence |
 
 ## Rewards

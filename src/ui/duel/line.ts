@@ -23,6 +23,7 @@ function eventLine(episode: LoadedEpisode, duel: Duel, event: DuelEvent): string
     case 'blow':
       if (event.from === 'opponent')
         return episode.text(`${duel.id}.${event.kind}${event.softened ? '-softened' : ''}`);
+      if (event.technique) return greece.text(`techniques.${event.technique}.used`);
       if (event.kind === 'ability') return greece.text(`heroes.${episode.hero}.ability-used`);
       return ui(event.broke ? 'duel.attack.broke' : 'duel.attack.done');
     case 'trick':
@@ -35,6 +36,8 @@ function eventLine(episode: LoadedEpisode, duel: Duel, event: DuelEvent): string
       return event.who === 'hero' ? ui('duel.protect.done') : episode.text(`${duel.id}.protect`);
     case 'aid':
       return greece.text(`aids.${event.id}.used`);
+    case 'song':
+      return greece.text('techniques.song.used');
     case 'prepare':
       return '';
     case 'end':

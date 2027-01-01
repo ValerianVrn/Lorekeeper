@@ -4,6 +4,8 @@ import {
   ABILITIES,
   type AbilityId,
   CLUES,
+  HABITS,
+  type HabitId,
   ITEM_EFFECTS,
   type Nature,
   PROFILES,
@@ -13,11 +15,15 @@ import {
   STATS,
   STYLES,
   type Style,
+  TECHNIQUES,
+  type TechniqueId,
 } from '../src/rules/constants.ts';
 
 const id = z.string().regex(/^[a-z][a-z0-9]*(-[a-z0-9]+)*$/);
 const keysOf = <Key extends string>(table: Record<Key, unknown>) =>
   z.enum(Object.keys(table) as [Key, ...Key[]]);
+
+const technique = keysOf<TechniqueId>(TECHNIQUES);
 
 const side = z.enum(['hero', 'opponent']);
 const effect = z.union([
@@ -181,17 +187,30 @@ export const heroesSchema = z.record(
 );
 export const opponentsSchema = z.record(
   id,
-  z.strictObject({
-    style: keysOf<Style>(STYLES),
-    /** How well they resist each blow: a human has about the hero's health, a monster more */
-    nature: keysOf<Nature>(RESISTANCES),
-    /** Where and how large the opponent stands in a duel, in a place drawn in 690 by 600 */
-    stand: z.strictObject({ x: z.number(), y: z.number(), scale: z.number().positive() }),
-    /** Strikes from afar: a look for the big blow, and no body that rushes forward */
-    gaze: z.literal(true).optional(),
-    /** Shown greyed after a defeat, instead of the opponent in the place of the duel */
-    poster: id.optional(),
-  }),
+  z
+    .strictObject({
+      style: keysOf<Style>(STYLES),
+      /** How well they resist each blow: a human has about the hero's health, a monster more */
+      nature: keysOf<Nature>(RESISTANCES),
+      /** The way they fight, the techniques that answer it, and the one that does nothing to them */
+      habit: keysOf<HabitId>(HABITS).optional(),
+      answers: z.array(technique).min(1).optional(),
+      fails: technique.optional(),
+      /** Where and how large the opponent stands in a duel, in a place drawn in 690 by 600 */
+      stand: z.strictObject({ x: z.number(), y: z.number(), scale: z.number().positive() }),
+      /** Strikes from afar: a look for the big blow, and no body that rushes forward */
+      gaze: z.literal(true).optional(),
+      /** Shown greyed after a defeat, instead of the opponent in the place of the duel */
+      poster: id.optional(),
+    })
+    .refine(
+      ({ habit, answers, fails }) =>
+        Boolean(habit) === Boolean(answers) && Boolean(habit) === Boolean(fails),
+      { message: 'A habit comes with the techniques that answer it, and the one that fails' },
+    )
+    .refine(({ answers = [], fails }) => !fails || !answers.includes(fails), {
+      message: 'A technique cannot both answer a habit and fail',
+    }),
 );
 export const itemsSchema = z.record(
   id,

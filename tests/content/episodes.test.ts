@@ -16,6 +16,7 @@ import { ICON_NAMES } from '../../src/art/icons.tsx';
 import { CARDS, FIGURES, MOMENTS, PLACES, POSTERS } from '../../src/art/registry.tsx';
 import { EMBLEMS } from '../../src/art/shared/emblems.tsx';
 import { greece, type Mythology, mythologies } from '../../src/content.ts';
+import { TECHNIQUE_IDS } from '../../src/rules/constants.ts';
 
 const file = (path: string) => parse(readFileSync(`content/${path}`, 'utf8'));
 const MYTHOLOGIES: [string, Mythology][] = [['greek', greece]];
@@ -55,6 +56,8 @@ describe.each(MYTHOLOGIES)('%s', (name, mythology) => {
       expect(ICON_NAMES).toContain(power.when);
     }
     for (const id in mythology.opponents) text(`opponents.${id}.name`);
+    for (const id of TECHNIQUE_IDS)
+      for (const key of ['name', 'short', 'effect', 'used']) text(`techniques.${id}.${key}`);
     for (const id in mythology.items)
       for (const key of ['name', 'short']) text(`items.${id}.${key}`);
     for (const id in mythology.aids)
@@ -247,16 +250,16 @@ describe.each(MYTHOLOGIES)('%s', (name, mythology) => {
         for (const duel of episode.duels) {
           expect(mythology.opponents).toHaveProperty(duel.opponent);
           for (const aid of duel.aids) expect(mythology.aids).toHaveProperty(aid);
-          const { style } = mythology.opponents[duel.opponent] ?? {};
-          // Only a heavy opponent can prepare twice in a row
-          for (const kind of style === 'heavy' ? ['hints', 'again'] : ['hints']) {
+          const { style, habit } = mythology.opponents[duel.opponent] ?? {};
+          for (const kind of habit === 'charges-again' ? ['hints', 'again'] : ['hints']) {
             const lines = text.all(`${duel.id}.${kind}`);
             expect(lines.length).toBeGreaterThanOrEqual(3);
             for (const line of lines) expect(words(line)).toBeLessThan(8);
           }
           const keys = ['title', 'picture', 'announce', 'victory', 'attack', 'big'];
-          if (style === 'swift') keys.push('second', 'second-softened');
-          if (style === 'guarded') keys.push('protect', 'answer', 'answer-softened');
+          if (habit === 'strikes-twice') keys.push('second', 'second-softened');
+          if (style === 'guarded') keys.push('protect');
+          if (habit === 'thorny-guard') keys.push('answer', 'answer-softened');
           for (const key of [...keys, 'attack-softened', 'big-softened']) text(`${duel.id}.${key}`);
         }
       });

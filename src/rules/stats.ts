@@ -1,5 +1,6 @@
 import {
   type Difficulty,
+  type HabitId,
   HERO_SPEED,
   ITEM_SHARE,
   ITEM_SPEED,
@@ -22,6 +23,7 @@ import {
   type Stat,
   type Stats,
   type Style,
+  type TechniqueId,
 } from './constants.ts';
 
 export type Points = Partial<Record<Stat, number>>;
@@ -134,11 +136,16 @@ export interface Tuning {
 export interface OpponentKind {
   style: Style;
   nature: Nature;
+  habit?: HabitId | undefined;
+  /** The technique that does nothing to them, beyond its blow */
+  fails?: TechniqueId | undefined;
 }
 
 export interface OpponentStats {
   level: number;
   style: Style;
+  habit?: HabitId | undefined;
+  fails?: TechniqueId | undefined;
   /** Divides health and what the ability takes; already counted in the defense */
   resistance: number;
   health: number;
@@ -152,13 +159,15 @@ export interface OpponentStats {
 
 export function opponentStats(kind: OpponentKind, level: number, tuning: Tuning): OpponentStats {
   const ref = reference(level);
-  const { style, nature } = kind;
+  const { style, nature, habit, fails } = kind;
   const { speed, attack, prepare } = STYLES[style];
   const resistance = RESISTANCES[nature];
   const preparing = tuning.prepare ?? prepare;
   return {
     level,
     style,
+    habit,
+    fails,
     resistance,
     health: Math.round((ref * tuning.health) / resistance),
     strength: ref * tuning.strength,

@@ -120,6 +120,34 @@ items:
   adamant-harpe: { name: Harpè d’adamant, short: Harpè }
   orpheus-lyre: { name: Lyre d’Orphée, short: Lyre }
   periphetes-club: { name: Massue de Périphétès, short: Massue }
+# Moves learned from the tales. `short` is the tile of a duel, `used` is said to the hero
+techniques:
+  kick: { name: Ruade, short: Ruade, effect: Vide sa barre, used: Ton pied frappe en plein élan. }
+  hold:
+    name: Prise du lutteur
+    short: Prise
+    effect: Brise sa garde
+    used: "Tu saisis, tu tires : plus de garde."
+  straps:
+    name: Sangles
+    short: Sangles
+    effect: Sa barre va 2 fois moins vite
+    used: Les sangles se serrent autour de ses bras.
+  charge:
+    name: Charge
+    short: Charge
+    effect: "Coup 2 fois plus fort, garde ouverte"
+    used: "Tu fonces, tête baissée."
+  gaze:
+    name: Regard de pierre
+    short: Regard
+    effect: Bloque sa barre un tour
+    used: Sa peau prend la couleur de la pierre.
+  song:
+    name: Chant d’Orphée
+    short: Chant
+    effect: "Annule son grand coup, sans prendre le tour"
+    used: Ton chant apaise sa colère. À toi encore.
 aids:
   ambrosia: { name: Ambroisie, effect: Rend de la vie, used: "L’ambroisie te rend des forces." }
   maron-wine:

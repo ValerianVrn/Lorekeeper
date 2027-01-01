@@ -1,7 +1,7 @@
 // Puts together what a duel needs: the player's hero, the episode's numbers, and earlier choices.
 import type { Duel } from '../content/schema.ts';
 import type { LoadedBattle, Mythology } from './content.ts';
-import { type Difficulty, RETRY_HEALTH } from './rules/constants.ts';
+import { type Difficulty, RETRY_HEALTH, type TechniqueId } from './rules/constants.ts';
 import type { DuelEffect, DuelSetup } from './rules/duel.ts';
 import { heroStats, opponentLevel, opponentStats, type Points } from './rules/stats.ts';
 
@@ -27,7 +27,13 @@ export function duelSetup(
   duel: Duel,
   preparation: Preparation,
   /** `recommended`: the level this difficulty asks for */
-  extra: { seed: number; recommended: number; effects?: readonly DuelEffect[]; defeats?: number },
+  extra: {
+    seed: number;
+    recommended: number;
+    effects?: readonly DuelEffect[];
+    defeats?: number;
+    techniques?: readonly TechniqueId[];
+  },
 ): DuelSetup {
   const { level, difficulty, points, items, consumables } = preparation;
   const hero = pick(mythology.heroes, episode.hero);
@@ -42,9 +48,10 @@ export function duelSetup(
       opponentLevel(extra.recommended, level),
       duel.tuning[difficulty],
     ),
-    hard: difficulty === 'hard',
+    difficulty,
     seed: extra.seed,
     effects: extra.effects ?? [],
+    techniques: extra.techniques ?? [],
     itemEffects: worn.flatMap(({ effect }) => (effect ? [effect] : [])),
     aids: [...consumables, ...duel.aids].map((id) => ({
       id,
