@@ -177,7 +177,8 @@ test('a consumable that was not chosen waits in the collection', async ({ page }
   await page.locator('.gift').filter({ hasText: 'Moly' }).click();
   // Closing the game before « Continuer » keeps the choice for later
   await page.reload();
-  await page.getByRole('button', { name: /^Cartes/ }).click();
+  await page.getByRole('button', { name: 'Entrer' }).click();
+  await page.getByRole('button', { name: 'Collection' }).click();
   await page.getByRole('button', { name: /^Objets/ }).click();
   await expect(page.getByRole('heading', { name: 'Un consommable au choix' })).toBeVisible();
   await page.locator('.gift').filter({ hasText: 'Ambroisie' }).click();

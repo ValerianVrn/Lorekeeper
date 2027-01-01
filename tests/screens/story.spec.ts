@@ -281,6 +281,7 @@ test('with full reserves, everything is kept for later', async ({ page }) => {
 
 test('the lyre says where it is won, then what it does', async ({ page }) => {
   await page.goto('/?niveau=6');
+  await button(page, 'Entrer').click();
   await page.getByRole('button', { name: 'Collection', exact: true }).click();
   await button(page, 'Objets').click();
   const where = page.locator('.thing.none').filter({ hasText: TALE });
