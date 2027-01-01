@@ -87,7 +87,7 @@ test('a whole constellation gives its ability, and no star is left to light', as
   await turnTo(page, 'L’Agenouillé');
   await star(page, /, à allumer$/).click();
   await expect(page.locator('.star-gift.whole')).toContainText('Rocher de Trézène');
-  await expect(page.locator('.star-gift.whole')).toContainText('Bientôt');
+  await expect(page.locator('.star-gift.whole')).toContainText('+1 objet');
   await expectGoodScreen(page);
 });
 

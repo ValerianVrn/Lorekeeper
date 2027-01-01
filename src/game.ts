@@ -137,8 +137,11 @@ export const takeBackStar = (
 export const seeMap = (save: Save, mythology: Pick<Mythology, 'id'>): Save =>
   worldOf(save, mythology).mapSeen ? save : inWorld(save, mythology, { mapSeen: true });
 
-/** Those that already work. The others say « Bientôt » on the map, whole or not */
-export const READY_ABILITIES: readonly ConstellationAbility[] = [];
+/** What the whole constellations of a mythology give now. A run keeps those it began with */
+export const abilitiesNow = (
+  save: Save,
+  mythology: Pick<Mythology, 'id' | 'constellations'>,
+): ConstellationAbility[] => abilitiesOf(mythology.constellations, worldOf(save, mythology).stars);
 
 /**
  * The hero as they are now, with the stars lit since. What is worn too is checked again: a slot can be
@@ -152,7 +155,7 @@ export function readied(
 ): Preparation {
   const { level, stars } = worldOf(save, mythology);
   const { heroes, constellations } = mythology;
-  const abilities = abilitiesOf(constellations, stars).filter((id) => READY_ABILITIES.includes(id));
+  const abilities = abilitiesNow(save, mythology);
   return {
     ...preparation,
     level,
@@ -299,8 +302,8 @@ export const techniquesOf = (episode: LoadedEpisode): TechniqueId[] => {
 };
 
 /** Techniques taken into a duel */
-export const techniqueSlots = (_abilities: readonly ConstellationAbility[] = []) =>
-  TECHNIQUES_PER_DUEL;
+export const techniqueSlots = (abilities: readonly ConstellationAbility[] = []) =>
+  TECHNIQUES_PER_DUEL + (abilities.includes('third-technique') ? 1 : 0);
 
 /** Kept whatever happens next. It fills a free place by itself */
 export function learn(

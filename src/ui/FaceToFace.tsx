@@ -3,10 +3,11 @@ import type { Duel } from '../../content/schema.ts';
 import { HEAD } from '../art/figure.ts';
 import { Icon } from '../art/icons.tsx';
 import { FIGURES } from '../art/registry.tsx';
-import { greece, type LoadedEpisode } from '../content.ts';
+import { greece, type LoadedEpisode, ui } from '../content.ts';
+import { worldOf } from '../game.ts';
 import './face-to-face.css';
 import { useGame } from './game.tsx';
-import { Kit } from './techniques/Kit.tsx';
+import { HABIT_ICONS, isRevealed, Kit } from './techniques/Kit.tsx';
 import { useWide } from './use.ts';
 
 interface Props {
@@ -23,6 +24,8 @@ interface Props {
 export function FaceToFace({ episode, duel, title, onSwap, children }: Props) {
   const { save } = useGame();
   const abilities = save.runs[episode.id]?.preparation?.abilities ?? [];
+  const habit = greece.opponents[duel.opponent]?.habit;
+  const habitName = greece.text(`opponents.${duel.opponent}.habit`);
   const [hero, opponent] = [
     greece.text(`heroes.${episode.hero}.name`),
     greece.text(`opponents.${duel.opponent}.name`),
@@ -46,6 +49,14 @@ export function FaceToFace({ episode, duel, title, onSwap, children }: Props) {
             {opponent}
           </p>
           <p>{episode.text(`${duel.id}.announce`)}</p>
+          {isRevealed(worldOf(save, greece), duel.opponent, abilities) && (
+            <p class="revealed">
+              <Icon name="eye" />
+              <span class="hidden">{ui('techniques.revealed', { style: habitName })}</span>
+              <span aria-hidden="true">{habitName}</span>
+              <Icon name={habit ? HABIT_ICONS[habit] : 'strength'} />
+            </p>
+          )}
           {duel.goal === 'reach' && (
             <p class="aim">
               <Icon name="steps" />

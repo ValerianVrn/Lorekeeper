@@ -5,6 +5,7 @@ import { duelSetup, type Preparation } from '../../src/battle.ts';
 import { greece, type LoadedBattle } from '../../src/content.ts';
 import { suits } from '../../src/game.ts';
 import {
+  type ConstellationAbility,
   DIFFICULTIES,
   type Difficulty,
   STATS,
@@ -15,15 +16,18 @@ import {
 import { canAct, type DuelEffect } from '../../src/rules/duel.ts';
 import { recommendedLevel, taleLevel } from '../../src/rules/stats.ts';
 import {
+  abilityLevel,
   expectedItems,
   LATE,
   LIMITS,
+  MOST_WITH_ABILITIES,
   PAIR_LIMITS,
   PAIRS,
   PLAYERS,
   pathsTo,
   statsOf,
   TALE_LEVELS,
+  TRIPLES,
 } from './limits.ts';
 import { careful, distracted, type Player, playMany } from './players.ts';
 
@@ -127,6 +131,34 @@ function checkDuel({ episode, duel }: (typeof duels)[number]) {
     });
   });
 
+  // docs/lot-2e.md, section 7: the constellation of each ability is whole first, the other stars are lit evenly
+  describe.each(paths)('with the abilities, after $name', ({ effects }) => {
+    const others = Object.entries(greece.items)
+      .filter(([id, { rarity }]) => rarity !== 'unique' && suits(greece, id, episode.hero))
+      .map(([id]) => id)
+      .filter((id) => !expectedItems(episode).hard.includes(id));
+    // Orphée is one of the tales finished by who has a third technique
+    const third = abilityLevel(episode, episode.episodesBefore === 0 ? 1 : 2);
+
+    test.each([third, LATE])('at tale level %i, no three techniques win more than 95%', (tale) => {
+      for (const techniques of TRIPLES) {
+        const more = { techniques, whole: ['third-technique'] as const };
+        const { wins } = playDuel(tale, 'hard', careful, { effects, ...more });
+        expect(wins, techniques.join()).toBeLessThanOrEqual(MOST_WITH_ABILITIES);
+      }
+    });
+
+    // Those a tale gives in Easy or in Medium: a unique one asks for a victory in Hard
+    test.each([met, third, LATE])('at tale level %i, nor one more item', (tale) => {
+      for (const id of others) {
+        const items = [...expectedItems(episode).hard, id];
+        const more = { items, whole: ['extra-item'] as const };
+        const { wins } = playDuel(tale, 'hard', careful, { effects, ...more });
+        expect(wins, id).toBeLessThanOrEqual(MOST_WITH_ABILITIES);
+      }
+    });
+  });
+
   test('a technique called « Efficace » helps, and the one that fails does not', () => {
     const { answers = [], fails } = greece.opponents[duel.opponent] ?? {};
     const mean = (techniques: readonly TechniqueId[]) => {
@@ -167,12 +199,22 @@ interface Variant extends Partial<Pick<Preparation, 'level' | 'items' | 'consuma
   techniques?: readonly TechniqueId[];
   /** Lights the stars of this stat first */
   first?: Stat;
+  /** Makes the constellations of these abilities whole first */
+  whole?: readonly ConstellationAbility[];
 }
 
 function duelPlayer(episode: LoadedBattle, duel: Duel) {
   return (tale: number, difficulty: Difficulty, player: Player, variant: Variant) => {
     const recommended = recommendedLevel(tale, difficulty);
-    const { effects, defeats = 0, level = recommended, techniques = [], first, ...rest } = variant;
+    const {
+      effects,
+      defeats = 0,
+      level = recommended,
+      techniques = [],
+      first,
+      whole,
+      ...rest
+    } = variant;
     const preparation: Preparation = {
       level,
       difficulty,
@@ -184,6 +226,7 @@ function duelPlayer(episode: LoadedBattle, duel: Duel) {
         taleLevel: tale,
         difficulty,
         first,
+        ...(whole && { whole }),
       }),
       abilities: [],
       items: expectedItems(episode)[difficulty],

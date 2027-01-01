@@ -289,6 +289,23 @@ h1:focus {
 .choice.unlit {
   opacity: 0.12;
 }
+/* One thread, once in a tale */
+.choose-again {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-color: #ffc65c;
+  color: #ffdf9e;
+}
+.choose-again .icon {
+  color: inherit;
+}
+@media (max-width: 899px) {
+  .outcome:has(.choose-again) .picture {
+    height: clamp(9.5rem, 100dvh - 23.6rem, 84vw);
+  }
+}
 /* The words of the story. Before they appear, and before the buttons do, their room is kept */
 .words {
   display: contents;

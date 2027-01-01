@@ -7,7 +7,6 @@ import {
   lightStar,
   openConstellations,
   preparationFor,
-  READY_ABILITIES,
   readied,
   starsWaiting,
   takeBackStar,
@@ -99,8 +98,7 @@ describe('the map of a player', () => {
     const save = lightAll(player({ level: 12 }, won), 'kneeler');
     const medusa = greece.episodes.find(({ id }) => id === 'medusa');
     if (medusa?.kind !== 'battle') throw new Error('No battle');
-    const ready = READY_ABILITIES.filter((id) => id === 'extra-item');
-    expect(preparationFor(save, greece, medusa).abilities).toEqual(ready);
+    expect(preparationFor(save, greece, medusa).abilities).toEqual(['extra-item']);
   });
 
   test('each tale opens its own constellation, the first time only', () => {

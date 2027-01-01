@@ -78,6 +78,23 @@
 .aim .icon {
   color: inherit;
 }
+/* How they fight, before the first duel, with « Œil des Grées » */
+.revealed {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.45rem;
+  font-weight: 600;
+  color: #ffb39c;
+}
+.revealed .icon {
+  color: inherit;
+}
+.revealed .icon:first-child {
+  width: 1rem;
+  height: 1rem;
+  color: #ffd98a;
+}
 .versus .choice.main {
   width: 100%;
   margin-top: 0.3rem;

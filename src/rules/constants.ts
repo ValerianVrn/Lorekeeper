@@ -121,8 +121,8 @@ export const WINE = { attack: 1.8, damageTaken: 1.3 };
 /** 3.4 */
 export const STYLES = {
   swift: { speed: 150, attack: 0.62, prepare: 0.38, bigBlow: 2.9 },
-  heavy: { speed: 120, attack: 0.55, prepare: 0.45, bigBlow: 2.7 },
-  guarded: { speed: 140, attack: 0.38, prepare: 0.24, bigBlow: 2 },
+  heavy: { speed: 120, attack: 0.55, prepare: 0.45, bigBlow: 2.6 },
+  guarded: { speed: 140, attack: 0.38, prepare: 0.24, bigBlow: 1.9 },
 };
 export type Style = keyof typeof STYLES;
 /** Less health for the same difficulty: a blow, or the ability, takes that many times less */
@@ -139,15 +139,15 @@ export const HABITS = {
   /** A normal attack on his guard is given back */
   'thorny-guard': { multiplier: { easy: 0.15, medium: 0.2, hard: 0.25 } },
   /** Faster once he has no more than that share of his health */
-  'second-wind': { under: 0.5, speed: { easy: 1.05, medium: 1.1, hard: 1.2 } },
+  'second-wind': { under: 0.5, speed: { easy: 1.05, medium: 1.07, hard: 1.21 } },
   /** A big blow is followed by the preparation of another, never three */
-  'charges-again': { chance: { easy: 0.3, medium: 0.35, hard: 0.35 } },
+  'charges-again': { chance: { easy: 0.3, medium: 0.33, hard: 0.33 } },
   /** Takes his guard when a trick is ready */
   'reads-tricks': { chance: { easy: 0.4, medium: 0.5, hard: 0.6 } },
   /** A blow received without protection gives back that share of the way */
   'pushes-back': {
     attack: { easy: 0.02, medium: 0.02, hard: 0.02 },
-    big: { easy: 0.08, medium: 0.12, hard: 0.15 },
+    big: { easy: 0.08, medium: 0.12, hard: 0.13 },
   },
 } satisfies Record<string, object>;
 export type HabitId = keyof typeof HABITS;
@@ -157,13 +157,13 @@ export const TECHNIQUES = {
   /** Empties the energy of the opponent */
   kick: { blow: 0.8 },
   /** Goes through a guard, and removes it */
-  hold: { blow: 1.3 },
+  hold: { blow: 1.15 },
   /** Slows the opponent for some of their turns */
-  hammer: { blow: 0.8, speed: 0.5, turns: 1 },
+  hammer: { blow: 0.7, speed: 0.5, turns: 1 },
   /** The hero is open until their next turn. An opponent who stands firm takes it as an attack */
-  charge: { blow: 2.1, failed: 1, damageTaken: 1.5 },
+  charge: { blow: 1.7, failed: 1, damageTaken: 1.5 },
   /** Stops the energy of the opponent until the hero's next turn */
-  gaze: { blow: 0.8 },
+  gaze: { blow: 0.6 },
   /** Cancels the big blow being prepared, without using the turn */
   song: { blow: 0 },
 };
@@ -188,10 +188,10 @@ export const SPEED_GROWS = { from: 90, full: 98, until: 43 };
 export const OPPONENT_FOLLOWS = 0.75;
 
 /** 3.6, effects of choices */
-export const MORE_HEALTH = 0.1;
+export const MORE_HEALTH = 0.05;
 /** Larger than MORE_HEALTH: it always comes with an opponent who strikes first */
 export const LESS_HEALTH = 0.25;
-export const ENRAGED = { strength: 1.1, defense: 0.85 };
+export const ENRAGED = { strength: 1.09, defense: 0.9 };
 export const LESS_DEFENSE = 0.84;
 
 export const CARD_KINDS = ['story', 'scenario', 'medium', 'hard', 'cycle'] as const;

@@ -5,11 +5,19 @@ import { FIGURES } from '../../art/registry.tsx';
 import { greece, ui } from '../../content.ts';
 import { otherTechniques, swap, takenTechniques, worldOf } from '../../game.ts';
 import type { ConstellationAbility, HabitId, TechniqueId } from '../../rules/constants.ts';
+import type { World } from '../../save/save.ts';
 import { useGame } from '../game.tsx';
 import { Sheet } from '../Sheet.tsx';
 import './techniques.css';
 
-const HABIT_ICONS: Record<HabitId, IconName> = {
+/** With « Œil des Grées », the way of fighting of everyone is known */
+export const isRevealed = (
+  { techniques: { met } }: Pick<World, 'techniques'>,
+  opponent: string,
+  abilities: readonly ConstellationAbility[],
+) => abilities.includes('known-styles') && !met.includes(opponent);
+
+export const HABIT_ICONS: Record<HabitId, IconName> = {
   'strikes-twice': 'strength',
   'thorny-guard': 'defense',
   'second-wind': 'speed',
@@ -73,7 +81,7 @@ export function Kit({ opponent, abilities, onSwap }: KitProps) {
                 <What technique={leaving} />
                 <Mark opponent={opponent} technique={leaving} />
               </div>
-              <Habit opponent={opponent} />
+              <Habit opponent={opponent} abilities={abilities} />
               {others.map((id) => (
                 <button
                   key={id}
@@ -110,9 +118,11 @@ function What({ technique }: { technique: TechniqueId }) {
 }
 
 /** The opponent, and how they fight: grey and locked until they have been met */
-function Habit({ opponent }: { opponent: string }) {
+function Habit({ opponent, abilities }: Pick<KitProps, 'opponent' | 'abilities'>) {
   const { save } = useGame();
-  const known = worldOf(save, greece).techniques.met.includes(opponent);
+  const world = worldOf(save, greece);
+  const revealed = isRevealed(world, opponent, abilities);
+  const known = revealed || world.techniques.met.includes(opponent);
   const habit = greece.opponents[opponent]?.habit;
   const Figure = FIGURES[opponent];
   return (
@@ -129,6 +139,7 @@ function Habit({ opponent }: { opponent: string }) {
         <span>
           <Icon name={!known ? 'lock' : habit ? HABIT_ICONS[habit] : 'eye'} />
           {known ? greece.text(`opponents.${opponent}.habit`) : ui('techniques.unknown')}
+          {revealed && <Icon name="eye" />}
         </span>
       </p>
     </div>

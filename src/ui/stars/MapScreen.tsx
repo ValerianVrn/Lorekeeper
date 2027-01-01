@@ -6,7 +6,6 @@ import { type Mythology, ui } from '../../content.ts';
 import {
   lightStar,
   openConstellations,
-  READY_ABILITIES,
   seeMap,
   starsWaiting,
   takeBackStar,
@@ -211,7 +210,7 @@ export function MapScreen({ mythology, onBack }: Props) {
               <Sign icon={ABILITY_ICONS[shown.ability]} />
               <p>
                 <b>{name('ability')}</b>
-                {READY_ABILITIES.includes(shown.ability) ? name('effect') : ui('soon')}
+                {name('effect')}
                 {full && <span class="hidden">, {ui('stars.whole')}</span>}
               </p>
               {!full && (

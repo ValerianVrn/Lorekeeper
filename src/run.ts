@@ -1,5 +1,6 @@
 // One playthrough of an episode: where the player is, and what their choices changed.
 import type { Choice, Duel, Episode, Moment, Scene } from '../content/schema.ts';
+import type { ConstellationAbility } from './rules/constants.ts';
 import type { DuelEffect } from './rules/duel.ts';
 
 export interface Run {
@@ -11,6 +12,8 @@ export interface Run {
   settled: number;
   /** Defeats in the current duel, which give a little health in Easy */
   defeats: number;
+  /** « Fil d'Ariane »: one answer of this run can still be taken back. Gone once it is used */
+  thread?: true;
 }
 
 export type Step =
@@ -21,11 +24,15 @@ export type Step =
 /** A choice that follows the myth */
 export type Way = Exclude<Choice, { against: true }>;
 
-export const startRun = (episode: Episode): Run => ({
+export const startRun = (
+  episode: Episode,
+  abilities: readonly ConstellationAbility[] = [],
+): Run => ({
   step: episode.start,
   answers: [],
   settled: 0,
   defeats: 0,
+  ...(abilities.includes('choose-again') && { thread: true }),
 });
 
 export function currentStep(episode: Episode, run: Run): Step {
@@ -55,6 +62,19 @@ export const lastChoice = ({ answers, settled }: Run) => answers.slice(settled).
 export function backToLastChoice(run: Run): Run {
   const step = lastChoice(run);
   return step ? { ...run, step, answers: run.answers.slice(0, -1) } : run;
+}
+
+/** On the scene that shows what an answer caused: with the thread, the hero can go back to the choice */
+export function canChooseAgain(episode: Episode, run: Run): boolean {
+  const scene = episode.scenes.find(({ id }) => id === run.step);
+  const last = answeredSinceDuel(episode, run).at(-1);
+  return Boolean(run.thread && scene?.outcome && last?.choice.next === run.step);
+}
+
+/** What the answer changed goes with it: effects, cards, clues and XP are all counted from the answers */
+export function chooseAgain(run: Run): Run {
+  const { thread: _, ...back } = backToLastChoice(run);
+  return back;
 }
 
 export interface Answered {

@@ -1,6 +1,7 @@
 import type { ComponentChildren } from 'preact';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import type { Choice, Scene } from '../../content/schema.ts';
+import { Icon } from '../art/icons.tsx';
 import { greece, type LoadedEpisode, ui } from '../content.ts';
 import type { TechniqueId } from '../rules/constants.ts';
 import { contradicts, type Skip } from '../run.ts';
@@ -36,6 +37,8 @@ interface Props {
   /** Keeps the answer at once, and gives what moves the screen on */
   onAnswer: (choice: Exclude<Choice, { against: true }>) => () => void;
   onContinue: () => void;
+  /** Back to the choice that led here, once in a run, with « Fil d'Ariane » */
+  onChooseAgain?: (() => void) | undefined;
   /** Where a scene already read can jump to */
   skip: Skip | undefined;
   onSkip: (step: string) => void;
@@ -52,6 +55,7 @@ export function SceneScreen(props: Props) {
     learns,
     onAnswer,
     onContinue,
+    onChooseAgain,
     skip,
     onSkip,
   } = props;
@@ -157,6 +161,12 @@ export function SceneScreen(props: Props) {
             )) ?? (
               <button type="button" class="choice main" onClick={onContinue}>
                 {ui(leadsToDuel ? 'scene.fight' : 'scene.continue')}
+              </button>
+            )}
+            {onChooseAgain && (
+              <button type="button" class="choice choose-again" onClick={onChooseAgain}>
+                <Icon name="undo" />
+                {ui('scene.choose-again')}
               </button>
             )}
             {skip && (

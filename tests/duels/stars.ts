@@ -93,17 +93,25 @@ function waysTo(constellation: Constellation, lit: Lit, stat: Stat) {
   return found;
 }
 
+export interface Sky {
+  cycles: Cycles;
+  constellations: Constellations;
+  /** The tales that are made: nobody can have finished another before them */
+  episodes: readonly { id: string }[];
+}
+
 /**
- * The constellations open to someone who has finished that many tales in the order of the list, and the
- * tale being played if it is already won
+ * The constellations open to someone who has finished that many tales, and the tale being played if it
+ * is already won. The tales that are made come first, in the order of the list, then the others
  */
 export function openMap(
-  { cycles, constellations }: { cycles: Cycles; constellations: Constellations },
+  { cycles, constellations, episodes }: Sky,
   others: number,
   played: { tale: string; won: boolean },
 ): Constellations {
-  const finished = cycles
-    .flatMap(({ episodes }) => episodes.map(({ id }) => id))
+  const all = cycles.flatMap((cycle) => cycle.episodes.map(({ id }) => id));
+  const made = all.filter((id) => episodes.some((episode) => episode.id === id));
+  const finished = [...new Set([...made, ...all])]
     .filter((id) => id !== played.tale)
     .slice(0, others);
   if (played.won) finished.push(played.tale);

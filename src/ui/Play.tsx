@@ -3,6 +3,7 @@ import type { Duel } from '../../content/schema.ts';
 import { duelSetup, type Preparation } from '../battle.ts';
 import { greece, type LoadedBattle, type LoadedEpisode, ui } from '../content.ts';
 import {
+  abilitiesNow,
   dropRun,
   finishRun,
   finishStory,
@@ -28,6 +29,8 @@ import { noticedXp } from '../rules/progress.ts';
 import {
   answer,
   backToLastChoice,
+  canChooseAgain,
+  chooseAgain,
   currentStep,
   duelEffects,
   lastChoice,
@@ -84,7 +87,9 @@ export function Play({ episode, cycle, onLeave }: Props) {
   const wide = useWide();
 
   const saved = save.runs[episode.id];
-  const [first] = useState(() => saved?.run ?? (battle ? undefined : startRun(episode)));
+  const [first] = useState(
+    () => saved?.run ?? (battle ? undefined : startRun(episode, abilitiesNow(save, greece))),
+  );
   useLayoutEffect(() => {
     if (!saved && first) update((last) => keepRun(last, episode.id, { run: first }));
   }, []);
@@ -237,7 +242,7 @@ export function Play({ episode, cycle, onLeave }: Props) {
           onBack={() => (saved ? show('defeat') : onLeave())}
           onBegin={() => {
             if (saved) return retry();
-            const run = startRun(episode);
+            const run = startRun(episode, preparation.abilities);
             // Set now, and kept through defeats and pauses
             update((last) => {
               const level = levelOf(last, greece, episode.id, preparation.difficulty);
@@ -262,6 +267,18 @@ export function Play({ episode, cycle, onLeave }: Props) {
       return keepRun(seen, episode.id, { ...current, run: next });
     });
     return () => moveTo(next);
+  }
+
+  /** « Fil d'Ariane »: what the scene teaches is not learned, since it has not been left */
+  function takeBack() {
+    update((last) => {
+      const current = last.runs[episode.id];
+      if (!current) return last;
+      const seen = markRead(last, episode.id, current.run.step);
+      return keepRun(seen, episode.id, { ...current, run: chooseAgain(current.run) });
+    });
+    // The same place, a moment ago: nothing is announced again
+    if (shown) setShown(chooseAgain(shown));
   }
 
   function playing(saved: SavedRun, run: Run) {
@@ -322,6 +339,7 @@ export function Play({ episode, cycle, onLeave }: Props) {
               giveGains({ card, ...(choice.noticed && (known ? { known } : { xp })) });
               return goTo(answer(run, choice));
             }}
+            onChooseAgain={canChooseAgain(episode, run) ? takeBack : undefined}
             onContinue={() => scene.next && goTo({ ...run, step: scene.next })()}
             skip={skipFrom(episode, scene, readIds)}
             onSkip={(step) => goTo({ ...run, step })()}

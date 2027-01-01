@@ -80,8 +80,8 @@ An opponent has Défense = Ref × *r*, Vie = Ref × *v* / *r* and Force = Ref ×
 | Style | Vitesse | Attack / prepare / protect | Big blow | *v*, *f* Easy | Medium | Hard |
 |---|---|---|---|---|---|---|
 | Swift (Taurus) | 150 | 62 / 38 / 0 % | × 2.9 | 1.2, 0.85 | 1.3, 0.75 | 1.05, 0.95 |
-| Heavy (Minotaur) | 120 | 55 / 45 / 0 % | × 2.7 | 1.4, 0.8 | 1.4, 1.1 | 1.4, 1.4 |
-| Guarded (Deucalion) | 140 | 38 / 24 / 38 % | × 2 | 1.2, 1 | 1.8, 0.85 | 1.8, 1.15 |
+| Heavy (Minotaur) | 120 | 55 / 45 / 0 % | × 2.6 | 1.4, 0.8 | 1.4, 1.1 | 1.4, 1.4 |
+| Guarded (Deucalion) | 140 | 38 / 24 / 38 % | × 1.9 | 1.2, 1 | 1.8, 0.85 | 1.8, 1.15 |
 
 - A protected opponent takes half from normal attacks until their next turn. A tricked attack gets through, but loses the bonus of the trick: it counts as a normal blow, × 1. The trick is better kept until the guard is lowered. An ability ignores the guard.
 - A hint is always shown while a big blow is being prepared.
@@ -117,10 +117,10 @@ An opponent has Défense = Ref × *r*, Vie = Ref × *v* / *r* and Force = Ref ×
 | Lyre d'Orphée, unique | The first object used takes no time | Ruse 20% instead of 30% | 50 · 74%, against 45 · 78% for a plain 30%. With Ambroisie, 76 · 95% against 58 · 90% |
 
   Measured before lot 2c, at level 9, wearing that item only: the first two on the Minotaur of lot 1a, after either answer (51 · 25% with nothing), the next two on Périphétès, without an answer that helps, then acting first (42 · 80% with nothing), the last two on Méduse at level 12, in the same way (31 · 48%), and the Lyre on the Minotaur at level 11, on the worst and the best path (35 · 63%; with Ambroisie alone, 48 · 80%). With the full 30%, the horn wins 95 · 77%: too much for one item.
-- Item slots: one at level 1, two at level 3, three at level 10. Two consumables per run, at most five of each owned.
+- Item slots: one at level 1, two at level 3, three at level 10, and one more with « Rocher de Trézène » (3.9). Two consumables per run, at most five of each owned.
 - The first win at a difficulty gives its item; later wins give one consumable, chosen among three.
 - In Easy, each retry has +10% health, up to +50%.
-- **Effects of choices**, always told by an outcome scene (section 4): *full bar*, energy at 100% at the start; *less energy*, the opponent's bar starts 50% late; *more health*, 10%; *less health*, 25%, because it always comes with an opponent who strikes first; *enraged*, Force × 1.1 and Défense × 0.85; *less defense*, Défense × 0.84; *plain hints*, each big blow is announced plainly with its icon, instead of being hinted at.
+- **Effects of choices**, always told by an outcome scene (section 4): *full bar*, energy at 100% at the start; *less energy*, the opponent's bar starts 50% late; *more health*, 5%; *less health*, 25%, because it always comes with an opponent who strikes first; *enraged*, Force × 1.09 and Défense × 0.9; *less defense*, Défense × 0.84; *plain hints*, each big blow is announced plainly with its icon, instead of being hinted at.
 
 ### 3.7 Balance limits
 
@@ -179,6 +179,7 @@ At the tale level where a new player meets the duel, and at tale level 20, they 
 - A hero stronger in Force helps the player who only attacks more than the careful one: Thésée has more Vie and Défense than the base, and a little more Force.
 - Fewer stars of one stat early in the game make results vary more from one tale level to another, and swift opponents feel it most: a difference of 3% in Vitesse can change a win rate by 10 points. Three changes brought every duel back inside the limits. The third stat of a constellation is one of its large stars. The big blows of a swift opponent are stronger, which only punishes those who do not read them. And the habits that weigh most on a distracted player are lighter in Hard.
 - Two written rules of the automated careful player were wrong: he spent Marteau de Procuste in place of the hero's power, or of a trick that a blow could spoil, and the Chant in place of a dodge that was ready.
+- A third technique was worth more than the third star it costs: several duels went over 95%. The blows of four techniques, the habits of Taurus, of the Minotaur and of Méduse, and the effects *more health* and *enraged* were lowered a little, and the duels tuned again.
 
 **An item that makes the opponent lose their energy** when the hero protects himself was tried for the Lyre d'Orphée: it gains nothing, because the big blow only comes one turn later, once the guard is over (28 · 58% against the Minotaur, less than with nothing). Stopping time for the hero is worth more than sending it back for the opponent.
 
@@ -194,31 +195,31 @@ The abilities of the other heroes are not simulated yet.
 |---|---|---|
 | Strikes twice: an attack is followed by another, × 0.4 | Sciron | 20 · 35 · 50% of attacks |
 | Thorny guard: a normal attack on his guard is given back. A trick that is ready avoids it | Procuste | × 0.15 · 0.2 · 0.25 |
-| Second wind: faster once he has half of his health or less | Taurus | Vitesse × 1.05 · 1.1 · 1.2 |
-| Charges again: a big blow is followed by the preparation of another, never three | The Minotaur | 30 · 35 · 35% of big blows |
+| Second wind: faster once he has half of his health or less | Taurus | Vitesse × 1.05 · 1.07 · 1.21 |
+| Charges again: a big blow is followed by the preparation of another, never three | The Minotaur | 30 · 33 · 33% of big blows |
 | Reads tricks: takes his guard when a trick is ready | Deucalion | 40 · 50 · 60% of his turns, beside his usual guards |
-| Pushes back: a blow received without protection gives back a part of the way | Méduse | 2% for a bite; 8 · 12 · 15% for her look |
+| Pushes back: a blow received without protection gives back a part of the way | Méduse | 2% for a bite; 8 · 12 · 13% for her look |
 
 **A goal** is what wins a duel, and belongs to its content: beating the opponent, or `reach`, reaching them. The formulas are the same, so every stat, item, trick and object keeps its use. Only the display changes: « Avancer » instead of « Attaquer », and the health of the opponent shown as the way left, always 60 steps from its start, whatever the level. What a blow gives back never goes past that start, and a guard or a dodge gives back nothing. Only protecting oneself never wins, and lasts no longer than against the other opponents (at most 44 turns).
 
-**A technique** is a move learned from a tale. It belongs to the player: any hero can take it into a duel, two at a time, each used once. It is learned at its moment of the tale (`docs/greek-cycles.md`), even in the middle, and kept after a defeat or a run given up. It fills a free place by itself. The two taken can change before each duel and after each defeat, at every difficulty; points and items stay locked as before.
+**A technique** is a move learned from a tale. It belongs to the player: any hero can take it into a duel, two at a time, three with « Troisième technique » (3.9), each used once. It is learned at its moment of the tale (`docs/greek-cycles.md`), even in the middle, and kept after a defeat or a run given up. It fills a free place by itself. Those taken can change before each duel and after each defeat, at every difficulty; stars and items stay as they were.
 
 | Technique | id | Blow | Effect | Fails against |
 |---|---|---|---|---|
 | Ruade | `kick` | × 0.8 | The opponent's energy goes back to 0. A big blow being prepared stays prepared, but comes later | Sciron, the Minotaur |
-| Prise du lutteur | `hold` | × 1.3 | Goes through a guard, and removes it | |
-| Marteau de Procuste | `hammer` | × 0.8 | The opponent's Vitesse × 0.5 until the end of their next turn | Procuste |
-| Charge | `charge` | × 2.1 | Until the hero's next turn, damage taken × 1.5 | Taurus: × 1, and open all the same |
-| Regard de pierre | `gaze` | × 0.8 | The opponent's energy does not move until the hero's next turn | Méduse |
+| Prise du lutteur | `hold` | × 1.15 | Goes through a guard, and removes it | |
+| Marteau de Procuste | `hammer` | × 0.7 | The opponent's Vitesse × 0.5 until the end of their next turn | Procuste |
+| Charge | `charge` | × 1.7 | Until the hero's next turn, damage taken × 1.5 | Taurus: × 1, and open all the same |
+| Regard de pierre | `gaze` | × 0.6 | The opponent's energy does not move until the hero's next turn | Méduse |
 | Chant d'Orphée | `song` | None | Cancels the big blow being prepared, and the hero plays again at once. Not possible at another moment | Deucalion |
 
 - It uses the turn, except the Chant. It neither uses nor gains from a trick or the Vin de Maron, and the effects of items are for the four actions only.
 - A guard softens its blow, as it does a normal attack, but gives nothing back.
 - One that fails still lands its blow, and is used up.
 
-- « Efficace » is written for the techniques in the `answers` of the opponent (`opponents.yaml`), « Sans effet » for the one in `fails`, once tried against them. Their habit is told once they have been met in a duel.
+- « Efficace » is written for the techniques in the `answers` of the opponent (`opponents.yaml`), « Sans effet » for the one in `fails`, once tried against them. Their habit is told once they have been met in a duel, or before with « Œil des Grées ».
 
-**Limits with techniques.** The limits of 3.7 hold without any. With them, a careful player who uses them well, in Hard, after every path, at the tale level where the duel is met and at 20, over the fifteen pairs: no pair wins more than 95%; the best wins at least 8 points more than none, and at least 8 more than the worst; none does worse than none by more than 3 points.
+**Limits with techniques.** The limits of 3.7 hold without any. With them, a careful player who uses them well, in Hard, after every path, at the tale level where the duel is met and at 20, over the fifteen pairs: no pair wins more than 95%; the best wins at least 8 points more than none, and at least 8 more than the worst; none does worse than none by more than 3 points. With « Troisième technique », none of the twenty sets of three wins more than 95% (3.9).
 
 **What lot 2d found:**
 
@@ -235,6 +236,21 @@ A mythology has one map, shared by its heroes. Greece has twelve constellations 
 - A lit star stays lit. « Annuler » takes back the last ones until the map is left. Stars can wait as long as wanted.
 - A run keeps the stars it began with, at every difficulty: none is lit between a defeat and the next try.
 - A player who finishes the 49 tales with every difficulty won once has 56 stars, 67% of the map, and never more than 5 waiting (`tests/game/sky.test.ts`).
+
+**A whole constellation gives an ability**, for every hero of the mythology, as soon as its last star is lit. There is nothing to equip. Four exist, one for each tale made:
+
+| Ability | id | Effect |
+|---|---|---|
+| Rocher de Trézène | `extra-item` | One more item slot than the level gives |
+| Fil d'Ariane | `choose-again` | Once in each run, « Refaire ce choix » on the scene that shows what a choice caused. The run goes back to the choice: its effect, and the XP it would have paid, are gone |
+| Troisième technique | `third-technique` | Three techniques in a duel |
+| Œil des Grées | `known-styles` | How an opponent fights is shown before the first duel |
+
+A run keeps the abilities it began with, like its stars.
+
+**Limits with abilities.** The limits of 3.7 and 3.8 hold without any. With them, in Hard, after every path, with the constellation of the ability lit first, a careful player wins at most 95%: with each of the twenty sets of three techniques, and with each common or rare item added to those expected. Both at the tale level where the ability can first be had, and at 20. Fil d'Ariane and Œil des Grées change no number: each answer already has its own limits, and the automated careful player already knows the habits.
+
+An automated player counts the tales that are made before the others, since a real one cannot finish a tale that does not exist. A new tale can therefore move the results of the older duels a little: run their tests again with it.
 
 ## 4. Making an episode
 
