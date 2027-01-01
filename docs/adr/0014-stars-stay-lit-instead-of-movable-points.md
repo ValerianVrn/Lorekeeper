@@ -6,4 +6,4 @@ Accepted on 2027-01-01, built in lot 2e. It replaces the movable points of ADR 0
 
 **Decision.** Each level gives two stars, lit for good on a map whose parts open with the tales. A rare item puts out a constellation. A complete one gives an ability, often for something else than duels. Stars carry only about a seventh of the growth of a level; the rest comes by itself.
 
-**Consequences.** Setting up a hero is quick, and the map tells what was played. A few stars that wait weaken a hero only a little. With 90 stars (84 until the constellations took their real figures) for 56 earned in a whole game, players end up different. A poor choice lasts, which is why no star is useless and why the rare item exists.
+**Consequences.** Setting up a hero is quick, and the map tells what was played. A few stars that wait weaken a hero only a little. With 93 stars (84 until the constellations took their real figures) for 56 earned in a whole game, players end up different. A poor choice lasts, which is why no star is useless and why the rare item exists.

@@ -10,7 +10,7 @@ import { light } from '../../src/rules/stars.ts';
 const { constellations, cycles, episodes } = greece;
 const tales = cycles.flatMap((cycle) => cycle.episodes.map(({ id }) => id));
 
-test('the map follows the format: twelve constellations, one for each tale, and 90 stars', () => {
+test('the map follows the format: twelve constellations, one for each tale, and 93 stars', () => {
   constellationsSchema.parse(parse(readFileSync('content/greek/constellations.yaml', 'utf8')));
   expect(constellations).toHaveLength(12);
   expect(new Set(constellations.map(({ id }) => id)).size).toBe(12);
@@ -21,7 +21,7 @@ test('the map follows the format: twelve constellations, one for each tale, and 
     expect(stars.length, id).toBeGreaterThanOrEqual(5);
     expect(stars.length, id).toBeLessThanOrEqual(12);
   }
-  expect(constellations.flatMap(({ stars }) => stars)).toHaveLength(90);
+  expect(constellations.flatMap(({ stars }) => stars)).toHaveLength(93);
 });
 
 test('each stat is the main one of two constellations', () => {

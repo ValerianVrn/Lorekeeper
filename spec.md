@@ -234,7 +234,7 @@ The abilities of the other heroes are not simulated yet.
 
 ### 3.9 Stars
 
-A mythology has one map, shared by its heroes. Greece has twelve constellations and 90 stars (`content/greek/constellations.yaml`, `docs/greek-cycles.md`).
+A mythology has one map, shared by its heroes. Greece has twelve constellations and 93 stars (`content/greek/constellations.yaml`, `docs/greek-cycles.md`).
 
 - A constellation has the name, the shape and the tale of a real one. Its stars are real stars at their real places, seen from the ground: north above, east on the left. They are moved only to leave room for a thumb, and never change their order from left to right or from top to bottom.
 - **The number of stars is free**, from five to about a dozen: what the figure needs to be recognised. What is limited is the whole map: a whole game must light 60 to 70% of it.
@@ -243,7 +243,7 @@ A mythology has one map, shared by its heroes. Greece has twelve constellations 
 - The first star of a figure can be lit at once, the others when they touch a lit one. It is at one end of the figure. The last three are large. The main stat has about half of the stars, then the second, then the third, and each stat is the main one of two constellations.
 - A lit star stays lit. The place of a star in its list never changes, since saves refer to it. « Annuler » takes back the last ones until the map is left. Stars can wait as long as wanted.
 - A run keeps the stars it began with, at every difficulty: none is lit between a defeat and the next try.
-- A player who finishes the 49 tales with every difficulty won once has 56 stars, 62% of the map, and never more than 3 waiting (`tests/game/sky.test.ts`).
+- A player who finishes the 49 tales with every difficulty won once has 56 stars, 60.2% of the map: no figure can grow any more, and never more than 3 waiting (`tests/game/sky.test.ts`).
 
 **A whole constellation gives an ability**, for every hero of the mythology, as soon as its last star is lit. There is nothing to equip. Four exist, one for each tale made:
 

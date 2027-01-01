@@ -74,14 +74,23 @@ Checked again on 2027-01-01 with the real figures of `docs/real-constellations.m
 | Persée | η, γ, α, δ, ε, κ, ζ, β (Algol) | 0° | 3 · 7% |
 | Cassiopée | β, α, γ, δ, ε | 1° | 3 · 4% |
 | Le Lion | ε, μ, ζ, γ, η, α (Régulus), θ, δ, β | 1° | 2 · 5% |
-| Le Dragon | λ, α, ι, ζ, δ, ξ, β | 10° | 9 · 17% |
+| Le Dragon | λ, α (Thuban), ι, η, ζ, δ, ξ, β, γ | 30° | 2 · 5% |
 | Pégase | ε, θ, ζ, α, γ, then α of Andromède, which closes the square, β, ι, κ, η, π | 1° | 2 · 4% |
-| Le Navire Argo | α, ε, ι of the Carène, κ, λ, γ of the Voiles, ζ of the Poupe | 10° | 9 · 19% |
+| Le Navire Argo | α (Canopus), ε, ι of the Carène, κ, λ, γ of the Voiles, ζ, π of the Poupe | 1° | 2 · 5% |
 | Les Gémeaux | μ, ε, α (Castor), β (Pollux), δ, ζ, γ | 1° | 7 · 13% |
 | Le Verseau | ε, β, α, ζ, λ, δ, θ | 1° | 4 · 8% |
 | Le Capricorne | α, β, ψ, ζ, δ, ι, θ | 2° | 4 · 7% |
 
-The stars are moved only to leave room for a thumb. Le Dragon and Le Navire Argo, which the definition does not change, are the least exact: the dragon is flatter than the real one, and the ship is a few stars of a very large figure.
+The stars are moved only to leave room for a thumb.
+
+### Le Dragon and Le Navire Argo, drawn again
+
+Checked on 2027-01-01 by a reviewer who did not draw them, with the tables of `docs/lot-2e-corrections.md`, then with the places of the game. The seventeen stars exist with the right letter, and their right ascensions and declinations are those of the catalogue, within 0.01°. Mirrored, neither figure fits: a star would be off by half of the figure.
+
+- **Order.** In the tables of the definition, a few neighbours were level or had changed places, by 5 units at most. They were moved by as little, so that each star has the real order from left to right and from top to bottom, and keeps its room for a thumb.
+- **Lines of the dragon.** The path is the one of the catalogue, from the tail to the head, without φ, θ and κ. The head is a triangle there without ν, the faintest of its four stars: a simplification.
+- **Lines of the ship.** ε to ι, λ to γ and γ to ζ are lines of the catalogue, others shorten its chains. α to ε and ι to κ belong to the game: modern maps draw three constellations, not one ship.
+- **Parts of the ship.** The ancients saw them too: Hyginus, *Astronomica* 3.36, [Latin text](https://www.thelatinlibrary.com/hyginus/hyginus3.shtml), places stars "in puppi", on the "gubernacula", "circum carinam" and "ad malum": the stern, the two steering oars, the keel and the mast. Aratus, 342 to 351: "Loosed is her Rudder and is set beneath the hind feet of the Dog". « Voiles » is a modern name. That Canopus marks the steering oar is a [tradition](https://en.wikipedia.org/wiki/Canopus), not in these two passages: no text of the game says it.
 
 ## Accepted inventions
 
@@ -91,4 +100,4 @@ The stars are moved only to leave room for a thumb. Le Dragon and Le Navire Argo
 
 ## Verdict
 
-**Passed**, with the three corrections above. No story is invented, every other reference to Hyginus is right, each constellation fits its tale, the twelve French names are in use, and every star is a real one.
+**Passed**, with the three corrections above. No story is invented, every other reference to Hyginus is right, each constellation fits its tale, the twelve French names are in use, and every star is a real one. The two figures drawn again after the author played pass too.

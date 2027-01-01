@@ -54,7 +54,7 @@ test('a whole game lights 60 to 70% of the map, and few stars ever wait', () => 
   expect(kinds).toHaveLength(tales.length);
   const { level, lit, waiting } = play();
   const all = greece.constellations.flatMap(({ stars }) => stars).length;
-  expect(all).toBe(90);
+  expect(all).toBe(93);
   expect(litCount(lit)).toBe(starsAt(level));
   expect(Math.max(...waiting)).toBeLessThanOrEqual(6);
   expect(litCount(lit) / all).toBeGreaterThanOrEqual(0.6);

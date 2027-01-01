@@ -1,6 +1,6 @@
 # Real figures for the constellations
 
-Approved by the author on 2027-01-01. It corrects section 2 of `docs/lot-2e.md`, which limited every constellation to seven stars: the figures were poorer than the real ones, and the first four were drawn by eye. **Built**: its rules are in `spec.md`, 3.9, `docs/screens.md` and `docs/greek-cycles.md`. What was settled while building, and the results, are in `docs/roadmap.md`. Le Dragon and Le Navire Argo are defined again in `docs/lot-2e-corrections.md`.
+Approved by the author on 2027-01-01. It corrects section 2 of `docs/lot-2e.md`, which limited every constellation to seven stars: the figures were poorer than the real ones, and the first four were drawn by eye. **Built**: its rules are in `spec.md`, 3.9, `docs/screens.md` and `docs/greek-cycles.md`. What was settled while building, and the results, are in `docs/roadmap.md`. Le Dragon and Le Navire Argo were defined again in `docs/lot-2e-corrections.md`, and are here as built.
 
 Drawing: `docs/art/mockups/lot-2e/real-constellations.svg`. A filled circle is the first star, a large one is worth two points.
 
@@ -9,7 +9,7 @@ Drawing: `docs/art/mockups/lot-2e/real-constellations.svg`. A filled circle is t
 ## 1. Rules
 
 1. A constellation has the name, the shape and the tale of a real one. Its stars are real stars, at their real places, seen from the ground: north above, east on the left. They are moved only to leave room for a thumb.
-2. **The number of stars is free**, from five to about a dozen: what the figure needs to be recognised. What is limited is the whole map. A whole game gives 56 stars, which must light 60 to 70% of it: **90 stars** for Greece, so 62%.
+2. **The number of stars is free**, from five to about a dozen: what the figure needs to be recognised. What is limited is the whole map. A whole game gives 56 stars, which must light 60 to 70% of it: **93 stars** for Greece, so 60.2%.
 3. The first star is at one end of the figure, and the last three are large, as before.
 4. The main stat has about half of the stars, then the second, then the third. Each stat stays the main one of two constellations. Main stats, abilities and tales do not change.
 
@@ -21,9 +21,9 @@ Drawing: `docs/art/mockups/lot-2e/real-constellations.svg`. A filled circle is t
 | Persée | 8 |
 | Cassiopée | 5 |
 | Le Lion | 9 |
-| Le Dragon | 7 |
+| Le Dragon | 9 |
 | Pégase | 11 |
-| Le Navire Argo | 7 |
+| Le Navire Argo | 8 |
 | Les Gémeaux | 7 |
 | Le Verseau | 7 |
 | Le Capricorne | 7 |
@@ -39,7 +39,7 @@ Drawing: `docs/art/mockups/lot-2e/real-constellations.svg`. A filled circle is t
 
 Places are in the units of `content/greek/constellations.yaml`. Right ascension and declination, in degrees, come from [d3-celestial](https://github.com/ofrohn/d3-celestial). Places may still move by a little, never the order of the stars of a figure from left to right or from top to bottom.
 
-Le Dragon, Les Gémeaux, Le Verseau and Le Capricorne already have real places: nothing changes. Le Navire Argo keeps its stars, 75 lower, to leave room for the name of Le Lion.
+Les Gémeaux, Le Verseau and Le Capricorne already have real places: nothing changes. Le Dragon and Le Navire Argo were drawn again after the author played (`docs/lot-2e-corrections.md`).
 
 ### L'Agenouillé (`kneeler`, 9 stars)
 
@@ -147,6 +147,43 @@ Lines: 0-1, 1-2, 2-3, 3-4, 4-5, 5-6, 6-7, 7-3, 6-8, 7-8
 
 Lines: 0-1, 1-2, 2-3, 3-4, 4-5, 5-6, 6-3, 6-7, 7-8, 6-9, 9-10
 
+### Le Dragon (`dragon`, 9 stars)
+
+The head is now a triangle, and the body winds as the real one does. It is turned by 30°: it circles the pole all night and has no side that is always up.
+
+| Place | Star | Right ascension, declination | Stat | x, y |
+|---|---|---|---|---|
+| 0 | λ | 172.85, +69.33 | Défense | 421, 102 |
+| 1 | α | 211.10, +64.38 | Force | 336, 178 |
+| 2 | ι | 231.23, +58.97 | Défense | 267, 214 |
+| 3 | η | 246.00, +61.51 | Force | 220, 176 |
+| 4 | ζ | 257.20, +65.71 | Défense | 205, 121 |
+| 5 | δ | 288.14, +67.66 | Force | 162, 55 |
+| 6 | ξ | 268.38, +56.87 | Défense | 139, 147 |
+| 7 | β | 262.61, +52.30 | Divin | 137, 204 |
+| 8 | γ | 269.15, +51.49 | Défense | 86, 180 |
+
+Lines: 0-1, 1-2, 2-3, 3-4, 4-5, 5-6, 6-7, 7-8, 8-6
+
+### Le Navire Argo (`argo`, 8 stars)
+
+The real place of each star, north above: the keel and the rudder (Carène), the sails (Voiles), the stern (Poupe).
+
+| Place | Star | Right ascension, declination | Stat | x, y |
+|---|---|---|---|---|
+| 0 | α of the Carène | 95.99, -52.70 | Vie | 1046, 1186 |
+| 1 | ε of the Carène | 125.63, -59.51 | Force | 899, 1222 |
+| 2 | ι of the Carène | 139.27, -59.28 | Vie | 846, 1241 |
+| 3 | κ of the Voiles | 140.53, -55.01 | Force | 824, 1189 |
+| 4 | λ of the Voiles | 137.00, -43.43 | Force | 822, 1093 |
+| 5 | γ of the Voiles | 122.38, -47.34 | Vie | 914, 1119 |
+| 6 | ζ of the Poupe | 120.90, -40.00 | Ruse | 924, 1057 |
+| 7 | π of the Poupe | 109.29, -37.10 | Vie | 1004, 1040 |
+
+Lines: 0-1, 1-2, 2-3, 3-4, 4-5, 5-6, 6-7, 5-1
+
+In these two tables, η, ζ, β and γ of the dragon, and α, ι, κ and λ of the ship, are up to 5 units away from `docs/lot-2e-corrections.md`, so that every star keeps the real order.
+
 ## 4. Saves
 
 The places of stars in their lists change, and saves refer to them. A new version of the format takes back the stars lit in Greece: they wait to be lit again, and nothing else is lost. A test reads a saved example of the version before.
@@ -154,7 +191,7 @@ The places of stars in their lists change, and saves refer to them. A new versio
 ## 5. Balance
 
 1. The limits of `docs/lot-2e.md`, section 7, hold again, with the abilities, and never change. In a trial on `develop` before the abilities, 38 duel checks were out of their limits, mostly by a few points, in all seven duels: `npm run tune` is needed.
-2. The simulation of a whole game expects 90 stars, 60 to 70% lit at the end, and never more than 6 waiting.
+2. The simulation of a whole game expects 93 stars, 60 to 70% lit at the end, and never more than 6 waiting.
 3. If a limit cannot hold, move a stat from one star to another in the constellations of the first tales before changing a duel much.
 
 ## 6. Work, in small pull requests

@@ -95,7 +95,7 @@ Moves learned from a tale, which belong to the player: any Greek hero can take t
 
 ## Constellations
 
-The map of Greece, opened by the tales. Real stars, as many as each figure needs, 90 in all: about half are of the main stat, then the second, then the third (`spec.md`, 3.9). The abilities of the first four, whose tales exist, are in the game, and described in `spec.md`, 3.9; the eight others come each with their tale. « L'Agenouillé » keeps its ancient name, with « Hercule aujourd'hui » under it, since its tale is the one of Thésée. Names, myths and real stars were checked in `content/greek/constellations.factcheck.md`.
+The map of Greece, opened by the tales. Real stars, as many as each figure needs, 93 in all: about half are of the main stat, then the second, then the third (`spec.md`, 3.9). The abilities of the first four, whose tales exist, are in the game, and described in `spec.md`, 3.9; the eight others come each with their tale. « L'Agenouillé » keeps its ancient name, with « Hercule aujourd'hui » under it, since its tale is the one of Thésée. Names, myths and real stars were checked in `content/greek/constellations.factcheck.md`.
 
 | Constellation | Stars | Opens with | Main, second, third stat | Ability | Shown as | From the myth |
 |---|---|---|---|---|---|---|
@@ -105,9 +105,9 @@ The map of Greece, opened by the tales. Real stars, as many as each figure needs
 | Persée | 8 | Méduse | Vitesse, Défense, Ruse | Œil des Grées | Styles révélés | He takes the one eye of the Grées (Apollodorus, *Library* 2.4.2) |
 | Cassiopée | 5 | Andromède | Défense, Divin, Vie | Vantardise | +20 % XP en Difficile | She boasted of a beauty above the Néréides (2.10) |
 | Le Lion | 9 | Les premiers travaux | Force, Défense, Vie | Peau du lion | Premier coup ÷ 2 | The first labour of Héraclès (2.24) |
-| Le Dragon | 7 | La guerre des Géants | Défense, Force, Divin | Toujours en éveil | Jamais surpris | Some say that it is the dragon of the Hespérides, which never slept (2.6); others, that the Giants threw it at Athéna, and that she threw it to the stars (2.3) |
+| Le Dragon | 9 | La guerre des Géants | Défense, Force, Divin | Toujours en éveil | Jamais surpris | Some say that it is the dragon of the Hespérides, which never slept (2.6); others, that the Giants threw it at Athéna, and that she threw it to the stars (2.3) |
 | Pégase | 11 | Bellérophon et la Chimère | Vitesse, Force, Divin | Envol | Départ à mi-barre | The horse of Bellérophon (2.18) |
-| Le Navire Argo | 7 | Le voyage de l'Argo | Vie, Force, Ruse | Poutre parlante | Grands coups annoncés | Athéna put a speaking beam in the ship (2.37) |
+| Le Navire Argo | 8 | Le voyage de l'Argo | Vie, Force, Ruse | Poutre parlante | Grands coups annoncés | Athéna put a speaking beam in the ship (2.37) |
 | Les Gémeaux | 7 | Castor et Pollux | Vie, Vitesse, Force | Jumeaux | 1 technique × 2 | Pollux gave half of his life to his brother (2.22) |
 | Le Verseau | 7 | Deucalion et le déluge | Divin, Vie, Défense | Après le déluge | +10 % de vie après une défaite | Some say that he is Deucalion (2.29) |
 | Le Capricorne | 7 | Typhon | Ruse, Défense, Vitesse | Métamorphose | Objets libres avant chaque duel | Pan changed shape to escape Typhon (2.28) |

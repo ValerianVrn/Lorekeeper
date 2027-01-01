@@ -6,8 +6,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- Le Dragon and Le Navire Argo have real figures too: the triangle of the dragon's head and its winding body, in nine stars, and the keel, the sails and the stern of the ship, in eight. The map has 93 stars
 - « Demi-tour » is the new name of what La Couronne boréale gives, since « Fil d'Ariane » is the thread of the duel. It has its own icon, on the map, in the rewards, in « Comment jouer » and on « Refaire ce choix ». The rewards say what a new constellation will give
-- Real figures for the twelve constellations: real stars at their real places, as many as each figure needs, 90 in all. L'Agenouillé has nine, La Lyre six, Pégase eleven. Stars already lit in Greece wait to be lit again, in a new format of save, and the duels are tuned again
+- Real figures for the twelve constellations: real stars at their real places, as many as each figure needs. L'Agenouillé has nine, La Lyre six, Pégase eleven. Stars already lit in Greece wait to be lit again, in a new format of save, and the duels are tuned again
 - Real names on the map: « La Couronne boréale », « Le Navire Argo », and « Hercule aujourd'hui » under L'Agenouillé. A long name takes two lines on the whole map, and no longer takes the taps meant for its neighbour
 - « Eau du Léthé », won with the first victory in Difficile of each battle tale, and given for those already won: on the map, it puts out a constellation and gives its stars back
 - What a whole constellation gives: « Rocher de Trézène », a fourth item; « Demi-tour », one choice made again in each tale; « Troisième technique », three techniques in a duel; « Œil des Grées », how each opponent fights, known before the first duel. The duels are tuned again so that none of them makes Hard too easy

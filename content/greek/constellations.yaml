@@ -91,14 +91,16 @@
 - id: dragon
   tale: giants
   stars:
-    - { stat: defense, x: 470, y: 65 }
-    - { stat: strength, x: 341, y: 100 }
-    - { stat: defense, x: 273, y: 160 }
-    - { stat: strength, x: 190, y: 100 }
-    - { stat: defense, x: 85, y: 80 }
-    - { stat: divine, x: 140, y: 160 }
-    - { stat: defense, x: 185, y: 212 }
-  lines: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6]]
+    - { stat: defense, x: 421, y: 102 }
+    - { stat: strength, x: 336, y: 178 }
+    - { stat: defense, x: 267, y: 214 }
+    - { stat: strength, x: 220, y: 176 }
+    - { stat: defense, x: 205, y: 121 }
+    - { stat: strength, x: 162, y: 55 }
+    - { stat: defense, x: 139, y: 147 }
+    - { stat: divine, x: 137, y: 204 }
+    - { stat: defense, x: 86, y: 180 }
+  lines: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 7], [7, 8], [8, 6]]
 # Pégase (2.18)
 - id: pegasus
   tale: chimera
@@ -119,14 +121,15 @@
 - id: argo
   tale: argo
   stars:
-    - { stat: health, x: 1110, y: 1165 }
-    - { stat: strength, x: 1020, y: 1225 }
-    - { stat: health, x: 940, y: 1225 }
-    - { stat: strength, x: 870, y: 1170 }
-    - { stat: health, x: 880, y: 1080 }
-    - { stat: cunning, x: 955, y: 1105 }
-    - { stat: health, x: 985, y: 1035 }
-  lines: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [5, 1]]
+    - { stat: health, x: 1046, y: 1186 }
+    - { stat: strength, x: 899, y: 1222 }
+    - { stat: health, x: 846, y: 1241 }
+    - { stat: strength, x: 824, y: 1189 }
+    - { stat: strength, x: 822, y: 1093 }
+    - { stat: health, x: 914, y: 1119 }
+    - { stat: cunning, x: 924, y: 1057 }
+    - { stat: health, x: 1004, y: 1040 }
+  lines: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 7], [5, 1]]
 # Les Gémeaux (2.22)
 - id: twins
   tale: dioscuri
