@@ -52,9 +52,29 @@ The whole Minotaur episode, in three rounds: the tale and its screens; then rule
 
 **Answers still open** are with the questions of lot 2, below.
 
-### Lot 2e, last corrections: defined, to build
+### Lot 2e, last corrections: built, to play
 
-The author played lot 2e on 2027-01-01: "very nice", "otherwise all good". Two corrections are defined in `docs/lot-2e-last-corrections.md`: what the stars add has its own part in the gauges, and « Demi-tour » is shown before a choice.
+The author played lot 2e on 2027-01-01: "very nice", "otherwise all good". The two corrections of `docs/lot-2e-last-corrections.md` are built: what the stars add has its own part in the gauges, and « Demi-tour » is shown before a choice. No number of a duel and no limit changed.
+
+**What to play**
+
+- `?niveau=9`, the hero setup of Le Minotaure, on a phone then on a computer: no gold at first. Light a few stars from « Constellations », come back, and look at the gold part grow. Then open the « i »
+- Light La Couronne boréale whole, then play Le Minotaure: « Demi-tour » is under the answers of « La promesse ». Use « Refaire ce choix », and look at the sign afterwards, there and at the next choices
+
+**What to judge**
+
+- Is it clear what the stars bring?
+- Is it clear, before choosing, that the choice can be made again, and thanks to what?
+
+**Settled alone** (easy to change)
+
+- A few stars are worth very little beside a hero: +2 in Vitesse would be less than one pixel. The gold and the blue are at least 4 pixels wide, and take that room from the orange, so the whole length stays right.
+- In the « i », the hero has their face, the stars their star, and the items their own drawing, in blue. Two items on the same stat show both drawings and one amount.
+- The number of a stat and « Puissance » no longer show half points (« 402.5 »), which a second item on the same stat could bring. Only what is shown is rounded: a duel still counts the half.
+- On a computer, the descriptions of the « i » are on one line, in a wider panel over the hero, with the amounts under them.
+- « Demi-tour » is light gold, as on « Refaire ce choix ».
+- « Dans le Labyrinthe » was already 14 pixels too long for a screen of 360 × 640. The pictures of scenes are a little lower on phones of that size, and with the sign each picture takes the room that its text leaves.
+- A run begun before this version, whose « Demi-tour » was already used, shows no sign.
 
 ### Lot 2f, weapons: being designed
 

@@ -6,6 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- « Demi-tour » is announced before a choice: a small sign under the answers it works for, grey once used in the tale. On the smallest phones, the picture of a choice is a little lower, so that the longest scene stays in one screen
 - In the hero setup, the lit stars have their own part in the gauges, in gold, between the hero and the items. The « i » says what each of the three brings. Numbers no longer show half points
 - A new hero setup. On a computer, the place fills the window, with the hero in the middle, the stats and their gauges on the left, and large tiles on the right with the name of each item and what it adds. The power of the hero stands beside the recommended ones, and « Commencer » is alone on its button. « Constellations » is at the top. On a phone, the same in one column, in one screen
 - Le Dragon and Le Navire Argo have real figures too: the triangle of the dragon's head and its winding body, in nine stars, and the keel, the sails and the stern of the ship, in eight. The map has 93 stars

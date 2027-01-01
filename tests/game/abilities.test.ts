@@ -23,6 +23,7 @@ import {
   duelEffects,
   type Run,
   startRun,
+  uTurnAt,
   winDuel,
 } from '../../src/run.ts';
 import { newSave } from '../../src/save/save.ts';
@@ -116,6 +117,32 @@ describe('« Demi-tour »', () => {
   test('is still there after going back to a choice by another way', () => {
     const caused = give(minotaur, at('labyrinth'), 'walk-to-noise');
     expect(backToLastChoice(caused).thread).toBe(true);
+  });
+
+  test('is announced at the choices where it works, then greyed until the end of the tale', () => {
+    const before = at('labyrinth');
+    expect(uTurnAt(minotaur, before)).toBe('ready');
+    const back = chooseAgain(give(minotaur, before, 'walk-to-noise'));
+    expect(uTurnAt(minotaur, back)).toBe('used');
+    expect(uTurnAt(minotaur, { ...back, step: 'flight' })).toBe('used');
+    // A new run has it back
+    expect(uTurnAt(minotaur, at('promise'))).toBe('ready');
+    // Without the ability, and on a run begun before the game remembered it
+    expect(uTurnAt(minotaur, at('labyrinth', []))).toBeUndefined();
+    // Answers that lead straight on, one against the myth, and a scene without a choice
+    for (const step of ['delos', 'gate', 'heard'])
+      expect(uTurnAt(minotaur, at(step))).toBeUndefined();
+  });
+
+  test('every sign keeps its word: « Refaire ce choix » waits behind at least one answer', () => {
+    for (const episode of greece.episodes)
+      for (const { id, choices = [] } of episode.scenes) {
+        const run = { ...startRun(episode, ['choose-again']), step: id };
+        const works = choices.some(
+          (choice) => !contradicts(choice) && canChooseAgain(episode, answer(run, choice)),
+        );
+        expect(uTurnAt(episode, run), `${episode.id} ${id}`).toBe(works ? 'ready' : undefined);
+      }
   });
 
   test('pays nothing twice: a clue taken back is not counted', () => {

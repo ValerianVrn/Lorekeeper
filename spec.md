@@ -250,11 +250,13 @@ A mythology has one map, shared by its heroes. Greece has twelve constellations 
 | Ability | id | Effect |
 |---|---|---|
 | Rocher de Trézène | `extra-item` | One more item slot than the level gives |
-| Demi-tour | `choose-again` | Once in each run, « Refaire ce choix » on the scene that shows what a choice caused. The run goes back to the choice: its effect, and the XP it would have paid, are gone |
+| Demi-tour | `choose-again` | Once in each run, « Refaire ce choix » on the scene that shows what a choice caused. The run goes back to the choice: its effect, and the XP it would have paid, are gone. Announced before the answer, see below |
 | Troisième technique | `third-technique` | Three techniques in a duel |
 | Œil des Grées | `known-styles` | How an opponent fights is shown before the first duel |
 
 A run keeps the abilities it began with, like its stars.
+
+**Demi-tour is announced before the choice.** Under the answers, a small sign shows its icon and its name, without a border: it is not an answer. It is there only when at least one answer leads to an outcome scene, where the ability works. An answer against the myth does not count, since it always comes back for free. Once used, the sign is grey, its name struck through, until the end of the tale. Without the ability there is nothing, not even a padlock. A run keeps three states: not owned, ready, used.
 
 **Eau du Léthé** puts out one constellation, whole or not: its stars wait again, and its ability stops. One is won with the first victory in Hard of each battle episode, once per episode. It is used on the map only, after a question, and « Annuler » cannot take it back. What it changes is for the next run: an unfinished one keeps its stars.
 

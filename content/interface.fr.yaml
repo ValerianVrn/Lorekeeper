@@ -307,6 +307,9 @@ scene:
   back: Revenir au choix
   # « Demi-tour », once in a tale
   choose-again: Refaire ce choix
+  # Read by a screen reader under the answers, for the icon and the name
+  u-turn-ready: "{name}, disponible"
+  u-turn-used: "{name}, utilisé"
   # Read by a screen reader before the name of a card, just after the answer that gives it
   card-won: "Carte gagnée :"
   # A clue that an earlier run has already paid

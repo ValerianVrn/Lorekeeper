@@ -20,6 +20,8 @@ interface Page {
   refused?: Refused;
   /** What it teaches, still there while it leaves */
   learns?: TechniqueId | undefined;
+  /** « Demi-tour », under the answers it works for: still there, or used in this run */
+  uTurn?: 'ready' | 'used' | undefined;
   /** Back from an answer that contradicts the myth: this text was there a moment ago */
   again?: true;
 }
@@ -35,6 +37,8 @@ interface Props {
   tools?: ComponentChildren;
   /** A technique learned when this scene is left */
   learns?: TechniqueId | undefined;
+  /** What « Demi-tour » can do for this choice */
+  uTurn?: 'ready' | 'used' | undefined;
   /** Keeps the answer at once, and gives what moves the screen on */
   onAnswer: (choice: Exclude<Choice, { against: true }>) => () => void;
   onContinue: () => void;
@@ -54,6 +58,7 @@ export function SceneScreen(props: Props) {
     paused,
     tools,
     learns,
+    uTurn,
     onAnswer,
     onContinue,
     onChooseAgain,
@@ -62,7 +67,7 @@ export function SceneScreen(props: Props) {
   } = props;
   const { text } = episode;
   const flow = useFlow();
-  const [page, turn] = useState<Page>({ scene: next, learns });
+  const [page, turn] = useState<Page>({ scene: next, learns, uTurn });
   const [phase, setPhase] = useState<'silent' | 'saying' | 'ready'>('silent');
   const [chosen, choose] = useState<string>();
   const talk = useRef<HTMLDivElement>(null);
@@ -87,7 +92,7 @@ export function SceneScreen(props: Props) {
     if (!covered && phase === 'silent') speak(page);
   }, [covered]);
   useEffect(() => {
-    if (next !== scene) goTo({ scene: next, learns });
+    if (next !== scene) goTo({ scene: next, learns, uTurn });
   }, [next]);
   useLayoutEffect(() => {
     if (phase === 'ready' && !again && buttons.current) flow.play(buttons.current, FADE_IN, 600);
@@ -98,7 +103,9 @@ export function SceneScreen(props: Props) {
     if (chosen) return;
     choose(choice.id);
     flow.begin();
-    const goOn = contradicts(choice) ? () => goTo({ scene, refused: choice }) : onAnswer(choice);
+    const goOn = contradicts(choice)
+      ? () => goTo({ scene, uTurn, refused: choice })
+      : onAnswer(choice);
     await flow.wait(document.body, LIT);
     goOn();
   };
@@ -135,7 +142,11 @@ export function SceneScreen(props: Props) {
             />
           </section>
           <div class={choices} ref={buttons}>
-            <button type="button" class="choice main" onClick={() => goTo({ scene, again: true })}>
+            <button
+              type="button"
+              class="choice main"
+              onClick={() => goTo({ scene, uTurn, again: true })}
+            >
               {ui('scene.back')}
             </button>
           </div>
@@ -163,6 +174,17 @@ export function SceneScreen(props: Props) {
               <button type="button" class="choice main" onClick={onContinue}>
                 {ui(leadsToDuel ? 'scene.fight' : 'scene.continue')}
               </button>
+            )}
+            {page.uTurn && (
+              <p class={`u-turn ${page.uTurn} ${chosen ? 'unlit' : ''}`}>
+                <Icon name={ABILITY_ICONS['choose-again']} />
+                <span aria-hidden="true">{abilityText('choose-again', 'ability')}</span>
+                <span class="hidden">
+                  {ui(`scene.u-turn-${page.uTurn}`, {
+                    name: abilityText('choose-again', 'ability'),
+                  })}
+                </span>
+              </p>
             )}
             {onChooseAgain && (
               <button type="button" class="choice choose-again" onClick={onChooseAgain}>
