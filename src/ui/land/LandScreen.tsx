@@ -1,11 +1,12 @@
 import type { ComponentChildren } from 'preact';
 import { useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { Icon, type IconName, StarGem } from '../../art/icons.tsx';
-import type { LandSign } from '../../art/land.ts';
+import type { LandChoice, LandSign } from '../../art/land.ts';
 import { LANDS } from '../../art/registry.tsx';
 import { type LoadedEpisode, type Mythology, type Shown, ui } from '../../content.ts';
 import { hasMap, lastLeft, starsWaiting, worldOf } from '../../game.ts';
 import { useGame } from '../game.tsx';
+import { passBy } from '../pass.ts';
 import { LittleConstellation } from '../stars/Little.tsx';
 import { current, waitingText } from '../stars/MapButton.tsx';
 import { LayerButton } from '../Tools.tsx';
@@ -43,6 +44,10 @@ export function LandScreen({
   const art = LANDS[mythology.land ?? ''];
   if (!art) throw new Error(`Unknown place: ${mythology.land}`);
   const { width, height, signs, below } = art.frames[shape];
+  const picture = useRef<HTMLElement>(null);
+  /** The picture moves, then the screen it leads to opens */
+  const choose = (what: LandChoice, next?: () => void) => () =>
+    picture.current && passBy(picture.current, art.moves[what], next);
 
   const world = worldOf(save, content);
   const open = hasMap(save, content);
@@ -54,7 +59,11 @@ export function LandScreen({
     return { top: `${(100 * y) / height}%`, [edge ?? 'left']: across };
   };
   return (
-    <main class={`land ${shape}${low ? ' low' : ''}`} style={{ '--ratio': width / height }}>
+    <main
+      ref={picture}
+      class={`land ${shape}${low ? ' low' : ''}`}
+      style={{ '--ratio': width / height }}
+    >
       <div class="land-picture">
         <svg viewBox={`0 0 ${width} ${height}`} aria-hidden="true">
           <art.Drawing shape={shape} constellations={content.constellations} />
@@ -65,7 +74,7 @@ export function LandScreen({
           icon={<LittleConstellation of={current(save, content) ?? content.constellations[0]} />}
           name={content.text('map')}
           locked={open ? undefined : ui('land.after')}
-          onChoose={onMap}
+          onChoose={choose('constellations', open ? onMap : undefined)}
         >
           {waiting > 0 && (
             <>
@@ -79,18 +88,35 @@ export function LandScreen({
           style={at('collection')}
           icon="cards"
           name={ui('collection.title')}
-          onChoose={onCards}
+          onChoose={choose('collection', onCards)}
         />
-        <Sign style={at('forge')} icon="anvil" name={content.text('forge')} locked={ui('soon')} />
-        <Sign style={at('market')} icon="stall" name={content.text('market')} locked={ui('soon')} />
+        <Sign
+          style={at('forge')}
+          icon="anvil"
+          name={content.text('forge')}
+          locked={ui('soon')}
+          onChoose={choose('forge')}
+        />
+        <Sign
+          style={at('market')}
+          icon="stall"
+          name={content.text('market')}
+          locked={ui('soon')}
+          onChoose={choose('market')}
+        />
         <div class="land-below" style={{ left: `${(100 * below) / width}%` }}>
-          <Sign class={left ? '' : 'main'} icon="book" name={ui('land.tales')} onChoose={onTales} />
+          <Sign
+            class={left ? '' : 'main'}
+            icon="book"
+            name={ui('land.tales')}
+            onChoose={choose('tales', onTales)}
+          />
           {left && (
             <Sign
               class="main"
               icon="play"
               name={ui('cycles.resume')}
-              onChoose={() => onResume(left.episode, left.cycle)}
+              onChoose={choose('tales', () => onResume(left.episode, left.cycle))}
             >
               {content.text(`tales.${left.episode.id}`)}
             </Sign>
@@ -109,7 +135,8 @@ interface SignProps {
   name: string;
   /** Why it cannot be opened yet */
   locked?: string | undefined;
-  onChoose?: () => void;
+  /** Its movement can be seen in the tests before the sign opens */
+  onChoose: () => void;
   /** What can be spent there, or the tale it leads to */
   children?: ComponentChildren;
 }
@@ -120,6 +147,7 @@ function Sign({ class: look = '', style, icon, name, locked, onChoose, children 
       type="button"
       class={`land-sign ${locked ? 'locked' : look}`}
       style={style}
+      data-fades
       disabled={Boolean(locked)}
       onClick={onChoose}
     >
@@ -166,7 +194,7 @@ function Top({ name, level, title, onBack }: TopProps) {
     };
   }, []);
   return (
-    <header class={fits ? 'land-top fits' : 'land-top'}>
+    <header class={fits ? 'land-top fits' : 'land-top'} data-fades>
       <button type="button" class="pill back" ref={back} onClick={onBack}>
         <Icon name="left" />
         {ui('library.mythologies')}

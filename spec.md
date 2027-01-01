@@ -408,6 +408,19 @@ Playable drawing: `docs/art/mockups/orpheus.html`, approved.
 - **Only what can be spent has a number.** Cards and tales are counted in « Contes » and « Collection ».
 - « Reprendre » opens the tale played last, whether it went on or was only opened again. A tale that the player hides is never offered.
 - The save keeps the runs in the order they were played, and the mythology played last (`played`), where the game opens.
+- **A choice has its movement**, which belongs to the drawing: 1.1 to 1.7 s. The signs fade, the picture moves, then the next screen appears through a veil. A tap, a click or a key goes straight there. Nothing comes closer, and nothing flies out of the volcano.
+
+| Choice in Greece | While it is looked at | When it is chosen |
+|---|---|---|
+| Constellations | Small stars that twinkle, with a soft halo | The land darkens, and the other constellations draw themselves |
+| Collection | Nothing | Lamps light up between the columns, from the middle, then light falls on the steps |
+| Forge | Soft smoke, fine sparks, a slow glow along the lava | Lava runs down to the cave, which lights up, with a glow on the water |
+| Marché | Lanterns low | The lanterns light up one after the other, then the windows |
+| Contes, Reprendre | The ship rocks | The ship leaves to the right |
+
+- A movement fades and moves parts of the drawing: it never filters the picture, for phones. Under a sheet, everything waits. With reduced motion, nothing moves, everything is drawn, and a choice opens its screen at once.
+- Flashes: never more than three in one second, never over the whole screen.
+- The movements of « Forge » and « Marché » exist behind their closed signs.
 - No sign covers another, the title, or what it names, in normal and large text (`tests/screens/land.spec.ts`).
 
 ### Explaining the game

@@ -143,3 +143,131 @@ for (const text of ['normal', 'large'])
     }
     await expectGoodScreen(page);
   });
+
+test.describe('the movement of a choice', () => {
+  test.use({ pace: 'real' });
+  const veil = (page: Page) => page.locator('.veil');
+  const sign = (page: Page, name: string) => page.locator('.land-sign').filter({ hasText: name });
+  const greece = async (page: Page) => {
+    await page.goto('/?niveau=9');
+    // Straight to the place
+    await enter(page);
+    await inGreece(page);
+    await expect(veil(page)).toHaveCount(0);
+  };
+
+  test('plays, then opens the next screen with the focus on its title', async ({ page }) => {
+    await greece(page);
+    for (const [name, title, back] of [
+      ['Constellations', 'Constellations', 'Retour'],
+      ['Collection', 'Collection', 'Grèce'],
+      ['Contes', 'Grèce', 'Grèce'],
+    ] as const) {
+      await sign(page, name).click();
+      await expect(veil(page)).toHaveCount(1);
+      await expect(page.locator('.land')).toBeVisible();
+      await expect(page.locator('.land')).toHaveCount(0);
+      await expect(page.getByRole('heading', { name: title, level: 1 })).toBeFocused();
+      await expect(veil(page)).toHaveCount(0);
+      await button(page, back).click();
+      await inGreece(page);
+    }
+  });
+
+  for (const how of ['tap', 'key'] as const)
+    test(`a ${how} goes straight to the next screen`, async ({ page }) => {
+      await greece(page);
+      // Slow enough to be sure that it did not end by itself
+      await page.evaluate(() => {
+        const { animate } = Element.prototype;
+        Element.prototype.animate = function (...values) {
+          const animation = animate.apply(this, values);
+          if (this.closest('.land, .veil')) animation.playbackRate = 0.02;
+          return animation;
+        };
+      });
+      await sign(page, 'Collection').click();
+      await expect(veil(page)).toHaveCount(1);
+      if (how === 'tap') await page.mouse.click(150, 150);
+      else await page.keyboard.press('Enter');
+      await expect(page.getByRole('heading', { name: 'Collection' })).toBeFocused();
+      // The veil that opens takes no tap
+      await button(page, 'Grèce').click();
+      await inGreece(page);
+    });
+
+  test('the forge and the market have theirs, behind their closed signs', async ({ page }) => {
+    await greece(page);
+    for (const [name, lights] of [
+      ['Forge', '.coast-pours'],
+      ['Marché', '.coast-wick'],
+    ] as const) {
+      const opacity = () =>
+        page
+          .locator(lights)
+          .last()
+          .evaluate((light) => Number(getComputedStyle(light).opacity));
+      const before = await opacity();
+      await expect(sign(page, name)).toBeDisabled();
+      await sign(page, name).evaluate((closed: HTMLButtonElement) => {
+        closed.disabled = false;
+        closed.click();
+        closed.disabled = true;
+      });
+      await expect.poll(opacity).toBeGreaterThan(0.9);
+      // It leads nowhere yet: everything is as it was
+      await expect(veil(page)).toHaveCount(0);
+      expect(await opacity()).toBe(before);
+      await expect(sign(page, name)).toBeVisible();
+    }
+  });
+
+  test('everything waits under a sheet', async ({ page }) => {
+    await greece(page);
+    const moving = () =>
+      page.evaluate(
+        () =>
+          document
+            .getAnimations()
+            .filter(
+              ({ effect, playState }) =>
+                playState === 'running' &&
+                (effect as KeyframeEffect).target?.closest('.land-picture'),
+            ).length,
+      );
+    expect(await moving()).toBeGreaterThan(10);
+    await button(page, 'Réglages').click();
+    await expect.poll(moving).toBe(0);
+    await button(page, 'Fermer').click();
+    await expect.poll(moving).toBeGreaterThan(10);
+  });
+});
+
+test.describe('with reduced motion', () => {
+  const still = (page: Page) =>
+    page.evaluate(() => document.getAnimations().every(({ playState }) => playState !== 'running'));
+
+  test('from the device, nothing moves and a choice opens at once', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/?niveau=9');
+    await enter(page);
+    await inGreece(page);
+    expect(await still(page)).toBe(true);
+    await button(page, 'Collection').click();
+    await expect(page.getByRole('heading', { name: 'Collection' })).toBeFocused({ timeout: 500 });
+    await expect(page.locator('.veil')).toHaveCount(0);
+  });
+
+  test('from the settings too', async ({ page }) => {
+    await page.goto('/?niveau=9');
+    await button(page, 'Réglages').click();
+    await page.getByRole('switch', { name: 'Réduire les animations' }).click();
+    await button(page, 'Fermer').click();
+    await enter(page);
+    await inGreece(page);
+    expect(await still(page)).toBe(true);
+    await button(page, 'Contes').click();
+    await expect(page.locator('.tales').first()).toBeVisible({ timeout: 500 });
+    await expect(page.locator('.veil')).toHaveCount(0);
+  });
+});
