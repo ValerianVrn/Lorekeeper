@@ -2,6 +2,7 @@
 import type {
   Aids,
   Battle,
+  Constellations,
   Cycles,
   Heroes,
   Items,
@@ -42,6 +43,7 @@ function loadMythology(name: string) {
     opponents: read<Opponents>(`${name}/opponents.yaml`),
     items: read<Items>(`${name}/items.yaml`),
     aids: read<Aids>(`${name}/aids.yaml`),
+    constellations: read<Constellations>(`${name}/constellations.yaml`),
     /** Names and descriptions shared by the mythology */
     text: reader(texts),
     episodes,

@@ -30,6 +30,24 @@ export const POINT_VALUE: Stats = {
 export const POINT_POWER = 5;
 export const MAX_SPEED_POINTS = 25;
 
+/** docs/lot-2e.md: stars lit on the map of a mythology, instead of points */
+export const STARS_PER_LEVEL = 2;
+export const STARS_PER_CONSTELLATION = 7;
+/** The last ones of a constellation are worth two points, the others one */
+export const LARGE_STARS = 3;
+/** What a whole constellation gives to every hero of the mythology */
+export const CONSTELLATION_ABILITIES = [
+  /** One more item slot than the level gives */
+  'extra-item',
+  /** Once in a run, back to a choice whose outcome has just been shown */
+  'choose-again',
+  /** One more technique in a duel */
+  'third-technique',
+  /** How opponents fight is known before the first duel */
+  'known-styles',
+] as const;
+export type ConstellationAbility = (typeof CONSTELLATION_ABILITIES)[number];
+
 /** 3.6 */
 export const RARITIES = ['common', 'rare', 'unique'] as const;
 export type Rarity = (typeof RARITIES)[number];

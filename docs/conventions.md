@@ -17,6 +17,8 @@ content/
     mythology.yaml               place in the list, symbol, colour, poster
     cycles.yaml                  every approved cycle and episode, made or not
     heroes.yaml, opponents.yaml, items.yaml
+    constellations.yaml          the map of stars: shapes, stats, and the tale that opens each part
+    constellations.factcheck.md  the sources of its names and myths
     aids.yaml                    objects used in a duel: consumables, and what a duel gives
     texts.fr.yaml                names and descriptions shared by the episodes
   schema.ts                      the format of these files, checked by the tests

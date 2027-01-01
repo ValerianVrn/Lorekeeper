@@ -6,6 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- Rules of the stars, the map of the twelve Greek constellations, and automated players that light them. The game does not show them yet
 - Techniques: six moves learned in the tales, for any hero. Two are taken into a duel and work once each, from a row of tiles above the actions; they can be changed before each duel and after a defeat. The list says how an opponent fights once met, and what worked or failed against them. The save has a new format, which gives the techniques of the tales already finished
 - A tap on a technique, before a duel, says what it does, even with no other to choose. The two arrows on its tile are gone
 - The list of techniques shows the face of the opponent beside how they fight, grey with a padlock until they have been met
