@@ -96,7 +96,9 @@ test('the button of the power says when it rests, when it is ready, and its best
     const kind = /\b(rest|ready|best)\b/.exec((await power.getAttribute('class')) ?? '')?.[1] ?? '';
     seen[kind] = await border();
     if (kind === 'best') await expect(power).toContainText('c’est le meilleur moment');
-    if (kind === 'rest') await button(page, 'Se protéger').click();
+    // Used once to see it rest, then kept: its best moment comes with the next big blow, whatever the draw
+    if (kind === 'rest' || (kind === 'ready' && seen.rest !== undefined))
+      await button(page, 'Se protéger').click();
     else await power.click();
     await page
       .locator('.duel:not(.choosing)')
