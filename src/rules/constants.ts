@@ -7,17 +7,27 @@ export type Stats = Record<Stat, number>;
 export const DIFFICULTIES = ['easy', 'medium', 'hard'] as const;
 export type Difficulty = (typeof DIFFICULTIES)[number];
 
-/** 3.1: a hero's stat is its multiplier times base(level) */
+/**
+ * 3.1: a hero's stat is its multiplier times base(level). The multipliers add up to 5. `speed` is added to
+ * Vitesse and taken from Vie, so that every hero has the same sum at every level
+ */
 export const PROFILES = {
-  balanced: { health: 1, strength: 1, defense: 1, cunning: 1.35, divine: 0.65 },
-  strong: { health: 1.15, strength: 1.1, defense: 1.05, cunning: 0.95, divine: 0.75 },
-  clever: { health: 0.95, strength: 0.95, defense: 0.9, cunning: 1.5, divine: 0.7 },
-  divine: { health: 1, strength: 0.95, defense: 0.95, cunning: 1, divine: 1.1 },
-} satisfies Record<string, Omit<Stats, 'speed'>>;
+  balanced: { health: 1, strength: 1, defense: 1, cunning: 1.35, divine: 0.65, speed: 0 },
+  /** Thésée: he lifted a stone no one else could */
+  bold: { health: 1.05, strength: 1.03, defense: 1.03, cunning: 1.27, divine: 0.62, speed: 0 },
+  /** Persée, helped by the gods, with wings at his feet */
+  winged: { health: 0.99, strength: 0.98, defense: 1.01, cunning: 1.34, divine: 0.68, speed: 10 },
+  strong: { health: 1.15, strength: 1.1, defense: 1.05, cunning: 0.95, divine: 0.75, speed: 0 },
+  clever: { health: 0.95, strength: 0.95, defense: 0.9, cunning: 1.5, divine: 0.7, speed: 0 },
+  divine: { health: 1, strength: 0.95, defense: 0.95, cunning: 1, divine: 1.1, speed: 0 },
+} satisfies Record<string, Stats>;
 export type Profile = keyof typeof PROFILES;
 
-export const HERO_SPEED = 150;
-export const POINTS_PER_LEVEL = 5;
+/** base(level) = start + perLevel × level */
+export const HERO_BASE = { start: 137, perLevel: 17 };
+/** Vitesse by itself, up to the level where the one of opponents stops */
+export const HERO_SPEED = { start: 150, perLevel: 0.75 };
+/** What a small star is worth: a point */
 export const POINT_VALUE: Stats = {
   health: 5,
   strength: 5,
@@ -26,11 +36,10 @@ export const POINT_VALUE: Stats = {
   divine: 8,
   speed: 2,
 };
-/** What a placed point adds to the power, whatever its stat */
+/** What a point adds to the power, whatever its stat */
 export const POINT_POWER = 5;
-export const MAX_SPEED_POINTS = 25;
 
-/** docs/lot-2e.md: stars lit on the map of a mythology, instead of points */
+/** 3.1: stars lit on the map of a mythology */
 export const STARS_PER_LEVEL = 2;
 export const STARS_PER_CONSTELLATION = 7;
 /** The last ones of a constellation are worth two points, the others one */
@@ -51,6 +60,8 @@ export type ConstellationAbility = (typeof CONSTELLATION_ABILITIES)[number];
 /** 3.6 */
 export const RARITIES = ['common', 'rare', 'unique'] as const;
 export type Rarity = (typeof RARITIES)[number];
+/** An item gives a share of start + perLevel × level */
+export const ITEM_BASE = { start: 130, perLevel: 17 };
 export const ITEM_SHARE: Record<Rarity, number> = { common: 0.1, rare: 0.2, unique: 0.3 };
 /** Small effects of rare and unique items, once in each duel */
 export const ITEM_EFFECTS = [
@@ -109,28 +120,28 @@ export const WINE = { attack: 1.8, damageTaken: 1.3 };
 
 /** 3.4 */
 export const STYLES = {
-  swift: { speed: 150, attack: 0.62, prepare: 0.38, bigBlow: 2.5 },
-  heavy: { speed: 120, attack: 0.55, prepare: 0.45, bigBlow: 2.8 },
-  guarded: { speed: 140, attack: 0.38, prepare: 0.24, bigBlow: 2.4 },
+  swift: { speed: 150, attack: 0.62, prepare: 0.38, bigBlow: 2.9 },
+  heavy: { speed: 120, attack: 0.55, prepare: 0.45, bigBlow: 2.7 },
+  guarded: { speed: 140, attack: 0.38, prepare: 0.24, bigBlow: 2 },
 };
 export type Style = keyof typeof STYLES;
 /** Less health for the same difficulty: a blow, or the ability, takes that many times less */
 export const RESISTANCES = { human: 1.8, monster: 1.5 };
 export type Nature = keyof typeof RESISTANCES;
-export const GUARDED_DAMAGE = 0.35;
+export const GUARDED_DAMAGE = 0.5;
 /**
  * The way of fighting particular to one opponent, at every difficulty, weaker in Easy. Périphétès has
  * none: he teaches the basics
  */
 export const HABITS = {
   /** An attack is followed by a second one */
-  'strikes-twice': { chance: { easy: 0.2, medium: 0.35, hard: 0.5 }, multiplier: 0.7 },
+  'strikes-twice': { chance: { easy: 0.2, medium: 0.35, hard: 0.5 }, multiplier: 0.4 },
   /** A normal attack on his guard is given back */
-  'thorny-guard': { multiplier: { easy: 0.3, medium: 0.45, hard: 0.6 } },
+  'thorny-guard': { multiplier: { easy: 0.15, medium: 0.2, hard: 0.25 } },
   /** Faster once he has no more than that share of his health */
-  'second-wind': { under: 0.5, speed: { easy: 1.05, medium: 1.1, hard: 1.25 } },
+  'second-wind': { under: 0.5, speed: { easy: 1.05, medium: 1.1, hard: 1.2 } },
   /** A big blow is followed by the preparation of another, never three */
-  'charges-again': { chance: { easy: 0.3, medium: 0.4, hard: 0.45 } },
+  'charges-again': { chance: { easy: 0.3, medium: 0.35, hard: 0.35 } },
   /** Takes his guard when a trick is ready */
   'reads-tricks': { chance: { easy: 0.4, medium: 0.5, hard: 0.6 } },
   /** A blow received without protection gives back that share of the way */
@@ -166,14 +177,14 @@ export type Goal = (typeof GOALS)[number];
 
 /** 3.5 */
 export const RECOMMENDED_ABOVE_TALE: Record<Difficulty, number> = { easy: 0, medium: 3, hard: 8 };
-/** 3.4: what a balanced hero has in Vie, Force or Défense at a level, with their points spread out */
-export const REFERENCE = { start: 135, perLevel: 19.4 };
+/** 3.4: what a balanced hero has in Vie, Force or Défense at a level, with their stars lit evenly */
+export const REFERENCE = { start: 134.5, perLevel: 19.45 };
 /**
- * Vitesse grows with the level, as the points of a balanced hero do, for opponents and for what an item
- * adds: (from + level) / full. The Vitesse of a style is reached at level 8. It stops at the level where
- * the points of the hero do
+ * Vitesse grows with the level, as the one of a balanced hero does, for opponents and for what an item
+ * adds: (from + level) / full. The Vitesse of a style is reached at level 8. It stops where the whole map
+ * can be lit
  */
-export const SPEED_GROWS = { from: 90, full: 98, until: 30 };
+export const SPEED_GROWS = { from: 90, full: 98, until: 43 };
 export const OPPONENT_FOLLOWS = 0.75;
 
 /** 3.6, effects of choices */
@@ -181,7 +192,7 @@ export const MORE_HEALTH = 0.1;
 /** Larger than MORE_HEALTH: it always comes with an opponent who strikes first */
 export const LESS_HEALTH = 0.25;
 export const ENRAGED = { strength: 1.1, defense: 0.85 };
-export const LESS_DEFENSE = 0.85;
+export const LESS_DEFENSE = 0.84;
 
 export const CARD_KINDS = ['story', 'scenario', 'medium', 'hard', 'cycle'] as const;
 export type CardKind = (typeof CARD_KINDS)[number];

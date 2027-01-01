@@ -1,0 +1,180 @@
+import type { Page } from '@playwright/test';
+import { expect, expectGoodScreen, play, test } from './helpers.ts';
+
+const button = (page: Page, name: string | RegExp) =>
+  page.getByRole('button', { name, exact: typeof name === 'string' });
+/** The stars of the constellation on the screen */
+const star = (page: Page, name: RegExp) =>
+  page.locator('.constellation:not(.away)').getByRole('button', { name });
+const title = (page: Page) => page.locator('.star-name h2');
+const waiting = (page: Page, text: string) =>
+  expect(page.locator('.star-bar .stars-waiting')).toContainText(text);
+const total = (page: Page, stat: string) => page.locator(`.star-totals .stat-${stat} dd`);
+
+/** From the first page, with a player lent by the tests: the road to Athens is finished */
+async function openMap(page: Page, level: number) {
+  await page.goto(`/?niveau=${level}`);
+  await page.locator('.map-button').click();
+  await expect(page.locator('.star-map')).toBeVisible();
+}
+/** Goes to a constellation through the whole map */
+async function turnTo(page: Page, name: string) {
+  await button(page, 'Voir toutes les constellations').click();
+  await button(page, new RegExp(`^${name}`)).click();
+  await expect(title(page)).toHaveText(name);
+}
+
+test('a star is lit by a tap, gives its stat, and can be taken back until the map is left', async ({
+  page,
+}) => {
+  await openMap(page, 4);
+  await turnTo(page, 'L’Agenouillé');
+  await waiting(page, '6 étoiles à allumer');
+  await expectGoodScreen(page);
+  // One end of the figure first: the others touch no lit star yet
+  await expect(star(page, /à allumer$/)).toHaveCount(1);
+  await expect(star(page, /pas encore reliée$/)).toHaveCount(6);
+
+  await star(page, /^Force \+5, à allumer$/).click();
+  await expect(star(page, /^Force \+5, allumée$/)).toHaveCount(1);
+  await expect(total(page, 'strength')).toHaveText('+5');
+  await waiting(page, '5 étoiles à allumer');
+  await expect(page.locator('.star-count')).toHaveText('1 / 7');
+  await star(page, /^Vitesse \+2, à allumer$/).click();
+  await expect(total(page, 'speed')).toHaveText('+2');
+
+  await button(page, 'Annuler').click();
+  await expect(total(page, 'speed')).toHaveText('+0');
+  await expect(star(page, /^Vitesse \+2, à allumer$/)).toHaveCount(1);
+  await button(page, 'Annuler').click();
+  await expect(button(page, 'Annuler')).toHaveCount(0);
+  await waiting(page, '6 étoiles à allumer');
+
+  // Left, it stays lit for good
+  await star(page, /^Force \+5, à allumer$/).click();
+  await expect(total(page, 'strength')).toHaveText('+5');
+  await button(page, 'Retour').click();
+  await expect(page.locator('.map-button')).toContainText('5 étoiles à allumer');
+  await page.reload();
+  await page.locator('.map-button').click();
+  await expect(star(page, /^Force \+5, allumée$/)).toHaveCount(1);
+  await expect(button(page, 'Annuler')).toHaveCount(0);
+});
+
+test('a whole constellation gives its ability, and no star is left to light', async ({ page }) => {
+  await openMap(page, 4);
+  await turnTo(page, 'L’Agenouillé');
+  for (let left = 6; left > 0; left--) {
+    await star(page, /, à allumer$/)
+      .first()
+      .click();
+    await waiting(
+      page,
+      left === 1 ? 'Aucune étoile' : left === 2 ? '1 étoile' : `${left - 1} étoiles`,
+    );
+  }
+  await expect(star(page, /aucune étoile à allumer$/)).toHaveCount(1);
+  await expect(page.locator('.star-count')).toHaveText('6 / 7');
+  await expect(page.locator('.star-gift.whole')).toHaveCount(0);
+  // One more level
+  await page.evaluate(() => {
+    const save = JSON.parse(localStorage.getItem('lorekeeper-trial-4') ?? '');
+    save.worlds.greek.level = 5;
+    localStorage.setItem('lorekeeper-trial-4', JSON.stringify(save));
+  });
+  await page.reload();
+  await page.locator('.map-button').click();
+  await turnTo(page, 'L’Agenouillé');
+  await star(page, /, à allumer$/).click();
+  await expect(page.locator('.star-gift.whole')).toContainText('Rocher de Trézène');
+  await expect(page.locator('.star-gift.whole')).toContainText('Bientôt');
+  await expectGoodScreen(page);
+});
+
+test('the pages turn with the arrows, the keys and a swipe; a closed one says its tale', async ({
+  page,
+}) => {
+  await openMap(page, 1);
+  await expect(title(page)).toHaveText('L’Agenouillé');
+  await button(page, 'Constellation suivante').click();
+  await expect(title(page)).toHaveText('La Couronne');
+  await expect(page.locator('.star-gift')).toHaveText('FerméeConte : Le Minotaure');
+  await expect(star(page, /./)).toHaveCount(0);
+  await expectGoodScreen(page);
+  await page.keyboard.press('ArrowLeft');
+  await expect(title(page)).toHaveText('L’Agenouillé');
+  await page.keyboard.press('ArrowLeft');
+  await expect(title(page)).toHaveText('Le Capricorne');
+  const { width = 0, height = 0 } = page.viewportSize() ?? {};
+  await page.mouse.move(0.7 * width, 0.4 * height);
+  await page.mouse.down();
+  await page.mouse.move(0.4 * width, 0.4 * height, { steps: 5 });
+  await page.mouse.up();
+  await expect(title(page)).toHaveText('L’Agenouillé');
+
+  // The whole map names the twelve
+  await button(page, 'Voir toutes les constellations').click();
+  await expect(page.locator('.constellation-name')).toHaveCount(12);
+  await expect(button(page, 'Cassiopée, Fermée')).toBeVisible();
+  await expectGoodScreen(page);
+  await button(page, 'Rapprocher').click();
+  await expect(title(page)).toHaveText('L’Agenouillé');
+});
+
+test('the keyboard lights a star, and the hero setup shows what has grown', async ({ page }) => {
+  await page.goto('/?niveau=4');
+  await play(page);
+  const force = page.locator('.six > div').filter({ hasText: 'Force' });
+  await expect(force.locator('output')).toHaveText('210');
+  await page.locator('.map-button').click();
+  await turnTo(page, 'L’Agenouillé');
+  await star(page, /^Force \+5, à allumer$/).focus();
+  await page.keyboard.press('Enter');
+  await expect(star(page, /^Force \+5, allumée$/)).toBeFocused();
+  await button(page, 'Retour').click();
+  await expect(force.locator('output')).toHaveText('215');
+  await expect(force).toHaveClass(/grown/);
+  await expectGoodScreen(page);
+});
+
+test.describe('with reduced motion', () => {
+  test.use({ contextOptions: { reducedMotion: 'reduce' } });
+
+  for (const text of ['normal', 'large'])
+    test(`everything changes at once, and nothing is cut, in ${text} text`, async ({ page }) => {
+      await page.goto('/?niveau=12');
+      await page.evaluate((size) => {
+        document.documentElement.dataset.text = size;
+      }, text);
+      await page.locator('.map-button').click();
+      await star(page, /, à allumer$/)
+        .first()
+        .click();
+      // The total and the star, without a wait
+      await expect(page.locator('.star-count')).toHaveText('1 / 7', { timeout: 300 });
+      expect(
+        await page.evaluate(
+          () => document.getAnimations().filter(({ playState }) => playState === 'running').length,
+        ),
+      ).toBe(0);
+      const inside = () =>
+        page.evaluate(() => {
+          const low = document.querySelector('.star-low')?.getBoundingClientRect();
+          const stars = [
+            ...document.querySelectorAll(
+              '.constellation:not(.away) :is(.star-hit, .star-gives, .closed-star)',
+            ),
+          ].map((element) => element.getBoundingClientRect());
+          const top = document.querySelector('.star-name')?.getBoundingClientRect().bottom ?? 0;
+          return stars.every(
+            ({ left, right, bottom, top: high }) =>
+              left >= 0 && right <= innerWidth && bottom <= (low?.top ?? 0) + 1 && high >= top - 40,
+          );
+        });
+      for (let turn = 0; turn < 12; turn++) {
+        expect(await inside(), await title(page).innerText()).toBe(true);
+        await button(page, 'Constellation suivante').click();
+      }
+      await expectGoodScreen(page);
+    });
+});

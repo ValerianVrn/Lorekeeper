@@ -38,7 +38,6 @@ test('a new place shows its name on black, then its words one by one, then the b
 }) => {
   await openSetup(page, 1);
   await button(page, 'Commencer').click();
-  await button(page, 'Commencer quand même').click();
   await expect(curtain(page).getByRole('heading', { name: 'Athènes' })).toBeFocused();
   // Even without a link, it stays until the player goes on
   const goOn = curtain(page).getByRole('button', { name: 'Continuer' });

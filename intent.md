@@ -58,9 +58,9 @@ Mythology → **cycle** → **episode**.
 
 | Easy | Medium | Hard |
 |---|---|---|
-| Retry the duel, change the setup, or return to the choice before it; a little extra health after each defeat | Retry the duel with the same setup, or restart the episode with a new one | Restart the episode |
+| Retry the duel, change the items, or return to the choice before it; a little extra health after each defeat | Retry the duel with the same setup, or restart the episode with a new one | Restart the episode |
 
-- In Medium and Hard, points and items are locked once the episode starts.
+- In Medium and Hard, items are locked once the episode starts. Stars are lit between episodes only, at every difficulty.
 
 - Each blow varies a little, on both sides, so that no fixed sequence wins.
 - Buttons show an icon and a name, without numbers (an object says what it does before it is used): the damage depends on the opponent, and appears when the blow lands.
@@ -74,17 +74,18 @@ Gameplay is told in a few words with an icon, as in most games, never in a sente
 
 ## Explaining the game
 
-In the hero setup, each stat shows how much stronger the hero becomes as points are placed, and a visible « i » describes the stats without numbers. A guide, « Comment jouer », lists every stat, action and icon; it opens from the hero setup, a duel and the settings. The first duel introduces the actions one at a time.
+In the hero setup, each stat shows in blue what the items add, and a visible « i » describes the stats without numbers. On the map, each star says what it gives. A guide, « Comment jouer », lists every stat, action and icon; it opens from the hero setup, a duel and the settings. The first duel introduces the actions one at a time.
 
 ## Endings and rewards
 
-The end of the story has its own full-screen picture and text. Rewards come on the next screen, as pictures with short labels, never as sentences: XP on the level bar, cards, item, difficulty opened, point gained. Each XP gain and each card says what earned it. They come one after the other, and a tap shows them all. In a story episode, a bar shows what the noticed clues earn.
+The end of the story has its own full-screen picture and text. Rewards come on the next screen, as pictures with short labels, never as sentences: XP on the level bar, cards, item, difficulty opened, stars gained, constellation opened. Each XP gain and each card says what earned it. They come one after the other, and a tap shows them all. In a story episode, a bar shows what the noticed clues earn.
 
 ## Progression
 
-- The **player** has a level, shared by all protagonists. **Protagonists** have their own stats and one ability taken from their myth, the same in all their episodes.
-- Six stats, in the hundreds: Vie, Force, Défense, Ruse, Divin, Vitesse. All except Vitesse grow with the level.
-- Each level gives five points, placed freely and changeable before every run (and after a defeat in Easy). Values are in `spec.md`.
+- The **player** has a level in each mythology, shared by its protagonists. **Protagonists** have their own stats and one ability taken from their myth, the same in all their episodes.
+- Six stats, in the hundreds: Vie, Force, Défense, Ruse, Divin, Vitesse. All grow with the level.
+- Each level gives two **stars**, lit for good on a map whose **constellations** open with the episodes. Each gives a little of one stat, to every protagonist of the mythology; a whole constellation gives an ability, often for something else than duels. The map comes from the myths: twelve constellations for Greece. Values are in `spec.md`.
+- Each mythology has its own level, map, techniques, items and consumables, which work only there.
 - Items are carried in slots; more slots unlock with the level. An item works in one episode, or for a whole mythology.
 - Items are chosen in the protagonist setup: tapping a slot lists the items that work in this episode, with picture, name and effect. All owned items are shown in the collection.
 - Rarity is shown by a coloured frame and by its name, never by colour alone.

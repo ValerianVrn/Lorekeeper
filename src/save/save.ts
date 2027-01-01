@@ -4,15 +4,17 @@ import type { Preparation } from '../battle.ts';
 import {
   DIFFICULTIES,
   type Difficulty,
+  type Stats,
   TECHNIQUES_PER_DUEL,
   type TechniqueId,
 } from '../rules/constants.ts';
 import type { Progress, StoryProgress, Wins } from '../rules/progress.ts';
-import { type Points, recommendedLevel } from '../rules/stats.ts';
+import type { Lit } from '../rules/stars.ts';
+import { recommendedLevel } from '../rules/stats.ts';
 import type { Run } from '../run.ts';
 import type { Lesson } from '../ui/duel/lessons.ts';
 
-export const VERSION = 5;
+export const VERSION = 6;
 
 export const TEXT_SIZES = ['small', 'normal', 'large'] as const;
 export type TextSize = (typeof TEXT_SIZES)[number];
@@ -27,7 +29,6 @@ export interface Settings {
 
 /** What a hero wore and carried last, offered again before the next run */
 export interface Outfit {
-  points: Points;
   items: string[];
   consumables: string[];
 }
@@ -42,7 +43,7 @@ export interface SavedRun {
 }
 export type PreparedRun = Required<SavedRun>;
 
-/** Moves learned in the tales. They belong to the player, whoever the hero is */
+/** Moves learned in the tales. Any hero of the mythology can use them */
 export interface Techniques {
   /** In the order they were learned */
   learned: TechniqueId[];
@@ -54,14 +55,27 @@ export interface Techniques {
   met: string[];
 }
 
-export interface Save extends Progress {
-  version: typeof VERSION;
-  /** By hero */
-  outfits: Record<string, Outfit>;
+/** What belongs to one mythology, and works only in its tales (ADR 0013) */
+export interface World extends Progress {
+  /** Stars lit on its map, for all its heroes */
+  stars: Lit;
+  /** Waters that put out a whole constellation */
+  lethe: number;
+  /** The map has been opened once */
+  mapSeen: boolean;
+  techniques: Techniques;
   items: string[];
   consumables: Record<string, number>;
   /** Consumables won and not chosen yet */
   gifts: number;
+}
+
+export interface Save {
+  version: typeof VERSION;
+  /** By mythology. Missing until its first tale gives something */
+  worlds: Record<string, World>;
+  /** By hero */
+  outfits: Record<string, Outfit>;
   cards: string[];
   /** By episode, then the number of wins at each difficulty */
   wins: Record<string, Wins>;
@@ -69,7 +83,6 @@ export interface Save extends Progress {
   levels: Record<string, Partial<Record<Difficulty, number>>>;
   /** Story episodes finished, with the clues noticed in them */
   stories: Record<string, StoryProgress>;
-  techniques: Techniques;
   /** Scenes read, by episode */
   read: Record<string, string[]>;
   /** Actions and objects a duel has already introduced */
@@ -79,19 +92,26 @@ export interface Save extends Progress {
   runs: Record<string, SavedRun>;
 }
 
-export const newSave = (): Save => ({
-  version: VERSION,
+export const newWorld = (): World => ({
   level: 1,
   xp: 0,
-  outfits: {},
+  stars: {},
+  lethe: 0,
+  mapSeen: false,
+  techniques: { learned: [], taken: [], tried: {}, met: [] },
   items: [],
   consumables: {},
   gifts: 0,
+});
+
+export const newSave = (): Save => ({
+  version: VERSION,
+  worlds: {},
+  outfits: {},
   cards: [],
   wins: {},
   levels: {},
   stories: {},
-  techniques: { learned: [], taken: [], tried: {}, met: [] },
   read: {},
   lessons: [],
   settings: { calm: false, text: 'normal' },
@@ -117,6 +137,7 @@ function migrate(found: { version?: unknown; settings?: unknown }): Partial<Save
   if (save.version === 2) save = { ...save, version: 3, stories: {} } as typeof save;
   if (save.version === 3) save = withLevels(save as Record<string, unknown>);
   if (save.version === 4) save = withTechniques(save as Record<string, unknown>);
+  if (save.version === 5) save = withWorlds(save as unknown as Version5);
   if (save.version !== VERSION) throw new Error(`Unknown version: ${String(save.version)}`);
   return save as Partial<Save>;
 }
@@ -196,14 +217,83 @@ function withTechniques(save: Record<string, unknown>) {
   return { ...save, version: 5, techniques: { learned, taken, tried: {}, met: [] } };
 }
 
-/** Every part must be of the kind the game expects, or the whole save is set aside */
+/** One level and one set of things for every mythology, and points in place of stars */
+interface Version5 extends Omit<Save, 'version' | 'worlds' | 'outfits' | 'runs'> {
+  version: 5;
+  level: number;
+  xp: number;
+  techniques: Techniques;
+  items: string[];
+  consumables: Record<string, number>;
+  gifts: number;
+  outfits: Record<string, Outfit & { points?: unknown }>;
+  runs: Record<
+    string,
+    Omit<SavedRun, 'preparation'> & {
+      preparation?: Omit<Preparation, 'stats' | 'abilities'> & { points?: Partial<Stats> };
+    }
+  >;
+}
+
+/** What both heroes had before version 6, for a level and the points placed */
+function oldStats(level: number, points: Partial<Stats> = {}): Stats {
+  const base = 135 + 15 * level;
+  const stat = (share: number, placed = 0, worth = 5) =>
+    Math.round((share * base) / 5) * 5 + worth * placed;
+  return {
+    health: stat(1, points.health),
+    strength: stat(1, points.strength),
+    defense: stat(1, points.defense),
+    cunning: stat(1.35, points.cunning, 10),
+    divine: stat(0.65, points.divine, 8),
+    speed: 150 + 2 * (points.speed ?? 0),
+  };
+}
+
+/** 6: what belonged to the player belongs to Greece. Points are forgotten, and stars wait for each level */
+function withWorlds(save: Version5) {
+  const { level, xp, techniques, items, consumables, gifts, ...others } = save;
+  const { outfits = {}, runs = {}, wins = {} } = others;
+  const greek = {
+    ...{ level, xp, stars: {}, mapSeen: false, techniques, items, consumables, gifts },
+    lethe: Object.values(wins).filter(({ hard }) => hard).length,
+  };
+  return {
+    ...others,
+    version: VERSION,
+    worlds: { greek },
+    outfits: Object.fromEntries(
+      Object.entries(outfits).map(([hero, { points: _, ...outfit }]) => [hero, outfit]),
+    ),
+    // A run that was left keeps the strength it began with
+    runs: Object.fromEntries(
+      Object.entries(runs).map(([episode, { preparation, ...run }]) => {
+        if (!preparation) return [episode, run];
+        const { points, ...kept } = preparation;
+        const stats = oldStats(preparation.level, points);
+        return [episode, { ...run, preparation: { ...kept, stats, abilities: [] } }];
+      }),
+    ),
+  };
+}
+
+const kind = (value: unknown) =>
+  Array.isArray(value) ? 'list' : value === null ? 'nothing' : typeof value;
+/** Every part must be of the kind the game expects */
+function compare<Model extends object>(found: Partial<Model>, model: Model) {
+  for (const key of Object.keys(model) as (keyof Model)[])
+    if (kind(found[key]) !== kind(model[key])) throw new Error(`Unreadable part: ${String(key)}`);
+}
+
+/** Or the whole save is set aside */
 function check(found: Partial<Save>): Save {
   const model = newSave();
-  const kind = (value: unknown) => (Array.isArray(value) ? 'list' : typeof value);
-  for (const key of Object.keys(model) as (keyof Save)[])
-    if (kind(found[key]) !== kind(model[key]) || found[key] === null)
-      throw new Error(`Unreadable part: ${key}`);
-  const { level, xp } = found as Save;
-  if (!Number.isInteger(level) || level < 1 || !(xp >= 0)) throw new Error('Unreadable level');
-  return { ...(found as Save), settings: { ...model.settings, ...found.settings } };
+  compare(found, model);
+  const save = found as Save;
+  for (const world of Object.values(save.worlds)) {
+    compare(world, newWorld());
+    const { level, xp } = world;
+    if (!Number.isInteger(level) || level < 1 || !(xp >= 0)) throw new Error('Unreadable level');
+  }
+  return { ...save, settings: { ...model.settings, ...save.settings } };
 }

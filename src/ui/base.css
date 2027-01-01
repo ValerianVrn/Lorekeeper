@@ -717,16 +717,3 @@ h1:focus {
 .layer .column {
   min-height: 100%;
 }
-.gem {
-  flex: none;
-  width: 1.15rem;
-  height: 1.15rem;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #fff2c4, #ffc65c 45%, #c97a1a);
-  box-shadow: 0 0 9px #ffc65c88;
-}
-.gem.used {
-  border: 2px solid #6a4a2a;
-  background: none;
-  box-shadow: none;
-}

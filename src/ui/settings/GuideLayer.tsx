@@ -1,12 +1,14 @@
 import type { ComponentChildren } from 'preact';
 import { useState } from 'preact/hooks';
-import { Icon, OBJECTS, PauseIcon } from '../../art/icons.tsx';
+import { Icon, OBJECTS, PauseIcon, StarGem } from '../../art/icons.tsx';
 import { greece, ui } from '../../content.ts';
+import { worldOf } from '../../game.ts';
 import { RARITIES } from '../../rules/constants.ts';
 import { useGame } from '../game.tsx';
 import { Laurels } from '../Laurels.tsx';
 import { Layer } from '../Layer.tsx';
 import { PowerSteps } from '../power/PowerSteps.tsx';
+import { LittleConstellation } from '../stars/Little.tsx';
 import { type Entry, GUIDE, GUIDE_TABS, type GuideTab } from './guide.ts';
 import './settings.css';
 
@@ -14,6 +16,7 @@ import './settings.css';
 export function GuideLayer({ tab: first, onClose }: { tab: GuideTab; onClose: () => void }) {
   const [tab, setTab] = useState(first);
   const { save } = useGame();
+  const { items, techniques } = worldOf(save, greece);
   return (
     <Layer title={ui('guide.title')} onClose={onClose}>
       <nav class="tabs">
@@ -32,9 +35,8 @@ export function GuideLayer({ tab: first, onClose }: { tab: GuideTab; onClose: ()
         {GUIDE[tab].map((entry) => {
           const item = entry.object && greece.items[entry.object];
           // An item not won yet stays a surprise
-          if (item && !save.items.includes(entry.id)) return null;
-          if (entry.technique && !save.techniques.learned.some((id) => id === entry.id))
-            return null;
+          if (item && !items.includes(entry.id)) return null;
+          if (entry.technique && !techniques.learned.some((id) => id === entry.id)) return null;
           const [name, text] = words(tab, entry);
           return (
             <div key={entry.id}>
@@ -68,7 +70,8 @@ function words(tab: GuideTab, { id, object, hero, technique }: Entry): [string, 
 }
 
 const SHAPES: Record<NonNullable<Entry['shape']>, () => ComponentChildren> = {
-  gem: () => <span class="gem" />,
+  star: () => <StarGem />,
+  constellation: () => <LittleConstellation of={greece.constellations[0]} />,
   power: () => <i class="sample power-sample" />,
   health: () => (
     <span class="life-sample">

@@ -9,20 +9,20 @@ import {
   type Difficulty,
   STATS,
   STYLES,
+  type Stat,
   type TechniqueId,
 } from '../../src/rules/constants.ts';
 import { canAct, type DuelEffect } from '../../src/rules/duel.ts';
-import { pointsAt, recommendedLevel, taleLevel } from '../../src/rules/stats.ts';
+import { recommendedLevel, taleLevel } from '../../src/rules/stats.ts';
 import {
   expectedItems,
   LATE,
   LIMITS,
-  oneStat,
   PAIR_LIMITS,
   PAIRS,
   PLAYERS,
   pathsTo,
-  spreadPoints,
+  statsOf,
   TALE_LEVELS,
 } from './limits.ts';
 import { careful, distracted, type Player, playMany } from './players.ts';
@@ -67,9 +67,8 @@ function checkDuel({ episode, duel }: (typeof duels)[number]) {
     describe.each([met, LATE])('at tale level %i, around it', (tale) => {
       const at = (difficulty: Difficulty) => recommendedLevel(tale, difficulty);
 
-      test.each(STATS)('points in %s win at least 30% in Medium', (stat) => {
-        const points = oneStat(at('medium'), stat);
-        const { wins } = playDuel(tale, 'medium', careful, { effects, points });
+      test.each(STATS)('the stars of %s first win at least 30% in Medium', (first) => {
+        const { wins } = playDuel(tale, 'medium', careful, { effects, first });
         expect(wins).toBeGreaterThanOrEqual(30);
       });
 
@@ -162,20 +161,31 @@ function checkDuel({ episode, duel }: (typeof duels)[number]) {
 const LONGEST_GUARD = 44;
 const onlyProtects: Player = (state) => (canAct(state, 'protect') ? 'protect' : 'attack');
 
-interface Variant extends Partial<Omit<Preparation, 'difficulty'>> {
+interface Variant extends Partial<Pick<Preparation, 'level' | 'items' | 'consumables'>> {
   effects: DuelEffect[];
   defeats?: number;
   techniques?: readonly TechniqueId[];
+  /** Lights the stars of this stat first */
+  first?: Stat;
 }
 
 function duelPlayer(episode: LoadedBattle, duel: Duel) {
   return (tale: number, difficulty: Difficulty, player: Player, variant: Variant) => {
     const recommended = recommendedLevel(tale, difficulty);
-    const { effects, defeats = 0, level = recommended, techniques = [], ...rest } = variant;
+    const { effects, defeats = 0, level = recommended, techniques = [], first, ...rest } = variant;
     const preparation: Preparation = {
       level,
       difficulty,
-      points: spreadPoints(pointsAt(level)),
+      stats: statsOf(greece, {
+        profile: greece.heroes[episode.hero]?.profile ?? 'balanced',
+        tale: episode.id,
+        before: episode.episodesBefore,
+        level,
+        taleLevel: tale,
+        difficulty,
+        first,
+      }),
+      abilities: [],
       items: expectedItems(episode)[difficulty],
       consumables: [],
       ...rest,

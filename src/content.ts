@@ -38,6 +38,7 @@ function loadMythology(name: string) {
       };
     });
   return {
+    id: name,
     cycles: read<Cycles>(`${name}/cycles.yaml`),
     heroes: read<Heroes>(`${name}/heroes.yaml`),
     opponents: read<Opponents>(`${name}/opponents.yaml`),

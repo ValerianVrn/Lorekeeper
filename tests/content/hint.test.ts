@@ -2,6 +2,7 @@ import { expect, test } from 'vitest';
 import { duelSetup } from '../../src/battle.ts';
 import { greece } from '../../src/content.ts';
 import { createDuel, type DuelState } from '../../src/rules/duel.ts';
+import { heroStats } from '../../src/rules/stats.ts';
 import { duelHint } from '../../src/ui/duel/line.ts';
 
 const episode = greece.episodes.find(({ id }) => id === 'theseus-minotaur');
@@ -14,7 +15,14 @@ const calm = createDuel(
     greece,
     episode,
     duel,
-    { level: 1, difficulty: 'easy', points: {}, items: [], consumables: [] },
+    {
+      level: 1,
+      difficulty: 'easy',
+      stats: heroStats('balanced', 1),
+      abilities: [],
+      items: [],
+      consumables: [],
+    },
     { seed: 1, recommended: 1 },
   ),
 );

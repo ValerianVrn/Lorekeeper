@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
 import { parse } from 'yaml';
 import { constellationsSchema } from '../../content/schema.ts';
+import { FIGURES } from '../../src/art/registry.tsx';
 import { greece } from '../../src/content.ts';
 import { STATS } from '../../src/rules/constants.ts';
 import { light } from '../../src/rules/stars.ts';
@@ -28,8 +29,14 @@ test('each stat is the main one of two constellations', () => {
 });
 
 test('an ability comes with its tale, neither before nor after', () => {
-  for (const { tale, ability } of constellations)
-    expect(Boolean(ability), tale).toBe(episodes.some(({ id }) => id === tale));
+  for (const { id, tale, ability, figure } of constellations) {
+    const made = episodes.some((episode) => episode.id === tale);
+    expect(Boolean(ability), tale).toBe(made);
+    expect(Boolean(figure), tale).toBe(made);
+    if (figure) expect(FIGURES).toHaveProperty(figure);
+    for (const key of made ? ['name', 'ability', 'effect'] : ['name'])
+      greece.text(`constellations.${id}.${key}`);
+  }
   const abilities = constellations.flatMap(({ ability }) => ability ?? []);
   expect(new Set(abilities).size).toBe(abilities.length);
 });

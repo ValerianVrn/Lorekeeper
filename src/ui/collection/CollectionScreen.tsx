@@ -2,6 +2,7 @@ import { useState } from 'preact/hooks';
 import { Icon } from '../../art/icons.tsx';
 import { allCards, type CardEntry, cardsOf } from '../../cards.ts';
 import { type Mythology, ui } from '../../content.ts';
+import { worldOf } from '../../game.ts';
 import { CARD_KINDS } from '../../rules/constants.ts';
 import { useGame } from '../game.tsx';
 import { KIND_ICONS, MythCard } from '../MythCard.tsx';
@@ -46,7 +47,7 @@ export function CollectionScreen({ back, content, cycle, onBack }: Props) {
   const items = Object.keys(content.items);
   const counts = {
     cards: `${owned}/${cards.length}`,
-    items: `${items.filter((id) => save.items.includes(id)).length}/${items.length}`,
+    items: `${items.filter((id) => worldOf(save, content).items.includes(id)).length}/${items.length}`,
   };
   const shown = cycles[at];
   return (

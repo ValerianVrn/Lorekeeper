@@ -281,6 +281,10 @@ export const constellationsSchema = z.array(
     tale: id,
     /** Given once every star is lit. Left out until the tale is made */
     ability: z.enum(CONSTELLATION_ABILITIES).optional(),
+    /** Who stands behind the stars, from the registry. It comes with the ability */
+    figure: id.optional(),
+    /** Moves its name sideways on the whole map, when another one is near */
+    'name-shift': z.number().optional(),
     /** In their order: the first can be lit at once */
     stars: z
       .array(z.strictObject({ stat: z.enum(STATS), x: z.number(), y: z.number() }))
@@ -313,4 +317,5 @@ export type MythologyFile = z.infer<typeof mythologySchema>;
 export type Cycles = z.infer<typeof cyclesSchema>;
 export type Cycle = Cycles[number];
 export type Constellations = z.infer<typeof constellationsSchema>;
+export type Constellation = Constellations[number];
 export type Aids = z.infer<typeof aidsSchema>;

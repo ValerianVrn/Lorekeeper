@@ -6,12 +6,14 @@ import {
   meet,
   otherTechniques,
   swap,
+  takenTechniques,
   techniquesOf,
   tryOn,
+  worldOf,
 } from '../../src/game.ts';
 import { TECHNIQUE_IDS } from '../../src/rules/constants.ts';
 import { startRun } from '../../src/run.ts';
-import { newSave } from '../../src/save/save.ts';
+import { newSave, type Save } from '../../src/save/save.ts';
 import { trialFrom } from '../../src/save/trial.ts';
 
 test('each technique is learned in one tale, at the place the author chose', () => {
@@ -28,34 +30,38 @@ test('each technique is learned in one tale, at the place the author chose', () 
 });
 
 describe('the techniques of a player', () => {
-  const two = learn(learn(newSave(), 'kick'), 'hold');
+  const two = learn(learn(newSave(), greece, 'kick'), greece, 'hold');
+  const of = (save: Save) => worldOf(save, greece);
+  const taken = (save: Save) => takenTechniques(of(save));
 
   test('fill the free places by themselves, then wait to be chosen', () => {
-    expect(two.techniques).toMatchObject({ learned: ['kick', 'hold'], taken: ['kick', 'hold'] });
-    expect(otherTechniques(two)).toEqual([]);
-    const three = learn(two, 'charge');
-    expect(three.techniques.taken).toEqual(['kick', 'hold']);
-    expect(otherTechniques(three)).toEqual(['charge']);
+    expect(of(two).techniques.learned).toEqual(['kick', 'hold']);
+    expect(taken(two)).toEqual(['kick', 'hold']);
+    expect(otherTechniques(of(two))).toEqual([]);
+    const three = learn(two, greece, 'charge');
+    expect(taken(three)).toEqual(['kick', 'hold']);
+    expect(otherTechniques(of(three))).toEqual(['charge']);
     // Once only
-    expect(learn(three, 'kick')).toBe(three);
-    expect(learn(three, undefined)).toBe(three);
+    expect(learn(three, greece, 'kick')).toBe(three);
+    expect(learn(three, greece, undefined)).toBe(three);
   });
 
   test('one takes the place of another, and nothing else moves', () => {
-    const three = learn(two, 'charge');
-    expect(swap(three, 'kick', 'charge').techniques.taken).toEqual(['charge', 'hold']);
+    const three = learn(two, greece, 'charge');
+    expect(taken(swap(three, greece, ['kick', 'charge']))).toEqual(['charge', 'hold']);
     // Neither one already taken, nor one not learned
-    expect(swap(three, 'kick', 'hold')).toBe(three);
-    expect(swap(three, 'kick', 'song')).toBe(three);
+    expect(swap(three, greece, ['kick', 'hold'])).toBe(three);
+    expect(swap(three, greece, ['kick', 'song'])).toBe(three);
   });
 
   test('remember the opponents met, and what was tried against them', () => {
-    const save = meet(
-      tryOn(tryOn(tryOn(two, 'taurus', 'kick'), 'taurus', 'kick'), 'taurus', 'hold'),
-      'taurus',
+    const tried = (['kick', 'kick', 'hold'] as const).reduce(
+      (save, technique) => tryOn(save, greece, 'taurus', technique),
+      two,
     );
-    expect(save.techniques.tried).toEqual({ taurus: ['kick', 'hold'] });
-    expect(meet(save, 'taurus').techniques.met).toEqual(['taurus']);
+    const save = meet(tried, greece, 'taurus');
+    expect(of(save).techniques.tried).toEqual({ taurus: ['kick', 'hold'] });
+    expect(of(meet(save, greece, 'taurus')).techniques.met).toEqual(['taurus']);
   });
 });
 
@@ -64,12 +70,14 @@ test('the song of Orphée comes with the end of his tale, once', () => {
   if (orpheus?.kind !== 'story') throw new Error('No tale');
   const [save, rewards] = finishStory(newSave(), greece, orpheus, startRun(orpheus));
   expect(rewards.technique).toBe('song');
-  expect(save.techniques).toMatchObject({ learned: ['song'], taken: ['song'] });
+  expect(worldOf(save, greece).techniques.learned).toEqual(['song']);
+  expect(takenTechniques(worldOf(save, greece))).toEqual(['song']);
   expect(finishStory(save, greece, orpheus, startRun(orpheus))[1]).not.toHaveProperty('technique');
 });
 
 test('a lent player knows the techniques of the tales they won', () => {
-  const techniques = (level: number) => trialFrom(`?niveau=${level}`)?.save.techniques;
+  const techniques = (level: number) =>
+    trialFrom(`?niveau=${level}`)?.save.worlds.greek?.techniques;
   expect(techniques(1)?.learned).toEqual([]);
   expect(techniques(9)?.learned).toEqual(['kick', 'hold', 'hammer', 'charge', 'gaze']);
   expect(techniques(9)?.taken).toEqual(['kick', 'hold']);

@@ -3,82 +3,52 @@ import { expect, expectGoodScreen, jump, leaveSetup, openSetup, play, test } fro
 
 const button = (page: Page, name: string) =>
   page.getByRole('button', { name: new RegExp(`^${name}`) });
-const tile = (page: Page, name: string) => page.locator('.tile').filter({ hasText: name });
-const pointsLeft = (page: Page, points: number) =>
-  expect(page.getByText(`Points à placer : ${points}`, { exact: true })).toBeAttached();
+const stat = (page: Page, name: string) => page.locator('.six > div').filter({ hasText: name });
 
-test('points are placed on tiles, which say what they change, and taken back', async ({ page }) => {
-  await openSetup(page, 4);
+test('the hero, six stats, the map, what is carried, the difficulties: everything in one screen', async ({
+  page,
+}) => {
+  await openSetup(page, 6);
   await expect(page.getByRole('heading', { name: 'Thésée' })).toBeFocused();
-  await pointsLeft(page, 20);
-  // Medium is open, but asks for a higher level
-  await expect(button(page, 'Moyen')).toBeEnabled();
-  await expect(button(page, 'Facile')).toHaveAttribute('aria-pressed', 'true');
-  // The sandals already make the wait shorter
-  await expect(tile(page, 'Vitesse')).toContainText('Attente −6 %');
-  await expectGoodScreen(page);
-
-  const add = button(page, 'Ajouter un point en Force');
-  // Fifteen points at most in one stat at level 4
-  for (let click = 0; click < 15; click++) await add.click();
-  await expect(add).toHaveAttribute('aria-disabled', 'true');
-  await pointsLeft(page, 5);
-  await expect(tile(page, 'Force').locator('output')).toHaveText('270');
-  await expect(tile(page, 'Force')).toContainText('Dégâts +38 %');
-  await expectGoodScreen(page);
-
-  await button(page, 'Retirer un point en Force').click();
-  await expect(tile(page, 'Force').locator('output')).toHaveText('265');
-  await button(page, 'Retirer tous les points').click();
-  await pointsLeft(page, 20);
-  await expect(button(page, 'Retirer un point en Force')).toHaveCount(0);
+  // What the items add is in blue, beside the value
+  await expect(stat(page, 'Divin')).toHaveText('Divin +45195');
+  await expect(stat(page, 'Vitesse')).toHaveText('Vitesse +10165');
+  await expect(stat(page, 'Vie')).toHaveText('Vie250');
+  await expect(button(page, 'Commencer')).toHaveText('Commencer puissance 1\u00a0405');
+  for (const text of ['normal', 'large']) {
+    await page.evaluate((size) => {
+      document.documentElement.dataset.text = size;
+    }, text);
+    await expectGoodScreen(page);
+  }
+  await page.evaluate(() => {
+    document.documentElement.dataset.text = 'normal';
+  });
+  for (const name of ['Retour', 'Collection', 'Constellations', 'Couronne d’Ariane', 'Difficile'])
+    await expect(button(page, name)).toBeInViewport({ ratio: 1 });
+  await expect(button(page, 'Commencer')).toBeInViewport({ ratio: 1 });
 });
 
-test('holding a tile adds many points, and stops at the limit', async ({ page }) => {
+test('the map is there once a tale is finished, and beginning with stars that wait asks nothing', async ({
+  page,
+}) => {
   await openSetup(page, 4);
-  await button(page, 'Ajouter un point en Vie').hover();
-  await page.mouse.down();
-  await pointsLeft(page, 5);
-  await page.waitForTimeout(300);
-  await page.mouse.up();
-  await pointsLeft(page, 5);
-  await button(page, 'Ajouter un point en Vie').click({ force: true });
-  await pointsLeft(page, 5);
+  await expect(button(page, 'Constellations')).toContainText('6 étoiles à allumer');
+  await button(page, 'Commencer').click();
+  await expect(page.getByRole('heading', { name: 'Le tribut' })).toBeVisible();
 });
 
-test('sliding on a tile fills it in one gesture, and empties it', async ({ page }) => {
-  await openSetup(page, 9);
-  await expect(page.getByText('Glisser pour remplir')).toBeVisible();
-  const add = button(page, 'Ajouter un point en Force');
-  const box = await add.boundingBox();
-  if (!box) throw new Error('No tile');
-  const y = box.y + box.height / 2;
-  const slide = async (from: number, to: number) => {
-    await page.mouse.move(box.x + box.width * from, y);
-    await page.mouse.down();
-    await page.mouse.move(box.x + box.width * to, y, { steps: 8 });
-    // Staying there does not add more
-    await page.waitForTimeout(500);
-    await page.mouse.up();
-  };
-  // Half the width is half of the 25 points a stat can take at level 9
-  await slide(0.1, 0.6);
-  await expect(tile(page, 'Force').locator('.tile-placed')).toHaveText(/^1[23]$/);
-  await expect(page.getByText('Glisser pour remplir')).toHaveCount(0);
-  await slide(0.1, 0.95);
-  await expect(tile(page, 'Force').locator('.tile-placed')).toHaveText('25');
-  await pointsLeft(page, 20);
-  await expectGoodScreen(page);
-  // A tap after a slide still adds one point, and the keyboard too
-  await slide(0.5, 0.42);
-  const placed = Number(await tile(page, 'Force').locator('.tile-placed').innerText());
-  expect(placed).toBeLessThan(25);
-  await add.click();
-  await pointsLeft(page, 45 - placed - 1);
-  await add.press('Enter');
-  await pointsLeft(page, 45 - placed - 2);
-  await slide(0.95, -0.1);
-  await expect(tile(page, 'Force').locator('.tile-placed')).toHaveCount(0);
+test.describe('a new player', () => {
+  test.use({ player: 'game' });
+
+  test('sees no map before the first tale is finished', async ({ page }) => {
+    await page.goto('/?niveau=1');
+    await expect(page.locator('.map-button')).toHaveCount(0);
+    await play(page, 'Jouer', 'La route d’Athènes');
+    await expect(page.getByRole('heading', { name: 'Thésée' })).toBeVisible();
+    await expect(page.locator('.map-button')).toHaveCount(0);
+    await expectGoodScreen(page);
+  });
 });
 
 test('the « i » describes every stat, without numbers', async ({ page }) => {
@@ -94,28 +64,8 @@ test('the « i » describes every stat, without numbers', async ({ page }) => {
   await expect(help).toHaveCount(0);
 });
 
-test('beginning with points left asks first', async ({ page }) => {
-  await openSetup(page, 1);
-  for (let click = 0; click < 3; click++) await button(page, 'Ajouter un point en Vie').click();
-  await button(page, 'Commencer').click();
-  await expect(page.getByRole('dialog', { name: '2 points à placer' })).toBeVisible();
-  await expectGoodScreen(page);
-  await button(page, 'Les placer').click();
-  await expect(page.getByRole('dialog')).toHaveCount(0);
-
-  await button(page, 'Ajouter un point en Vie').click();
-  await button(page, 'Commencer').click();
-  await expect(page.getByRole('dialog', { name: '1 point à placer' })).toBeVisible();
-  await page.keyboard.press('Escape');
-
-  await button(page, 'Ajouter un point en Force').click();
-  await button(page, 'Commencer').click();
-  await expect(page.getByRole('heading', { name: 'Le tribut' })).toBeVisible();
-});
-
 test('every difficulty can be chosen, and the setup is what the duel uses', async ({ page }) => {
   await openSetup(page, 6);
-  await button(page, 'Ajouter un point en Vie').click();
   await button(page, 'Facile').click();
   await expect(button(page, 'Facile')).toHaveAttribute('aria-pressed', 'true');
   await leaveSetup(page);
@@ -123,7 +73,7 @@ test('every difficulty can be chosen, and the setup is what the duel uses', asyn
   await button(page, 'Attacher le fil').click();
   await button(page, 'Éteindre la torche').click();
   await button(page, 'Combattre').click();
-  await expect(page.locator('.life.hero .health')).toHaveText('230');
+  await expect(page.locator('.life.hero .health')).toHaveText('250');
 });
 
 test('a difficulty that is not open yet is locked, and says what opens it', async ({ page }) => {
@@ -142,13 +92,13 @@ test('items and consumables are taken, seen, and taken off', async ({ page }) =>
   await expect(sheet).toContainText('Rare');
   await expectGoodScreen(page);
   await button(page, 'Laisser la place libre').click();
-  await expect(tile(page, 'Divin').locator('output')).toHaveText('145');
+  await expect(stat(page, 'Divin').locator('output')).toHaveText('150');
 
   await button(page, 'Choisir un objet').click();
-  await expect(sheet).toContainText('145 → 190');
+  await expect(sheet).toContainText('150 → 195');
   await button(page, 'Prendre').click();
   await expect(sheet).toHaveCount(0);
-  await expect(tile(page, 'Divin').locator('output')).toHaveText('190');
+  await expect(stat(page, 'Divin').locator('output')).toHaveText('195');
 
   await button(page, 'Choisir un consommable').click();
   await expect(button(page, 'Moly')).toBeVisible();
@@ -168,8 +118,6 @@ test('items and consumables are taken, seen, and taken off', async ({ page }) =>
 test('the collection opens from the setup, and comes back with nothing lost', async ({ page }) => {
   await openSetup(page, 6);
   await button(page, 'Facile').click();
-  await button(page, 'Ajouter un point en Force').click();
-  await button(page, 'Ajouter un point en Force').click();
   await button(page, 'Couronne d’Ariane').click();
   await button(page, 'Laisser la place libre').click();
   await button(page, 'Choisir un consommable').click();
@@ -184,7 +132,6 @@ test('the collection opens from the setup, and comes back with nothing lost', as
 
   await expect(page.getByRole('heading', { name: 'Thésée' })).toBeFocused();
   await expect(button(page, 'Facile')).toHaveAttribute('aria-pressed', 'true');
-  await expect(tile(page, 'Force').locator('.tile-placed')).toHaveText('2');
   await expect(button(page, 'Couronne d’Ariane')).toHaveCount(0);
   await expect(button(page, 'Moly')).toBeVisible();
 });

@@ -39,7 +39,9 @@ function technique(state: DuelState, usual: HeroAction): HeroAction | undefined 
   const ready = (id: TechniqueId) => canAct(state, { technique: id }) && !fails(state, id);
   const comesFirst = opponentComesFirst(state);
   const threat = opponent.preparing && comesFirst && !hero.swiftGuard && !hero.dodging;
-  if (threat && ready('song') && usual !== 'attack') return { technique: 'song' };
+  // A dodge that is ready costs nothing more, and gives energy back
+  if (threat && ready('song') && usual !== 'attack' && usual !== 'ability')
+    return { technique: 'song' };
   const last = hero.techniques.find(
     (id) => id !== 'song' && techniqueDamage(state, id) * (1 - LUCK) >= opponent.health,
   );
@@ -51,8 +53,9 @@ function technique(state: DuelState, usual: HeroAction): HeroAction | undefined 
     );
     return saves && { technique: saves };
   }
-  // Slowed early in their bar, they lose the most
-  if (ready('hammer') && !threat && usual !== 'trick' && opponent.energy < 0.5)
+  // Slowed early in their bar, they lose the most. A trick that is ready waits only if no blow can spoil it
+  const keeps = hero.trick === 0 || !comesFirst;
+  if (ready('hammer') && !threat && usual === 'attack' && keeps && opponent.energy < 0.5)
     return { technique: 'hammer' };
   // Better than an ordinary attack, but not than a trick
   const plain = usual === 'attack' && hero.trick === 0;

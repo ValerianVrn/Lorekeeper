@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
-import { Icon, OBJECTS, type ObjectId } from '../../art/icons.tsx';
+import { Icon, OBJECTS, type ObjectId, StarGem } from '../../art/icons.tsx';
 import { allCards, cardText, howWon } from '../../cards.ts';
 import { greece, type LoadedEpisode, ui } from '../../content.ts';
-import { type Rewards, takeGift, type XpReason } from '../../game.ts';
+import { type Rewards, takeGift, worldOf, type XpReason } from '../../game.ts';
+import { STARS_PER_LEVEL } from '../../rules/constants.ts';
 import { addXp, levelCost, type Progress } from '../../rules/progress.ts';
 import { itemBonus } from '../../rules/stats.ts';
 import { thousands } from '../../texts.ts';
@@ -11,6 +12,8 @@ import { FADE_IN, useFlow, useTap } from '../flow.ts';
 import { useGame } from '../game.tsx';
 import { Laurels } from '../Laurels.tsx';
 import { KIND_ICONS, MythCard } from '../MythCard.tsx';
+import { LittleConstellation } from '../stars/Little.tsx';
+import '../stars/stars.css';
 import { NewTechnique } from '../techniques/NewTechnique.tsx';
 import { isCalm, useTitleFocus } from '../use.ts';
 import { Clues } from './Clues.tsx';
@@ -59,14 +62,16 @@ function stretches(
 export function RewardsScreen({ episode, rewards, onContinue }: Props) {
   const title = useTitleFocus();
   const { save, update } = useGame();
-  const [gifts] = useState(save.gifts);
+  const world = worldOf(save, greece);
+  const [gifts] = useState(world.gifts);
   const [reading, read] = useState<string>();
   const card = allCards(greece).find(({ id }) => id === reading);
   const [chosen, choose] = useState<string[]>([]);
-  const { before, after, reasons, stats, points, item, opened, clues, technique } = rewards;
+  const { before, after, reasons, stats, stars, constellation, item, opened, clues, technique } =
+    rewards;
   /** A story episode can give several at once. Those left from another tale can be chosen here too */
   const places = Math.min(gifts, Math.max(1, rewards.gifts));
-  const missing = clues ? chosen.length < Math.min(places, roomLeft(save)) : !chosen.length;
+  const missing = clues ? chosen.length < Math.min(places, roomLeft(world)) : !chosen.length;
   const entries = allCards(greece);
   const cards = rewards.cards.flatMap((id) => entries.find((entry) => entry.id === id) ?? []);
   const grown = after.level > before.level;
@@ -192,6 +197,12 @@ export function RewardsScreen({ episode, rewards, onContinue }: Props) {
             {thousands(start.xp)} / {thousands(levelCost(start.level))}
           </span>
         </p>
+        {/* Two stars for each level, as it rings */}
+        {level > before.level && turn === 'level' && (
+          <span key={`stars-${level}`} class="level-stars" aria-hidden="true">
+            +{STARS_PER_LEVEL} <StarGem />
+          </span>
+        )}
       </div>
 
       {reasons.length > 0 && (
@@ -229,11 +240,14 @@ export function RewardsScreen({ episode, rewards, onContinue }: Props) {
               {ui(`stats.${stat}`)} <b>+{now - old}</b>
             </li>
           ))}
-          <li>
-            {ui('rewards.points')} <b>+{points}</b>
+          <li class="grown-stars">
+            <b>+{stars}</b> <StarGem />
+            <span class="hidden">{ui('rewards.stars')}</span>
           </li>
         </ul>
       )}
+
+      {constellation && <NewConstellation id={constellation} seen={seen('stats')} />}
 
       {cards.length > 0 && (
         <ul class="won-cards" ref={cardList} aria-label={ui('rewards.cards')}>
@@ -280,9 +294,9 @@ export function RewardsScreen({ episode, rewards, onContinue }: Props) {
         <button
           type="button"
           class="button main"
-          disabled={gifts > 0 && mustChoose(save) && missing}
+          disabled={gifts > 0 && mustChoose(world) && missing}
           onClick={() => {
-            update((last) => chosen.reduce(takeGift, last));
+            update((last) => chosen.reduce((next, id) => takeGift(next, greece, id), last));
             onContinue();
           }}
         >
@@ -290,6 +304,20 @@ export function RewardsScreen({ episode, rewards, onContinue }: Props) {
         </button>
       </div>
     </main>
+  );
+}
+
+/** The part of the map that this tale has opened */
+function NewConstellation({ id, seen }: { id: string; seen: string }) {
+  const found = greece.constellations.find((each) => each.id === id);
+  return (
+    <div class={`new-constellation${seen}`} role="status">
+      <LittleConstellation of={found} />
+      <p>
+        <small>{ui('rewards.constellation')}</small>
+        <b>{greece.text(`constellations.${id}.name`)}</b>
+      </p>
+    </div>
   );
 }
 
@@ -332,7 +360,7 @@ function WonItem({ id }: { id: string }) {
   const item = greece.items[id];
   if (!item) return null;
   const Shape = OBJECTS[id as ObjectId];
-  const value = itemBonus(save.level, item.stat, [item]);
+  const value = itemBonus(worldOf(save, greece).level, item.stat, [item]);
   return (
     <li class={`won-tile rarity ${item.rarity}`}>
       <Shape />

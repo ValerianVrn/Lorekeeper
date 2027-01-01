@@ -196,11 +196,14 @@ test('all five clues: every reward, and three consumables chosen one by one', as
   const tile = page.locator('.tale').filter({ hasText: TALE });
   await expect(tile).toContainText('Détails remarqués 5/5');
   await expectGoodScreen(page);
-  expect(await kept(page)).toMatchObject({
+  const save = await kept(page);
+  expect(save.worlds.greek).toMatchObject({
     level: 3,
     gifts: 0,
     consumables: { moly: 1, ambrosia: 1, 'maron-wine': 1 },
     items: ['orpheus-lyre'],
+  });
+  expect(save).toMatchObject({
     stories: { orpheus: { finished: 1, clues: CLUES } },
   });
 });
@@ -263,7 +266,7 @@ test('with room for a single consumable, the others wait in the collection', asy
   await expect(page.locator('.gift').filter({ hasText: 'Moly' })).toContainText('5/5');
   await expectGoodScreen(page);
   await button(page, 'Continuer').click();
-  expect(await kept(page)).toMatchObject({ gifts: 2, consumables: { moly: 5 } });
+  expect((await kept(page)).worlds.greek).toMatchObject({ gifts: 2, consumables: { moly: 5 } });
 });
 
 test('with full reserves, everything is kept for later', async ({ page }) => {
@@ -273,7 +276,7 @@ test('with full reserves, everything is kept for later', async ({ page }) => {
   await expect(page.locator('.kept')).toContainText('2 consommables sont gardés');
   await expectGoodScreen(page);
   await button(page, 'Continuer').click();
-  expect((await kept(page)).gifts).toBe(2);
+  expect((await kept(page)).worlds.greek.gifts).toBe(2);
 });
 
 test('the lyre says where it is won, then what it does', async ({ page }) => {

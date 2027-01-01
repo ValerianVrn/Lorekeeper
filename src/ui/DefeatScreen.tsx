@@ -47,7 +47,7 @@ export function DefeatScreen(props: Props) {
       {easy && (
         <button type="button" class="button" onClick={props.onChangeSetup}>
           {ui('defeat.change-setup')}
-          <small>{ui('defeat.points')}</small>
+          <small>{ui('defeat.outfit')}</small>
         </button>
       )}
       {easy && lastChoice && (

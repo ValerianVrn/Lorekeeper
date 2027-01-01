@@ -20,12 +20,10 @@ async function patch(page: Page, level: number, change: object, preparation: obj
   await page.evaluate(
     ([key, more, prepared]) => {
       const save = JSON.parse(localStorage.getItem(key as string) ?? '');
+      Object.assign(save.worlds.greek.techniques, more);
       for (const run of Object.values<{ preparation: object }>(save.runs))
         run.preparation = { ...run.preparation, ...(prepared as object) };
-      localStorage.setItem(
-        key as string,
-        JSON.stringify({ ...save, techniques: { ...save.techniques, ...(more as object) } }),
-      );
+      localStorage.setItem(key as string, JSON.stringify(save));
     },
     [`lorekeeper-trial-${level}`, change, preparation] as const,
   );
@@ -159,7 +157,8 @@ test('a technique acts at once, works once, and one that fails says why', async 
   await button(page, 'Prise du lutteur : Brise sa garde').click();
   await expect(page.locator('.told-why')).toHaveCount(0);
   const tried = await page.evaluate(
-    () => JSON.parse(localStorage.getItem('lorekeeper-trial-6') ?? '').techniques.tried,
+    () =>
+      JSON.parse(localStorage.getItem('lorekeeper-trial-6') ?? '').worlds.greek.techniques.tried,
   );
   expect(tried).toEqual({ minotaur: ['kick', 'hold'] });
 });
@@ -242,8 +241,11 @@ test.describe('in the tales', () => {
     await speedUp(page);
     await begin(page, 1, 'duel-sciron', 'La route d’Athènes');
     // Much stronger than him
-    const points = { strength: 60, defense: 60, health: 60 };
-    await patch(page, 1, {}, { level: 40, points });
+    const stats = {
+      ...{ health: 1100, strength: 1100, defense: 1100 },
+      ...{ cunning: 1100, divine: 500, speed: 190 },
+    };
+    await patch(page, 1, {}, { level: 40, stats });
     await jump(page, 'duel-sciron');
     expect(await fight(page)).toBe('won');
     const won = page.locator('.duel-panel.won');

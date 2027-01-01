@@ -1,15 +1,15 @@
 import {
+  type ConstellationAbility,
   type Difficulty,
   type HabitId,
+  HERO_BASE,
   HERO_SPEED,
+  ITEM_BASE,
   ITEM_SHARE,
   ITEM_SPEED,
-  MAX_SPEED_POINTS,
   type Nature,
   OPPONENT_FOLLOWS,
   POINT_POWER,
-  POINT_VALUE,
-  POINTS_PER_LEVEL,
   PROFILES,
   type Profile,
   type Rarity,
@@ -26,7 +26,6 @@ import {
   type TechniqueId,
 } from './constants.ts';
 
-export type Points = Partial<Record<Stat, number>>;
 export interface StatItem {
   stat: Stat;
   rarity: Rarity;
@@ -36,16 +35,24 @@ export interface StatItem {
 
 const round5 = (value: number) => Math.round(value / 5) * 5;
 
-export const base = (level: number) => 135 + 15 * level;
-/** What a balanced player has at that level, with their points spread out: a duel is measured by it */
+export const base = (level: number) => HERO_BASE.start + HERO_BASE.perLevel * level;
+/** What a balanced player has at that level, with their stars lit evenly: a duel is measured by it */
 export const reference = (level: number) => REFERENCE.start + REFERENCE.perLevel * level;
 
 const speedGrowth = (level: number) =>
   (SPEED_GROWS.from + Math.min(level, SPEED_GROWS.until)) / SPEED_GROWS.full;
 
+/** What a hero has by their level alone */
 export function profileStat(profile: Profile, level: number, stat: Stat): number {
-  return stat === 'speed' ? HERO_SPEED : round5(PROFILES[profile][stat] * base(level));
+  const { speed } = PROFILES[profile];
+  if (stat === 'speed') {
+    const { start, perLevel } = HERO_SPEED;
+    return Math.round(start + perLevel * Math.min(level, SPEED_GROWS.until)) + speed;
+  }
+  return round5(PROFILES[profile][stat] * base(level)) - (stat === 'health' ? speed : 0);
 }
+
+const itemBase = (level: number) => ITEM_BASE.start + ITEM_BASE.perLevel * level;
 
 /** What the items add to a stat: the best one counts fully, the others half */
 export function itemBonus(level: number, stat: Stat, items: readonly StatItem[]): number {
@@ -54,59 +61,37 @@ export function itemBonus(level: number, stat: Stat, items: readonly StatItem[])
     .map(({ rarity, share = ITEM_SHARE[rarity] }) =>
       stat === 'speed'
         ? Math.round(ITEM_SPEED[rarity] * speedGrowth(level))
-        : round5(share * base(level)),
+        : round5(share * itemBase(level)),
     )
     .sort((a, b) => b - a)
     .reduce((sum, value, index) => sum + (index === 0 ? value : value / 2), 0);
 }
 
-export function heroStats(
-  profile: Profile,
-  level: number,
-  points: Points = {},
-  items: readonly StatItem[] = [],
-): Stats {
-  const entries = STATS.map((stat) => [
-    stat,
-    profileStat(profile, level, stat) +
-      (points[stat] ?? 0) * POINT_VALUE[stat] +
-      itemBonus(level, stat, items),
-  ]);
-  return Object.fromEntries(entries) as Stats;
-}
+const byStat = (value: (stat: Stat) => number) =>
+  Object.fromEntries(STATS.map((stat) => [stat, value(stat)])) as Stats;
 
-/** Placed points all count the same, so that moving one never changes the power */
+/** A hero without items: their level, and what the lit stars add */
+export const heroStats = (profile: Profile, level: number, stars?: Stats): Stats =>
+  byStat((stat) => profileStat(profile, level, stat) + (stars?.[stat] ?? 0));
+
+/** The same hero, with the items they wear */
+export const wear = (stats: Stats, level: number, items: readonly StatItem[]): Stats =>
+  byStat((stat) => stats[stat] + itemBonus(level, stat, items));
+
+/** A point of stars always counts the same, so that no way through the map looks stronger */
 export function power(
   profile: Profile,
   level: number,
-  points: Points = {},
+  points = 0,
   items: readonly StatItem[] = [],
 ): number {
-  const stats = heroStats(profile, level, {}, items);
-  const placed = placedPoints(points);
-  return STATS.reduce((sum, stat) => sum + stats[stat], 0) + placed * POINT_POWER;
+  const stats = wear(heroStats(profile, level), level, items);
+  return STATS.reduce((sum, stat) => sum + stats[stat], 0) + points * POINT_POWER;
 }
 
-export const pointsAt = (level: number) => POINTS_PER_LEVEL * level;
-
-export const placedPoints = (points: Points) =>
-  STATS.reduce((sum, stat) => sum + (points[stat] ?? 0), 0);
-
-export function mostPoints(level: number, stat: Stat): number {
-  const most = POINTS_PER_LEVEL * (2 + Math.floor(level / 3));
-  return stat === 'speed' ? Math.min(most, MAX_SPEED_POINTS) : most;
-}
-
-/** The most this stat can hold with the points that are left */
-export function reachablePoints(level: number, points: Points, stat: Stat): number {
-  const left = pointsAt(level) - placedPoints(points);
-  return Math.min(mostPoints(level, stat), (points[stat] ?? 0) + left);
-}
-
-export const canAddPoint = (level: number, points: Points, stat: Stat) =>
-  (points[stat] ?? 0) < reachablePoints(level, points, stat);
-
-export const itemSlots = (level: number) => SLOT_LEVELS.filter((from) => level >= from).length;
+/** « Rocher de Trézène » adds one to those of the level */
+export const itemSlots = (level: number, abilities: readonly ConstellationAbility[] = []) =>
+  SLOT_LEVELS.filter((from) => level >= from).length + (abilities.includes('extra-item') ? 1 : 0);
 
 /** The level of a tale, from the number of other tales the player has finished */
 export const taleLevel = (others: number) => Math.floor(0.5 + Math.sqrt(0.25 + 8.4 * others));

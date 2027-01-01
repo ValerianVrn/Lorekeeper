@@ -11,10 +11,10 @@ import { parse } from 'yaml';
 import type { Battle, Duel } from '../content/schema.ts';
 import { duelSetup } from '../src/battle.ts';
 import type { Mythology } from '../src/content.ts';
-import { type Difficulty, STYLES, type TechniqueId } from '../src/rules/constants.ts';
+import { type Difficulty, STYLES, type Stats, type TechniqueId } from '../src/rules/constants.ts';
 import type { DuelEffect } from '../src/rules/duel.ts';
 import { draw } from '../src/rules/random.ts';
-import { pointsAt, recommendedLevel, type Tuning, taleLevel } from '../src/rules/stats.ts';
+import { recommendedLevel, type Tuning, taleLevel } from '../src/rules/stats.ts';
 import {
   expectedItems,
   LATE,
@@ -23,7 +23,7 @@ import {
   PLAYERS,
   pairRoom,
   pathsTo,
-  spreadPoints,
+  statsOf,
   TALE_LEVELS,
 } from '../tests/duels/limits.ts';
 import { playMany } from '../tests/duels/players.ts';
@@ -33,35 +33,54 @@ const difficulty = level as Difficulty;
 const read = (path: string) => parse(readFileSync(`content/${path}.yaml`, 'utf8'));
 const mythology = folder.split('/')[0];
 const tables = Object.fromEntries(
-  ['heroes', 'opponents', 'items', 'aids'].map((name) => [name, read(`${mythology}/${name}`)]),
-) as Pick<Mythology, 'heroes' | 'opponents' | 'items' | 'aids'>;
+  [...['heroes', 'opponents', 'items', 'aids'], ...['cycles', 'constellations']].map((name) => [
+    name,
+    read(`${mythology}/${name}`),
+  ]),
+) as Pick<Mythology, 'heroes' | 'opponents' | 'items' | 'aids' | 'cycles' | 'constellations'>;
 const episode = read(`${folder}/episode`) as Battle;
 const duel = episode.duels.find((each) => each.id === id) as Duel;
 const style = STYLES[tables.opponents[duel.opponent]?.style ?? 'heavy'];
-const levels = TALE_LEVELS.map((tale) => recommendedLevel(tale, difficulty));
+/** The hero at each tale level, with the stars that such a player can have lit */
+const statsAt = new Map(
+  [...new Set([...TALE_LEVELS, taleLevel(episode.episodesBefore), LATE])].map((tale) => [
+    tale,
+    statsOf(tables, {
+      profile: tables.heroes[episode.hero]?.profile ?? 'balanced',
+      tale: episode.id,
+      before: episode.episodesBefore,
+      level: recommendedLevel(tale, difficulty),
+      taleLevel: tale,
+      difficulty,
+    }),
+  ]),
+);
 /** Two paths with the same effects are the same duel */
 const paths = new Map(
   pathsTo(episode, duel).map((path) => [JSON.stringify(path.effects), path] as const),
 );
 
-const setupAt = (tuning: Tuning, level: number, effects: DuelEffect[]) =>
-  duelSetup(
+const setupAt = (tuning: Tuning, tale: number, effects: DuelEffect[]) => {
+  const level = recommendedLevel(tale, difficulty);
+  return duelSetup(
     tables,
     episode,
     { ...duel, tuning: { ...duel.tuning, [difficulty]: tuning } },
     {
       level,
       difficulty,
-      points: spreadPoints(pointsAt(level)),
+      stats: statsAt.get(tale) as Stats,
+      abilities: [],
       items: expectedItems(episode)[difficulty],
       consumables: [],
     },
     { seed: 1, recommended: level, effects },
   );
+};
 
 /** Wins of the careful player in Hard: without technique, then with each pair */
 function pairs(tuning: Tuning, tale: number, effects: DuelEffect[], duels: number) {
-  const setup = setupAt(tuning, recommendedLevel(tale, 'hard'), effects);
+  const setup = setupAt(tuning, tale, effects);
   const wins = (techniques: readonly TechniqueId[]) =>
     playMany({ ...setup, techniques }, PLAYERS.careful, duels).wins;
   return { none: wins([]), each: PAIRS.map(wins) };
@@ -80,8 +99,8 @@ function room(tuning: Tuning, duels: number, { enough = -12, withPairs = false }
   };
   for (const { name, effects } of paths.values()) {
     edges.length = 0;
-    for (const level of levels) {
-      const setup = setupAt(tuning, level, effects);
+    for (const tale of TALE_LEVELS) {
+      const setup = setupAt(tuning, tale, effects);
       for (const [column, player] of (['careful', 'distracted', 'attackOnly'] as const).entries()) {
         const { wins, turns } = playMany(setup, PLAYERS[player], duels);
         const [low, high] = LIMITS[difficulty][player];

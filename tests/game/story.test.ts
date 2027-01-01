@@ -1,7 +1,8 @@
 import { expect, test } from 'vitest';
 import { greece } from '../../src/content.ts';
-import { finishStory, keepRun, totalWins } from '../../src/game.ts';
+import { finishStory, keepRun, totalWins, worldOf } from '../../src/game.ts';
 import { newSave, type Save } from '../../src/save/save.ts';
+import { player } from '../player.ts';
 import { loaded, runWith } from '../story.ts';
 
 const finish = (save: Save, ...clues: number[]) =>
@@ -23,12 +24,12 @@ test('the first time gives 200 XP, 20 for each clue, and consumables at the end,
     ]);
     expect(rewards).toMatchObject({ gifts, replayed: false, stats: [] });
     expect(rewards.clues).toEqual({ before: 0, now: clues.length });
-    expect(save.gifts).toBe(gifts);
+    expect(worldOf(save, greece).gifts).toBe(gifts);
     expect(save.stories).toEqual({
       invented: { finished: 1, clues: clues.map((clue) => `scene-${clue}`) },
     });
     // The unique item asks for all five
-    expect(save.items).toEqual(clues.length === 5 ? ['keraton-horn'] : []);
+    expect(worldOf(save, greece).items).toEqual(clues.length === 5 ? ['keraton-horn'] : []);
   }
 });
 
@@ -40,7 +41,7 @@ test('its cards come with the end, and with the answer that gives one', () => {
 test('played again, only what was not reached before pays', () => {
   const [first] = finish(newSave(), 1, 2, 3);
   const [same, nothing] = finish(first, 1, 2);
-  expect(nothing).toMatchObject({ reasons: [], gifts: 0, cards: [], points: 0, replayed: true });
+  expect(nothing).toMatchObject({ reasons: [], gifts: 0, cards: [], stars: 0, replayed: true });
   expect(nothing.clues).toEqual({ before: 3, now: 3 });
   expect({ ...same, stories: {} }).toEqual({ ...first, stories: {} });
   // The two others, without the three of the first time: all five are known now
@@ -57,9 +58,10 @@ test('played again, only what was not reached before pays', () => {
 });
 
 test('its XP raises the level like the others, and its run is over', () => {
-  const start = keepRun({ ...newSave(), xp: 50 }, loaded.id, { run: runWith() });
+  const start = keepRun(player({ xp: 50 }), loaded.id, { run: runWith() });
   const [save, rewards] = finish(start, 1, 2, 3, 4);
-  expect(save).toMatchObject({ level: 3, xp: 30, runs: {} });
-  expect(rewards.points).toBe(10);
+  expect(save.runs).toEqual({});
+  expect(worldOf(save, greece)).toMatchObject({ level: 3, xp: 30 });
+  expect(rewards.stars).toBe(4);
   expect(totalWins(save)).toBe(1);
 });

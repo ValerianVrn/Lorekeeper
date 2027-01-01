@@ -82,7 +82,7 @@ One protagonist, one ability, valid in all their episodes. It comes from their m
 
 ## Techniques
 
-Moves learned from a tale, which belong to the player: any hero can take two into a duel. A trial of six, in lot 2d; about twelve are planned. Rules and numbers are in `spec.md`, 3.8. The quotes were read in English translation on 2027-01-01.
+Moves learned from a tale, which belong to the player: any Greek hero can take two into a duel. A trial of six, in lot 2d; about twelve are planned. Rules and numbers are in `spec.md`, 3.8. The quotes were read in English translation on 2027-01-01.
 
 | Technique | Learned | From the myth |
 |---|---|---|
@@ -92,6 +92,25 @@ Moves learned from a tale, which belong to the player: any hero can take two int
 | Charge | The Minotaur, once beaten | Invented, from his head of a bull, as in the tale |
 | Regard de pierre | Méduse, once reached | The Gorgons "turned to stone such as beheld them" (Apollodorus 2.4.2) |
 | Chant d'Orphée | Orphée aux Enfers, once finished | At his song, "Ixion's twisting wheel stood wonder-bound" (Ovid, *Metamorphoses* 10) |
+
+## Constellations
+
+The map of Greece, opened by the tales. Seven stars each: four of the main stat, two of the second, one of the third (`spec.md`, 3.9). The abilities of the first four, whose tales exist, are described in `docs/lot-2e.md`; the eight others come each with their tale. Names, myths and real stars were checked in `content/greek/constellations.factcheck.md`.
+
+| Constellation | Opens with | Main, second, third stat | Ability | Shown as | From the myth |
+|---|---|---|---|---|---|
+| L'Agenouillé | La route d'Athènes | Force, Vitesse, Vie | Rocher de Trézène | +1 objet | Some say that he is Thésée, who lifts the stone that hid his father's sword (Hyginus, *Astronomica* 2.6) |
+| La Couronne | Le Minotaure | Ruse, Divin, Défense | Fil d'Ariane | 1 choix refait par conte | Ariane's crown (2.5) |
+| La Lyre | Orphée aux Enfers | Divin, Ruse, Vie | Troisième technique | +1 technique | The lyre of Orphée (2.7) |
+| Persée | Méduse | Vitesse, Défense, Ruse | Œil des Grées | Styles révélés | He takes the one eye of the Grées (Apollodorus, *Library* 2.4.2) |
+| Cassiopée | Andromède | Défense, Divin, Vie | Vantardise | +20 % XP en Difficile | She boasted of a beauty above the Néréides (2.10) |
+| Le Lion | Les premiers travaux | Force, Défense, Vie | Peau du lion | Premier coup ÷ 2 | The first labour of Héraclès (2.24) |
+| Le Dragon | La guerre des Géants | Défense, Force, Divin | Toujours en éveil | Jamais surpris | Some say that it is the dragon of the Hespérides, which never slept (2.6); others, that the Giants threw it at Athéna, and that she threw it to the stars (2.3) |
+| Pégase | Bellérophon et la Chimère | Vitesse, Force, Divin | Envol | Départ à mi-barre | The horse of Bellérophon (2.18) |
+| Argo | Le voyage de l'Argo | Vie, Force, Ruse | Poutre parlante | Grands coups annoncés | Athéna put a speaking beam in the ship (2.37) |
+| Les Gémeaux | Castor et Pollux | Vie, Vitesse, Force | Jumeaux | 1 technique × 2 | Pollux gave half of his life to his brother (2.22) |
+| Le Verseau | Deucalion et le déluge | Divin, Vie, Défense | Après le déluge | +10 % de vie après une défaite | Some say that he is Deucalion (2.29) |
+| Le Capricorne | Typhon | Ruse, Défense, Vitesse | Métamorphose | Objets libres avant chaque duel | Pan changed shape to escape Typhon (2.28) |
 
 ## To watch
 

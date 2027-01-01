@@ -1,9 +1,11 @@
 import { EmblemPoster } from '../../art/shared/emblems.tsx';
 import { allCards } from '../../cards.ts';
 import { mythologies, type Shown, ui } from '../../content.ts';
+import { hasMap, worldOf } from '../../game.ts';
 import { allTales, finishedTales } from '../../unlocks.ts';
 import { useGame } from '../game.tsx';
 import { PosterPage } from '../Poster.tsx';
+import { MapButton } from '../stars/MapButton.tsx';
 import { CollectionButton, FullScreenButton, LayerButton } from '../Tools.tsx';
 import { useTitleFocus } from '../use.ts';
 import { Counters } from './Counters.tsx';
@@ -14,13 +16,15 @@ interface Props {
   onMove: (id: string) => void;
   onEnter: (id: string) => void;
   onCards: (id: string) => void;
+  onMap: (id: string) => void;
 }
 
-export function MythologiesScreen({ at, onMove, onEnter, onCards }: Props) {
+export function MythologiesScreen({ at, onMove, onEnter, onCards, onMap }: Props) {
   const { save } = useGame();
   const title = useTitleFocus();
   /** The collection of the mythology on the screen, or of the first one that is made */
   const made = mythologies.filter(({ content }) => content);
+  const here = mythologies.find(({ id }) => id === at) ?? mythologies[0];
   const collection = made.find(({ id }) => id === at) ?? made[0];
   return (
     <main class="library">
@@ -28,9 +32,14 @@ export function MythologiesScreen({ at, onMove, onEnter, onCards }: Props) {
         <h1 ref={title} tabIndex={-1} class="hidden">
           {ui('library.mythologies')}
         </h1>
-        <span>
-          {ui('level')} {save.level}
-        </span>
+        {/* Each mythology has its own level */}
+        {here?.content ? (
+          <span>
+            {ui('level')} {worldOf(save, here.content).level}
+          </span>
+        ) : (
+          <span />
+        )}
         <span class="bar-end">
           {collection && <CollectionButton onOpen={() => onCards(collection.id)} />}
           <FullScreenButton />
@@ -49,6 +58,7 @@ export function MythologiesScreen({ at, onMove, onEnter, onCards }: Props) {
               near={near}
               onEnter={() => onEnter(mythology.id)}
               onCards={() => onCards(mythology.id)}
+              onMap={() => onMap(mythology.id)}
             />
           ),
         }))}
@@ -62,6 +72,7 @@ function Page(props: {
   near: boolean;
   onEnter: () => void;
   onCards: () => void;
+  onMap: () => void;
 }) {
   const { save } = useGame();
   const { name, emblem, colour, poster, content } = props.mythology;
@@ -81,6 +92,7 @@ function Page(props: {
             tales={[finishedTales(save, content), allTales(content)]}
             onCards={props.onCards}
           />
+          {hasMap(save, content) && <MapButton mythology={content} onOpen={props.onMap} />}
           <button type="button" class="button main" onClick={props.onEnter}>
             {ui('library.enter')}
           </button>

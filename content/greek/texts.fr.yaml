@@ -65,6 +65,21 @@ tales:
   zeus-childhood: L’enfance de Zeus
   titans: La guerre des Titans
   typhon: Typhon
+# The map of stars, and its constellations. `ability` is what a whole one gives, `effect` the same in a few words
+map: Constellations
+constellations:
+  kneeler: { name: L’Agenouillé, ability: Rocher de Trézène, effect: +1 objet }
+  crown: { name: La Couronne, ability: Fil d’Ariane, effect: 1 choix refait par conte }
+  lyre: { name: La Lyre, ability: Troisième technique, effect: +1 technique }
+  perseus: { name: Persée, ability: Œil des Grées, effect: Styles révélés }
+  cassiopeia: { name: Cassiopée }
+  lion: { name: Le Lion }
+  dragon: { name: Le Dragon }
+  pegasus: { name: Pégase }
+  argo: { name: Argo }
+  twins: { name: Les Gémeaux }
+  water-bearer: { name: Le Verseau }
+  sea-goat: { name: Le Capricorne }
 # Cards of whole cycles. Facts only, each with its source
 cards:
   theseus:

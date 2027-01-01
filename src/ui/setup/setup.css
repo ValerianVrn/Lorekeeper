@@ -1,4 +1,4 @@
-/* Phone: one column. Computer: the hero on the left, the stats on the right */
+/* Phone: one column, the hero as large as the room that is left. Computer: the hero on the left */
 .setup {
   display: flex;
   flex-direction: column;
@@ -6,11 +6,10 @@
 }
 .banner {
   position: relative;
-  /* Takes the room that is left on tall phones */
   flex: 1 0 auto;
   display: flex;
-  min-height: 9rem;
-  max-height: 17rem;
+  align-items: flex-end;
+  min-height: 11.5rem;
   overflow: hidden;
 }
 .banner > svg {
@@ -20,39 +19,50 @@
   height: 100%;
 }
 .banner > .banner-hero {
-  inset: 3.4rem 4% 0 auto;
-  width: 40%;
-  height: calc(100% - 3.4rem);
-  background: radial-gradient(closest-side, #ffb27066, #ffb27000);
+  inset: 3rem -0.6rem -1.6rem auto;
+  width: 72%;
+  height: calc(100% - 1.4rem);
+  overflow: visible;
+  filter: drop-shadow(0 0 26px #ffb27055);
+}
+.banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(#0b070577, #0b070500 26% 58%, var(--ground) 99%),
+    linear-gradient(90deg, #0b0705d9 30%, #0b070500 66%);
+  pointer-events: none;
 }
 .banner-text {
   position: relative;
-  width: 60%;
-  padding: 3.4rem 0 0.4rem 1.1rem;
-  background: linear-gradient(90deg, #0b0705e6 55%, #0b070500);
+  z-index: 1;
+  width: 70%;
+  padding: 3.4rem 0 0.3rem 1.1rem;
   line-height: 1.2;
+  text-shadow: 0 1px 6px #000;
 }
 .banner h1 {
-  font-size: 1.65rem;
-  color: #e8a274;
+  font-size: 2.1rem;
+  color: #f6d9bd;
 }
 /* The power, which opens its page */
 .banner-power {
   width: 100%;
   min-height: 2.75rem;
-  margin-top: 0.2rem;
   padding: 0.1rem 0;
   border: 0;
   background: none;
   font-size: 0.95rem;
-  line-height: 1.2;
+  line-height: 1.15;
   text-align: left;
+  text-shadow: inherit;
 }
 .banner-power b {
   display: flex;
   align-items: center;
   gap: 0.35rem;
-  margin-bottom: 0.15rem;
+  margin-bottom: 0.1rem;
   font-size: 1.125rem;
   font-weight: 600;
   color: #ffc65c;
@@ -65,6 +75,7 @@
 /* One line at the top: the way back on the left, the collection and the guide on the right */
 .banner-tools {
   position: absolute;
+  z-index: 2;
   inset: 0.4rem 0.6rem auto;
   display: flex;
   align-items: center;
@@ -73,29 +84,17 @@
 .banner-tools > .collection-button {
   margin-left: auto;
 }
-.setup-points,
-.setup-gear {
+
+/* The six stats: what they are worth, and in blue what the items add */
+.setup-stats {
+  position: relative;
   padding: 0 1rem;
 }
-.points {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-}
-.points h2 {
-  flex: none;
-  margin-right: 0.3rem;
-  font-size: 1.2rem;
-  color: var(--accent);
-}
-.points-left {
-  flex: none;
-  font-size: 1.4rem;
-  font-weight: 600;
-  line-height: 1;
-  color: #ffc65c;
-}
-.round {
+.explain {
+  position: absolute;
+  z-index: 1;
+  right: 0.6rem;
+  bottom: 100%;
   display: grid;
   place-items: center;
   width: 2.75rem;
@@ -103,21 +102,6 @@
   padding: 0;
   border: 0;
   background: none;
-}
-.round .icon {
-  color: #c9ab92;
-}
-.points-tip {
-  /* Never more than two lines beside the points */
-  font-size: min(0.95rem, 4vw);
-  line-height: 1.1;
-  color: var(--muted);
-}
-.round.undo {
-  margin: 0 -0.6rem 0 auto;
-}
-.round[aria-disabled="true"] {
-  opacity: 0.25;
 }
 .info {
   width: 1.4rem;
@@ -163,197 +147,155 @@
   margin: 0;
 }
 
-.tiles {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.45rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.tile {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  min-height: clamp(0rem, 12.5dvh, 7rem);
-  padding: 0.5rem 0.65rem 0.55rem;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: #1b0f09;
-  line-height: 1.15;
-}
-.tile.from-points {
-  border-color: #c9943a;
-  background: #2a1a0b;
-}
-.tile-name {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-}
-.tile-placed {
-  margin: 0 1.6rem 0 auto;
-  font-size: 1rem;
-  color: #ffc65c;
-}
-.tile-value {
-  margin: 0.2rem 0 0.05rem;
-  font-size: 1.5rem;
-  font-weight: 600;
-  line-height: 1;
-}
-.from-points .tile-value,
-.gain-points {
-  color: #ffc65c;
-}
-.from-items .tile-value,
-.gain-items {
-  color: #8ec5ff;
-}
-.tile-effect {
-  font-size: 0.95rem;
-  white-space: nowrap;
-  color: var(--muted);
-}
-.tile-effect b {
-  font-weight: 600;
-}
-.tile-bar {
-  position: relative;
-  height: 6px;
-  margin: 0.45rem 6px 0.1rem;
-  border-radius: 4px;
-  background: #47301f;
-}
-.tile-bar i {
-  display: block;
-  height: 100%;
-  border-radius: 4px;
-  background: #ffc65c;
-}
-/* The knob says that the bar can be slid */
-.tile-bar b {
-  position: absolute;
-  top: 50%;
-  width: 14px;
-  height: 14px;
-  margin: -7px;
-  border: 2px solid #1b0f09;
-  border-radius: 50%;
-  background: #a5835c;
-}
-.from-points .tile-bar b {
-  background: #ffe2a3;
-}
-.tile-add,
-.tile-remove {
-  position: absolute;
-  padding: 0;
-  border: 0;
-  background: none;
-  touch-action: manipulation;
-  user-select: none;
-  -webkit-user-select: none;
-  -webkit-touch-callout: none;
-}
-.tile-add {
-  /* Sideways slides place points, up and down still scrolls */
-  touch-action: pan-y;
-  inset: 0;
-  border-radius: 10px;
-}
-.tile-add[aria-disabled="true"] {
-  cursor: default;
-}
-.tile-remove {
-  top: 0;
-  right: 0;
-  width: 2.75rem;
-  height: 2.75rem;
-  padding: 0 0 0.35rem 0.5rem;
-  font-size: 1.6rem;
-  line-height: 1;
-  color: #ffc65c;
-}
-@media (hover: hover) {
-  .tile-add:not([aria-disabled="true"]):hover {
-    background: #ffc65c12;
-  }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .tile-add:not([aria-disabled="true"]):active {
-    box-shadow: 0 0 0 2px #ffc65c;
-  }
-}
-.unused {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-}
-
-.slots,
-.difficulties {
+.six {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 0.5rem;
-  margin: 0.45rem 0 0;
+  margin: 0;
+}
+.six > div {
+  display: grid;
+  grid-template: "icon value" auto "name name" auto / auto auto;
+  justify-content: center;
+  align-items: center;
+  column-gap: 0.45rem;
+  padding: 0.4rem 0 0.3rem;
+  line-height: 1.05;
+}
+.six > :nth-child(n + 4) {
+  border-top: 1px solid #6a3b2466;
+}
+.six > :not(:nth-child(3n)) {
+  border-right: 1px solid #6a3b2466;
+}
+.six dt {
+  display: contents;
+}
+.six dt span {
+  grid-area: name;
+  text-align: center;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+.six dd {
+  grid-area: value;
+  position: relative;
+  margin: 0;
+}
+.six output {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #fff0d6;
+}
+.six small {
+  font-size: inherit;
+  font-weight: 600;
+  color: #8ec5ff;
+}
+.six .from-items output {
+  color: #8ec5ff;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .six .grown output {
+    display: inline-block;
+    animation: grown 1.8s ease-out;
+  }
+}
+@keyframes grown {
+  20% {
+    color: #ffc65c;
+    text-shadow: 0 0 16px #ffc65c;
+    transform: scale(1.18);
+  }
+}
+
+.setup-gear {
+  padding: 0.25rem 1rem 0;
+}
+/* Three items or four, then two consumables, a little apart */
+.slots {
+  display: flex;
+  justify-content: center;
+  gap: 0.45rem;
+  margin: 0.55rem 0 0;
   padding: 0;
-  border: 0;
   list-style: none;
 }
-/* Three items, then two consumables, a little apart */
-.slots {
-  grid-template-columns: repeat(3, 1fr) 0 repeat(2, 1fr);
-  gap: 0.4rem;
+.slots > li {
+  flex: 0 1 3.35rem;
+  min-width: 2.75rem;
 }
-.slots > :nth-child(4) {
-  grid-column: 5;
+.slots > :not(.aid-slot) + .aid-slot {
+  margin-left: 0.6rem;
 }
 .slot {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.05rem;
+  position: relative;
+  display: grid;
+  place-items: center;
+  align-content: center;
   width: 100%;
-  min-height: 3.5rem;
-  padding: 0.1rem;
-  border: 1px solid #7d5a43;
-  border-radius: 8px;
-  background: none;
-  line-height: 1.15;
-  text-align: center;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 1.5px solid #6a4a37;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 30%, #2c1b11, #130a06);
+  line-height: 1;
   color: var(--muted);
+}
+.slot .object {
+  width: 1.9rem;
+  height: 1.9rem;
+}
+.slot .icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  color: inherit;
 }
 .slot small {
   display: flex;
   align-items: center;
-  gap: 0.2rem;
+  justify-content: center;
+  gap: 0.15rem;
   font-size: 0.9rem;
+  font-weight: 600;
 }
-.slot .icon {
-  width: 1rem;
-  height: 1rem;
-  color: inherit;
+/* What an item adds, over the edge of its circle */
+.slot.rarity small {
+  position: absolute;
+  bottom: -0.4rem;
+  left: 50%;
+  translate: -50%;
+  padding: 0 0.3rem;
+  border-radius: 1rem;
+  background: var(--ground);
+  color: var(--rarity);
 }
-.slot.locked {
-  border-style: dashed;
-}
-.shut .icon {
+.slot.rarity small .icon,
+.slot.locked .icon {
   width: 0.95rem;
   height: 0.95rem;
-  margin-right: 0.2rem;
-  vertical-align: -0.1rem;
-  color: inherit;
+}
+.slot.locked small {
+  margin-top: 0.15rem;
+  font-size: 0.8rem;
+  font-weight: 400;
+}
+.slot.locked {
+  border-color: #55504c;
+  background: none;
+  color: #aaa29b;
+}
+/* A place where something can be put, and one with nothing to put in it */
+.slot.empty,
+.slot.free {
+  border-style: dashed;
+  background: none;
 }
 .slot.empty {
   border: 2px dashed #f3dfc9;
-}
-.slot.empty .icon {
-  width: 1.4rem;
-  height: 1.4rem;
   color: #fff0d6;
+}
+.slot.free .icon {
+  opacity: 0.55;
 }
 .slot.rarity {
   border: 2px solid var(--rarity);
@@ -374,49 +316,59 @@ button.slot {
 .sheet .picks-change .icon {
   color: var(--accent);
 }
+
+/* One bar in three parts. The chosen one is filled, and the others step back, still easy to read */
+.difficulties {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 0.8rem 0 0;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
 .difficulty {
   display: grid;
   place-items: center;
   align-content: center;
-  min-height: 4.4rem;
-  padding: 0.3rem 0.1rem;
-  border: 1px solid var(--laurel);
-  border-radius: 6px;
+  min-height: 4.1rem;
+  padding: 0.25rem 0.1rem;
+  border: 0;
   background: none;
-  line-height: 1.2;
+  line-height: 1.12;
+  color: #b3a08d;
+}
+.difficulty + .difficulty {
+  border-left: 1px solid var(--line);
 }
 .difficulty .laurels {
   flex-direction: column;
   gap: 0;
 }
 .difficulty:disabled .laurels {
-  opacity: 0.45;
+  opacity: 0.5;
 }
 .difficulty small {
   font-size: 0.9rem;
-  color: var(--muted);
+  color: #a8927e;
 }
 .difficulty:disabled {
   cursor: default;
 }
-/* The chosen one is filled, and the others step back, still easy to read */
-.difficulty[aria-pressed="false"] {
-  border-color: color-mix(in srgb, var(--laurel) 50%, transparent);
-  color: #a99684;
-}
-.difficulty[aria-pressed="false"] small {
-  color: #9a8573;
+.shut .icon {
+  width: 0.95rem;
+  height: 0.95rem;
+  margin-right: 0.2rem;
+  vertical-align: -0.1rem;
+  color: inherit;
 }
 .difficulty[aria-pressed="false"] .wreaths {
-  opacity: 0.55;
+  opacity: 0.6;
 }
 .difficulty[aria-pressed="true"] {
-  border-width: 3px;
   background: var(--laurel);
-  box-shadow: 0 0 18px color-mix(in srgb, var(--laurel) 45%, transparent);
   font-weight: 600;
   color: #160b05;
-  scale: 1.05;
 }
 .difficulty[aria-pressed="true"] :is(small, .icon) {
   color: inherit;
@@ -424,58 +376,45 @@ button.slot {
 .difficulties:disabled .difficulty[aria-pressed="false"] {
   opacity: 0.35;
 }
+.difficulty:focus-visible {
+  outline-offset: -4px;
+}
 .setup-begin {
   position: sticky;
+  z-index: 3;
   bottom: 0;
-  padding: 0.7rem 1.1rem max(0.9rem, env(safe-area-inset-bottom));
+  padding: 0.65rem 1rem max(0.8rem, env(safe-area-inset-bottom));
   background: linear-gradient(#0b070500, var(--ground) 30%);
 }
 .setup-begin .choice {
   width: 100%;
+  min-height: 3rem;
+  border-radius: 10px;
+  font-size: 1.2rem;
+}
+.setup-begin .choice small {
+  margin-left: 0.5rem;
+  font-size: 1.05rem;
+  color: inherit;
 }
 
 /* The smallest phones keep everything in one screen */
 @media (max-height: 700px) and (max-width: 899px) {
   .banner {
-    min-height: 6.9rem;
-  }
-  .banner > .banner-hero {
-    inset: 2.9rem 0 0 auto;
-    width: 34%;
-    height: calc(100% - 2.9rem);
-  }
-  .banner-text {
-    width: 72%;
-    padding-block: 2.55rem 0;
+    min-height: 9.5rem;
   }
   .banner h1 {
-    font-size: 1.45rem;
+    font-size: 1.8rem;
   }
-  .banner-power {
-    margin-top: 0;
-    padding: 0;
-  }
-  .banner-power b {
-    margin: 0;
+  .banner-text {
+    padding-top: 3rem;
   }
   /* What it does is enough there: the page says the rest */
   .banner-power .when {
     display: none;
   }
-  .banner-tools {
-    top: 0.1rem;
-  }
-  .tile {
-    padding-block: 0.25rem 0.35rem;
-  }
-  .slot {
-    min-height: 3.1rem;
-  }
   .setup-begin {
-    padding-block: 0.4rem max(0.5rem, env(safe-area-inset-bottom));
-  }
-  .difficulty {
-    min-height: 4rem;
+    padding-block: 0.5rem max(0.6rem, env(safe-area-inset-bottom));
   }
 }
 
@@ -483,85 +422,87 @@ button.slot {
   .setup {
     display: grid;
     grid-template:
-      "hero stats" 1fr
-      "gear stats" auto
-      "gear begin" auto / 5fr 6fr;
+      "hero stats" auto
+      "hero gear" 1fr
+      "hero begin" auto / 5fr 6fr;
     min-height: max(100dvh, 38rem);
   }
   .banner {
     grid-area: hero;
     min-height: 0;
-    max-height: none;
   }
   .banner > .banner-hero {
-    inset: 3rem 0 auto;
+    inset: 4rem 0 0;
     width: 100%;
-    height: calc(100% - 7.5rem);
+    height: calc(100% - 6rem);
+  }
+  .banner::after {
+    background: linear-gradient(#0b070533, #0b070500 30% 50%, var(--ground) 96%);
   }
   .banner-text {
-    position: absolute;
-    inset: auto 0 0;
-    width: auto;
-    padding: 5rem 1.6rem 1rem;
-    background: linear-gradient(#0b070500, #0b0705e6 60%, var(--ground));
+    width: 100%;
+    padding: 0 1.6rem 1.6rem;
     line-height: 1.25;
   }
   .banner h1 {
-    font-size: 2.6rem;
+    font-size: 2.9rem;
   }
   .banner-power {
     font-size: 1.1rem;
   }
   .banner-power b {
-    font-size: 1.35rem;
+    font-size: 1.4rem;
   }
   .banner-tools {
     inset: 1rem 1.2rem auto;
   }
-  .setup-gear {
-    grid-area: gear;
-    padding: 0 1.6rem 1.6rem;
-  }
-  .slot {
-    min-height: 4.2rem;
-  }
-  .setup-points {
+  .setup-stats {
     grid-area: stats;
-    display: flex;
-    flex-direction: column;
-    padding: 1rem 1.6rem 0;
+    padding: 2.6rem 2rem 0;
   }
-  .points {
-    margin-bottom: 0.4rem;
+  .explain {
+    top: 0.3rem;
+    right: 1.4rem;
+    bottom: auto;
   }
-  .points h2 {
-    font-size: 1.5rem;
+  .six > div {
+    padding: 1rem 0 0.8rem;
+  }
+  .six output {
+    font-size: 2.2rem;
+  }
+  .six dt span {
+    font-size: 1.1rem;
+  }
+  .six .icon {
+    width: 1.6rem;
+    height: 1.6rem;
   }
   .stat-help {
     grid-template-columns: 1fr 1fr;
     column-gap: 1.4rem;
   }
-  .tiles {
-    flex: 1;
-    gap: 0.8rem;
+  .setup-gear {
+    grid-area: gear;
+    display: grid;
+    align-content: space-evenly;
+    padding: 1rem 2rem 0;
   }
-  .tile {
-    min-height: 0;
-    padding: 0.7rem 1.1rem 1rem;
+  .slots {
+    gap: 0.9rem;
   }
-  .tile-value {
-    margin: 0.35rem 0 0.15rem;
-    font-size: 2.1rem;
+  .slots > li {
+    flex-basis: 4.4rem;
   }
-  .tile-effect {
-    font-size: 1.1rem;
+  .slot .object {
+    width: 2.5rem;
+    height: 2.5rem;
   }
-  .tile-bar {
-    height: 8px;
-    margin-block: 0.6rem 0.1rem;
+  .difficulty {
+    min-height: 5.6rem;
   }
   .setup-begin {
     grid-area: begin;
-    padding: 1rem 1.6rem 1.6rem;
+    padding: 1.2rem 2rem 1.6rem;
   }
 }

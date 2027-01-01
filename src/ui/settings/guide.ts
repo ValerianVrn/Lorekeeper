@@ -15,7 +15,16 @@ export interface Entry {
   hero?: true;
   /** Hidden until it is learned */
   technique?: true;
-  shape?: 'gem' | 'power' | 'health' | 'energy' | 'words' | 'laurels' | 'rarities' | 'pause';
+  shape?:
+    | 'star'
+    | 'constellation'
+    | 'power'
+    | 'health'
+    | 'energy'
+    | 'words'
+    | 'laurels'
+    | 'rarities'
+    | 'pause';
 }
 
 export const GUIDE: Record<GuideTab, Entry[]> = {
@@ -26,7 +35,8 @@ export const GUIDE: Record<GuideTab, Entry[]> = {
     { id: 'cunning', icon: 'cunning' },
     { id: 'divine', icon: 'divine' },
     { id: 'speed', icon: 'speed' },
-    { id: 'points', shape: 'gem' },
+    { id: 'star', shape: 'star' },
+    { id: 'constellation', shape: 'constellation' },
     { id: 'undo', icon: 'undo' },
   ],
   duel: [
@@ -72,6 +82,7 @@ export const GUIDE: Record<GuideTab, Entry[]> = {
     { id: 'add', icon: 'add' },
     { id: 'pause', shape: 'pause' },
     { id: 'settings', icon: 'settings' },
+    { id: 'techniques', icon: 'techniques' },
     { id: 'up', icon: 'up' },
     { id: 'cross', icon: 'cross' },
     { id: 'help', icon: 'help' },

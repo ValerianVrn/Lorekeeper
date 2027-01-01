@@ -3,8 +3,8 @@ import { HEAD } from '../../art/figure.ts';
 import { Icon, type IconName } from '../../art/icons.tsx';
 import { FIGURES } from '../../art/registry.tsx';
 import { greece, ui } from '../../content.ts';
-import { otherTechniques, swap } from '../../game.ts';
-import type { HabitId, TechniqueId } from '../../rules/constants.ts';
+import { otherTechniques, swap, takenTechniques, worldOf } from '../../game.ts';
+import type { ConstellationAbility, HabitId, TechniqueId } from '../../rules/constants.ts';
 import { useGame } from '../game.tsx';
 import { Sheet } from '../Sheet.tsx';
 import './techniques.css';
@@ -18,16 +18,24 @@ const HABIT_ICONS: Record<HabitId, IconName> = {
   'pushes-back': 'steps',
 };
 
+interface KitProps {
+  opponent: string;
+  /** Of the constellations that were whole when the run began */
+  abilities: readonly ConstellationAbility[];
+  onSwap: () => void;
+}
+
 /**
  * The techniques of the next duel, beside the hero. Nothing is asked: a tap is only there to read
  * what one does, or to change it. `onSwap` comes after the change
  */
-export function Kit({ opponent, onSwap }: { opponent: string; onSwap: () => void }) {
+export function Kit({ opponent, abilities, onSwap }: KitProps) {
   const { save, update } = useGame();
   /** The one touched */
   const [leaving, replace] = useState<TechniqueId>();
-  const { taken } = save.techniques;
-  const others = otherTechniques(save);
+  const world = worldOf(save, greece);
+  const taken = takenTechniques(world, abilities);
+  const others = otherTechniques(world, abilities);
   if (taken.length === 0) return null;
   return (
     <div class="kit">
@@ -72,7 +80,7 @@ export function Kit({ opponent, onSwap }: { opponent: string; onSwap: () => void
                   type="button"
                   class="technique-line"
                   onClick={() => {
-                    update((last) => swap(last, leaving, id));
+                    update((last) => swap(last, greece, [leaving, id], abilities));
                     onSwap();
                     close();
                   }}
@@ -104,7 +112,7 @@ function What({ technique }: { technique: TechniqueId }) {
 /** The opponent, and how they fight: grey and locked until they have been met */
 function Habit({ opponent }: { opponent: string }) {
   const { save } = useGame();
-  const known = save.techniques.met.includes(opponent);
+  const known = worldOf(save, greece).techniques.met.includes(opponent);
   const habit = greece.opponents[opponent]?.habit;
   const Figure = FIGURES[opponent];
   return (
@@ -131,7 +139,7 @@ function Habit({ opponent }: { opponent: string }) {
 function Mark({ opponent, technique }: { opponent: string; technique: TechniqueId }) {
   const { save } = useGame();
   const { answers, fails } = greece.opponents[opponent] ?? {};
-  if (!save.techniques.tried[opponent]?.includes(technique)) return null;
+  if (!worldOf(save, greece).techniques.tried[opponent]?.includes(technique)) return null;
   if (fails === technique)
     return (
       <em class="no">
