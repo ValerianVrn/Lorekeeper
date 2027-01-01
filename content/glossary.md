@@ -70,6 +70,7 @@ Names of figures, places and objects. Player texts use the French form, document
 | aristaeus | Aristaeus | Aristée | Beekeeper, son of Apollo and Cyrene; only in Virgil's version |
 | underworld | the Underworld | les Enfers | Place: the land of the dead; always plural in French |
 | styx | Styx | Styx | Place: river of the Underworld |
+| lethe | Lethe | Léthé | Place: river of the Underworld, whose water makes the dead forget |
 | cocytus | Cocytus | Cocyte | Place: river of the Underworld |
 | taenarum | Taenarum | Ténare | Place: cape in the south of the Peloponnese, a way into the Underworld |
 | thrace | Thrace | Thrace | Place |

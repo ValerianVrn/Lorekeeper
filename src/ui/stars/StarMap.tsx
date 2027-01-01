@@ -38,6 +38,9 @@ const DUST = Array.from({ length: 260 }, (_, index) => ({
   light: 0.2 + (index % 4) * 0.13,
 }));
 
+/** In rem: the bar, the name and the tale, then a star */
+const NAME = 8.2;
+
 /** Every constellation in one drawing: the camera goes from one to another */
 export function StarMap(props: Props) {
   const { svg, mythology, open, stars, waiting, at, onStar, onConstellation } = props;
@@ -53,7 +56,8 @@ export function StarMap(props: Props) {
     if (!room) return;
     const measure = () => {
       const { clientWidth: width, clientHeight: height } = room;
-      if (width && height) setSize({ width, height });
+      const rem = Number.parseFloat(getComputedStyle(document.documentElement).fontSize);
+      if (width && height) setSize({ width, height, name: NAME * rem });
     };
     measure();
     const observer = new ResizeObserver(measure);

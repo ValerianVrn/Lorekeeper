@@ -11,6 +11,7 @@
 | *Astr.* | Hyginus, *Astronomica* 2, translation of Mary Grant: [ToposText](https://topostext.org/work/207), complete. The pages of Theoi ([1](https://www.theoi.com/Text/HyginusAstronomica.html), [2](https://www.theoi.com/Text/HyginusAstronomica2.html)) give the same translation, but only 2.1 to 2.3 and 2.18 to 2.20 |
 | *Library* | Apollodorus, Theoi: [1.6.3, 1.9.16](https://www.theoi.com/Text/Apollodorus1.html), [2.3.2, 2.4.2, 2.4.3, 2.5.1](https://www.theoi.com/Text/Apollodorus2.html), [3.11.2, 3.16.1](https://www.theoi.com/Text/Apollodorus3.html), [E.1.9](https://www.theoi.com/Text/ApollodorusE.html) |
 | Aratus | *Phaenomena*, [Theoi](https://www.theoi.com/Text/AratusPhaenomena.html) |
+| *Aeneid* | Virgil, *Aeneid* 6, quoted in the page of Theoi on [Lethe](https://www.theoi.com/Khthonios/PotamosLethe.html), translation of C. Day Lewis |
 | Zucker | A. Zucker, « Hygin et Ératosthène », *Polymnia* 1, 2015, [PDF](https://polymnia-revue.univ-lille.fr/pdf/2015/4.Zucker-Polymnia-1_2015.pdf): French names of the constellations of Hyginus |
 
 ## Claims
@@ -42,6 +43,7 @@
 | | Tale and ability, Après le déluge | Same passage | Fits |
 | Le Capricorne | Pan changed shape to escape Typhon | *Astr.* 2.28: "Pan cast himself into the river, making the lower part of his body a fish, and the rest a goat, and thus escaped from Typhon" | True |
 | | Tale and ability, Métamorphose | Same passage; *Library* 1.6.3: the gods "changed their forms into those of animals" | Fits |
+| Eau du Léthé | « Le fleuve des Enfers où les morts boivent l'oubli » | *Aeneid* 6.705 and after: "at Lethe's stream they are drinking the waters that quench man's troubles, the deep draught of oblivion" | True. That it gives stars back is a rule of the game: the sky forgets the constellation |
 
 ## French names
 

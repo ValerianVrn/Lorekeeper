@@ -145,6 +145,26 @@ test('each reason of the XP, and each card, says what earned it', async ({ page 
   await expectGoodScreen(page);
 });
 
+test('the first victory in Hard gives one Eau du Léthé, which the map shows', async ({ page }) => {
+  await begin(page, 9, 'end');
+  await page.evaluate(() => {
+    const save = JSON.parse(localStorage.getItem('lorekeeper-trial-9') ?? '');
+    save.wins['theseus-minotaur'] = { easy: 1, medium: 1 };
+    save.worlds.greek.stars = { kneeler: [0] };
+    for (const { preparation } of Object.values<{ preparation: { difficulty: string } }>(save.runs))
+      preparation.difficulty = 'hard';
+    localStorage.setItem('lorekeeper-trial-9', JSON.stringify(save));
+  });
+  await jump(page, 'end');
+  await page.getByRole('button', { name: 'Continuer' }).click();
+  await expect(page.locator('.won-tile.lethe')).toHaveText('Eau du LéthéPour la carte');
+  await expectGoodScreen(page);
+  await page.getByRole('button', { name: 'Continuer' }).click();
+  await page.goto('/?niveau=9');
+  await page.locator('.map-button').click();
+  await expect(page.getByRole('button', { name: 'Eau du Léthé : 1' })).toBeVisible();
+});
+
 test('a consumable that was not chosen waits in the collection', async ({ page }) => {
   await openSetup(page, 9);
   await page.getByRole('button', { name: 'Facile' }).click();

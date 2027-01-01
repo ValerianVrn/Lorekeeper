@@ -248,6 +248,8 @@ A mythology has one map, shared by its heroes. Greece has twelve constellations 
 
 A run keeps the abilities it began with, like its stars.
 
+**Eau du Léthé** puts out one constellation, whole or not: its stars wait again, and its ability stops. One is won with the first victory in Hard of each battle episode, once per episode. It is used on the map only, after a question, and « Annuler » cannot take it back. What it changes is for the next run: an unfinished one keeps its stars.
+
 **Limits with abilities.** The limits of 3.7 and 3.8 hold without any. With them, in Hard, after every path, with the constellation of the ability lit first, a careful player wins at most 95%: with each of the twenty sets of three techniques, and with each common or rare item added to those expected. Both at the tale level where the ability can first be had, and at 20. Fil d'Ariane and Œil des Grées change no number: each answer already has its own limits, and the automated careful player already knows the habits.
 
 An automated player counts the tales that are made before the others, since a real one cannot finish a tale that does not exist. A new tale can therefore move the results of the older duels a little: run their tests again with it.

@@ -109,7 +109,8 @@ _Avoid_: Sky, tree, talents
 A part of the map, opened by one episode, which gives an ability once its seven stars are lit.
 
 **Eau du Léthé**:
-A rare object won with the first victory in Hard of each battle episode, which puts out a constellation and gives its stars back.
+A rare object won with the first victory in Hard of each battle episode, which puts out a constellation and gives its stars back. Used on the map only.
+_Avoid_: Reset, consumable (it is never taken into a duel)
 
 **Power**:
 The total of a protagonist's stats, stars and items, compared with what a difficulty recommends.

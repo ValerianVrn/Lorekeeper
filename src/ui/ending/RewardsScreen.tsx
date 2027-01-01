@@ -67,8 +67,19 @@ export function RewardsScreen({ episode, rewards, onContinue }: Props) {
   const [reading, read] = useState<string>();
   const card = allCards(greece).find(({ id }) => id === reading);
   const [chosen, choose] = useState<string[]>([]);
-  const { before, after, reasons, stats, stars, constellation, item, opened, clues, technique } =
-    rewards;
+  const {
+    before,
+    after,
+    reasons,
+    stats,
+    stars,
+    constellation,
+    item,
+    lethe,
+    opened,
+    clues,
+    technique,
+  } = rewards;
   /** A story episode can give several at once. Those left from another tale can be chosen here too */
   const places = Math.min(gifts, Math.max(1, rewards.gifts));
   const missing = clues ? chosen.length < Math.min(places, roomLeft(world)) : !chosen.length;
@@ -268,9 +279,16 @@ export function RewardsScreen({ episode, rewards, onContinue }: Props) {
         </ul>
       )}
 
-      {!clues && (item || opened) && (
+      {!clues && (item || lethe || opened) && (
         <ul class={`won${seen('item')}`} ref={wonList}>
           {item && <WonItem id={item} />}
+          {lethe && (
+            <li class="won-tile lethe">
+              <Icon name="lethe" />
+              <b>{greece.text('lethe.name')}</b>
+              <small>{ui('rewards.lethe')}</small>
+            </li>
+          )}
           {opened && (
             <li class={`won-tile ${opened}`}>
               <Laurels difficulty={opened} />

@@ -178,3 +178,45 @@ test.describe('with reduced motion', () => {
       await expectGoodScreen(page);
     });
 });
+
+test('« Eau du Léthé » puts out a constellation after a question, and its stars come back', async ({
+  page,
+}) => {
+  await openMap(page, 9);
+  // None yet: nothing says that it exists
+  await expect(button(page, /^Eau du Léthé/)).toHaveCount(0);
+  await page.evaluate(() => {
+    const save = JSON.parse(localStorage.getItem('lorekeeper-trial-9') ?? '');
+    Object.assign(save.worlds.greek, { lethe: 1, stars: { kneeler: [0, 1, 2, 3, 4, 5, 6] } });
+    localStorage.setItem('lorekeeper-trial-9', JSON.stringify(save));
+  });
+  await page.reload();
+  await page.locator('.map-button').click();
+  await turnTo(page, 'La Couronne');
+  // Nothing is lit there
+  await expect(button(page, 'Eau du Léthé : 1')).toBeDisabled();
+  await turnTo(page, 'L’Agenouillé');
+  await waiting(page, '9 étoiles à allumer');
+  await expectGoodScreen(page);
+
+  const sheet = page.getByRole('dialog', { name: 'Eau du Léthé' });
+  await button(page, 'Eau du Léthé : 1').click();
+  for (const text of ['L’Agenouillé', '+7 étoiles rendues', 'Perte : Rocher de Trézène'])
+    await expect(sheet).toContainText(text);
+  await expectGoodScreen(page);
+  await button(page, 'Garder').click();
+  await expect(sheet).toHaveCount(0);
+  await expect(page.locator('.star-gift.whole')).toHaveCount(1);
+
+  await button(page, 'Eau du Léthé : 1').click();
+  await button(page, 'Utiliser').click();
+  await expect(sheet).toHaveCount(0);
+  await waiting(page, '16 étoiles à allumer');
+  await expect(page.locator('.star-gift.whole')).toHaveCount(0);
+  await expect(page.locator('.star-count')).toHaveText('0 / 7');
+  await expect(total(page, 'strength')).toHaveText('+0');
+  // The last one is used, and nothing is left to take back
+  await expect(button(page, /^Eau du Léthé/)).toHaveCount(0);
+  await expect(button(page, 'Annuler')).toHaveCount(0);
+  await expect(star(page, /^Force \+5, à allumer$/)).toHaveCount(1);
+});

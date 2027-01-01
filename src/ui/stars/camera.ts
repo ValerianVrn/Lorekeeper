@@ -5,6 +5,8 @@ export type View = [x: number, y: number, width: number, height: number];
 export interface Size {
   width: number;
   height: number;
+  /** What the name of a constellation covers at the top, which follows the size of the text */
+  name?: number;
 }
 
 interface Edges {
@@ -32,8 +34,13 @@ function around({ left, top, right, bottom }: Edges, { width, height }: Size): V
 
 /** One constellation, under its name. Never so close that it looks empty on a computer */
 export function closeView({ stars }: Constellation, size: Size): View {
-  const { left, top, right, bottom } = edgesOf(stars);
-  return around({ left: left - 62, top: top - 150, right: right + 72, bottom: bottom + 52 }, size);
+  const edges = edgesOf(stars);
+  const [left, right, bottom] = [edges.left - 62, edges.right + 72, edges.bottom + 52];
+  const { width, height, name = 0 } = size;
+  // The same height in the units of the map, when the view is as tall as the window, then as wide
+  const tall = (name * (bottom - edges.top)) / Math.max(1, height - name);
+  const wide = (name * (right - left)) / width;
+  return around({ left, top: edges.top - Math.max(150, tall, wide), right, bottom }, size);
 }
 
 /** The whole map, with the name under each constellation */

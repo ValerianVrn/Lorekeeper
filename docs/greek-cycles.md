@@ -95,7 +95,7 @@ Moves learned from a tale, which belong to the player: any Greek hero can take t
 
 ## Constellations
 
-The map of Greece, opened by the tales. Seven stars each: four of the main stat, two of the second, one of the third (`spec.md`, 3.9). The abilities of the first four, whose tales exist, are described in `docs/lot-2e.md`; the eight others come each with their tale. Names, myths and real stars were checked in `content/greek/constellations.factcheck.md`.
+The map of Greece, opened by the tales. Seven stars each: four of the main stat, two of the second, one of the third (`spec.md`, 3.9). The abilities of the first four, whose tales exist, are in the game, and described in `spec.md`, 3.9; the eight others come each with their tale. Names, myths and real stars were checked in `content/greek/constellations.factcheck.md`.
 
 | Constellation | Opens with | Main, second, third stat | Ability | Shown as | From the myth |
 |---|---|---|---|---|---|

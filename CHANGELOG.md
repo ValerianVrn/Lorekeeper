@@ -6,6 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- « Eau du Léthé », won with the first victory in Difficile of each battle tale, and given for those already won: on the map, it puts out a constellation and gives its stars back
 - What a whole constellation gives: « Rocher de Trézène », a fourth item; « Fil d'Ariane », one choice made again in each tale; « Troisième technique », three techniques in a duel; « Œil des Grées », how each opponent fights, known before the first duel. The duels are tuned again so that none of them makes Hard too easy
 - Constellations instead of points. Each level gives two stars, lit for good on a map of twelve Greek constellations, which open with their tales. A star gives a little of one stat to every hero, and its light runs along the line to it. « Annuler » takes the last ones back until the map is left. The map opens from the first page and from the hero setup, once a tale is finished
 - A lighter hero setup: the hero, the six stats, the map, what is carried, the difficulties, in one screen. Nothing is placed or moved any more

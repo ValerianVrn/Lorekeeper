@@ -2,10 +2,13 @@
 import { describe, expect, test } from 'vitest';
 import { greece } from '../../src/content.ts';
 import {
+  abilitiesNow,
   finishStory,
   learn,
   otherTechniques,
+  pourLethe,
   preparationFor,
+  starsWaiting,
   swap,
   takenTechniques,
   worldOf,
@@ -130,5 +133,39 @@ describe('« Fil d’Ariane »', () => {
     expect(clues(noticed)).toBe(1);
     expect(clues(give(orpheus, chooseAgain(noticed), clue.id))).toBe(1);
     if (!contradicts(other)) expect(clues(give(orpheus, chooseAgain(noticed), other.id))).toBe(0);
+  });
+});
+
+describe('« Eau du Léthé »', () => {
+  const stars = { kneeler: ALL, crown: [0, 1] };
+  const rich = player({ level: 9, stars, lethe: 2 });
+
+  test('it puts out one constellation, whose stars wait again and whose ability stops', () => {
+    expect(abilitiesNow(rich, greece)).toEqual(['extra-item']);
+    expect(starsWaiting(rich, greece)).toBe(7);
+    const poured = pourLethe(rich, greece, 'kneeler');
+    expect(worldOf(poured, greece)).toMatchObject({ stars: { crown: [0, 1] }, lethe: 1 });
+    expect(starsWaiting(poured, greece)).toBe(14);
+    expect(abilitiesNow(poured, greece)).toEqual([]);
+  });
+
+  test('one that is not whole can be put out too', () => {
+    const poured = pourLethe(rich, greece, 'crown');
+    expect(worldOf(poured, greece)).toMatchObject({ stars: { kneeler: ALL }, lethe: 1 });
+  });
+
+  test('without any, or with nothing to put out, nothing is lost', () => {
+    const poor = player({ level: 9, stars });
+    expect(pourLethe(poor, greece, 'kneeler')).toBe(poor);
+    expect(pourLethe(rich, greece, 'lyre')).toBe(rich);
+  });
+
+  test('an item that has no slot any more is left at the next run', () => {
+    const items = ['aegeus-sandals', 'ariadne-crown', 'hades-cap'];
+    const outfits = { theseus: { items, consumables: [] } };
+    const worn = player({ level: 9, items, stars, lethe: 1 }, { outfits });
+    expect(preparationFor(worn, greece, minotaur).items).toHaveLength(3);
+    const poured = pourLethe(worn, greece, 'kneeler');
+    expect(preparationFor(poured, greece, minotaur).items).toHaveLength(2);
   });
 });

@@ -421,6 +421,74 @@
   font-weight: 600;
   white-space: nowrap;
 }
+/* « Eau du Léthé », with how many are left */
+.lethe-button {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+  flex: none;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0 0.6rem 0 0.4rem;
+  border: 1.5px solid #8fb4ff;
+  border-radius: 1.4rem;
+  background: #16214a;
+  color: #cfe0ff;
+  font-weight: 600;
+}
+.star-gift > p + .lethe-button {
+  margin-left: auto;
+}
+.lethe-button:disabled {
+  border-color: #59639f;
+  opacity: 0.6;
+}
+/* One line for the name, beside the count and the drop, so that the sky keeps its room */
+@media (max-width: 420px) {
+  .star-gift:has(.lethe-button) {
+    gap: 0.5rem;
+  }
+  .star-gift:has(.lethe-button) b {
+    font-size: min(1rem, 4.2vw);
+    white-space: nowrap;
+  }
+  .star-gift .lethe-button {
+    padding: 0 0.4rem 0 0.25rem;
+  }
+}
+.sheet.lethe-sheet {
+  border-color: #8fb4ff;
+  background: #12162f;
+  text-align: center;
+}
+.sheet.lethe-sheet h2 {
+  color: #cfe0ff;
+}
+.lethe-myth {
+  margin: 0.2rem 0 0.9rem;
+  font-style: italic;
+  color: #b9c1ec;
+}
+.lethe-does {
+  display: grid;
+  justify-items: center;
+  gap: 0.55rem;
+  margin: 0 0 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+.lethe-does li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.lethe-does .little-stars {
+  width: 3rem;
+  height: 3rem;
+}
+.lethe-does .stops {
+  color: #b3b6c8;
+}
 .star-totals {
   display: grid;
   grid-template-columns: repeat(6, 1fr);
