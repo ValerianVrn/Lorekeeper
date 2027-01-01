@@ -50,27 +50,26 @@ The whole Minotaur episode, in three rounds: the tale and its screens; then rule
 
 **Answers still open** are with the questions of lot 2, below.
 
-### Lot 2e, corrections: defined, to build
-
-Approved by the author on 2027-01-01, after playing on a computer: `docs/lot-2e-corrections.md`. A new hero setup, « Demi-tour » instead of « Fil d'Ariane » for the ability of La Couronne boréale, and real figures for Le Dragon and Le Navire Argo. The author's other remarks on lot 2e are still to come.
-
 ### Lot 2e: ready, to be played by the author
 
-Defined in `docs/lot-2e.md`, whose rules are now in `spec.md` (3.1 to 3.9 and « Saves »), `docs/screens.md` and `docs/greek-cycles.md`. Everything is on `develop`: the map of the twelve constellations with their real figures (`docs/real-constellations.md`), the lighter hero setup, the four abilities, Eau du Léthé, the starting stats of Thésée and Persée, and the new format of save. Every limit of balance holds, and none was changed.
+Defined in `docs/lot-2e.md`, whose rules are now in `spec.md` (3.1 to 3.9 and « Saves »), `docs/screens.md` and `docs/greek-cycles.md`. Everything is on `develop`: the map of the twelve constellations with their real figures (`docs/real-constellations.md`), the four abilities, Eau du Léthé, the starting stats of Thésée and Persée, and the new format of save. What the author corrected after playing on a computer is there too (`docs/lot-2e-corrections.md`): a new hero setup, « Demi-tour » instead of « Fil d'Ariane » for the ability of La Couronne boréale, and real figures for Le Dragon and Le Navire Argo. The author's other remarks on lot 2e are still to come. Every limit of balance holds, and none was changed.
 
 **What to play**
 
 - La route d'Athènes as a new player, in a private window: the rewards name L'Agenouillé, and « Constellations » appears on the first page
 - Your own save: every star waits to be lit, two for each level, those lit on the older figures too, and one Eau du Léthé is there for each tale won in Difficile
 - `?niveau=9`, with 16 stars to light: L'Agenouillé gives one more place for items, La Couronne boréale lets one choice be made again
-- The whole map, closed and open, then a tap on a figure: each one is a real constellation, with its real stars
+- The hero setup of Le Minotaure, on a computer then on a phone: change an item, and look at the gauges, the blue and « Puissance »
+- With La Couronne boréale whole, Le Minotaure again: « Refaire ce choix » after a choice that changes a duel, with « Demi-tour » under it
+- The whole map, closed and open, then a tap on a figure: each one is a real constellation, with its real stars. Le Dragon and Le Navire Argo are the last two drawn
 - `?niveau=12` for Medium and Hard, with what the whole constellations give
 
 **What to judge**
 
-- Is each constellation recognised at once by someone who knows the real one?
+- Is each constellation recognised at once by someone who knows the real one, Le Dragon and Le Navire Argo included?
 - Is lighting a star a pleasure? Does the choice of a path matter?
-- Is the hero setup quick and clear?
+- Is the hero setup beautiful, quick, and clear at once?
+- Is it clear where « Refaire ce choix » comes from?
 - Are the four abilities worth their stars, from six to nine?
 - Do Thésée and Persée feel different in a duel?
 
@@ -81,17 +80,21 @@ Defined in `docs/lot-2e.md`, whose rules are now in `spec.md` (3.1 to 3.9 and «
 
 **Settled alone** (easy to change)
 
+- **A full gauge is worth 2 × (130 + 17 × level)**, 566 at level 9, instead of 1.5: with the best items and the stars of Ruse lit first, Thésée reaches 1.97 at level 7. So the gauges are shorter than in the drawing. Only the four constellations that can be opened are counted: a test will say when a new tale or hero asks for more.
+- On a computer, everything in the setup grows with the window, and « Taille du texte » still changes the words. On a phone in large text, the stats take one column and « Collection » keeps only its icon.
+- On a computer, the « i » shows each description beside its stat, over the hero.
+- « Demi-tour » is in « Comment jouer » once La Couronne boréale is open, as techniques and items are once owned.
+- The rewards name what a new constellation will give, with its icon.
+- Eight stars of Le Dragon and Le Navire Argo are up to 5 units away from their tables: a few neighbours had changed places, and the rule keeps the real order.
 - Vie and Force changed places between two stars of L'Agenouillé (δ and τ), so that Taurus in Medium holds: his last star gives Vie.
 - Procuste's guard gives back × 0.14 · 0.16 · 0.17 instead of 0.15 · 0.2 · 0.25, and the look of Méduse drives back 16% instead of 13% in Hard. Ten of the 21 tunings changed. No limit did.
 - On the whole map, a name of more than 14 letters takes two lines, and « Le Lion » is a little to the right, away from the ship. In large text, a long name over its stars is a little smaller.
-- Le Navire Argo is 75 lower, as defined. No other place of the definition was moved.
 - « Hercule aujourd'hui » is there while L'Agenouillé is closed too.
 - « The home page shows once the button of the map »: the button glows until the map has been opened once, then stays without glowing.
 - The level on the first page is the one of each mythology.
 - « A whole constellation » put out by Eau du Léthé means all its lit stars: one that is not complete can be put out too. The drop is beside what the constellation gives, dull when nothing is lit there. The question shows the constellation, the stars that come back and the ability that is lost.
 - The style revealed by « Œil des Grées » is written in the announcement of the duel too, not only in the list of techniques.
 - With a third technique on a phone, the icons go beside the names, or the line between the two fighters would cut the last tile.
-- The hero setup shows what items add to a stat instead of its percentage of points.
 - An unfinished run of before keeps its strength. At a high level, its items may be worth up to 5 more than before.
 - Items are worth a share of 130 + 17 × level: the heroes grow faster by themselves now.
 - So that stars and abilities stay within the limits, the big blows of the swift style are stronger, those of the two others weaker, and some habits, four techniques and two effects of choices weigh a little less (`spec.md`, 3.4, 3.6 and 3.8).
@@ -101,7 +104,6 @@ Defined in `docs/lot-2e.md`, whose rules are now in `spec.md` (3.1 to 3.9 and «
 **Open**
 
 - The margins are thin: 8 of the 21 duels are within half a point of a limit. A new tale or a new item will ask to tune again.
-- **Le Dragon and Le Navire Argo** were kept as they are, as defined, and are the two least like the real ones (`content/greek/constellations.factcheck.md`). The author said yes: `docs/lot-2e-corrections.md`.
 - The eight other abilities come with their tales.
 
 **Results of the balance, without any ability or technique.** Share of 1,000 automated duels won, from the worst to the best, over every path of answers and the five tale levels together, with stars lit evenly:
@@ -151,7 +153,7 @@ Around it, where a new player meets the duel, then at tale level 20. The last tw
 
 A careful player already knows the habits and plays every answer, so « Œil des Grées » and « Demi-tour » change no number.
 
-**A whole game**, over the 49 tales in the order of the list, with every difficulty won once: level 29, 56 stars lit out of 90 (62%), never more than 3 waiting, and Easy never above the player.
+**A whole game**, over the 49 tales in the order of the list, with every difficulty won once: level 29, 56 stars lit out of 93 (60.2%), never more than 3 waiting, and Easy never above the player.
 
 Yggdrasil for the North and the twelve hours of the Douat for Egypt are directions for the maps to come, to research with each mythology. A reward for the rank of the Lorekeeper may come later.
 
