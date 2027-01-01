@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1290 1330" font-family="Georgia, serif" text-anchor="middle">
+<title>The twelve constellations with their real figures. A large circle is a star worth two points, a filled one is the first</title>
+<rect width="1290" height="1330" fill="#12142f"/>
+<g id="kneeler">
+<path d="M352 418L462 424M462 424L499 500M499 500L556 491M556 491L547 399M547 399L462 424M499 500L462 579M556 491L582 623M547 399L573 347M573 347L610 300" stroke="#7f8bd0" stroke-width="2.5" fill="none"/>
+<circle cx="352" cy="418" r="7" fill="#ffb866" stroke="#ffb866" stroke-width="3"/>
+<circle cx="462" cy="424" r="7" fill="#12142f" stroke="#97dcff" stroke-width="3"/>
+<circle cx="499" cy="500" r="7" fill="#12142f" stroke="#ffb866" stroke-width="3"/>
+<circle cx="556" cy="491" r="7" fill="#12142f" stroke="#97dcff" stroke-width="3"/>
+<circle cx="547" cy="399" r="7" fill="#12142f" stroke="#ffb866" stroke-width="3"/>
+<circle cx="462" cy="579" r="7" fill="#12142f" stroke="#ff9a86" stroke-width="3"/>
+<circle cx="582" cy="623" r="10" fill="#12142f" stroke="#ffb866" stroke-width="3"/>
+<circle cx="573" cy="347" r="10" fill="#12142f" stroke="#97dcff" stroke-width="3"/>
+<circle cx="610" cy="300" r="10" fill="#12142f" stroke="#ffb866" stroke-width="3"/>
+<text x="441" y="669" fill="#e9ecff" font-size="30">L'Agenouillé</text>
+</g>
+<g id="crown">
+<path d="M255 295L285 356M285 356L257 419M257 419L199 427M199 427L146 449M146 449L102 411M102 411L85 336" stroke="#7f8bd0" stroke-width="2.5" fill="none"/>
+<circle cx="255" cy="295" r="7" fill="#dcaeff" stroke="#dcaeff" stroke-width="3"/>
+<circle cx="285" cy="356" r="7" fill="#12142f" stroke="#fff0a6" stroke-width="3"/>
+<circle cx="257" cy="419" r="7" fill="#12142f" stroke="#dcaeff" stroke-width="3"/>
+<circle cx="199" cy="427" r="7" fill="#12142f" stroke="#fff0a6" stroke-width="3"/>
+<circle cx="146" cy="449" r="10" fill="#12142f" stroke="#dcaeff" stroke-width="3"/>
+<circle cx="102" cy="411" r="10" fill="#12142f" stroke="#b3de95" stroke-width="3"/>
+<circle cx="85" cy="336" r="10" fill="#12142f" stroke="#dcaeff" stroke-width="3"/>
+<text x="185" y="495" fill="#e9ecff" font-size="30">La Couronne</text>
+<text x="185" y="527" fill="#e9ecff" font-size="30">boréale</text>
+</g>
+<g id="lyre">
+<path d="M733 443L784 470M784 470L735 501M735 501L680 521M680 521L653 640M653 640L707 619M707 619L735 501" stroke="#7f8bd0" stroke-width="2.5" fill="none"/>
+<circle cx="733" cy="443" r="7" fill="#fff0a6" stroke="#fff0a6" stroke-width="3"/>
+<circle cx="784" cy="470" r="7" fill="#12142f" stroke="#dcaeff" stroke-width="3"/>
+<circle cx="735" cy="501" r="7" fill="#12142f" stroke="#fff0a6" stroke-width="3"/>
+<circle cx="680" cy="521" r="10" fill="#12142f" stroke="#dcaeff" stroke-width="3"/>
+<circle cx="653" cy="640" r="10" fill="#12142f" stroke="#ff9a86" stroke-width="3"/>
+<circle cx="707" cy="619" r="10" fill="#12142f" stroke="#fff0a6" stroke-width="3"/>
+<text x="718.5" y="686" fill="#e9ecff" font-size="30">La Lyre</text>
+</g>
+<g id="perseus">
+<path d="M993 470L947 505M947 505L914 552M914 552L863 580M863 580L845 663M845 663L852 756M914 552L944 602M944 602L945 660" stroke="#7f8bd0" stroke-width="2.5" fill="none"/>
+<circle cx="993" cy="470" r="7" fill="#97dcff" stroke="#97dcff" stroke-width="3"/>
+<circle cx="947" cy="505" r="7" fill="#12142f" stroke="#b3de95" stroke-width="3"/>
+<circle cx="914" cy="552" r="7" fill="#12142f" stroke="#97dcff" stroke-width="3"/>
+<circle cx="863" cy="580" r="7" fill="#12142f" stroke="#b3de95" stroke-width="3"/>
+<circle cx="845" cy="663" r="7" fill="#12142f" stroke="#97dcff" stroke-width="3"/>
+<circle cx="944" cy="602" r="10" fill="#12142f" stroke="#b3de95" stroke-width="3"/>
+<circle cx="852" cy="756" r="10" fill="#12142f" stroke="#dcaeff" stroke-width="3"/>
+<circle cx="945" cy="660" r="10" fill="#12142f" stroke="#97dcff" stroke-width="3"/>
+<text x="919" y="802" fill="#e9ecff" font-size="30">Persée</text>
+</g>
+<g id="cassiopeia">
+<path d="M1211 336L1141 383M1141 383L1105 308M1105 308L1039 317M1039 317L975 255" stroke="#7f8bd0" stroke-width="2.5" fill="none"/>
+<circle cx="1211" cy="336" r="7" fill="#b3de95" stroke="#b3de95" stroke-width="3"/>
+<circle cx="1141" cy="383" r="7" fill="#12142f" stroke="#fff0a6" stroke-width="3"/>
+<circle cx="1105" cy="308" r="10" fill="#12142f" stroke="#b3de95" stroke-width="3"/>
+<circle cx="1039" cy="317" r="10" fill="#12142f" stroke="#ff9a86" stroke-width="3"/>
+<circle cx="975" cy="255" r="10" fill="#12142f" stroke="#b3de95" stroke-width="3"/>
+<text x="1093" y="429" fill="#e9ecff" font-size="30">Cassiopée</text>
+</g>
+<g id="lion">
+<path d="M1202 896L1168 849M1168 849L1114 882M1114 882L1093 936M1093 936L1142 967M1142 967L1133 1024M1133 1024L955 982M955 982L955 923M955 923L1093 936M955 982L860 992M955 923L860 992" stroke="#7f8bd0" stroke-width="2.5" fill="none"/>
+<circle cx="1202" cy="896" r="7" fill="#ffb866" stroke="#ffb866" stroke-width="3"/>
+<circle cx="1168" cy="849" r="7" fill="#12142f" stroke="#b3de95" stroke-width="3"/>
+<circle cx="1114" cy="882" r="7" fill="#12142f" stroke="#ffb866" stroke-width="3"/>
+<circle cx="1093" cy="936" r="7" fill="#12142f" stroke="#b3de95" stroke-width="3"/>
+<circle cx="1142" cy="967" r="7" fill="#12142f" stroke="#ffb866" stroke-width="3"/>
+<circle cx="1133" cy="1024" r="7" fill="#12142f" stroke="#b3de95" stroke-width="3"/>
+<circle cx="955" cy="982" r="10" fill="#12142f" stroke="#ffb866" stroke-width="3"/>
+<circle cx="955" cy="923" r="10" fill="#12142f" stroke="#ff9a86" stroke-width="3"/>
+<circle cx="860" cy="992" r="10" fill="#12142f" stroke="#ffb866" stroke-width="3"/>
+<text x="1031" y="1070" fill="#e9ecff" font-size="30">Le Lion</text>
+</g>
+<g id="dragon">
+<path d="M470 65L341 100M341 100L273 160M273 160L190 100M190 100L85 80M85 80L140 160M140 160L185 212" stroke="#7f8bd0" stroke-width="2.5" fill="none"/>
+<circle cx="470" cy="65" r="7" fill="#b3de95" stroke="#b3de95" stroke-width="3"/>
+<circle cx="341" cy="100" r="7" fill="#12142f" stroke="#ffb866" stroke-width="3"/>
+<circle cx="273" cy="160" r="7" fill="#12142f" stroke="#b3de95" stroke-width="3"/>
+<circle cx="190" cy="100" r="7" fill="#12142f" stroke="#ffb866" stroke-width="3"/>
+<circle cx="85" cy="80" r="10" fill="#12142f" stroke="#b3de95" stroke-width="3"/>
+<circle cx="140" cy="160" r="10" fill="#12142f" stroke="#fff0a6" stroke-width="3"/>
+<circle cx="185" cy="212" r="10" fill="#12142f" stroke="#b3de95" stroke-width="3"/>
+<text x="277.5" y="258" fill="#e9ecff" font-size="30">Le Dragon</text>
+</g>
+<g id="pegasus">
+<path d="M893 296L826 337M826 337L746 286M746 286L686 238M686 238L510 238M510 238L522 85M522 85L689 96M689 96L686 238M689 96L834 126M834 126L892 123M689 96L742 73M742 73L827 40" stroke="#7f8bd0" stroke-width="2.5" fill="none"/>
+<circle cx="893" cy="296" r="7" fill="#97dcff" stroke="#97dcff" stroke-width="3"/>
+<circle cx="826" cy="337" r="7" fill="#12142f" stroke="#ffb866" stroke-width="3"/>
+<circle cx="746" cy="286" r="7" fill="#12142f" stroke="#97dcff" stroke-width="3"/>
+<circle cx="686" cy="238" r="7" fill="#12142f" stroke="#ffb866" stroke-width="3"/>
+<circle cx="510" cy="238" r="7" fill="#12142f" stroke="#97dcff" stroke-width="3"/>
+<circle cx="522" cy="85" r="7" fill="#12142f" stroke="#fff0a6" stroke-width="3"/>
+<circle cx="689" cy="96" r="7" fill="#12142f" stroke="#97dcff" stroke-width="3"/>
+<circle cx="834" cy="126" r="7" fill="#12142f" stroke="#ffb866" stroke-width="3"/>
+<circle cx="892" cy="123" r="10" fill="#12142f" stroke="#97dcff" stroke-width="3"/>
+<circle cx="742" cy="73" r="10" fill="#12142f" stroke="#fff0a6" stroke-width="3"/>
+<circle cx="827" cy="40" r="10" fill="#12142f" stroke="#97dcff" stroke-width="3"/>
+<text x="701.5" y="383" fill="#e9ecff" font-size="30">Pégase</text>
+</g>
+<g id="argo">
+<path d="M1110 1290L1020 1350M1020 1350L940 1350M940 1350L870 1295M870 1295L880 1205M880 1205L955 1230M955 1230L985 1160M955 1230L1020 1350" stroke="#7f8bd0" stroke-width="2.5" fill="none"/>
+<circle cx="1110" cy="1290" r="7" fill="#ff9a86" stroke="#ff9a86" stroke-width="3"/>
+<circle cx="1020" cy="1350" r="7" fill="#12142f" stroke="#ffb866" stroke-width="3"/>
+<circle cx="940" cy="1350" r="7" fill="#12142f" stroke="#ff9a86" stroke-width="3"/>
+<circle cx="870" cy="1295" r="7" fill="#12142f" stroke="#ffb866" stroke-width="3"/>
+<circle cx="880" cy="1205" r="10" fill="#12142f" stroke="#ff9a86" stroke-width="3"/>
+<circle cx="955" cy="1230" r="10" fill="#12142f" stroke="#dcaeff" stroke-width="3"/>
+<circle cx="985" cy="1160" r="10" fill="#12142f" stroke="#ff9a86" stroke-width="3"/>
+<text x="990" y="1396" fill="#e9ecff" font-size="30">Le Navire Argo</text>
+</g>
+<g id="twins">
+<path d="M780 880L720 830M720 830L620 765M620 765L580 830M580 830L640 890M640 890L695 935M695 935L755 985" stroke="#7f8bd0" stroke-width="2.5" fill="none"/>
+<circle cx="780" cy="880" r="7" fill="#ff9a86" stroke="#ff9a86" stroke-width="3"/>
+<circle cx="720" cy="830" r="7" fill="#12142f" stroke="#97dcff" stroke-width="3"/>
+<circle cx="620" cy="765" r="7" fill="#12142f" stroke="#ff9a86" stroke-width="3"/>
+<circle cx="580" cy="830" r="7" fill="#12142f" stroke="#97dcff" stroke-width="3"/>
+<circle cx="640" cy="890" r="10" fill="#12142f" stroke="#ff9a86" stroke-width="3"/>
+<circle cx="695" cy="935" r="10" fill="#12142f" stroke="#ffb866" stroke-width="3"/>
+<circle cx="755" cy="985" r="10" fill="#12142f" stroke="#ff9a86" stroke-width="3"/>
+<text x="680" y="1031" fill="#e9ecff" font-size="30">Les Gémeaux</text>
+</g>
+<g id="water-bearer">
+<path d="M540 1115L425 1070M425 1070L320 1030M320 1030L235 1030M235 1030L160 1110M160 1110L135 1195M320 1030L285 1115" stroke="#7f8bd0" stroke-width="2.5" fill="none"/>
+<circle cx="540" cy="1115" r="7" fill="#fff0a6" stroke="#fff0a6" stroke-width="3"/>
+<circle cx="425" cy="1070" r="7" fill="#12142f" stroke="#ff9a86" stroke-width="3"/>
+<circle cx="320" cy="1030" r="7" fill="#12142f" stroke="#fff0a6" stroke-width="3"/>
+<circle cx="235" cy="1030" r="7" fill="#12142f" stroke="#ff9a86" stroke-width="3"/>
+<circle cx="160" cy="1110" r="10" fill="#12142f" stroke="#fff0a6" stroke-width="3"/>
+<circle cx="135" cy="1195" r="10" fill="#12142f" stroke="#b3de95" stroke-width="3"/>
+<circle cx="285" cy="1115" r="10" fill="#12142f" stroke="#fff0a6" stroke-width="3"/>
+<text x="337.5" y="1241" fill="#e9ecff" font-size="30">Le Verseau</text>
+</g>
+<g id="sea-goat">
+<path d="M540 735L525 800M525 800L435 915M435 915L300 885M300 885L215 790M215 790L300 790M300 790L380 795M380 795L525 800" stroke="#7f8bd0" stroke-width="2.5" fill="none"/>
+<circle cx="540" cy="735" r="7" fill="#dcaeff" stroke="#dcaeff" stroke-width="3"/>
+<circle cx="525" cy="800" r="7" fill="#12142f" stroke="#b3de95" stroke-width="3"/>
+<circle cx="435" cy="915" r="7" fill="#12142f" stroke="#dcaeff" stroke-width="3"/>
+<circle cx="300" cy="885" r="7" fill="#12142f" stroke="#b3de95" stroke-width="3"/>
+<circle cx="215" cy="790" r="10" fill="#12142f" stroke="#dcaeff" stroke-width="3"/>
+<circle cx="300" cy="790" r="10" fill="#12142f" stroke="#97dcff" stroke-width="3"/>
+<circle cx="380" cy="795" r="10" fill="#12142f" stroke="#dcaeff" stroke-width="3"/>
+<text x="377.5" y="961" fill="#e9ecff" font-size="30">Le Capricorne</text>
+</g>
+</svg>

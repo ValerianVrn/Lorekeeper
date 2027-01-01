@@ -19,6 +19,8 @@ Every gameplay text is a few words with an icon, never a sentence, and never « 
 
 ## 2. The twelve constellations
 
+**To change once the whole lot is built:** `docs/real-constellations.md` replaces the number of stars, the shapes and three names. Until then, what follows holds.
+
 Seven stars each, 84 in all. Four have the main stat, two the second, one the third. Each stat is the main one twice. A whole game of Greece, with every difficulty won once, gives 56 stars: two thirds of the map.
 
 | Constellation | Opens with | Main, second, third stat | Ability | Shown as | From the myth |

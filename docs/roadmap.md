@@ -152,6 +152,10 @@ No technique is in the best pair of all seven duels, and each is in a pair that 
 
 `docs/lot-2e.md` says what to build: constellations instead of points, a lighter hero setup, four abilities. ADR 0013 and ADR 0014 give the reasons. Yggdrasil for the North and the twelve hours of the Douat for Egypt are directions for the maps to come, to research with each mythology. A reward for the rank of the Lorekeeper may come later.
 
+### Real figures for the constellations: defined, to build right after 2e
+
+`docs/real-constellations.md`: real stars, as many as each figure needs, and real names. Before the author plays lot 2e.
+
 ### Lots 2b and 2c: ready, to be played by the author
 
 Defined in `docs/lots-2b-2c.md`, whose rules are now in `spec.md`, `docs/screens.md` and `docs/greek-cycles.md`. Everything is on `develop`:
