@@ -125,12 +125,15 @@ export const poster = (page: Page, tale = 'Le Minotaure') =>
 export async function toTales(page: Page) {
   await page.getByRole('button', { name: 'Entrer' }).click();
   await page.getByRole('button', { name: 'Contes', exact: true }).click();
+  // Once the ship has left
+  await expect(page.locator('.tales').first()).toBeAttached();
 }
 
 /** From the first page to the map of stars */
 export async function toMap(page: Page) {
   await page.getByRole('button', { name: 'Entrer' }).click();
   await page.locator('.land-sign.night').click();
+  await expect(page.locator('.star-map')).toBeVisible();
 }
 
 /** From the poster of the cycle */
