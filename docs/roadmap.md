@@ -80,9 +80,9 @@ The author played lot 2e on 2027-01-01: "very nice", "otherwise all good". The t
 
 Defined in `docs/lot-2f.md`, drawn in `docs/art/mockups/lot-2f/place-forge-market.html`. After a mythology is chosen, the player arrives in a place where each destination is a part of the picture: constellations, collection, tales, then a forge and a market. Each choice has its own movement.
 
-### Lot 2f, part 2, weapons, forge and market: being designed
+### Lot 2f, part 2, weapons, forge and market: defined, to build
 
-The decisions are in `docs/lot-2f.md`. Nothing of it is built before its definition is finished. The author changed one decision on 2027-01-01: weapons are shared by all the heroes of a mythology, since most heroes have only one or two tales with duels.
+Defined in `docs/lot-2f-weapons.md`, and built once part 1 is on `develop`. Weapons are won by finishing tales and shared by all the heroes of a mythology; bronze improves them at the forge, and buys at the market the items that wins in Medium and Hard put on sale. New tales pay well and replays little: the author wants weapons to be earned.
 
 ### Lot 2e: played by the author
 
