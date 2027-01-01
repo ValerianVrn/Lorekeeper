@@ -341,7 +341,7 @@ item: orpheus-lyre
 
 ### Saves
 
-One versioned document. By mythology: level, XP, lit stars, Eau du Léthé, items, consumables, techniques learned, taken, and tried against each opponent, opponents met. For all of them: cards, finished episodes by difficulty, the level of each difficulty won, story episodes with their clues, scenes read, settings, unfinished runs with their level and the stats the hero began with. A newer game must read every older version; each change of format comes with a test on a saved example. The game asks the browser to keep the data and suggests installing after the first finished episode. An unreadable save is never erased silently: it is kept aside and the player is told.
+One versioned document. By mythology: level, XP, lit stars, Eau du Léthé, items, consumables, techniques learned, taken, and tried against each opponent, opponents met. For all of them: cards, finished episodes by difficulty, the level of each difficulty won, story episodes with their clues, scenes read, settings, unfinished runs with their level and the stats the hero began with. A newer game must read every older version; each change of format comes with a test on a saved example. The game asks the browser to keep the data and suggests installing after the first finished episode. An unreadable save is never erased silently: it is kept aside and the player is told. This holds from the first release on: until then only the author plays, and a new format may start a new save (`CLAUDE.md`, « Rules »).
 
 ### Online part, just before the public release
 
@@ -412,7 +412,7 @@ Playable drawing: `docs/art/mockups/orpheus.html`, approved.
 One required GitHub check named `build` passes only when all of them do. The screens are shared between several machines, to go faster:
 
 1. Types, lint, format, build
-2. Rules, and saves from older versions
+2. Rules, and saves from older versions (from the first release on)
 3. Automated duels, within the limits of 3.7
 4. Content: files match the schema; every path reaches the end; no text missing; every choice has a clue; every card and item can be won; every card has a source; every episode has a passed `factcheck.md` for its current texts
 5. Main screens in a real browser, at phone and computer sizes, including one full episode, offline use and reduced motion

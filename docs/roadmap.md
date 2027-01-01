@@ -70,10 +70,10 @@ Defined in `docs/lot-2e.md`, whose rules are now in `spec.md` (3.1 to 3.9 and «
 - Are the four abilities worth their seven stars?
 - Do Thésée and Persée feel different in a duel?
 
-**Questions for the author**
+**Answered by the author on 2027-01-01**
 
-- **A fourth item, late in the game.** With « Rocher de Trézène », each common or rare item added to the two expected stays within 95%. But at tale level 20 (level 28 in Hard), a player has three places without the ability, and four with it. With four items well chosen, unique ones included, the careful player goes over 95% in 56 combinations out of 136, in five duels of seven, up to 99.8%. Three items without the ability already reach 99.5% against Périphétès, with the Harpè d'adamant. So it is the items that add up, more than the ability. Where the duels are first met, nothing goes over 94%. Is it a good reward for who has everything, or should items be worth less when they are many?
-- **Stars that wait.** Only four tales exist, so only 28 stars can be lit: who trains above level 15 keeps stars waiting until new tales come.
+- **A fourth item, late in the game.** With « Rocher de Trézène », each common or rare item added to the two expected stays within 95%. But at tale level 20 (level 28 in Hard), a player has three places without the ability, and four with it. With four items well chosen, unique ones included, the careful player goes over 95% in 56 combinations out of 136, in five duels of seven, up to 99.8%. Three items without the ability already reach 99.5% against Périphétès, with the Harpè d'adamant. So it is the items that add up, more than the ability. Where the duels are first met, nothing goes over 94%. **It stays:** a good reward for who has everything. To look at again with lot 2f, since weapons add power.
+- **Stars that wait.** Only four tales exist, so only 28 stars can be lit: who trains above level 15 keeps stars waiting until new tales come. **It stays.**
 
 **Settled alone** (easy to change)
 

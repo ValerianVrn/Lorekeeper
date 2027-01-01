@@ -28,6 +28,7 @@ To make an episode, use the `make-episode` skill; for a new mythology, `new-myth
 - All art is drawn in code (SVG and CSS): no image generation, bitmaps, paid assets or tools. One exception: the iPhone icon (ADR 0011).
 - Every animation stops under `prefers-reduced-motion` and the in-game setting.
 - No AI calls or API keys in the game.
+- Until the first release on `main`, only the author plays. A save may start again from nothing: no migration and no example of an older format to write, and no design made poorer to keep a save. Say it in the pull request when a save starts again. `?niveau=12` gives a strong player.
 - Creating, changing or deleting an Azure resource always needs the author's confirmation.
 
 ## Before showing or merging anything the player sees
