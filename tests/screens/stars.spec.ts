@@ -125,14 +125,14 @@ test('the keyboard lights a star, and the hero setup shows what has grown', asyn
   await page.goto('/?niveau=4');
   await play(page);
   const force = page.locator('.six > div').filter({ hasText: 'Force' });
-  await expect(force.locator('output')).toHaveText('215');
+  await expect(force.locator('output')).toHaveText('210');
   await page.locator('.map-button').click();
   await turnTo(page, 'L’Agenouillé');
   await star(page, /^Force \+5, à allumer$/).focus();
   await page.keyboard.press('Enter');
   await expect(star(page, /^Force \+5, allumée$/)).toBeFocused();
   await button(page, 'Retour').click();
-  await expect(force.locator('output')).toHaveText('220');
+  await expect(force.locator('output')).toHaveText('215');
   await expect(force).toHaveClass(/grown/);
   await expectGoodScreen(page);
 });

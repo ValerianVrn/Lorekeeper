@@ -11,9 +11,9 @@ test('the hero, six stats, the map, what is carried, the difficulties: everythin
   await openSetup(page, 6);
   await expect(page.getByRole('heading', { name: 'Thésée' })).toBeFocused();
   // What the items add is in blue, beside the value
-  await expect(stat(page, 'Divin')).toHaveText('Divin +45190');
+  await expect(stat(page, 'Divin')).toHaveText('Divin +45195');
   await expect(stat(page, 'Vitesse')).toHaveText('Vitesse +10165');
-  await expect(stat(page, 'Vie')).toHaveText('Vie255');
+  await expect(stat(page, 'Vie')).toHaveText('Vie250');
   await expect(button(page, 'Commencer')).toHaveText('Commencer puissance 1\u00a0405');
   for (const text of ['normal', 'large']) {
     await page.evaluate((size) => {
@@ -73,7 +73,7 @@ test('every difficulty can be chosen, and the setup is what the duel uses', asyn
   await button(page, 'Attacher le fil').click();
   await button(page, 'Éteindre la torche').click();
   await button(page, 'Combattre').click();
-  await expect(page.locator('.life.hero .health')).toHaveText('255');
+  await expect(page.locator('.life.hero .health')).toHaveText('250');
 });
 
 test('a difficulty that is not open yet is locked, and says what opens it', async ({ page }) => {
@@ -92,13 +92,13 @@ test('items and consumables are taken, seen, and taken off', async ({ page }) =>
   await expect(sheet).toContainText('Rare');
   await expectGoodScreen(page);
   await button(page, 'Laisser la place libre').click();
-  await expect(stat(page, 'Divin').locator('output')).toHaveText('145');
+  await expect(stat(page, 'Divin').locator('output')).toHaveText('150');
 
   await button(page, 'Choisir un objet').click();
-  await expect(sheet).toContainText('145 → 190');
+  await expect(sheet).toContainText('150 → 195');
   await button(page, 'Prendre').click();
   await expect(sheet).toHaveCount(0);
-  await expect(stat(page, 'Divin').locator('output')).toHaveText('190');
+  await expect(stat(page, 'Divin').locator('output')).toHaveText('195');
 
   await button(page, 'Choisir un consommable').click();
   await expect(button(page, 'Moly')).toBeVisible();
