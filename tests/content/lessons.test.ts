@@ -8,7 +8,7 @@ const duel = (ability: 'juste-retour' | 'winged-sandals') =>
     stats: heroStats('balanced', 4),
     ability,
     opponent: opponentStats({ style: 'swift', nature: 'monster' }, 4, { health: 1, strength: 1 }),
-    hard: false,
+    difficulty: 'easy',
     seed: 1,
   });
 

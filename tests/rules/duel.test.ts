@@ -25,7 +25,7 @@ const setup = (more: Partial<DuelSetup> = {}): DuelSetup => ({
   stats: heroStats('balanced', 4, { strength: 10, defense: 5 }),
   ability: 'juste-retour',
   opponent: opponentStats(heavy, 4, { health: 1.4, strength: 1.1 }),
-  hard: false,
+  difficulty: 'easy',
   seed: 1,
   ...more,
 });
@@ -187,15 +187,25 @@ test('choices change the start of the duel', () => {
 
 const captain = { style: 'guarded', nature: 'human' } as const;
 
-test('a guard softens normal attacks only, and answers them in Hard', () => {
-  const opponent = opponentStats(captain, 6, { health: 1.8, strength: 1.15 });
-  const [guarded] = opponentDoes(createDuel(setup({ opponent, hard: true })), 'protect');
+test('a guard softens normal attacks only, and answers them with the right habit', () => {
+  const opponent = opponentStats({ ...captain, habit: 'thorny-guard' }, 6, {
+    health: 1.8,
+    strength: 1.15,
+  });
+  const [guarded] = opponentDoes(createDuel(setup({ opponent, difficulty: 'hard' })), 'protect');
   const [, events] = heroAct(guarded, 'attack');
   expect(events.map((event) => event.type === 'blow' && event.kind)).toEqual(['attack', 'answer']);
   expect(events[0]).toMatchObject({ softened: true });
   const [, tricked] = heroAct(act(guarded, 'trick'), 'attack');
   expect(tricked).toHaveLength(1);
   expect(tricked[0]).toMatchObject({ kind: 'attack', softened: false });
+  // Without the habit, the guard only softens
+  const plain = opponentStats(captain, 6, { health: 1.8, strength: 1.15 });
+  const [calm] = opponentDoes(
+    createDuel(setup({ opponent: plain, difficulty: 'hard' })),
+    'protect',
+  );
+  expect(heroAct(calm, 'attack')[1]).toHaveLength(1);
 });
 
 test('a guard cancels the bonus of a trick, whole or weakened, and only while it is up', () => {
@@ -229,11 +239,20 @@ test('the ability ignores the guard, but not the resistance', () => {
   expect(send(captain)).toBe(Math.round((150 * 125) / REF / 1.8));
 });
 
-test('in Hard, the Minotaur charges twice at most, always announced', () => {
+test('an opponent who charges again does it twice at most, always announced', () => {
   let longest = 0;
+  const opponent = opponentStats({ ...heavy, habit: 'charges-again' }, 4, {
+    health: 1.4,
+    strength: 1.1,
+  });
   for (let seed = 1; seed < 400; seed++) {
     let state: DuelState = createDuel(
-      setup({ hard: true, seed, stats: { ...heroStats('balanced', 4), health: 1e6 } }),
+      setup({
+        opponent,
+        difficulty: 'hard',
+        seed,
+        stats: { ...heroStats('balanced', 4), health: 1e6 },
+      }),
     );
     let charges = 0;
     for (let turn = 0; turn < 20; turn++) {

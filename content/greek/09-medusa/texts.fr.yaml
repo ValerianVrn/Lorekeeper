@@ -160,8 +160,6 @@ duel-medusa:
     - Les serpents se taisent soudain.
   attack: Un serpent mord.
   attack-softened: Un serpent mord le bronze. Tu tiens bon.
-  second: Un autre mord aussitôt.
-  second-softened: Un autre mord aussitôt le bronze.
   big: Ses yeux s’ouvrent !
   big-softened: Ses yeux s’ouvrent ! Le bouclier te protège.
   victory: "Les derniers serpents se couchent. Athéna guide ta main."

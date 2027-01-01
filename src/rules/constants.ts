@@ -100,10 +100,51 @@ export type Style = keyof typeof STYLES;
 export const RESISTANCES = { human: 1.8, monster: 1.5 };
 export type Nature = keyof typeof RESISTANCES;
 export const GUARDED_DAMAGE = 0.35;
-/** What each style adds in Hard */
-export const HARD_SECOND_BLOW = { chance: 0.3, multiplier: 0.7 };
-export const HARD_SECOND_CHARGE = { chance: 0.5 };
-export const HARD_ANSWER = { multiplier: 0.6 };
+/**
+ * The way of fighting particular to one opponent, at every difficulty, weaker in Easy. Périphétès has
+ * none: he teaches the basics
+ */
+export const HABITS = {
+  /** An attack is followed by a second one */
+  'strikes-twice': { chance: { easy: 0.2, medium: 0.35, hard: 0.5 }, multiplier: 0.7 },
+  /** A normal attack on his guard is given back */
+  'thorny-guard': { multiplier: { easy: 0.3, medium: 0.45, hard: 0.6 } },
+  /** Faster once he has no more than that share of his health */
+  'second-wind': { under: 0.5, speed: { easy: 1.05, medium: 1.1, hard: 1.25 } },
+  /** A big blow is followed by the preparation of another, never three */
+  'charges-again': { chance: { easy: 0.3, medium: 0.4, hard: 0.45 } },
+  /** Takes his guard when a trick is ready */
+  'reads-tricks': { chance: { easy: 0.4, medium: 0.5, hard: 0.6 } },
+  /** A blow received without protection gives back that share of the way */
+  'pushes-back': {
+    attack: { easy: 0.02, medium: 0.02, hard: 0.02 },
+    big: { easy: 0.08, medium: 0.12, hard: 0.15 },
+  },
+} satisfies Record<string, object>;
+export type HabitId = keyof typeof HABITS;
+
+/** 3.8: each works once in a duel. `blow` is what an attack is worth 1 */
+export const TECHNIQUES = {
+  /** Empties the energy of the opponent */
+  kick: { blow: 0.8 },
+  /** Goes through a guard, and removes it */
+  hold: { blow: 1.3 },
+  /** Slows the opponent for some of their turns */
+  straps: { blow: 0.8, speed: 0.5, turns: 1 },
+  /** The hero is open until their next turn. An opponent who stands firm takes it as an attack */
+  charge: { blow: 2.1, failed: 1, damageTaken: 1.5 },
+  /** Stops the energy of the opponent until the hero's next turn */
+  gaze: { blow: 0.8 },
+  /** Cancels the big blow being prepared, without using the turn */
+  song: { blow: 0 },
+};
+export type TechniqueId = keyof typeof TECHNIQUES;
+export const TECHNIQUE_IDS = Object.keys(TECHNIQUES) as TechniqueId[];
+export const TECHNIQUES_PER_DUEL = 2;
+
+/** What wins a duel: beating the opponent, or reaching them, step by step. The rules are the same */
+export const GOALS = ['beat', 'reach'] as const;
+export type Goal = (typeof GOALS)[number];
 
 /** 3.5 */
 export const RECOMMENDED_ABOVE_TALE: Record<Difficulty, number> = { easy: 0, medium: 3, hard: 8 };

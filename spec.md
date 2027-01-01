@@ -75,16 +75,17 @@ A bar fills in 3 seconds × 150 / Vitesse. When the player's bar is full, **ever
 
 An opponent has Défense = Ref × *r*, Vie = Ref × *v* / *r* and Force = Ref × *f*. **Resistance *r*** changes what the player sees, not the difficulty: less health, but each blow takes less. It is 1.8 for a human, whose health is then about the hero's, and 1.5 for a monster, who keeps clearly more. Coup pour coup is divided by *r* too. Checked on the three duels of the Minotaur tale: win rates stay within two points. Their style gives the rest. The Vitesse of a style is × (90 + L) / 98, up to level 30: opponents become faster as the hero's own points make him faster, and he keeps the same small lead.
 
-| Style | Vitesse | Attack / prepare / protect | Big blow | Added in Hard | *v*, *f* Easy | Medium | Hard |
-|---|---|---|---|---|---|---|---|
-| Swift (Taurus) | 150 | 62 / 38 / 0 % | × 2.5 | 30% of attacks followed by a second, × 0.7 | 1.2, 0.85 | 1.3, 0.75 | 1.05, 0.95 |
-| Heavy (Minotaur) | 120 | 55 / 45 / 0 % | × 2.8 | Half of the charges prepare another, never three | 1.4, 0.8 | 1.4, 1.1 | 1.4, 1.4 |
-| Guarded (Deucalion) | 140 | 38 / 24 / 38 % | × 2.4 | While protected, answers a normal attack with a blow × 0.6 | 1.2, 1 | 1.8, 0.85 | 1.8, 1.15 |
+| Style | Vitesse | Attack / prepare / protect | Big blow | *v*, *f* Easy | Medium | Hard |
+|---|---|---|---|---|---|---|
+| Swift (Taurus) | 150 | 62 / 38 / 0 % | × 2.5 | 1.2, 0.85 | 1.3, 0.75 | 1.05, 0.95 |
+| Heavy (Minotaur) | 120 | 55 / 45 / 0 % | × 2.8 | 1.4, 0.8 | 1.4, 1.1 | 1.4, 1.4 |
+| Guarded (Deucalion) | 140 | 38 / 24 / 38 % | × 2.4 | 1.2, 1 | 1.8, 0.85 | 1.8, 1.15 |
 
 - A protected opponent takes 35% from normal attacks until their next turn. A tricked attack gets through, but loses the bonus of the trick: it counts as a normal blow, × 1. The trick is better kept until the guard is lowered. An ability ignores the guard.
 - A hint is always shown while a big blow is being prepared.
 - These *v* and *f* suit a balanced hero. **They are a starting point**: each duel is then tuned for its own hero (section 4, step 3).
 - A new style may be added when the myth asks for it, with one clear thing to learn.
+- What belongs to one opponent rather than to a style is their habit (3.8).
 
 ### 3.5 Levels and difficulty
 
@@ -174,6 +175,41 @@ At the tale level where a new player meets the duel, and at tale level 20, they 
 **Les sandales ailées**, against three opponents of level 12 in Hard, in automated duels. The careful player wins 22% against a swift one without the ability, and 55% by keeping it for the big blows. Used every time it is ready, it falls to 8%. A dodge that waited for the next blow, however late, was always worth using (71% and more), so it only lasts until the next turn. Without the energy given back, Divin changed nothing.
 
 The abilities of the other heroes are not simulated yet.
+
+### 3.8 Habits and techniques
+
+**A habit** is the way of fighting particular to one opponent, at every difficulty, weaker in Easy. Périphétès has none: he teaches the basics. What a style only added in Hard before lot 2d is now the habit of one opponent, and no longer belongs to the style.
+
+| Habit | Opponent | Easy · Medium · Hard |
+|---|---|---|
+| Strikes twice: an attack is followed by another, × 0.7 | Sciron | 20 · 35 · 50% of attacks |
+| Thorny guard: a normal attack on his guard is given back. A trick that is ready avoids it | Procuste | × 0.3 · 0.45 · 0.6 |
+| Second wind: faster once he has half of his health or less | Taurus | Vitesse × 1.05 · 1.1 · 1.25 |
+| Charges again: a big blow is followed by the preparation of another, never three | The Minotaur | 30 · 40 · 45% of big blows |
+| Reads tricks: takes his guard when a trick is ready | Deucalion | 40 · 50 · 60% of his turns, beside his usual guards |
+
+**A technique** is a move that any hero can take into a duel, two at a time, each used once.
+
+| Technique | id | Blow | Effect | Fails against |
+|---|---|---|---|---|
+| Ruade | `kick` | × 0.8 | The opponent's energy goes back to 0. A big blow being prepared stays prepared, but comes later | Sciron, the Minotaur |
+| Prise du lutteur | `hold` | × 1.3 | Goes through a guard, and removes it | |
+| Sangles | `straps` | × 0.8 | The opponent's Vitesse × 0.5 until the end of their next turn | Procuste |
+| Charge | `charge` | × 2.1 | Until the hero's next turn, damage taken × 1.5 | Taurus: × 1, and open all the same |
+| Regard de pierre | `gaze` | × 0.8 | The opponent's energy does not move until the hero's next turn | |
+| Chant d'Orphée | `song` | None | Cancels the big blow being prepared, and the hero plays again at once. Not possible at another moment | Deucalion |
+
+- It uses the turn, except the Chant. It neither uses nor gains from a trick or the Vin de Maron, and the effects of items are for the four actions only.
+- A guard softens its blow, as it does a normal attack, but gives nothing back.
+- One that fails still lands its blow, and is used up.
+
+**Limits with techniques.** The limits of 3.7 hold without any. With them, a careful player who uses them well, in Hard, after every path, at the tale level where the duel is met and at 20, over the fifteen pairs: no pair wins more than 95%; the best wins at least 8 points more than none, and at least 8 more than the worst; none does worse than none by more than 3 points.
+
+**What lot 2d found:**
+
+- Stopping or emptying the energy of the opponent for one turn only moves their blow: with a blow of × 0.2 or 0.5, Ruade and Regard de pierre gained nothing, as the first try at the Lyre d'Orphée (3.7). At × 0.8 they are worth about 10 points.
+- Sangles over two turns won up to 33 points against the Minotaur, and 99% of the duels: one turn is enough.
+- A technique must replace an attack or a guard, not a trick, which is worth more than Prise du lutteur.
 
 ## 4. Making an episode
 

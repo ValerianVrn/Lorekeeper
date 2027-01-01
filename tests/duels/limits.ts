@@ -1,7 +1,14 @@
 // The limits of spec.md, section 3.7, and what an automated player brings to a duel. Shared by the
 // balance tests and by `npm run tune`
 import type { Battle, Duel, Episode } from '../../content/schema.ts';
-import { type Difficulty, MAX_SPEED_POINTS, STATS, type Stat } from '../../src/rules/constants.ts';
+import {
+  type Difficulty,
+  MAX_SPEED_POINTS,
+  STATS,
+  type Stat,
+  TECHNIQUE_IDS,
+  type TechniqueId,
+} from '../../src/rules/constants.ts';
 import type { DuelEffect } from '../../src/rules/duel.ts';
 import { mostPoints, type Points, pointsAt } from '../../src/rules/stats.ts';
 import { attackOnly, careful, distracted } from './players.ts';
@@ -15,6 +22,18 @@ export const LIMITS = {
 export const TALE_LEVELS = [1, 5, 10, 20, 30];
 /** The one where the other checks are played again */
 export const LATE = 20;
+/** Every pair of techniques, for the good player of 3.8 in Hard */
+export const PAIRS: readonly (readonly [TechniqueId, TechniqueId])[] = TECHNIQUE_IDS.flatMap(
+  (first, index) => TECHNIQUE_IDS.slice(index + 1).map((second) => [first, second] as const),
+);
+/** In points: the most a pair may win, the least the best one adds, the least between the best and the worst, and the most one may cost */
+export const PAIR_LIMITS = { most: 95, gain: 8, spread: 8, loss: 3 };
+/** The smallest distance to these limits: under 0, one is broken */
+export function pairRoom(none: number, wins: readonly number[]): number {
+  const [best, worst] = [Math.max(...wins), Math.min(...wins)];
+  const { most, gain, spread, loss } = PAIR_LIMITS;
+  return Math.min(most - best, best - none - gain, best - worst - spread, worst - none + loss);
+}
 export const PLAYERS = { careful, distracted, attackOnly };
 /** None in Easy, one common in Medium, a common and a rare in Hard: those the tale itself gives */
 export const expectedItems = ({

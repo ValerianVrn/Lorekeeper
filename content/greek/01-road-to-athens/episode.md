@@ -60,7 +60,7 @@ The first choice of the game teaches what answers give: a card, or XP. The secon
 | Best use of Coup pour coup | On a great blow the player survived | On his regular kicks | While he hides: it ignores his guard |
 | Hints | « Il plante sa mauvaise jambe » | « Il cherche un appui derrière lui » | « Il lève son marteau » |
 | Guard | None | None | He pulls the small bed in front of him |
-| Added in Hard | The club comes back at once | A second kick | He strikes back over the bed |
+| Habit | None: he teaches the basics | Often a second kick, just after the first | An attack on his guard is given back over the bed |
 | How it ends | Killed; Thésée keeps the club | Thrown into the sea | Falls on his own bed; one sentence |
 
 The three styles are the ones of *Le Minotaure*, in another order and with other faces: a new player learns here what the second tale asks at a higher level. No object is given for a duel.

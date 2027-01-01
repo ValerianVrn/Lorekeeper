@@ -1,7 +1,8 @@
 # Méduse: fact check
 
 - Date: 2026-12-30
-- Fingerprint of the texts checked: `d3cb6f8945ab`
+- Fingerprint of the texts checked: `557ecda85494`
+- On 2027-01-01, no text was added. Méduse has no second bite in duels any more: its two lines were removed
 - By a reviewer who did not write the episode. Every passage below was opened and read again on that day, in English translation, with the Greek of *Library* 2.4.2 and *Pythian* 12 on Perseus
 
 ## Sources

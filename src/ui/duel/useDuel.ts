@@ -37,7 +37,10 @@ function shownAfter(shown: DuelState, event: DuelEvent): DuelState {
   if (event.type !== 'blow') return shown;
   const target = event.from === 'hero' ? 'opponent' : 'hero';
   const health = Math.max(0, shown[target].health - event.damage);
-  return { ...shown, [target]: { ...shown[target], health } };
+  const after = { ...shown, [target]: { ...shown[target], health } };
+  const { opponent } = after;
+  const pushed = event.pushed ?? 0;
+  return { ...after, opponent: { ...opponent, health: opponent.health + pushed } };
 }
 
 function movement(stage: Stage, event: DuelEvent) {
@@ -54,6 +57,8 @@ function movement(stage: Stage, event: DuelEvent) {
       return stage.protect(event.who);
     case 'prepare':
       return stage.prepare();
+    case 'song':
+      return stage.aid('cancel', 0);
     case 'aid':
       return stage.aid(event.effect, event.healed);
     case 'end':

@@ -58,7 +58,7 @@ What a blow does depends on stats; formulas are in `spec.md`, section 3; Taurus 
 | What it teaches | Attack, and protect at the right time | Read the hint, then protect or finish him first | Prepare a trick, and keep it until the shields part |
 | Best use of Coup pour coup | On his regular blows | On a charge the player survived | When his protection is up: it ignores it |
 | Hints | « Il baisse les épaules » | « Il gratte le sol », « Son souffle s'accélère » | « Les boucliers se resserrent » |
-| Added in Hard | Two quick blows in a row | A second charge just after the first | He sends back a badly prepared attack |
+| Habit | Faster once under half of his health | Often a second charge just after the first | Often takes his guard when a trick is ready |
 | How it ends | Thrown to the ground, in front of Crete. He is not killed | Killed; the text stays on the silence that follows | Killed at the gate; one sentence |
 
 **The thread** is not an item with a slot. Ariane always gives it, and it can be used once in the Minotaur duel: Thésée finds his way back to a safe corridor and recovers the health lost to the last blow.

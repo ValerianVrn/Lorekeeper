@@ -1,4 +1,5 @@
 // The automated players of spec.md, section 3.7. They only use what a player can see.
+import { LUCK, type TechniqueId } from '../../src/rules/constants.ts';
 import {
   abilityDamage,
   advance,
@@ -8,11 +9,13 @@ import {
   createDuel,
   type DuelSetup,
   type DuelState,
+  fails,
   type HeroAction,
   heroAct,
   nextTurn,
   opponentAct,
   opponentComesFirst,
+  techniqueDamage,
   trickMultiplier,
 } from '../../src/rules/duel.ts';
 import { draw } from '../../src/rules/random.ts';
@@ -26,7 +29,47 @@ const aid = (state: DuelState, effect: string) => {
 
 export const attackOnly: Player = () => 'attack';
 
+/**
+ * When a good player uses a technique instead of what he would do without it. He knows what fails
+ * against this opponent
+ */
+function technique(state: DuelState, usual: HeroAction): HeroAction | undefined {
+  const { hero, opponent } = state;
+  if (hero.techniques.length === 0) return undefined;
+  const ready = (id: TechniqueId) => canAct(state, { technique: id }) && !fails(state, id);
+  const comesFirst = opponentComesFirst(state);
+  const threat = opponent.preparing && comesFirst && !hero.swiftGuard && !hero.dodging;
+  if (threat && ready('song') && usual !== 'attack') return { technique: 'song' };
+  const last = hero.techniques.find(
+    (id) => id !== 'song' && techniqueDamage(state, id) * (1 - LUCK) >= opponent.health,
+  );
+  if (last) return { technique: last };
+  if (usual === 'protect' && threat) {
+    // The time that a guard would have cost, when the hero acts again before the opponent
+    const saves = (['kick', 'straps', 'gaze'] as const).find(
+      (id) => ready(id) && nextTurn(heroAct(state, { technique: id })[0]).who === 'hero',
+    );
+    return saves && { technique: saves };
+  }
+  // Slowed early in their bar, they lose the most
+  if (ready('straps') && !threat && usual !== 'trick' && opponent.energy < 0.5)
+    return { technique: 'straps' };
+  // Better than an ordinary attack, but not than a trick
+  const plain = usual === 'attack' && hero.trick === 0;
+  if (ready('hold') && (opponent.protected || plain)) return { technique: 'hold' };
+  // Open, he would pay for a blow that comes before his next turn
+  if (ready('charge') && !opponent.protected && !comesFirst && (plain || usual === 'trick'))
+    return { technique: 'charge' };
+  return undefined;
+}
+
+/** Reads hints, and uses every action */
 export const careful: Player = (state) => {
+  const usual = withoutTechniques(state);
+  return technique(state, usual) ?? usual;
+};
+
+function withoutTechniques(state: DuelState): HeroAction {
   const { hero, opponent } = state;
   const attack = attackDamage(state);
   const ability = canAct(state, 'ability') ? abilityDamage(state) : 0;
@@ -60,7 +103,7 @@ export const careful: Player = (state) => {
     !comesFirst || hero.dodging || hero.swiftGuard || hero.itemEffects.includes('steady-trick');
   const worthIt = safe || opponent.protected || trickMultiplier(state) > 2.3;
   return worthIt ? 'trick' : 'attack';
-};
+}
 
 /** Misses four hints out of ten, and tricks one turn out of ten */
 export const distracted: Player = (state, chance) => {

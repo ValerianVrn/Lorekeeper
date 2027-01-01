@@ -73,11 +73,6 @@ duel-periphetes:
     - Sa massue monte lentement.
     - Ses deux mains serrent le manche.
     - Il se dresse de toute sa hauteur.
-  # The same, when another blow follows the first
-  again:
-    - La massue repart déjà en arrière.
-    - Il tourne sur lui-même.
-    - Le fer siffle encore.
   attack: Il frappe.
   attack-softened: Il frappe. Tu tiens bon.
   big: La massue s’abat !

@@ -2,13 +2,13 @@
 import {
   ABILITIES,
   type AbilityId,
+  type Difficulty,
   ENRAGED,
   FILL_SECONDS,
   FILL_SPEED,
   GUARDED_DAMAGE,
-  HARD_ANSWER,
-  HARD_SECOND_BLOW,
-  HARD_SECOND_CHARGE,
+  HABITS,
+  type HabitId,
   HEAL_SHARE,
   HURT_TRICK_SHARE,
   type ItemEffect,
@@ -20,6 +20,8 @@ import {
   PROTECTED_DAMAGE,
   STYLES,
   type Stats,
+  TECHNIQUES,
+  type TechniqueId,
   WINE,
 } from './constants.ts';
 import { draw } from './random.ts';
@@ -45,17 +47,25 @@ export interface Aid {
   effect: AidEffect;
 }
 
-export type HeroAction = 'attack' | 'trick' | 'protect' | 'ability' | { use: string };
+export interface AidAction {
+  use: string;
+}
+export interface TechniqueAction {
+  technique: TechniqueId;
+}
+export type HeroAction = 'attack' | 'trick' | 'protect' | 'ability' | AidAction | TechniqueAction;
 
 export interface DuelSetup {
   stats: Stats;
   ability: AbilityId;
   opponent: OpponentStats;
-  /** Adds what the opponent's style only does in Hard */
-  hard: boolean;
+  /** How strong the habit of the opponent is */
+  difficulty: Difficulty;
   seed: number;
   effects?: readonly DuelEffect[];
   aids?: readonly Aid[];
+  /** Two at most, each used once */
+  techniques?: readonly TechniqueId[];
   /** What the items worn do, once in the duel each */
   itemEffects?: readonly ItemEffect[];
   /** Extra health after defeats, in Easy: 0.1 for +10% */
@@ -81,6 +91,10 @@ export interface DuelState {
     lastLoss: number;
     recharge: number;
     aids: readonly Aid[];
+    /** Techniques not used yet */
+    techniques: readonly TechniqueId[];
+    /** After « Charge », blows hurt more until the hero's next turn */
+    open: boolean;
     /** Effects of items still to come */
     itemEffects: readonly ItemEffect[];
     /** A trick that a blow cannot weaken */
@@ -105,13 +119,20 @@ export interface DuelState {
     secondCharge: boolean;
     /** The player is told plainly when a big blow comes */
     plain: boolean;
+    /** Turns they still take slowly */
+    slowed: number;
+    /** Their energy does not move until the hero's next turn */
+    stopped: boolean;
   };
   winner?: Side;
 }
 
-export type BlowKind = 'attack' | 'tricked' | 'ability' | 'big' | 'second' | 'answer';
+export type BlowKind = 'attack' | 'tricked' | 'ability' | 'technique' | 'big' | 'second' | 'answer';
 export type DuelEvent =
-  /** `broke`: it stopped the big blow being prepared */
+  /**
+   * `broke`: it stopped the big blow being prepared. `pushed`: health it gave back to the opponent.
+   * `failed`: the technique did nothing more than its blow
+   */
   | {
       type: 'blow';
       from: Side;
@@ -119,7 +140,12 @@ export type DuelEvent =
       damage: number;
       softened: boolean;
       broke?: true;
+      pushed?: number;
+      technique?: TechniqueId;
+      failed?: true;
     }
+  /** The one technique without a blow, and without using the turn */
+  | { type: 'song'; failed?: true }
   | { type: 'trick' }
   /** The hero is ready to dodge, then has dodged a blow of that kind */
   | { type: 'poise' }
@@ -133,7 +159,8 @@ export type DuelEvent =
 type Step = [state: DuelState, events: DuelEvent[]];
 
 const fillSeconds = (speed: number) => (FILL_SECONDS * FILL_SPEED) / speed;
-const isAid = (action: HeroAction): action is { use: string } => typeof action === 'object';
+export const isAid = (action: unknown): action is AidAction =>
+  typeof action === 'object' && action !== null && 'use' in action;
 
 export function createDuel(setup: DuelSetup): DuelState {
   const effects = setup.effects ?? [];
@@ -163,6 +190,8 @@ export function createDuel(setup: DuelSetup): DuelState {
       lastLoss: 0,
       recharge: 0,
       aids: setup.aids ?? [],
+      techniques: setup.techniques ?? [],
+      open: false,
       itemEffects: setup.itemEffects ?? [],
       steady: false,
       dodging: false,
@@ -179,15 +208,35 @@ export function createDuel(setup: DuelSetup): DuelState {
       preparing: false,
       secondCharge: false,
       plain: effects.some((effect) => effect.kind === 'plain-hints'),
+      slowed: 0,
+      stopped: false,
     },
   };
 }
 
+const hasHabit = ({ setup }: DuelState, habit: HabitId) => setup.opponent.habit === habit;
+
+/** Past the middle of the duel, with the right habit */
+export const isFaster = (state: DuelState) =>
+  hasHabit(state, 'second-wind') &&
+  state.opponent.health <= state.opponent.most * HABITS['second-wind'].under;
+
+/** 0 while their energy is stopped */
+export function opponentSpeed(state: DuelState): number {
+  const { opponent, setup } = state;
+  if (opponent.stopped) return 0;
+  const slow = opponent.slowed > 0 ? TECHNIQUES.straps.speed : 1;
+  const fast = isFaster(state) ? HABITS['second-wind'].speed[setup.difficulty] : 1;
+  return setup.opponent.speed * slow * fast;
+}
+
 /** Seconds before each side's bar is full */
 export function secondsLeft(state: DuelState): Record<Side, number> {
+  const speed = opponentSpeed(state);
   return {
     hero: (1 - state.hero.energy) * fillSeconds(state.setup.stats.speed),
-    opponent: (1 - state.opponent.energy) * fillSeconds(state.setup.opponent.speed),
+    opponent:
+      speed > 0 ? (1 - state.opponent.energy) * fillSeconds(speed) : Number.POSITIVE_INFINITY,
   };
 }
 
@@ -201,13 +250,13 @@ export function nextTurn(state: DuelState): { who: Side; seconds: number } {
 
 export function advance(state: DuelState, seconds: number): DuelState {
   const fill = (energy: number, speed: number) =>
-    Math.min(1, energy + seconds / fillSeconds(speed));
+    speed > 0 ? Math.min(1, energy + seconds / fillSeconds(speed)) : energy;
   return {
     ...state,
     hero: { ...state.hero, energy: fill(state.hero.energy, state.setup.stats.speed) },
     opponent: {
       ...state.opponent,
-      energy: fill(state.opponent.energy, state.setup.opponent.speed),
+      energy: fill(state.opponent.energy, opponentSpeed(state)),
     },
   };
 }
@@ -255,7 +304,11 @@ export const abilityDamage = (state: DuelState) =>
 
 /** Will the opponent act before the hero's next turn, if the hero acts now? Both energy bars are visible */
 export function opponentComesFirst(state: DuelState): boolean {
-  const { hero, opponent } = secondsLeft({ ...state, hero: { ...state.hero, energy: 0 } });
+  const { hero, opponent } = secondsLeft({
+    ...state,
+    hero: { ...state.hero, energy: 0 },
+    opponent: { ...state.opponent, stopped: false },
+  });
   return opponent < hero - 1e-9;
 }
 
@@ -269,12 +322,27 @@ export function abilityMoment(state: DuelState): 'rest' | 'ready' | 'best' {
   return best ? 'best' : 'ready';
 }
 
+export const fails = ({ setup }: DuelState, technique: TechniqueId) =>
+  setup.opponent.fails === technique;
+
+/** What a technique takes from the opponent, before luck. Neither a trick nor the wine changes it */
+export function techniqueDamage(state: DuelState, technique: TechniqueId): number {
+  const { opponent, setup } = state;
+  const { charge } = TECHNIQUES;
+  const firm = technique === 'charge' && fails(state, technique);
+  const multiplier = firm ? charge.failed : TECHNIQUES[technique].blow;
+  const held = opponent.protected && (technique !== 'hold' || fails(state, technique));
+  const guard = held ? GUARDED_DAMAGE : 1;
+  return blow(state, setup.stats.strength, opponent.defense, multiplier * guard);
+}
+
 /** What a blow of the opponent takes from the hero now, before luck */
 export function blowTaken(state: DuelState, multiplier: number): number {
   const { hero, opponent, setup } = state;
   const shield = hero.protected ? PROTECTED_DAMAGE : 1;
   const wine = hero.wine ? WINE.damageTaken : 1;
-  return blow(state, opponent.strength, setup.stats.defense, multiplier * shield * wine);
+  const open = hero.open ? TECHNIQUES.charge.damageTaken : 1;
+  return blow(state, opponent.strength, setup.stats.defense, multiplier * shield * wine * open);
 }
 
 const healing = (state: DuelState, effect: AidEffect) => {
@@ -294,7 +362,12 @@ export function canAct(state: DuelState, action: HeroAction): boolean {
   if (action === 'trick') return state.hero.trick < 1;
   // Already behind a guard that took no time
   if (action === 'protect') return !state.hero.swiftGuard;
-  if (!isAid(action)) return true;
+  if (action === 'attack') return true;
+  if (!isAid(action)) {
+    const { technique } = action;
+    const useful = technique !== 'song' || state.opponent.preparing;
+    return useful && state.hero.techniques.includes(technique);
+  }
   const aid = state.hero.aids.find(({ id }) => id === action.use);
   if (!aid) return false;
   if (aid.effect === 'cancel') return state.opponent.preparing;
@@ -307,10 +380,11 @@ function hitOpponent(
   kind: BlowKind,
   damage: number,
   { softened = false, broke = false } = {},
+  more: { technique?: TechniqueId; failed?: true } = {},
 ): Step {
   const health = Math.max(0, state.opponent.health - damage);
   const events: DuelEvent[] = [
-    { type: 'blow', from: 'hero', kind, damage, softened, ...(broke && { broke }) },
+    { type: 'blow', from: 'hero', kind, damage, softened, ...(broke && { broke }), ...more },
   ];
   const next: DuelState = { ...state, opponent: { ...state.opponent, health } };
   if (health > 0) return [next, events];
@@ -328,11 +402,20 @@ function hitHero(before: DuelState, kind: BlowKind, multiplier: number): Step {
   const [damage, state] = lucky(before, blowTaken(before, multiplier));
   const { hero } = state;
   const health = Math.max(0, hero.health - damage);
+  const pushed = pushedBack(state, kind);
   const events: DuelEvent[] = [
-    { type: 'blow', from: 'opponent', kind, damage, softened: hero.protected },
+    {
+      type: 'blow',
+      from: 'opponent',
+      kind,
+      damage,
+      softened: hero.protected,
+      ...(pushed > 0 && { pushed }),
+    },
   ];
   const next: DuelState = {
     ...state,
+    opponent: { ...state.opponent, health: state.opponent.health + pushed },
     hero: {
       ...hero,
       health,
@@ -343,6 +426,14 @@ function hitHero(before: DuelState, kind: BlowKind, multiplier: number): Step {
   };
   if (health > 0) return [next, events];
   return [{ ...next, winner: 'opponent' }, [...events, { type: 'end', winner: 'opponent' }]];
+}
+
+/** What a blow gives back to an opponent to reach: nothing behind a guard, never more than the start */
+function pushedBack(state: DuelState, kind: BlowKind): number {
+  if (!hasHabit(state, 'pushes-back') || state.hero.protected) return 0;
+  const { health, most } = state.opponent;
+  const share = HABITS['pushes-back'][kind === 'big' ? 'big' : 'attack'][state.setup.difficulty];
+  return Math.min(most - health, Math.round(most * share));
 }
 
 function then([state, events]: Step, step: (state: DuelState) => Step): Step {
@@ -372,15 +463,23 @@ export function heroAct(before: DuelState, action: HeroAction): Step {
   // The first object, with the right item: the opponent stops to listen, and the turn is not used up
   if (isAid(action) && before.hero.itemEffects.includes('swift-aid'))
     return useAid(before, action.use, true);
+  if (typeof action === 'object' && 'technique' in action && action.technique === 'song')
+    return sing(before);
   const hero = {
     ...before.hero,
     energy: 0,
+    open: false,
     protected: before.hero.swiftGuard,
     dodging: false,
     swiftGuard: false,
     recharge: Math.max(0, before.hero.recharge - 1),
   };
-  const state: DuelState = { ...before, turns: before.turns + 1, hero };
+  const state: DuelState = {
+    ...before,
+    turns: before.turns + 1,
+    hero,
+    opponent: { ...before.opponent, stopped: false },
+  };
 
   if (action === 'attack') {
     const { trick } = hero;
@@ -405,8 +504,8 @@ export function heroAct(before: DuelState, action: HeroAction): Step {
     };
     const kind = trick > 0 && !state.opponent.protected ? 'tricked' : 'attack';
     return then(hitOpponent(after, kind, damage, { softened: guarded, broke: breaks }), (next) =>
-      guarded && state.setup.hard && state.setup.opponent.style === 'guarded'
-        ? hitHero(next, 'answer', HARD_ANSWER.multiplier)
+      guarded && hasHabit(state, 'thorny-guard')
+        ? hitHero(next, 'answer', HABITS['thorny-guard'].multiplier[state.setup.difficulty])
         : [next, []],
     );
   }
@@ -435,7 +534,56 @@ export function heroAct(before: DuelState, action: HeroAction): Step {
     return hitOpponent(after, 'ability', abilityDamage(before));
   }
 
-  return useAid(state, action.use);
+  return isAid(action) ? useAid(state, action.use) : useTechnique(state, action.technique);
+}
+
+const without = (techniques: readonly TechniqueId[], used: TechniqueId) =>
+  techniques.filter((technique) => technique !== used);
+
+/** The opponent stops to listen, unless they are deaf to it, and the hero acts right after */
+function sing(state: DuelState): Step {
+  const { hero, opponent } = state;
+  const failed = fails(state, 'song');
+  return [
+    {
+      ...state,
+      hero: { ...hero, techniques: without(hero.techniques, 'song') },
+      opponent: failed ? opponent : { ...opponent, preparing: false, secondCharge: false },
+    },
+    [{ type: 'song', ...(failed && { failed }) }],
+  ];
+}
+
+/** The blow always lands. A trick that is ready stays, and adds nothing */
+function useTechnique(before: DuelState, technique: TechniqueId): Step {
+  const failed = fails(before, technique);
+  const [damage, state] = lucky(before, techniqueDamage(before, technique));
+  const { hero, opponent } = state;
+  const after: DuelState = {
+    ...state,
+    hero: {
+      ...hero,
+      techniques: without(hero.techniques, technique),
+      open: technique === 'charge',
+    },
+    opponent: failed ? opponent : { ...opponent, ...changed(technique) },
+  };
+  const softened = opponent.protected && (technique !== 'hold' || failed);
+  return hitOpponent(
+    after,
+    'technique',
+    damage,
+    { softened },
+    { technique, ...(failed && { failed }) },
+  );
+}
+
+/** What a technique does to the opponent, beside its blow */
+function changed(technique: TechniqueId): Partial<DuelState['opponent']> {
+  if (technique === 'kick') return { energy: 0 };
+  if (technique === 'hold') return { protected: false };
+  if (technique === 'straps') return { slowed: TECHNIQUES.straps.turns };
+  return technique === 'gaze' ? { stopped: true } : {};
 }
 
 /** An object leaves the hero's hands. `swift`: it takes no time, and the hero acts right after */
@@ -467,7 +615,9 @@ export function opponentAct(before: DuelState): Step {
   const style = STYLES[setup.opponent.style];
   const [move, afterMove] = draw(before.seed);
   const [extra, seed] = draw(afterMove);
-  const { preparing, secondCharge } = before.opponent;
+  const { preparing, secondCharge, slowed } = before.opponent;
+  const often = (habit: 'strikes-twice' | 'charges-again' | 'reads-tricks') =>
+    hasHabit(before, habit) && extra < HABITS[habit].chance[setup.difficulty];
   const state: DuelState = {
     ...before,
     seed,
@@ -477,15 +627,16 @@ export function opponentAct(before: DuelState): Step {
       protected: false,
       preparing: false,
       secondCharge: false,
+      slowed: Math.max(0, slowed - 1),
     },
   };
+  const guard: Step = [
+    { ...state, opponent: { ...state.opponent, protected: true } },
+    [{ type: 'protect', who: 'opponent' }],
+  ];
 
   if (preparing) {
-    const again =
-      setup.hard &&
-      setup.opponent.style === 'heavy' &&
-      !secondCharge &&
-      extra < HARD_SECOND_CHARGE.chance;
+    const again = !secondCharge && often('charges-again');
     return then(hitHero(state, 'big', style.bigBlow), (next) =>
       again
         ? [
@@ -495,17 +646,14 @@ export function opponentAct(before: DuelState): Step {
         : [next, []],
     );
   }
+  if (before.hero.trick > 0 && often('reads-tricks')) return guard;
   if (move < setup.opponent.attack) {
-    const second =
-      setup.hard && setup.opponent.style === 'swift' && extra < HARD_SECOND_BLOW.chance;
+    const second = often('strikes-twice');
     return then(hitHero(state, 'attack', 1), (next) =>
-      second ? hitHero(next, 'second', HARD_SECOND_BLOW.multiplier) : [next, []],
+      second ? hitHero(next, 'second', HABITS['strikes-twice'].multiplier) : [next, []],
     );
   }
   if (move < setup.opponent.attack + setup.opponent.prepare)
     return [{ ...state, opponent: { ...state.opponent, preparing: true } }, [{ type: 'prepare' }]];
-  return [
-    { ...state, opponent: { ...state.opponent, protected: true } },
-    [{ type: 'protect', who: 'opponent' }],
-  ];
+  return guard;
 }

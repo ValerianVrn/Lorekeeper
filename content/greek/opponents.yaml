@@ -1,16 +1,27 @@
-# Opponents of Greece, with their style and their nature (spec.md, section 3.4). v and f belong to each duel
+# Opponents of Greece, with their style and their nature (spec.md, section 3.4). v and f belong to each duel.
+# `habit` is their own way of fighting, `answers` the techniques that help against it, and `fails` the one
+# that does nothing (section 3.8)
 minotaur:
   style: heavy
   nature: monster
+  habit: charges-again
+  answers: [song, gaze]
+  fails: kick
   stand: { x: 330, y: 118, scale: 1.14 }
   poster: theseus
 taurus:
   style: swift
   nature: human
+  habit: second-wind
+  answers: [gaze, straps]
+  fails: charge
   stand: { x: 322, y: 136, scale: 1.08 }
 deucalion:
   style: guarded
   nature: human
+  habit: reads-tricks
+  answers: [hold]
+  fails: song
   stand: { x: 356, y: 164, scale: 1.02 }
 periphetes:
   style: heavy
@@ -19,10 +30,16 @@ periphetes:
 sciron:
   style: swift
   nature: human
+  habit: strikes-twice
+  answers: [straps, gaze]
+  fails: kick
   stand: { x: 344, y: 152, scale: 1.04 }
 procrustes:
   style: guarded
   nature: human
+  habit: thorny-guard
+  answers: [hold]
+  fails: straps
   stand: { x: 356, y: 156, scale: 1.02 }
 # Asleep: her snakes strike, and her big blow is a look
 medusa:
