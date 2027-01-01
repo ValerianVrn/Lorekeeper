@@ -290,7 +290,7 @@ stars:
   # What gives back the stars of a constellation: its button, then its sheet
   lethe: "{name} : {count}"
   lethe-stars: étoiles rendues
-  lethe-lost: perdu
+  lethe-lost: "Perte : {ability}"
   lethe-use: Utiliser
   lethe-keep: Garder
 scene:

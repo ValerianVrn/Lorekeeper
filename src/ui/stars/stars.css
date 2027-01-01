@@ -443,12 +443,25 @@
   border-color: #59639f;
   opacity: 0.6;
 }
-.lethe-sheet {
+/* One line for the name, beside the count and the drop, so that the sky keeps its room */
+@media (max-width: 420px) {
+  .star-gift:has(.lethe-button) {
+    gap: 0.5rem;
+  }
+  .star-gift:has(.lethe-button) b {
+    font-size: min(1rem, 4.2vw);
+    white-space: nowrap;
+  }
+  .star-gift .lethe-button {
+    padding: 0 0.4rem 0 0.25rem;
+  }
+}
+.sheet.lethe-sheet {
   border-color: #8fb4ff;
   background: #12162f;
   text-align: center;
 }
-.lethe-sheet h2 {
+.sheet.lethe-sheet h2 {
   color: #cfe0ff;
 }
 .lethe-myth {
@@ -473,7 +486,7 @@
   width: 3rem;
   height: 3rem;
 }
-.lethe-does .lost {
+.lethe-does .stops {
   color: #b3b6c8;
 }
 .star-totals {

@@ -201,7 +201,7 @@ test('« Eau du Léthé » puts out a constellation after a question, and its st
 
   const sheet = page.getByRole('dialog', { name: 'Eau du Léthé' });
   await button(page, 'Eau du Léthé : 1').click();
-  for (const text of ['L’Agenouillé', '+7 étoiles rendues', 'Rocher de Trézène : perdu'])
+  for (const text of ['L’Agenouillé', '+7 étoiles rendues', 'Perte : Rocher de Trézène'])
     await expect(sheet).toContainText(text);
   await expectGoodScreen(page);
   await button(page, 'Garder').click();

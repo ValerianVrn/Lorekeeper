@@ -282,11 +282,9 @@ export function MapScreen({ mythology, onBack }: Props) {
                   </span>
                 </li>
                 {shown.ability && isWhole(shown, stars) && (
-                  <li class="lost">
+                  <li class="stops">
                     <Icon name={ABILITY_ICONS[shown.ability]} />
-                    <span>
-                      {name('ability')} : {ui('stars.lethe-lost')}
-                    </span>
+                    <span>{ui('stars.lethe-lost', { ability: name('ability') })}</span>
                   </li>
                 )}
               </ul>
