@@ -58,9 +58,7 @@ test.describe('at their real pace', () => {
     await expect(goOn).toBeHidden();
     await expect(medal).toHaveText(/4$/, { timeout: 15_000 });
     // Each level rang on the way
-    const rung = (await levels()).map((text) => text.replace(/\+2 ?$/, '').slice(-1));
-    // The two stars of a level leave its medal at the end: the same level is then said again
-    expect(rung.filter((level, index) => level !== rung[index - 1])).toEqual(['1', '2', '3', '4']);
+    expect((await levels()).map((text) => text.slice(-1))).toEqual(['1', '2', '3', '4']);
     await expect(page.locator('.won-cards li')).toBeHidden();
     await expect(page.locator('.grown')).toBeVisible();
     await page.locator('body').click({ position: { x: 20, y: 200 }, force: true });

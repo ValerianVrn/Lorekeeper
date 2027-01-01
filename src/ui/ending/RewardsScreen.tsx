@@ -188,12 +188,6 @@ export function RewardsScreen({ episode, rewards, onContinue }: Props) {
         <span key={level} class={level > before.level ? 'medal rung' : 'medal'}>
           <span class="hidden">{ui('level')} </span>
           {level}
-          {/* Two stars for each level, as it rings */}
-          {level > before.level && turn === 'level' && (
-            <span class="level-stars" aria-hidden="true">
-              +{STARS_PER_LEVEL} <StarGem />
-            </span>
-          )}
         </span>
         <span class="level-bar">
           <i ref={bar} style={{ transform: `scaleX(${start.xp / levelCost(start.level)})` }} />
@@ -203,6 +197,12 @@ export function RewardsScreen({ episode, rewards, onContinue }: Props) {
             {thousands(start.xp)} / {thousands(levelCost(start.level))}
           </span>
         </p>
+        {/* Two stars for each level, as it rings */}
+        {level > before.level && turn === 'level' && (
+          <span key={`stars-${level}`} class="level-stars" aria-hidden="true">
+            +{STARS_PER_LEVEL} <StarGem />
+          </span>
+        )}
       </div>
 
       {reasons.length > 0 && (
