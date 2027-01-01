@@ -222,7 +222,7 @@ duels:
     tuning:
       easy: { health: 1.98, strength: 0.419, prepare: 0.41 }
       medium: { health: 1.66, strength: 0.759, prepare: 0.37 }
-      hard: { health: 2.49, strength: 0.734, prepare: 0.33 }
+      hard: { health: 2.503, strength: 0.719, prepare: 0.288 }
     next: winged-horse
 
 ending: perseus-dawn

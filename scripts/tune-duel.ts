@@ -6,7 +6,7 @@
 // pairs of techniques count too (section 3.8); « pairs » only shows them, with the present numbers.
 // It prints the values with the most room inside the limits of spec.md, section 3.7, and the results
 // of each path, from the worst to the best level: careful, distracted, only attacks, turns. The balance tests check the rest.
-import { readFileSync } from 'node:fs';
+import { globSync, readFileSync } from 'node:fs';
 import { parse } from 'yaml';
 import type { Battle, Duel } from '../content/schema.ts';
 import { duelSetup } from '../src/battle.ts';
@@ -39,13 +39,20 @@ const tables = Object.fromEntries(
   ]),
 ) as Pick<Mythology, 'heroes' | 'opponents' | 'items' | 'aids' | 'cycles' | 'constellations'>;
 const episode = read(`${folder}/episode`) as Battle;
+/** Every tale that is made, for the constellations a player can have opened */
+const sky = {
+  ...tables,
+  episodes: globSync(`content/${mythology}/*/episode.yaml`).map(
+    (path) => parse(readFileSync(path, 'utf8')) as Battle,
+  ),
+};
 const duel = episode.duels.find((each) => each.id === id) as Duel;
 const style = STYLES[tables.opponents[duel.opponent]?.style ?? 'heavy'];
 /** The hero at each tale level, with the stars that such a player can have lit */
 const statsAt = new Map(
   [...new Set([...TALE_LEVELS, taleLevel(episode.episodesBefore), LATE])].map((tale) => [
     tale,
-    statsOf(tables, {
+    statsOf(sky, {
       profile: tables.heroes[episode.hero]?.profile ?? 'balanced',
       tale: episode.id,
       before: episode.episodesBefore,

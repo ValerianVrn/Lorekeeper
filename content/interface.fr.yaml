@@ -294,6 +294,8 @@ scene:
   skip-to-end: jusqu’à la fin
   against: Ce n’est pas ce que fit {hero}
   back: Revenir au choix
+  # « Fil d'Ariane », once in a tale
+  choose-again: Refaire ce choix
   # Read by a screen reader before the name of a card, just after the answer that gives it
   card-won: "Carte gagnée :"
   # A clue that an earlier run has already paid
@@ -341,6 +343,8 @@ techniques:
   new: Nouvelle technique
   replace: "Remplacer {name}"
   unknown: Style inconnu
+  # Read by a screen reader: known before the first duel, with « Œil des Grées »
+  revealed: "Style révélé : {style}"
   works: Efficace
   fails: Sans effet
   # Read by a screen reader, on a tile of a duel

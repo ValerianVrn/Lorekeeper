@@ -14,7 +14,7 @@ import type { DuelEffect } from '../../src/rules/duel.ts';
 import { type Lit, litCount, starStats, starsAt } from '../../src/rules/stars.ts';
 import { heroStats, taleLevel } from '../../src/rules/stats.ts';
 import { attackOnly, careful, distracted } from './players.ts';
-import { lightEvenly, lightFirst, openMap } from './stars.ts';
+import { lightEvenly, lightFirst, openMap, type Sky } from './stars.ts';
 
 export const LIMITS = {
   easy: { careful: [95, 100], distracted: [60, 95], attackOnly: [0, 80] },
@@ -29,6 +29,15 @@ export const LATE = 20;
 export const PAIRS: readonly (readonly [TechniqueId, TechniqueId])[] = TECHNIQUE_IDS.flatMap(
   (first, index) => TECHNIQUE_IDS.slice(index + 1).map((second) => [first, second] as const),
 );
+/** Every set of three, with « Troisième technique » */
+export const TRIPLES: readonly (readonly TechniqueId[])[] = PAIRS.flatMap((pair) =>
+  TECHNIQUE_IDS.slice(TECHNIQUE_IDS.indexOf(pair[1]) + 1).map((third) => [...pair, third]),
+);
+/** The most a careful player may win in Hard, with the abilities of his constellations */
+export const MOST_WITH_ABILITIES = 95;
+/** The first tale level where a duel is met with an ability: another tale has opened its constellation */
+export const abilityLevel = ({ episodesBefore }: Battle, finished: number) =>
+  taleLevel(Math.max(episodesBefore, finished));
 /** In points: the most a pair may win, the least the best one adds, the least between the best and the worst, and the most one may cost */
 export const PAIR_LIMITS = { most: 95, gain: 8, spread: 8, loss: 3 };
 /** The smallest distance to these limits: under 0, one is broken */
@@ -54,7 +63,6 @@ export function othersAt(tale: number): number {
   return others;
 }
 
-type Sky = Parameters<typeof openMap>[0];
 /** Who plays a duel: a hero at some level, who has met the tale after some others */
 export interface Who {
   profile: Profile;

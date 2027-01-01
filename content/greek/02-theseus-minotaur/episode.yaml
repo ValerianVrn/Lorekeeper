@@ -302,9 +302,9 @@ duels:
     place: games
     aids: []
     tuning:
-      easy: { health: 1.661, strength: 0.668, prepare: 0.43 }
-      medium: { health: 2.323, strength: 0.557, prepare: 0.47 }
-      hard: { health: 1.93, strength: 0.766, prepare: 0.45 }
+      easy: { health: 1.592, strength: 0.672, prepare: 0.413 }
+      medium: { health: 2.172, strength: 0.565, prepare: 0.398 }
+      hard: { health: 1.919, strength: 0.767, prepare: 0.429 }
     next: ariadne
   - id: duel-minotaur
     part: 4
@@ -314,8 +314,8 @@ duels:
     technique: charge
     tuning:
       easy: { health: 2.42, strength: 0.596, prepare: 0.38 }
-      medium: { health: 2.45, strength: 0.781, prepare: 0.38 }
-      hard: { health: 2.78, strength: 0.948, prepare: 0.48 }
+      medium: { health: 2.461, strength: 0.747, prepare: 0.351 }
+      hard: { health: 2.803, strength: 0.91, prepare: 0.451 }
     next: way-out
   - id: duel-deucalion
     part: 5
@@ -323,9 +323,9 @@ duels:
     place: gate
     aids: []
     tuning:
-      easy: { health: 2.023, strength: 0.884, prepare: 0.32 }
+      easy: { health: 2.02, strength: 0.914, prepare: 0.326 }
       medium: { health: 1.796, strength: 1.553, prepare: 0.32 }
-      hard: { health: 1.93, strength: 2.515, prepare: 0.339 }
+      hard: { health: 1.861, strength: 2.732, prepare: 0.315 }
     next: naxos
 
 ending: black-sail

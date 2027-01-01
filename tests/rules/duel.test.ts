@@ -69,7 +69,7 @@ test('luck changes each blow by 15% at most, on both sides, and evens out', () =
   const preparing = { ...duel, opponent: { ...duel.opponent, preparing: true } };
   const cases = [
     { expected: attackDamage(duel), step: (seed: number) => heroAct({ ...duel, seed }, 'attack') },
-    { expected: blowTaken(duel, 2.7), step: (seed: number) => opponentAct({ ...preparing, seed }) },
+    { expected: blowTaken(duel, 2.6), step: (seed: number) => opponentAct({ ...preparing, seed }) },
   ];
   for (const { expected, step } of cases) {
     const blows = manyBlows(step);
@@ -185,9 +185,9 @@ test('choices change the start of the duel', () => {
   expect(nextTurn(start({ kind: 'full-bar', who: 'opponent' })).who).toBe('opponent');
   expect(start({ kind: 'less-energy', who: 'opponent' }).opponent.energy).toBe(-0.5);
   expect(start({ kind: 'less-health', who: 'opponent' }).opponent.health).toBe(149);
-  expect(start({ kind: 'more-health', who: 'hero' }).hero.health).toBe(215);
+  expect(start({ kind: 'more-health', who: 'hero' }).hero.health).toBe(205);
   const enraged = start({ kind: 'enraged' });
-  expect(attackDamage(enraged)).toBeCloseTo(((REF / 4) * 245) / (DEFENSE * 0.85));
+  expect(attackDamage(enraged)).toBeCloseTo(((REF / 4) * 245) / (DEFENSE * 0.9));
   expect(createDuel(setup({ bonusHealth: 0.1 })).hero.most).toBe(215);
 });
 
