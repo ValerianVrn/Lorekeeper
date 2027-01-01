@@ -12,6 +12,7 @@ import {
   recommendedLevel,
   recommendedPower,
   reference,
+  statParts,
   taleLevel,
   wear,
 } from '../../src/rules/stats.ts';
@@ -127,6 +128,33 @@ test('a monster of level 4 has more health than a human, who takes less from eac
   // The same duel, seen with less health and smaller blows
   const human = opponentStats({ style: 'heavy', nature: 'human' }, 4, tuning);
   expect(human).toMatchObject({ health: 165, defense: 212.3 * 1.8, strength: monster.strength });
+});
+
+test('the hero, the stars and the items add up to the number shown, for every hero', () => {
+  const everything = Object.values(greece.items);
+  for (const { profile } of Object.values(greece.heroes))
+    for (let level = 1; level <= 40; level++)
+      for (const lit of [{}, { kneeler: [0, 1, 2] }, allLit(level)])
+        for (const items of [[], everything.slice(0, 1), everything]) {
+          const stars = starStats(greece.constellations, lit);
+          const stats = heroStats(profile, level, stars);
+          const alone = heroStats(profile, level);
+          for (const stat of STATS) {
+            const parts = statParts(profile, level, stats, items, stat);
+            expect(parts.hero + parts.stars + parts.items).toBe(parts.total);
+            expect(parts.total).toBe(Math.round(wear(stats, level, items)[stat]));
+            expect([parts.hero, parts.stars]).toEqual([alone[stat], stars[stat]]);
+            if (items.length === 0) expect(parts.items).toBe(0);
+            for (const part of Object.values(parts)) expect(Number.isInteger(part)).toBe(true);
+          }
+        }
+  // A second item on the same stat counts half: 15 and 7.5
+  const two = [
+    { stat: 'strength', rarity: 'common' },
+    { stat: 'strength', rarity: 'common' },
+  ] as const;
+  const hero = heroStats('bold', 1);
+  expect(statParts('bold', 1, hero, two, 'strength')).toMatchObject({ stars: 0, items: 23 });
 });
 
 test('no gauge of the setup is full before level 29, with the best items and every star in one stat', () => {

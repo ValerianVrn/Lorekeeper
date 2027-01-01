@@ -79,6 +79,29 @@ export const heroStats = (profile: Profile, level: number, stars?: Stats): Stats
 export const wear = (stats: Stats, level: number, items: readonly StatItem[]): Stats =>
   byStat((stat) => stats[stat] + itemBonus(level, stat, items));
 
+export interface StatParts {
+  /** The hero at their level */
+  hero: number;
+  stars: number;
+  items: number;
+  /** The number shown: always the sum of the three, without half points */
+  total: number;
+}
+
+/** Where a stat comes from, as the hero setup shows it. `stats`: the hero with their stars, without items */
+export function statParts(
+  profile: Profile,
+  level: number,
+  stats: Stats,
+  items: readonly StatItem[],
+  stat: Stat,
+): StatParts {
+  const hero = Math.min(profileStat(profile, level, stat), stats[stat]);
+  // Only a second item on the same stat can bring a half
+  const added = Math.round(itemBonus(level, stat, items));
+  return { hero, stars: stats[stat] - hero, items: added, total: stats[stat] + added };
+}
+
 /** A point of stars always counts the same, so that no way through the map looks stronger */
 export function power(
   profile: Profile,

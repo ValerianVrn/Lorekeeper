@@ -1,13 +1,26 @@
 import { useState } from 'preact/hooks';
-import { Icon } from '../../art/icons.tsx';
+import { HEAD } from '../../art/figure.ts';
+import { Icon, OBJECTS, type ObjectId, StarGem } from '../../art/icons.tsx';
 import { FIGURES, PLACES } from '../../art/registry.tsx';
 import type { Preparation } from '../../battle.ts';
 import { greece, type LoadedBattle, ui } from '../../content.ts';
 import { levelOf, winsOf, worldOf } from '../../game.ts';
-import { DIFFICULTIES, type Difficulty, STATS, type Stats } from '../../rules/constants.ts';
+import {
+  DIFFICULTIES,
+  type Difficulty,
+  STATS,
+  type Stat,
+  type Stats,
+} from '../../rules/constants.ts';
 import { isOpen } from '../../rules/progress.ts';
 import { litPoints } from '../../rules/stars.ts';
-import { fullGauge, power, recommendedPower, wear } from '../../rules/stats.ts';
+import {
+  fullGauge,
+  power,
+  recommendedPower,
+  type StatParts,
+  statParts,
+} from '../../rules/stats.ts';
 import { thousands } from '../../texts.ts';
 import { useGame } from '../game.tsx';
 import { Laurels } from '../Laurels.tsx';
@@ -51,11 +64,13 @@ export function SetupScreen(props: Props) {
   const ability = greece.text(`${hero}.ability`);
   const profile = greece.heroes[episode.hero]?.profile ?? 'balanced';
   const worn = items.flatMap((id) => greece.items[id] ?? []);
-  const stats = wear(preparation.stats, level, worn);
+  const parts = (stat: Stat, stats = preparation.stats) =>
+    statParts(profile, level, stats, worn, stat);
+  const wornOn = (stat: Stat) => items.filter((id) => greece.items[id]?.stat === stat);
   const lit = litPoints(greece.constellations, worldOf(save, greece).stars);
 
   const full = fullGauge(level);
-  const share = (value: number) => `${Math.min(100, (100 * value) / full)}%`;
+  const share = (value: number, of: number) => `${Math.min(100, (100 * value) / of)}%`;
 
   return (
     <main class="setup">
@@ -96,20 +111,38 @@ export function SetupScreen(props: Props) {
         </button>
         <dl class="six">
           {STATS.map((stat) => {
-            const own = preparation.stats[stat];
-            const added = stats[stat] - own;
+            const { stars, items: added, total } = parts(stat);
+            const grown = before && preparation.stats[stat] > before[stat];
+            const last = grown ? parts(stat, before) : undefined;
             return (
-              <div key={stat} class={before && own > before[stat] ? 'grown' : ''}>
+              <div key={stat} class={grown ? 'grown' : ''}>
                 <dt>
                   <Icon name={stat} />
                   {ui(`stats.${stat}`)}
                   {added > 0 && <small> +{added}</small>}
                 </dt>
                 <dd>
-                  <output>{stats[stat]}</output>
+                  <output>{total}</output>
                   <span class="gauge" aria-hidden="true">
-                    <i style={{ width: share(own) }} />
-                    <i class="added" style={{ width: share(added) }} />
+                    <span
+                      class="filled"
+                      style={{
+                        width: share(total, full),
+                        '--last': last && share(last.total, full),
+                      }}
+                    >
+                      <i class="own" />
+                      {stars > 0 && (
+                        <i
+                          class="lit"
+                          style={{
+                            width: share(stars, total),
+                            '--last': last && share(last.stars, last.total),
+                          }}
+                        />
+                      )}
+                      {added > 0 && <i class="added" style={{ width: share(added, total) }} />}
+                    </span>
                   </span>
                 </dd>
               </div>
@@ -124,6 +157,9 @@ export function SetupScreen(props: Props) {
                   <Icon name={stat} />
                   {ui(`stats.${stat}`)}
                 </dt>
+                <dd class="amounts">
+                  <Amounts hero={episode.hero} of={parts(stat)} items={wornOn(stat)} />
+                </dd>
                 <dd>{ui(`setup.help.${stat}`, { ability })}</dd>
               </div>
             ))}
@@ -135,7 +171,8 @@ export function SetupScreen(props: Props) {
 
       <div class="setup-low">
         <p class="setup-mine">
-          <small>{ui('setup.power')}</small> <b>{thousands(power(profile, level, lit, worn))}</b>
+          <small>{ui('setup.power')}</small>{' '}
+          <b>{thousands(Math.round(power(profile, level, lit, worn)))}</b>
         </p>
         <fieldset class="difficulties" disabled={resuming}>
           <legend>{ui('setup.recommended')}</legend>
@@ -175,6 +212,48 @@ export function SetupScreen(props: Props) {
       </div>
       {reading && <PowerPage hero={episode.hero} onClose={() => read(false)} />}
     </main>
+  );
+}
+
+interface AmountsProps {
+  hero: string;
+  of: StatParts;
+  /** Those that add to this stat */
+  items: readonly string[];
+}
+
+/** What makes a stat, each part with its picture and the colour it has in the gauge. Nothing for what adds nothing */
+function Amounts({ hero, of: { hero: own, stars, items: added }, items }: AmountsProps) {
+  const Hero = FIGURES[hero];
+  return (
+    <>
+      <span class="own">
+        <svg
+          class="face"
+          viewBox={`${HEAD.x} ${HEAD.y} ${HEAD.width} ${HEAD.height}`}
+          preserveAspectRatio="xMidYMid slice"
+          aria-hidden="true"
+        >
+          {Hero && <Hero expression="determined" />}
+        </svg>
+        {greece.text(`heroes.${hero}.name`)} <b>{own}</b>
+      </span>{' '}
+      {stars > 0 && (
+        <span class="lit">
+          <StarGem />
+          <span class="hidden">{greece.text('map')}</span> <b>+{stars}</b>
+        </span>
+      )}{' '}
+      {added > 0 && (
+        <span class="added">
+          {items.map((id) => {
+            const Shape = OBJECTS[id as ObjectId];
+            return <Shape key={id} />;
+          })}
+          <span class="hidden">{ui('collection.items')}</span> <b>+{added}</b>
+        </span>
+      )}
+    </>
   );
 }
 

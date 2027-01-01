@@ -186,16 +186,32 @@
 .gauge {
   grid-column: 1 / -1;
   display: flex;
-  height: 5px;
+  height: 6px;
   margin-top: 0.3rem;
   border-radius: 3px;
   background: #ffffff1f;
   overflow: hidden;
 }
-.gauge i {
-  background: linear-gradient(90deg, #a85a30, #f0a35f);
+/* The hero at their level, the lit stars, then the items. A dark line between them: never the colour
+   alone. The smallest part can still be seen, and takes that room from the hero, not from the scale */
+.filled {
+  display: flex;
 }
-.gauge .added {
+.filled i {
+  flex: none;
+  box-sizing: border-box;
+  min-width: 6px;
+  border-left: 2px solid var(--ground);
+}
+.filled .own {
+  flex: 1;
+  border: 0;
+  background: linear-gradient(90deg, #a85a30, #e8924c);
+}
+.filled .lit {
+  background: #ffe3a0;
+}
+.filled .added {
   background: #8ec5ff;
 }
 .stat-help {
@@ -211,7 +227,8 @@
 }
 .stat-help div {
   display: grid;
-  grid-template-columns: 6rem 1fr;
+  grid-template-columns: auto 1fr;
+  column-gap: 0.6rem;
 }
 .stat-help dt {
   display: flex;
@@ -224,15 +241,64 @@
   height: 1.1rem;
 }
 .stat-help dd {
+  grid-column: 1 / -1;
   margin: 0;
 }
+/* What makes each stat, in the colours of its gauge */
+.stat-help .amounts {
+  grid-column: auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0 0.7rem;
+  font-variant-numeric: lining-nums;
+}
+.amounts > span {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+}
+.amounts b {
+  font-weight: 600;
+}
+.amounts .own {
+  color: #f0a35f;
+}
+.amounts .lit {
+  color: #ffe3a0;
+}
+.amounts .added {
+  color: #8ec5ff;
+}
+.amounts .face {
+  width: 1.25em;
+  height: 1.25em;
+  border-radius: 50%;
+  background: #6b3a20;
+}
+.amounts .object,
+.amounts .star-gem {
+  width: 1.1em;
+  height: 1.1em;
+}
 @media (prefers-reduced-motion: no-preference) {
-  .gauge i {
+  .filled,
+  .filled i {
     transition: width 0.3s ease-out;
+  }
+  /* Back from the map: the gold grows with the number */
+  .six .grown :is(.filled, .lit) {
+    animation: filled 1.2s ease-out;
   }
   .six .grown output {
     display: inline-block;
     animation: grown 1.8s ease-out;
+  }
+}
+@keyframes filled {
+  from {
+    width: var(--last);
   }
 }
 @keyframes grown {
@@ -707,7 +773,8 @@
     inset: 0 auto auto calc(100% + 2 * var(--u));
     grid-auto-rows: var(--row);
     gap: 0;
-    width: calc(38 * var(--u));
+    /* One line for each description, up to the items */
+    width: min(50 * var(--t), 100vw - 84 * var(--u));
     margin: 0;
     padding: 0 calc(1.6 * var(--u));
     border-left-width: 3px;
@@ -717,7 +784,13 @@
   }
   .stat-help div {
     display: flex;
-    align-items: center;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .stat-help .amounts {
+    order: 1;
+    justify-content: flex-start;
+    gap: 0 0.9em;
   }
   .stat-help dt {
     position: absolute;
@@ -845,6 +918,10 @@
   .setup-stats,
   .slots {
     align-self: center;
+  }
+  /* The descriptions take two lines there */
+  .setup-stats {
+    --row: max(8.4 * var(--u), 7 * var(--t));
   }
   .setup-back > .setup-figure {
     inset-inline: calc(50% - 39 * var(--u)) auto;

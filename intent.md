@@ -74,7 +74,7 @@ Gameplay is told in a few words with an icon, as in most games, never in a sente
 
 ## Explaining the game
 
-In the hero setup, each stat shows in blue what the items add, and a visible « i » describes the stats without numbers. On the map, each star says what it gives. A guide, « Comment jouer », lists every stat, action and icon; it opens from the hero setup, a duel and the settings. The first duel introduces the actions one at a time.
+In the hero setup, each stat shows in blue what the items add, its gauge shows what comes from the hero, the stars and the items, and a visible « i » describes the stats and gives these three amounts. On the map, each star says what it gives. A guide, « Comment jouer », lists every stat, action and icon; it opens from the hero setup, a duel and the settings. The first duel introduces the actions one at a time.
 
 ## Endings and rewards
 
