@@ -16,6 +16,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - The level of a tale follows the number of other tales finished, in any mythology, so that any tale can be the next one and stays a challenge. The first win at a difficulty fixes its level for good, and Easy never asks for more than the player has. « Jouer » shows the level. The save has a new format, which reads the older ones
 - The power of a hero has its own page: why this hero has it, when to use it and what it does. It opens once in a duel, and again from the hero setup and the pause. Its button is gold and glows at the best moment. The power of Thésée is now called « Coup pour coup »
 - Thésée holds the club of Périphétès on the road, from the Isthmus to the river before Athens, and swings it in his duels
+- Design of lot 2e: twelve Greek constellations instead of points, each opened by a tale
 - Design of lot 2d: six techniques learned from tales, opponents with a habit, and a duel won by reaching Méduse. First decisions for the constellations of lot 2e
 - Design of lots 2b and 2c: the power of a hero, the club of Thésée, and the level of tales that follows the player
 - Orphée aux Enfers, the first story episode: the wedding and its torch, the snake, cape Ténare, Cerbère, the song before Hadès, the walk back up, five clues, six cards and the Lyre d'Orphée. The cycle Amours mythiques has its poster

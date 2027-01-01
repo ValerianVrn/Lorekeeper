@@ -1,6 +1,6 @@
 # Mockups
 
-**Start with `full-path.html`**: the latest drawing of every screen. The files below are older; their characters and scenery are still references, their screen layouts are not. `techniques-and-sky.html` is approved only for « A hero's power, and why » and « Thésée keeps the club » (lot 2b); its techniques and its sky are replaced by `lot-2d/` (techniques, to build with `docs/lot-2d.md`) and `lot-2e/` (constellations and hero setup, not to build yet). Those two use `game.css`, a copy of the game's styles, and its fonts after `npm install`. `orpheus.html` is the latest for story episodes, and holds the approved drawings of Orphée, Eurydice, Hadès and Perséphone.
+**Start with `full-path.html`**: the latest drawing of every screen. The files below are older; their characters and scenery are still references, their screen layouts are not. `techniques-and-sky.html` is approved only for « A hero's power, and why » and « Thésée keeps the club » (lot 2b); its techniques and its sky are replaced by `lot-2d/` (techniques, to build with `docs/lot-2d.md`) and `lot-2e/` (constellations and hero setup, to build with `docs/lot-2e.md`). Those two use `game.css`, a copy of the game's styles, and its fonts after `npm install`. `orpheus.html` is the latest for story episodes, and holds the approved drawings of Orphée, Eurydice, Hadès and Perséphone.
 
 Approved mockups from the design canvas, 2026-12-23. They are **reference drawings**, not game code: port their SVG into Preact components as described in `docs/art-direction.md`.
 

@@ -68,6 +68,14 @@ _Avoid_: Ability (it belongs to one protagonist), skill
 The way of fighting particular to one opponent, which some techniques answer and one cannot.
 _Avoid_: Style (shared by several opponents), pattern
 
+**Constellation**:
+A part of the Greek map of stars, opened by one tale, which gives an ability once complete.
+_Avoid_: Sky, tree
+
+**Star**:
+A lasting stat increase, two of which are given by each level, lit beside another one on the map.
+_Avoid_: Point (until lot 2e), node
+
 **Goal**:
 What wins a duel: beating the opponent, or something else, such as reaching them.
 

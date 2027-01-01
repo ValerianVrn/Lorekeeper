@@ -150,7 +150,7 @@ techniques:
   charge:
     name: Charge
     short: Charge
-    effect: "Coup 2 fois plus fort, garde ouverte"
+    effect: "Coup × 2, garde ouverte"
     used: "Tu fonces, tête baissée."
   gaze:
     name: Regard de pierre
@@ -160,7 +160,7 @@ techniques:
   song:
     name: Chant d’Orphée
     short: Chant
-    effect: "Annule son grand coup, sans prendre le tour"
+    effect: "Annule son grand coup, tour gratuit"
     used: Ton chant apaise sa colère. À toi encore.
 aids:
   ambrosia:

@@ -2,7 +2,7 @@
 
 A free web RPG to learn the world's mythologies by playing them: illustrated scenes, choices, duels, items and a card collection.
 
-**Current stage: lots 2b, 2c and 2d are built and wait for the author to play them** (`docs/roadmap.md`). Lots 2e (constellations) and 2f (weapons) are still being designed: build nothing of them. Lot 3 comes after them.
+**Current stage: lot 2e, constellations, is to build** from `docs/lot-2e.md`, approved by the author. Lots 2b, 2c and 2d are built (`docs/roadmap.md`). Lot 2f (weapons) is still being designed: build nothing of it. Lot 3 comes after them.
 
 ## Key documents
 
@@ -29,6 +29,20 @@ To make an episode, use the `make-episode` skill; for a new mythology, `new-myth
 - Every animation stops under `prefers-reduced-motion` and the in-game setting.
 - No AI calls or API keys in the game.
 - Creating, changing or deleting an Azure resource always needs the author's confirmation.
+
+## Before showing or merging anything the player sees
+
+This holds for the game, drawings and proposals, in every session. Check each text and screen against this list:
+
+1. No « tu » and no order outside the story
+2. Gameplay texts are a few words with an icon, no sentence
+3. What is locked or unknown is grey with a padlock
+4. A screen says whom or what it is about: a face, a name or an icon
+5. A new drawing starts from the real screen of the game, and loses nothing of it
+6. The same thing has the same name, icon and colour everywhere (`GLOSSARY.md`, « Comment jouer »)
+7. What the lot changes elsewhere: search the abilities, items and techniques already decided (`docs/greek-cycles.md`, `docs/lot-*.md`) that touch the same rule
+
+When the author corrects something that could happen again, add it here in the same pull request.
 
 ## Git flow for this project
 
