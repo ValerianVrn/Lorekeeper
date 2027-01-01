@@ -23,7 +23,7 @@
   tale: theseus-minotaur
   ability: choose-again
   figure: ariadne
-  name-shift: -20
+  name-shift: -26
   stars:
     - { stat: cunning, x: 262, y: 490 }
     - { stat: divine, x: 203, y: 497 }

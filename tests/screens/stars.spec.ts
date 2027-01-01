@@ -146,11 +146,12 @@ test('on the whole map, a tap in the middle of a figure opens it, and no name is
     const low = box(document.querySelector('.star-low')).top;
     const stars = [...document.querySelectorAll('.star-dot, .closed-star')].map(box);
     return [...document.querySelectorAll('.constellation-name tspan')].flatMap((line) => {
-      const { left, right, top, bottom } = box(line);
+      const { left, right, top: above, bottom: under, height } = box(line);
+      // The letters alone: a font keeps empty room above and under them, not the same in every engine
+      const [top, bottom] = [above + 0.2 * height, under - 0.2 * height];
       const cut = left < 0 || right > innerWidth || top < 0 || bottom > low;
       const covers = stars.some(
-        (star) =>
-          star.left < right && star.right > left && star.top < bottom - 2 && star.bottom > top + 2,
+        (star) => star.left < right && star.right > left && star.top < bottom && star.bottom > top,
       );
       return cut || covers ? [line.textContent] : [];
     });
