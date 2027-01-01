@@ -36,7 +36,8 @@ test('the power opens its page before the first turn it can be used, once', asyn
   await page.waitForTimeout(500);
   expect(await page.locator('.lives').innerHTML()).toBe(lives);
   await button(page, 'Compris').click();
-  await expect(power).toHaveCount(0);
+  // A closed dialog is hidden just before the game keeps that it was read: gone, it is kept
+  await expect(page.locator('.power-page')).toHaveCount(0);
   // Then the first lesson on the other actions
   await expect(page.getByText('But : Atteindre Méduse')).toBeVisible();
   await page.reload();
@@ -96,7 +97,9 @@ test('the button of the power says when it rests, when it is ready, and its best
     const kind = /\b(rest|ready|best)\b/.exec((await power.getAttribute('class')) ?? '')?.[1] ?? '';
     seen[kind] = await border();
     if (kind === 'best') await expect(power).toContainText('c’est le meilleur moment');
-    if (kind === 'rest') await button(page, 'Se protéger').click();
+    // Used once to see it rest, then kept: its best moment comes with the next big blow, whatever the draw
+    if (kind === 'rest' || (kind === 'ready' && seen.rest !== undefined))
+      await button(page, 'Se protéger').click();
     else await power.click();
     await page
       .locator('.duel:not(.choosing)')
