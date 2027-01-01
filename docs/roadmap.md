@@ -50,9 +50,103 @@ The whole Minotaur episode, in three rounds: the tale and its screens; then rule
 
 **Answers still open** are with the questions of lot 2, below.
 
-### Lot 2d: approved, being built
+### Lot 2d: ready, to be played by the author
 
-Defined in `docs/lot-2d.md`. The author asked for it to start before playing 2b and 2c; their remarks on those come first if they touch the same screens.
+Defined in `docs/lot-2d.md`, whose rules are now in `spec.md` (3.8 and « Saves »), `docs/screens.md` and `docs/greek-cycles.md`. Everything is on `develop`: the six techniques, the habit of each opponent, the way to Méduse, the choice before a duel, the row of tiles, and the new format of save. Every limit of balance holds.
+
+**What to play**
+
+- La route d'Athènes as a new player, in a private window: Ruade after Sciron, Prise du lutteur after Cercyon, Marteau de Procuste after Procuste. From the third one, the tiles beside the hero can be tapped
+- Méduse, which opens after two tales: she is reached, not beaten
+- Your own save: it already has the techniques of the tales you finished
+- `?niveau=9` or `?niveau=12` for Medium and Hard, with five techniques. The sixth comes from Orphée aux Enfers
+- Lose once, on purpose: the announcement comes back, and the list then says how this opponent fights
+
+**What to judge**
+
+- Is choosing two techniques fun, or a chore? Does the choice change how a duel is played?
+- Is reaching Méduse better than beating her asleep?
+- Which techniques stay?
+- Is the habit of each opponent felt, in Easy too?
+
+**Settled alone** (easy to change)
+
+- « Sangles » became **« Marteau de Procuste »** (`hammer`, « Marteau » on its tile), with the same effect: the texts read on Procuste speak of a bed and a hammer, never of straps. The straps of the bed stay in the scene, as an invented detail.
+- Three techniques are not as strong, or as weak, as the starting values. Ruade and Regard de pierre have a blow of 0.8 instead of 0.5 and 0.2, because they won nothing otherwise. The slowing one has 0.8 instead of 0.3 but lasts one turn of the opponent instead of two: with two, pairs won up to 100% of the Hard duels against the Minotaur.
+- What a style only added in Hard belongs to one opponent now. So Taurus and Méduse no longer strike twice, Deucalion no longer gives back an attack on his guard, and Périphétès no longer prepares a second big blow.
+- Techniques neither use nor gain from the Vin de Maron, and the effects of items are for the four actions only. Against Taurus, Charge is worth an attack, and leaves the hero open all the same. Against Deucalion, the Chant is lost, but still does not use the turn.
+- « Efficace » is written for two techniques at most by opponent: those that answer the habit and help in the automated duels.
+- The way to Méduse is 60 steps, so that even a small blow makes one.
+- An opponent counts as met at the end of a first duel, won or lost. Nobody is met yet in an older save, since the habits are new.
+- After a defeat, the announcement comes back only when there is another technique to choose.
+- A used object stays in the row, dull, as a used technique does.
+- On a phone, the picture of the Cercyon scene is a little smaller, to leave room for the card.
+
+**Open**
+
+- Nothing is blocked. The margins are thin in places: a pair wins 94% against Taurus and the Minotaur in Hard (limit 95), and some careful results sit on their limit of 55%. Six more techniques, or new items, will ask to tune again.
+- Prise du lutteur does little against an opponent who never takes a guard: 0 to 2 points alone. It is at its best against Deucalion, 11 points.
+- Against Procuste, the pairs with the Chant gain as much as the one that answers his guard, because a trick already avoids it.
+- The automated good player follows a few written rules, not perfect play: a real player may find better uses.
+
+**Results of the balance, without any technique.** Share of 1,000 automated duels won, from the worst to the best, over every path of answers and the five tale levels together:
+
+| Player | Duel | Easy | Medium | Hard |
+|---|---|---|---|---|
+| Careful (limits 95 to 100, 80 to 97, 55 to 85) | Périphétès | 100 | 83 to 91 | 59 to 80 |
+|  | Sciron | 97 to 98 | 86 to 90 | 65 to 70 |
+|  | Procuste | 100 | 87 to 96 | 59 to 84 |
+|  | Taurus | 96 to 100 | 81 to 96 | 55 to 82 |
+|  | The Minotaur | 99 to 100 | 83 to 96 | 55 to 76 |
+|  | Deucalion | 99 to 100 | 88 to 90 | 63 to 70 |
+|  | Méduse | 99 to 100 | 84 to 94 | 58 to 72 |
+| Distracted (60 to 95, 25 to 65, 5 to 50) | Périphétès | 71 to 88 | 44 to 61 | 13 to 30 |
+|  | Sciron | 65 to 72 | 27 to 38 | 8 to 12 |
+|  | Procuste | 72 to 81 | 29 to 44 | 5 to 12 |
+|  | Taurus | 73 to 87 | 27 to 51 | 12 to 24 |
+|  | The Minotaur | 65 to 90 | 28 to 53 | 5 to 19 |
+|  | Deucalion | 80 to 86 | 35 to 41 | 14 to 17 |
+|  | Méduse | 63 to 81 | 38 to 58 | 11 to 24 |
+| Only attacks (at most 80, 35, 10) | Périphétès | 22 to 67 | 0 to 14 | 0 |
+|  | Sciron | 57 to 77 | 12 to 31 | 1 to 8 |
+|  | Procuste | 35 to 76 | 0 to 4 | 0 |
+|  | Taurus | 9 to 77 | 0 to 25 | 0 to 6 |
+|  | The Minotaur | 22 to 74 | 4 to 17 | 0 |
+|  | Deucalion | 47 to 72 | 6 to 9 | 0 to 1 |
+|  | Méduse | 8 to 67 | 1 to 28 | 0 |
+| Careful, turns (6 to 16) | Périphétès | 10.6 to 11.4 | 7.8 to 8.3 | 9.4 to 9.8 |
+|  | Sciron | 10.1 to 10.9 | 11.6 to 12.8 | 9.7 to 10.6 |
+|  | Procuste | 11.4 to 12.2 | 7.2 to 8.0 | 8.0 to 8.3 |
+|  | Taurus | 9.7 to 10.8 | 10.6 to 13.1 | 9.8 to 11.3 |
+|  | The Minotaur | 10.3 to 12.5 | 9.4 to 11.6 | 9.1 to 11.5 |
+|  | Deucalion | 12.4 to 14.1 | 11.5 to 13.8 | 12.9 to 14.5 |
+|  | Méduse | 10.4 to 13.7 | 8.5 to 10.5 | 7.4 to 9.0 |
+
+Around it, where a new player meets the duel, then at tale level 20:
+
+| Duel | Careful in Hard, three levels under | Weakest one-stat build in Medium (at least 30) |
+|---|---|---|
+| Périphétès | 0 · 16 to 20 | 70 · 72 |
+| Sciron | 0 · 19 to 24 | 60 · 59 |
+| Procuste | 8 to 9 · 28 to 45 | 82 · 81 |
+| Taurus | 0 · 4 to 14 | 31 · 35 |
+| The Minotaur | 0 · 5 to 18 | 62 · 47 |
+| Deucalion | 9 to 11 · 34 to 36 | 78 · 83 |
+| Méduse | 4 to 16 · 22 to 42 | 57 · 60 |
+
+**With techniques**, the careful player in Hard, over the fifteen pairs, every path, where the duel is met and at tale level 20. The first three columns are averages, the others the worst case, in points:
+
+| Duel | None wins | Best pair | Weakest pair | Most won (at most 95) | Least gain of the best (at least 8) | Least gap between best and worst (at least 8) | Worst pair against none (at least −3) |
+|---|---|---|---|---|---|---|---|
+| Périphétès | 69 | Charge + Regard, +19 | Prise + Charge, +8 | 92 | 16 | 9 | 6 |
+| Sciron | 67 | Marteau + Regard, +22 | Ruade + Prise, +2 | 90 | 21 | 20 | 1 |
+| Procuste | 71 | Charge + Chant, +13 | Ruade + Marteau, +3 | 93 | 9 | 9 | -1 |
+| Taurus | 68 | Regard + Chant, +17 | Ruade + Marteau, +2 | 94 | 14 | 15 | -2 |
+| The Minotaur | 64 | Marteau + Chant, +27 | Ruade + Prise, +1 | 94 | 21 | 20 | 1 |
+| Deucalion | 65 | Prise + Regard, +16 | Ruade + Chant, +3 | 82 | 15 | 12 | 2 |
+| Méduse | 65 | Marteau + Charge, +19 | Ruade + Regard, +0 | 89 | 11 | 10 | 0 |
+
+No technique is in the best pair of all seven duels, and each is in a pair that helps.
 
 ### Lot 2e: decided so far, not to build
 
@@ -180,7 +274,7 @@ Save codes and reports have their own lot, just before the public release.
 
 **Questions for the author.** Nothing is blocked.
 
-- Does a duel against Méduse asleep, whose snakes fight for her, feel right (`content/greek/09-medusa/episode.md`)?
+- ~~Does a duel against Méduse asleep feel right?~~ Answered by lot 2d: she is reached instead of beaten.
 - From lot 1b: the way to Hard is shorter now that there are other tales; is it right? Should a defeat in Hard still start the tale again?
 - Orphée is open from the start, and a new player may begin with it, before the game has taught a duel. It works; is it wanted?
 

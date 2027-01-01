@@ -50,6 +50,9 @@ Mythology → **cycle** → **episode**.
 - Four actions: **Attack** (Force), **Trick** (Ruse: a stronger next attack; being hurt first halves the bonus), **Protect** (Défense) and the protagonist's **ability** (Divin), which must recharge.
 - The opponent's moves are hidden. They spend a turn preparing a big blow, which the text hints at without naming it.
 - A guard cancels the bonus of a trick: it is better to wait until it is lowered.
+- **Techniques** are moves learned in the tales. They belong to the player, whoever the protagonist is: two are taken into a duel, and each works once. They can change before each duel.
+- Each opponent has a **habit**, which some techniques answer and one cannot.
+- A duel can have another goal than beating the opponent, when the myth asks for it: Méduse is reached, asleep.
 - Both fighters' health is shown with the same colours, so that they can be compared. Human opponents have about the hero's health and resist blows better; monsters have more.
 - What a defeat costs depends on the difficulty:
 

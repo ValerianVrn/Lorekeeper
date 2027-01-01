@@ -2,6 +2,8 @@
 
 Approved by the author on 2027-01-01. This file says what to build; when a part is built, its rules move to `spec.md`, `docs/screens.md` and `docs/greek-cycles.md` in the same pull request.
 
+Built on 2027-01-01. The rules are now in those files, which are right if this one disagrees: « Sangles » became « Marteau de Procuste », and some values changed. The results, what was settled and what is open are in `docs/roadmap.md`.
+
 It is a **trial**: six techniques, in the seven duels that exist. After playing, the author keeps, changes or drops the idea. About twelve are planned for Greece later.
 
 Drawings, in `docs/art/mockups/lot-2d/`: `face.html` is the screen before a duel; `duel.html` shows the row of tiles, the way to Méduse and the card of a new technique (its screen before the duel is replaced by `face.html`). The numbers in them are not those of the game, and where a word differs, this file is right.

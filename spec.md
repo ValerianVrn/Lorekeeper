@@ -17,7 +17,7 @@ A game where adding an episode, a cycle or a mythology is **content work only**:
 | 2 | La route d'Athènes, Méduse, Orphée aux Enfers, made with section 4 exactly as written | Progression, story episodes, and the quality of the recipe |
 | 2b | The power of a hero explained, and Thésée's club | Is the power clear? |
 | 2c | The level of tales follows the player, and duels are fair at every level | Is the next tale still a challenge? |
-| 2d | A trial of six techniques, opponents with habits, and a duel whose goal is to reach Méduse: `docs/lot-2d.md` | Is choosing two techniques fun? Does it change how a duel is played? |
+| 2d | A trial of six techniques, opponents with habits, and a duel whose goal is to reach Méduse: 3.8 | Is choosing two techniques fun? Does it change how a duel is played? |
 | 2e | Constellations instead of points, and a lighter hero setup. What is decided is in `docs/roadmap.md`; not defined in detail yet | To define with the author |
 | 2f | Weapons that change a normal attack. Not designed yet | To define with the author |
 | Audio | After lot 2f: music for each mythology, places and duels, and sound effects, from real recordings with a free licence. Until then the game is silent, without sound settings | Does sound add something? |
@@ -213,7 +213,7 @@ The abilities of the other heroes are not simulated yet.
 **What lot 2d found:**
 
 - Stopping or emptying the energy of the opponent for one turn only moves their blow: with a blow of × 0.2 or 0.5, Ruade and Regard de pierre gained nothing, as the first try at the Lyre d'Orphée (3.7). At × 0.8 they are worth about 10 points.
-- Marteau de Procuste over two turns won up to 33 points against the Minotaur, and 99% of the duels: one turn is enough.
+- Marteau de Procuste over two turns won up to 33 points against the Minotaur, and up to 100% of the duels: one turn is enough.
 - A technique must replace an attack or a guard, not a trick, which is worth more than Prise du lutteur.
 
 ## 4. Making an episode
