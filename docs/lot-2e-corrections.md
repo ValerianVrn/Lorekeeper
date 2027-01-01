@@ -1,6 +1,6 @@
 # Lot 2e, corrected after the author played it
 
-Approved by the author on 2027-01-01 (questions 233 to 235). Three corrections: the hero setup, the name of an ability, and the figures of two constellations.
+Approved by the author on 2027-01-01 (questions 233 to 235), and **built**. Its rules are now in `spec.md` (3.9 and « Explaining the game »), `docs/screens.md` and `docs/greek-cycles.md`: where a word differs, they are right. What was settled while building is in `docs/roadmap.md`: a full gauge is worth 2 × (130 + 17 × level), and eight stars are up to 5 units away from the tables below. Three corrections: the hero setup, the name of an ability, and the figures of two constellations.
 
 Drawings: `docs/art/mockups/lot-2e/hero-setup.html`, the setup on a computer then on a phone, and `docs/art/mockups/lot-2e/real-constellations.svg`, already corrected for the two figures. Where a word differs, this file is right.
 

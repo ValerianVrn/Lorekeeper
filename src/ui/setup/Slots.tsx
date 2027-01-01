@@ -1,3 +1,4 @@
+import type { ComponentChildren } from 'preact';
 import { useState } from 'preact/hooks';
 import { Icon, type IconName, OBJECTS, type ObjectId } from '../../art/icons.tsx';
 import type { Preparation } from '../../battle.ts';
@@ -17,7 +18,7 @@ interface Props {
 
 type Open = { kind: 'item' | 'consumable'; index: number };
 
-/** What the hero carries: items first, then the consumables. Icons and numbers, names for a screen reader */
+/** What the hero carries: items first, then the consumables. The sheet of each says what it does */
 export function Slots({ episode, preparation, onChange }: Props) {
   const world = worldOf(useGame().save, greece);
   const { level, abilities, items, consumables } = preparation;
@@ -29,91 +30,74 @@ export function Slots({ episode, preparation, onChange }: Props) {
   const close = () => setOpen(undefined);
   return (
     <>
-      <ul class="slots">
+      <ul class={all + CONSUMABLES_PER_RUN > 5 ? 'slots many' : 'slots'}>
         {Array.from({ length: all }, (_, index) => {
           const id = items[index];
           const item = id ? greece.items[id] : undefined;
           // One more from the map leaves those of the levels as they are
           const from = SLOT_LEVELS[index - (all - SLOT_LEVELS.length)] ?? 0;
+          const openSheet = () => setOpen({ kind: 'item', index });
           if (index >= slots)
             return (
-              <li key={index} class="slot locked">
-                <Icon name="lock" />
-                <small>{ui('setup.slot-locked', { level: from })}</small>
+              <li key={index}>
+                <Gear kind="locked" picture={<Icon name="lock" />}>
+                  <small>{ui('setup.slot-locked', { level: from })}</small>
+                </Gear>
               </li>
             );
-          if (!id || !item) {
+          if (!id || !item)
             // The slots fill from the left
-            if (!free || index > items.length)
-              return (
-                <li key={index} class="slot free">
-                  <Icon name="add" />
-                  <span class="hidden">{ui('setup.slot-empty')}</span>
-                </li>
-              );
             return (
               <li key={index}>
-                <SlotButton
+                <FreeGear
                   icon="add"
                   label={ui('setup.choose-item')}
-                  onOpen={() => setOpen({ kind: 'item', index })}
+                  onOpen={free && index === items.length ? openSheet : undefined}
                 />
               </li>
             );
-          }
           const value = itemBonus(level, item.stat, [item]);
           const Shape = OBJECTS[id as ObjectId];
           return (
             <li key={index}>
-              <button
-                type="button"
-                class={`slot rarity ${item.rarity}`}
-                aria-haspopup="dialog"
-                onClick={() => setOpen({ kind: 'item', index })}
+              <Gear
+                kind={`rarity ${item.rarity}`}
+                picture={<Shape />}
+                label={`${greece.text(`items.${id}.name`)}, ${bonus(item, value)}`}
+                onOpen={openSheet}
               >
-                <Shape />
-                <span class="hidden">
-                  {greece.text(`items.${id}.name`)}, {bonus(item, value)}
-                </span>
-                <small aria-hidden="true">
-                  <Icon name={item.stat} />+{value}
+                <Name of={`items.${id}`} />
+                <small>
+                  <Icon name={item.stat} />
+                  <span class="long">{ui(`stats.${item.stat}`)}</span> +{value}
                 </small>
-              </button>
+              </Gear>
             </li>
           );
         })}
         {Array.from({ length: CONSUMABLES_PER_RUN }, (_, index) => {
           const id = consumables[index];
-          if (!id) {
-            if (index > consumables.length || stock(world, consumables).length === 0)
-              return (
-                <li key={`aid-${index}`} class="slot free aid-slot">
-                  <Icon name="flask" />
-                  <span class="hidden">{ui('setup.slot-empty')}</span>
-                </li>
-              );
-            return (
-              <li key={`aid-${index}`} class="aid-slot">
-                <SlotButton
-                  icon="flask"
-                  label={ui('setup.choose-consumable')}
-                  onOpen={() => setOpen({ kind: 'consumable', index })}
-                />
-              </li>
-            );
-          }
+          const openSheet = () => setOpen({ kind: 'consumable', index });
+          const some = index === consumables.length && stock(world, consumables).length > 0;
           const Shape = OBJECTS[id as ObjectId];
           return (
             <li key={`aid-${index}`} class="aid-slot">
-              <button
-                type="button"
-                class="slot"
-                aria-haspopup="dialog"
-                onClick={() => setOpen({ kind: 'consumable', index })}
-              >
-                <Shape />
-                <span class="hidden">{greece.text(`aids.${id}.name`)}</span>
-              </button>
+              {id ? (
+                <Gear
+                  kind="aid"
+                  picture={<Shape />}
+                  label={greece.text(`aids.${id}.name`)}
+                  onOpen={openSheet}
+                >
+                  <Name of={`aids.${id}`} />
+                </Gear>
+              ) : (
+                <FreeGear
+                  icon="flask"
+                  label={ui('setup.choose-consumable')}
+                  onOpen={some ? openSheet : undefined}
+                />
+              )}
             </li>
           );
         })}
@@ -148,16 +132,54 @@ export function Slots({ episode, preparation, onChange }: Props) {
   );
 }
 
-const SlotButton = (props: { icon: IconName; label: string; onOpen: () => void }) => (
-  <button
-    type="button"
-    class="slot empty"
-    aria-haspopup="dialog"
-    aria-label={props.label}
-    onClick={props.onOpen}
-  >
-    <Icon name={props.icon} />
-  </button>
+interface GearProps {
+  /** Its state, or its rarity */
+  kind: string;
+  picture: ComponentChildren;
+  /** What a screen reader says, when it is more than what is shown */
+  label?: string;
+  /** Opens its sheet. Left out when there is nothing to choose */
+  onOpen?: (() => void) | undefined;
+  children?: ComponentChildren;
+}
+
+/** One thing the hero carries: a tile, and its words beside or under it */
+function Gear({ kind, picture, label, onOpen, children }: GearProps) {
+  const inside = (
+    <>
+      {label && <span class="hidden">{label}</span>}
+      <span class="tile">{picture}</span>
+      {children && (
+        <span class="gear-words" aria-hidden={label ? true : undefined}>
+          {children}
+        </span>
+      )}
+    </>
+  );
+  if (!onOpen) return <div class={`gear ${kind}`}>{inside}</div>;
+  return (
+    <button type="button" class={`gear ${kind}`} aria-haspopup="dialog" onClick={onOpen}>
+      {inside}
+    </button>
+  );
+}
+
+/** A free place: dashed when something can be put there, dull when there is nothing to put */
+const FreeGear = (props: { icon: IconName; label: string; onOpen: (() => void) | undefined }) => (
+  <Gear
+    kind={props.onOpen ? 'empty' : 'none'}
+    picture={<Icon name={props.icon} />}
+    label={props.onOpen ? props.label : ui('setup.slot-empty')}
+    onOpen={props.onOpen}
+  />
+);
+
+/** The full name where there is room, the short one under a tile of the phone */
+const Name = ({ of }: { of: string }) => (
+  <b>
+    <span class="long">{greece.text(`${of}.name`)}</span>
+    <span class="short">{greece.text(`${of}.short`)}</span>
+  </b>
 );
 
 const bonus = ({ stat }: StatItem, value: number) =>

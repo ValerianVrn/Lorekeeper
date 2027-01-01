@@ -1,6 +1,6 @@
 # Lot 2e: constellations
 
-Approved by the author on 2027-01-01, and **built**. Its rules are now in `spec.md`, `docs/screens.md` and `docs/greek-cycles.md`: where a word differs, they are right. What was settled while building is in `docs/roadmap.md`. The author then corrected the hero setup, the name of « Demi-tour », first called « Fil d'Ariane » like the thread of the duel, and two figures: `docs/lot-2e-corrections.md`.
+Approved by the author on 2027-01-01, and **built**. Its rules are now in `spec.md`, `docs/screens.md` and `docs/greek-cycles.md`: where a word differs, they are right. What was settled while building is in `docs/roadmap.md`. The author then corrected, and it is built too, the hero setup, the name of « Demi-tour », first called « Fil d'Ariane » like the thread of the duel, and two figures: `docs/lot-2e-corrections.md`.
 
 Drawing: `docs/art/mockups/lot-2e/constellations.html`, the hero setup and the map, where stars can be lit. The numbers in it are not those of the game, and where a word differs, this file is right. The reasons are in ADR 0013 and ADR 0014.
 

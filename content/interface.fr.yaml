@@ -245,11 +245,11 @@ setup:
   put-back: Laisser la place libre
   # Under a locked difficulty
   after: "après {difficulty}"
-  slot-locked: "niv. {level}"
+  slot-locked: "niveau {level}"
   bonus: "{stat} +{value}"
   recommended: Puissance conseillée
   begin: Commencer
-  power: puissance {power}
+  power: Puissance
   resume: Reprendre le duel
   # What rare and unique items do, once in each duel
   item-effect:

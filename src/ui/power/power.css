@@ -98,14 +98,14 @@
 }
 
 /* In a line of text: the guide and the hero setup */
-:is(.guide, .banner) .power-step > .icon {
+:is(.guide, .setup-power) .power-step > .icon {
   display: none;
 }
-:is(.guide, .banner) .power-step > span {
+:is(.guide, .setup-power) .power-step > span {
   display: flex;
   gap: 0.35em;
 }
-:is(.guide, .banner) .power-step > span > .icon {
+:is(.guide, .setup-power) .power-step > span > .icon {
   width: 1.1em;
   height: 1.1em;
 }

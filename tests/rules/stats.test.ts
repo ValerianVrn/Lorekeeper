@@ -1,8 +1,9 @@
 import { expect, test } from 'vitest';
 import { greece } from '../../src/content.ts';
-import { PROFILES } from '../../src/rules/constants.ts';
+import { PROFILES, STATS } from '../../src/rules/constants.ts';
 import { starPoints, starStats, starsAt } from '../../src/rules/stars.ts';
 import {
+  fullGauge,
   heroStats,
   itemSlots,
   opponentLevel,
@@ -14,7 +15,7 @@ import {
   taleLevel,
   wear,
 } from '../../src/rules/stats.ts';
-import { lightEvenly } from '../duels/stars.ts';
+import { lightEvenly, lightFirst } from '../duels/stars.ts';
 
 const sandals = { stat: 'speed', rarity: 'common' } as const;
 const PROFILE_IDS = Object.keys(PROFILES) as (keyof typeof PROFILES)[];
@@ -126,4 +127,22 @@ test('a monster of level 4 has more health than a human, who takes less from eac
   // The same duel, seen with less health and smaller blows
   const human = opponentStats({ style: 'heavy', nature: 'human' }, 4, tuning);
   expect(human).toMatchObject({ health: 165, defense: 212.3 * 1.8, strength: monster.strength });
+});
+
+test('no gauge of the setup is full before level 29, with the best items and every star in one stat', () => {
+  expect(fullGauge(9)).toBe(566);
+  // Only these can be lit: the others wait for their tales
+  const open = greece.constellations.filter(({ ability }) => ability);
+  for (const [hero, { profile }] of Object.entries(greece.heroes)) {
+    if (!profile) continue;
+    for (let level = 1; level < 29; level++)
+      for (const stat of STATS) {
+        const stars = starStats(greece.constellations, lightFirst(open, starsAt(level), stat));
+        const items = Object.values(greece.items)
+          .filter((item) => item.stat === stat && (item.heroes?.includes(hero) ?? true))
+          .slice(0, itemSlots(level, ['extra-item']));
+        const most = wear(heroStats(profile, level, stars), level, items)[stat];
+        expect(most, `${hero} ${level} ${stat}`).toBeLessThan(fullGauge(level));
+      }
+  }
 });

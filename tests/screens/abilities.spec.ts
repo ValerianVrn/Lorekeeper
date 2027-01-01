@@ -37,7 +37,7 @@ const enlarge = (page: Page, size: string) =>
     document.documentElement.dataset.text = text;
   }, size);
 
-test('« Rocher de Trézène »: four items and two consumables in one row', async ({ page }) => {
+test('« Rocher de Trézène »: four items and two consumables in one screen', async ({ page }) => {
   await page.goto('/?niveau=12');
   // The first change keeps the save in its present format
   await page.locator('.map-button').click();
@@ -54,12 +54,23 @@ test('« Rocher de Trézène »: four items and two consumables in one row', asy
   const slots = page.locator('.slots > li');
   await expect(slots).toHaveCount(6);
   await expect(page.locator('.slots .rarity')).toHaveCount(4);
+  const wide = (page.viewportSize()?.width ?? 0) >= 900;
   for (const text of ['normal', 'large']) {
     await enlarge(page, text);
     const tops = await slots.evaluateAll(
       (all) => new Set(all.map((slot) => Math.round(slot.getBoundingClientRect().top))).size,
     );
-    expect(tops).toBe(1);
+    // One row on a phone. On a computer, four tiles one under the other, then the consumables
+    expect(tops).toBe(wide ? 5 : 1);
+    // What each item adds is always there
+    for (const added of await page.locator('.slots .rarity small').all())
+      await expect(added).toBeVisible();
+    if (wide || text === 'normal') {
+      const fits = await page.evaluate(
+        () => document.documentElement.scrollHeight <= document.documentElement.clientHeight,
+      );
+      expect(fits).toBe(true);
+    }
     await expectGoodScreen(page);
   }
 });
