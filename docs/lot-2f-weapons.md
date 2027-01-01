@@ -1,6 +1,6 @@
 # Lot 2f, part 2: weapons, a forge and a market
 
-The design was approved on 2027-01-01 (questions 250 to 263), from `docs/art/mockups/lot-2f/place-forge-market.html` (`#forge`, `#setup`, `#duel`, and « Marché » in `#land`). **Waiting for the author: the three items of section 2 and the amounts of section 4. Build nothing before.** It is built after part 1 (`docs/lot-2f.md`), whose place opens the two screens.
+Approved by the author on 2027-01-01 (questions 250 to 267), from `docs/art/mockups/lot-2f/place-forge-market.html` (`#forge`, `#setup`, `#duel`, and « Marché » in `#land`). It is built after part 1 (`docs/lot-2f.md`), whose place opens the two screens.
 
 The drawing is right for looks and movements, this file for rules, names and amounts.
 
@@ -10,13 +10,13 @@ The drawing is right for looks and movements, this file for rules, names and amo
 2. It has its own place in the hero setup, apart from the items. One is always carried. The last one carried is kept, for every hero of the mythology.
 3. It can change before each duel and after each defeat, like techniques.
 4. Every hero of a mythology can carry every weapon of it. In scenes and on the stage of a duel, each hero is drawn with the one of their myth; the weapon carried is shown by its icon, on « Attaquer ».
-5. The story gives them, at every difficulty, for good, even if the run is given up. The next hero setup or duel shows « Nouveau ». It is not carried by itself.
+5. **A weapon is won by finishing its tale for the first time**, at any difficulty, as its constellation is. The rewards screen shows it first, and the next hero setup says « Nouveau ». It is not carried by itself. So it is earned in one tale, and used in the others or in a harder try.
 
-| Weapon | id | Given | Traits | Source |
+| Weapon | id | Won | Traits | Source |
 |---|---|---|---|---|
 | Épée d'Égée | `aegeus-sword` | From the start | None | Plutarch, *Theseus* 12 |
-| Massue de Périphétès | `periphetes-club` | Périphétès, once beaten | « Traverse la garde », « Lente » | Plutarch 8: "in his own hands it was invincible" |
-| Harpè d'adamant | `adamant-harpe` | By Hermès, in the second scene of Méduse | « Achève », « Coups légers » | Apollodorus 2.4.2: "from Hermes an adamantine sickle" |
+| Massue de Périphétès | `periphetes-club` | La route d'Athènes, finished | « Traverse la garde », « Lente » | Plutarch 8: "in his own hands it was invincible" |
+| Harpè d'adamant | `adamant-harpe` | Méduse, finished | « Achève », « Coups légers » | Apollodorus 2.4.2: "from Hermes an adamantine sickle" |
 
 - **Traverse la garde**: a normal attack is not softened by a guard, and Procuste gives nothing back. The bonus of a trick is lost all the same
 - **Lente**: less Vitesse while it is carried. Start from − 10%
@@ -35,10 +35,11 @@ The Sandales d'Égée stay an item. Three rewards become weapons, and are replac
 | La route d'Athènes, Hard, unique | Massue de Périphétès | **Pin de Sinis** `sinis-pine` | Force 10% | The first attack on a big blow being prepared stops it (`charge-breaker`) | The pine he bent to the ground, which throws a man into the air when it is let go (Plutarch 8, Pausanias 2.1.4) |
 | Méduse, Hard, unique | Harpè d'adamant | **Bouclier-miroir** `mirror-shield` | Divin, 20% to start from | The first big blow received under a guard fills the energy: the hero answers at once (new, `mirror-guard`) | Persée watches Méduse in the bronze shield, and strikes without looking at her (Apollodorus 2.4.2). Apollodorus gives back the sandals, the bag and the cap, and says nothing of the shield |
 
-1. Every Greek hero can carry them.
-2. Each needs an icon that cannot be taken for another: the basin is wide and low, with a handle on each side, and water; the pine is bent, with a rope; the shield is round and shines, unlike the shell.
-3. In the setup, their effects are told as the others are. Check them as `spec.md`, 3.6, asks.
-4. The guide and the collection keep the sword, the club and the harpè as what they are: weapons.
+1. **Every Medium and Hard item, of every battle tale, is now bought at the market**, and the win puts it on sale: « Nouveau au marché » on the rewards screen, with the item and its price. The items of Easy and of story tales are still given at once.
+2. Every Greek hero can carry these three.
+3. Each needs an icon that cannot be taken for another: the basin is wide and low, with a handle on each side, and water; the pine is bent, with a rope; the shield is round and shines, unlike the shell.
+4. In the setup, their effects are told as the others are. Check them as `spec.md`, 3.6, asks.
+5. The guide and the collection keep the sword, the club and the harpè as what they are: weapons.
 
 ## 3. Improvements
 
@@ -73,24 +74,37 @@ The Sandales d'Égée stay an item. Three rewards become weapons, and are replac
 
 ## 4. Bronze
 
-1. The thread of it: **duels won give bronze, and bronze pays for the forge and the market**. Never for real money. Each mythology has its own.
-2. It is paid with the XP, on the rewards screen, for all the duels of the tale. A run given up pays nothing.
+**It is earned.** A weapon and its improvements must make the player want to finish other tales: a new tale pays well, the same one again pays little.
+
+1. Duels won and tales finished give bronze, which pays for the forge and the market. Never for real money. Each mythology has its own.
+2. It is paid with the XP, on the rewards screen, for the whole tale. A run given up pays nothing.
 
 | | Easy | Medium | Hard |
 |---|---|---|---|
 | Each duel, first win of the tale at this difficulty | 15 | 20 | 30 |
-| Each duel, later wins | 8 | 10 | 15 |
+| Each duel, later wins | 4 | 5 | 8 |
 
-| Improvement I | II | III | A consumable |
-|---|---|---|---|
-| 40 | 100 | 200 | 30 |
+A story tale gives 30 the first time, and nothing after.
 
-- The first tale won in Easy gives 45: enough for a first improvement, at once.
-- The three tales made, won at every difficulty, give 455: one finished weapon, and a second one begun.
+| Improvement I | II | III | Rare item | Unique item | Consumable |
+|---|---|---|---|---|---|
+| 120 | 300 | 600 | 30 | 50 | 20 |
+
+What it gives, if nothing else is bought:
+
+| The player has | Bronze won | Which pays for |
+|---|---|---|
+| La route d'Athènes in Easy | 45 | Nothing at the forge: its prices are a goal |
+| The two first battle tales in Easy, and Orphée | 120 | A first improvement |
+| The four tales made, every difficulty won | 485 | The first two improvements of one weapon, or the first one and the six items on sale (240) |
+| About 40 duels and 29 story tales, all of Greece | about 3,470 | About 1,600 of items, then nearly two finished weapons (1,020 each) |
+
+- A third improvement cannot be reached by first wins with the four tales made: it waits for the next ones. Training pays a little, so nobody is ever stuck.
 - Nothing is sold back, and no improvement can be lost.
+- These amounts are content, in one file. A test plays the list of tales and checks the table above.
 
 3. Anything that costs more than the player has shows its price in red, and its button is grey.
-4. Story tales give consumables, as today, not bronze.
+4. Story tales still give their consumables.
 
 ## 5. The forge (from « Forge », screen 16b)
 
@@ -98,16 +112,18 @@ As drawn: Héphaïstos at his anvil, the arrows between weapons, the three steps
 
 1. Steps: done, next, or later. A later one is grey with a padlock. An improvement already made can be opened again, to change its effect.
 2. « Forger » pays for the improvement shown. Three blows of the hammer, sparks at each blow, then the two cards come alive. « Amélioration suivante › » goes on, and a finished weapon says « Arme achevée ».
-3. A weapon not owned yet is a grey shape with a padlock and the name of its tale.
+3. A weapon not owned yet is a grey shape with a padlock and the name of its tale: it says where to go next. Only tales that are made are named.
 4. It opens with the first tale finished, like the constellations. Before, its sign says « Après un conte ».
 
 ## 6. The market (from « Marché », screen 16c)
 
-As drawn: Hermès behind his stall, three rows with an icon, a name, a short effect, the number owned, the price and « Acheter ».
+As drawn: Hermès behind his stall, and two groups, « Objets » then « Consommables ». Rows with an icon, a name, a short effect, the number owned, the price and « Acheter ».
 
-1. At most five of each, as today. A full row says « Complet », in grey.
-2. It opens with the forge.
-3. Vin de Maron gets its own icon everywhere, a drinking cup. Today it has the jar of Ambroisie.
+1. **Objets**: those put on sale by a win in Medium or Hard. The others are a grey shape with a padlock, the tale and the difficulty: « Méduse · Difficile ». One that is bought leaves the stall.
+2. **Consommables**: at most five of each, as today. A full row says « Complet », in grey.
+3. New goods are marked on the sign « Marché » of the place until they have been seen.
+4. It opens with the forge.
+5. Vin de Maron gets its own icon everywhere, a drinking cup. Today it has the jar of Ambroisie.
 
 ## 7. Balance
 
@@ -123,12 +139,12 @@ As drawn: Hermès behind his stall, three rows with an icon, a name, a short eff
 ## 8. Work, in small pull requests
 
 1. **Weapons**: the three weapons and their traits, their place in the setup and in the duel, the three new items, with the balance of section 1
-2. **Bronze and the market**
+2. **Bronze and the market**, with the items on sale
 3. **Improvements and the forge**, with the balance of section 7
 
 Everything can be played after each one. « Forge » stays closed until the third. The screens of the forge and the market know nothing of Greece: weapons, effects, keepers and goods come with the content of a mythology, and `new-mythology` asks for them.
 
-The save starts again from nothing: say so in the pull request. `?niveau=12` gives every weapon made and 500 bronze; `?niveau=9`, two weapons and 150.
+The save starts again from nothing: say so in the pull request. `?niveau=12` gives every weapon made, every item on sale and 2,500 bronze, so that everything can be judged; `?niveau=9`, two weapons and 200.
 
 Facts to check with `myth-fact-check`, and where they were read on 2027-01-01 (Theoi; Plutarch at LacusCurtius):
 
@@ -142,8 +158,8 @@ Facts to check with `myth-fact-check`, and where they were read on 2027-01-01 (T
 
 Hermès gave only the moly in the myth. The market is invented, like its prices: no text or card says otherwise.
 
-Look at every screen at 360 × 640, 390 × 844, 1280 × 720, 1440 × 900 and 1920 × 1080, in large text on a phone too: no bronze, one improvement affordable, one made and not chosen, a finished weapon, a weapon not owned, a full row, and a setup with four items, two consumables and a weapon.
+Look at every screen at 360 × 640, 390 × 844, 1280 × 720, 1440 × 900 and 1920 × 1080, in large text on a phone too: no bronze, one improvement affordable, one made and not chosen, a finished weapon, a weapon not owned, an item on sale, one locked, a full row, and a setup with four items, two consumables and a weapon.
 
 Done when `npm run check` passes on `develop`, the rules are in `spec.md`, `docs/screens.md`, `docs/greek-cycles.md` and `GLOSSARY.md` (Weapon, Trait, Improvement, Bronze, Forge, Market), a short decision record says why weapons are shared and why bronze exists, and `docs/roadmap.md` says what to play.
 
-**The author judges:** does a weapon change how a duel is played? Is each pair a real choice? Is winning bronze a pleasure, and does it come at the right pace? Is the forge clear at first sight?
+**The author judges:** does a weapon change how a duel is played? Is each pair a real choice? Is winning bronze a pleasure, and does it make them want to finish other tales? Is the forge clear at first sight?
