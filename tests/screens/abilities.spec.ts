@@ -11,6 +11,7 @@ import {
   speedUp,
   TALES,
   test,
+  toMap,
 } from './helpers.ts';
 
 const button = (page: Page, name: string | RegExp) => page.getByRole('button', { name });
@@ -41,7 +42,7 @@ const enlarge = (page: Page, size: string) =>
 test('« Rocher de Trézène »: four items and two consumables in one screen', async ({ page }) => {
   await page.goto('/?niveau=12');
   // The first change keeps the save in its present format
-  await page.locator('.map-button').click();
+  await toMap(page);
   const items = ['aegeus-sandals', 'ariadne-crown', 'hades-cap', 'turtle-shell'];
   const stars = { kneeler: ALL };
   await patch(page, 12, { items, stars });

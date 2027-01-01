@@ -38,7 +38,7 @@ import {
 import { heroStats, itemSlots, profileStat, startingLevel } from './rules/stats.ts';
 import { answered, type Run } from './run.ts';
 import { newWorld, type PreparedRun, type Save, type SavedRun, type World } from './save/save.ts';
-import { cycleCards, isFinished } from './unlocks.ts';
+import { cycleCards, cycleStates, isFinished } from './unlocks.ts';
 
 const without = <Entry>(table: Record<string, Entry>, id: string) => {
   const { [id]: _, ...others } = table;
@@ -208,10 +208,29 @@ export function preparationFor(
   });
 }
 
+/** The one played last comes last, and the save keeps that order */
 export const keepRun = (save: Save, episode: string, saved: SavedRun): Save => ({
   ...save,
-  runs: { ...save.runs, [episode]: saved },
+  runs: { ...without(save.runs, episode), [episode]: saved },
 });
+/** A tale begins, or goes on: « Reprendre » and the first page will lead back to it */
+export function enterTale(save: Save, { id }: Pick<Mythology, 'id'>, episode: string): Save {
+  const run = save.runs[episode];
+  return { ...(run ? keepRun(save, episode, run) : save), played: id };
+}
+/** The tale left last in this mythology, among those the player sees, and its cycle */
+export function lastLeft(
+  save: Save,
+  mythology: Pick<Mythology, 'cycles' | 'episodes'>,
+): { episode: LoadedEpisode; cycle: string } | undefined {
+  const left = cycleStates(save, mythology).flatMap(({ cycle, tales }) =>
+    tales.flatMap(({ id, episode }) =>
+      episode && save.runs[id] ? { episode, cycle: cycle.id } : [],
+    ),
+  );
+  const order = Object.keys(save.runs);
+  return left.sort((a, b) => order.indexOf(a.episode.id) - order.indexOf(b.episode.id)).at(-1);
+}
 export const dropRun = (save: Save, episode: string): Save => ({
   ...save,
   runs: without(save.runs, episode),

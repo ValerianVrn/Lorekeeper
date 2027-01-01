@@ -13,7 +13,7 @@ import {
   textsSchema,
 } from '../../content/schema.ts';
 import { ICON_NAMES } from '../../src/art/icons.tsx';
-import { CARDS, FIGURES, MOMENTS, PLACES, POSTERS } from '../../src/art/registry.tsx';
+import { CARDS, FIGURES, LANDS, MOMENTS, PLACES, POSTERS } from '../../src/art/registry.tsx';
 import { EMBLEMS } from '../../src/art/shared/emblems.tsx';
 import { greece, type Mythology, mythologies } from '../../src/content.ts';
 import { TECHNIQUE_IDS } from '../../src/rules/constants.ts';
@@ -22,13 +22,16 @@ const file = (path: string) => parse(readFileSync(`content/${path}`, 'utf8'));
 const MYTHOLOGIES: [string, Mythology][] = [['greek', greece]];
 const words = (text: string) => text.split(/\s+/).filter((word) => /\p{L}/u.test(word)).length;
 
-test('every mythology has a name, a symbol, and a poster once it is made', () => {
+test('every mythology has a name, a symbol, and a poster and a place once it is made', () => {
   expect(mythologies.length).toBeGreaterThan(1);
-  for (const { id, emblem, poster, content } of mythologies) {
+  for (const { id, emblem, poster, land, content } of mythologies) {
     mythologySchema.parse(file(`${id}/mythology.yaml`));
     expect(EMBLEMS).toHaveProperty(emblem);
     expect(Boolean(poster)).toBe(Boolean(content));
     if (poster) expect(POSTERS).toHaveProperty(poster);
+    expect(Boolean(land)).toBe(Boolean(content));
+    if (land) expect(LANDS).toHaveProperty(land);
+    for (const sign of ['map', 'forge', 'market']) content?.text(sign);
   }
 });
 

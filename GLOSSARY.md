@@ -4,6 +4,10 @@ The language of the game and its production. For the names of mythological figur
 
 ## Stories
 
+**Place of a mythology**:
+The picture where the player arrives after choosing a mythology, with a sign for each destination. `land` in the code, since a place there is where a scene happens.
+_Avoid_: Hub, map (it is the stars), menu
+
 **Myth**:
 A traditional story, which usually exists in several versions.
 _Avoid_: Legend

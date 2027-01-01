@@ -1,12 +1,16 @@
 import type { Page } from '@playwright/test';
-import { begin, expect, expectGoodScreen, poster, test } from './helpers.ts';
+import { begin, expect, expectGoodScreen, poster, test, toTales } from './helpers.ts';
 
 const button = (page: Page, name: string | RegExp) => page.getByRole('button', { name });
 
 test('cards by kind: a won one opens, a missing one says how to win it', async ({ page }) => {
   await page.goto('/?niveau=6');
-  await button(page, /^Cartes 3\//).click();
+  await button(page, 'Entrer').click();
+  await button(page, 'Collection').click();
   await expect(page.getByRole('heading', { name: 'Collection' })).toBeFocused();
+  // The totals that the first page used to show
+  await expect(button(page, /^Cartes 3\//)).toBeVisible();
+  await expect(page.getByText('Contes terminés 2/49')).toBeVisible();
   await expect(page.locator('.card')).toHaveCount(19);
   await expect(page.locator('.card.missing')).toHaveCount(16);
   await expectGoodScreen(page);
@@ -26,12 +30,13 @@ test('cards by kind: a won one opens, a missing one says how to win it', async (
   await expectGoodScreen(page);
   await button(page, 'Revenir à la collection').click();
   await button(page, 'Grèce').click();
-  await expect(button(page, 'Entrer')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Grèce' })).toBeFocused();
+  await expect(button(page, 'Contes')).toBeVisible();
 });
 
 test('items: what is owned, and where the others are won', async ({ page }) => {
   await page.goto('/?niveau=6');
-  await button(page, 'Entrer').click();
+  await toTales(page);
   await button(page, /^Cartes 3\//).click();
   await button(page, /^Objets 2\//).click();
   await expect(page.locator('.thing').filter({ hasText: 'Moly' })).toContainText('×2');

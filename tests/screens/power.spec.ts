@@ -9,6 +9,7 @@ import {
   openSetup,
   speedUp,
   test,
+  toTales,
 } from './helpers.ts';
 
 const button = (page: Page, name: string) => page.getByRole('button', { name });
@@ -41,7 +42,7 @@ test('the power opens its page before the first turn it can be used, once', asyn
   // Then the first lesson on the other actions
   await expect(page.getByText('But : Atteindre Méduse')).toBeVisible();
   await page.reload();
-  await button(page, 'Entrer').click();
+  await toTales(page);
   await button(page, 'Reprendre').click();
   await heroTurn(page);
   await expect(page.getByRole('dialog')).toHaveCount(0);
@@ -90,7 +91,7 @@ test('the button of the power says when it rests, when it is ready, and its best
     await over.or(page.locator('.duel.choosing')).first().waitFor();
     if (await over.count()) {
       await page.reload();
-      await button(page, 'Entrer').click();
+      await toTales(page);
       await button(page, 'Reprendre').click();
       continue;
     }

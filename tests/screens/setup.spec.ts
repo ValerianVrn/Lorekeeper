@@ -99,7 +99,11 @@ test.describe('a new player', () => {
 
   test('sees no map before the first tale is finished', async ({ page }) => {
     await page.goto('/?niveau=1');
-    await expect(page.locator('.map-button')).toHaveCount(0);
+    await button(page, 'Entrer').click();
+    await expect(page.locator('.land-sign.locked').first()).toHaveText(
+      'ConstellationsAprès un conte',
+    );
+    await button(page, 'Mythologies').click();
     await play(page, 'Jouer', 'La route d’Athènes');
     await expect(page.getByRole('heading', { name: 'Thésée' })).toBeVisible();
     await expect(page.locator('.map-button')).toHaveCount(0);

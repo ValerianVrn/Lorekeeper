@@ -88,8 +88,10 @@ export interface Save {
   /** Actions and objects a duel has already introduced */
   lessons: Lesson[];
   settings: Settings;
-  /** Unfinished runs, by episode */
+  /** Unfinished runs, by episode. The one played last is the last one */
   runs: Record<string, SavedRun>;
+  /** The mythology played last, where the game opens. Missing before the first tale */
+  played?: string;
 }
 
 export const newWorld = (): World => ({

@@ -11,6 +11,7 @@ import { Cephisus } from './greek/cephisus.tsx';
 import { Cerberus } from './greek/cerberus.tsx';
 import { Cercyon } from './greek/cercyon.tsx';
 import { Cliffs } from './greek/cliffs.tsx';
+import { COAST } from './greek/coast.tsx';
 import { Cocytus } from './greek/cocytus.tsx';
 import { Deck } from './greek/deck.tsx';
 import { Delos } from './greek/delos.tsx';
@@ -60,6 +61,7 @@ import { WAY_UP } from './greek/way-up.tsx';
 import { GrassSnake, Hymenaeus, Naiad } from './greek/wedding-guests.tsx';
 import { WoodRoad } from './greek/wood-road.tsx';
 import { ZeusPoster } from './greek/zeus-poster.tsx';
+import type { LandArt } from './land.ts';
 import type { MomentArt } from './moment.ts';
 
 export const FIGURES: Record<string, Figure> = {
@@ -148,6 +150,9 @@ export const POSTERS: Record<string, PosterArt> = {
   theseus: { Drawing: TheseusPoster, phone: '0 -62 1200 850', wide: '0 -14 1200 675' },
   zeus: { Drawing: ZeusPoster, phone: '0 -62 1200 850', wide: '0 -14 1200 675' },
 };
+
+/** The places of the mythologies, where each destination is a part of the picture */
+export const LANDS: Record<string, LandArt> = { coast: COAST };
 
 /** Drawings of the strong moments of story episodes */
 export const MOMENTS: Record<string, MomentArt> = { 'way-up': WAY_UP };

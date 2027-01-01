@@ -10,6 +10,7 @@ import {
   poster,
   remember,
   test,
+  toMap,
 } from './helpers.ts';
 
 test('the first win: the end of the story, then everything it gives', async ({ page }) => {
@@ -163,7 +164,7 @@ test('the first victory in Hard gives one Eau du Léthé, which the map shows', 
   await expectGoodScreen(page);
   await page.getByRole('button', { name: 'Continuer' }).click();
   await page.goto('/?niveau=9');
-  await page.locator('.map-button').click();
+  await toMap(page);
   await expect(page.getByRole('button', { name: 'Eau du Léthé : 1' })).toBeVisible();
 });
 
@@ -176,7 +177,8 @@ test('a consumable that was not chosen waits in the collection', async ({ page }
   await page.locator('.gift').filter({ hasText: 'Moly' }).click();
   // Closing the game before « Continuer » keeps the choice for later
   await page.reload();
-  await page.getByRole('button', { name: /^Cartes/ }).click();
+  await page.getByRole('button', { name: 'Entrer' }).click();
+  await page.getByRole('button', { name: 'Collection' }).click();
   await page.getByRole('button', { name: /^Objets/ }).click();
   await expect(page.getByRole('heading', { name: 'Un consommable au choix' })).toBeVisible();
   await page.locator('.gift').filter({ hasText: 'Ambroisie' }).click();

@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import type { Page } from '@playwright/test';
 import { parse } from 'yaml';
 import type { Constellations } from '../../content/schema.ts';
-import { expect, expectGoodScreen, play, test } from './helpers.ts';
+import { expect, expectGoodScreen, play, test, toMap } from './helpers.ts';
 
 const read = (file: string) => parse(readFileSync(`content/greek/${file}.yaml`, 'utf8'));
 const CONSTELLATIONS = read('constellations') as Constellations;
@@ -18,10 +18,10 @@ const waiting = (page: Page, text: string) =>
   expect(page.locator('.star-bar .stars-waiting')).toContainText(text);
 const total = (page: Page, stat: string) => page.locator(`.star-totals .stat-${stat} dd`);
 
-/** From the first page, with a player lent by the tests: the road to Athens is finished */
+/** From the place of Greece, with a player lent by the tests: the road to Athens is finished */
 async function openMap(page: Page, level: number) {
   await page.goto(`/?niveau=${level}`);
-  await page.locator('.map-button').click();
+  await toMap(page);
   await expect(page.locator('.star-map')).toBeVisible();
 }
 /** Goes to a constellation through the whole map */
@@ -66,9 +66,9 @@ test('a star is lit by a tap, gives its stat, and can be taken back until the ma
   await star(page, /^Force \+5, à allumer$/).click();
   await expect(total(page, 'strength')).toHaveText('+5');
   await button(page, 'Retour').click();
-  await expect(page.locator('.map-button')).toContainText('5 étoiles à allumer');
+  await expect(page.locator('.land-sign.night')).toContainText('5 étoiles à allumer');
   await page.reload();
-  await page.locator('.map-button').click();
+  await toMap(page);
   await expect(star(page, /^Force \+5, allumée$/)).toHaveCount(1);
   await expect(button(page, 'Annuler')).toHaveCount(0);
 });
@@ -95,7 +95,7 @@ test('a whole constellation gives its ability, and no star is left to light', as
     localStorage.setItem('lorekeeper-trial-5', JSON.stringify(save));
   });
   await page.reload();
-  await page.locator('.map-button').click();
+  await toMap(page);
   await turnTo(page, 'L’Agenouillé');
   await star(page, /, à allumer$/).click();
   await expect(page.locator('.star-gift.whole')).toContainText('Rocher de Trézène');
@@ -191,7 +191,7 @@ test.describe('with reduced motion', () => {
       await page.evaluate((size) => {
         document.documentElement.dataset.text = size;
       }, text);
-      await page.locator('.map-button').click();
+      await toMap(page);
       await star(page, /, à allumer$/)
         .first()
         .click();
@@ -236,7 +236,7 @@ test('« Eau du Léthé » puts out a constellation after a question, and its st
     localStorage.setItem('lorekeeper-trial-9', JSON.stringify(save));
   });
   await page.reload();
-  await page.locator('.map-button').click();
+  await toMap(page);
   await turnTo(page, 'La Couronne boréale');
   // Nothing is lit there
   await expect(button(page, 'Eau du Léthé : 1')).toBeDisabled();

@@ -1,0 +1,231 @@
+/* The place of a mythology. The picture keeps its shape and stands on the bottom of the window; the
+   signs belong to it, so each one stays beside what it names in every window */
+.land {
+  position: relative;
+  height: max(100dvh, 22rem);
+  overflow: hidden;
+  container-type: size;
+  background: #11143a;
+  color: #fff0d6;
+}
+.land-picture {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100cqw;
+  aspect-ratio: var(--ratio);
+}
+/* Cut a little on its sides when the window is narrower, never so much that a sign goes away. A much
+   wider window shows what is drawn around it */
+.land.wide .land-picture {
+  --wide: min(max(100cqw, min(100cqh * var(--ratio), 108cqw)), 195cqh);
+  /* On a tablet held upright, some of the sea is under it */
+  --lift: max(0px, (100cqh - var(--wide) / var(--ratio)) * 0.3);
+  bottom: var(--lift);
+  left: calc((100cqw - var(--wide)) * 0.7);
+  width: var(--wide);
+}
+.land-picture > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.land-sign {
+  position: absolute;
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  justify-content: center;
+  gap: 0 0.45rem;
+  width: max-content;
+  min-height: 3.2rem;
+  padding: 0.3rem 0.8rem;
+  border: 1.5px solid #ffd9a0;
+  border-radius: 14px;
+  background: #1a0906e6;
+  box-shadow: 0 4px 18px #0008;
+  font-size: 1.05rem;
+  line-height: 1.1;
+  text-align: left;
+}
+.land-sign[style*="left"] {
+  translate: -50% 0;
+}
+.land-sign > svg {
+  width: 1.7rem;
+  height: 1.7rem;
+  color: #ffc98a;
+}
+.land-sign > svg:has(~ small) {
+  grid-row: 1 / 3;
+}
+.land-sign small {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 1rem;
+  font-variant-numeric: lining-nums;
+  color: #ffd98a;
+}
+.land-sign small svg {
+  width: 1rem;
+  height: 1rem;
+  color: inherit;
+}
+.land-sign.night {
+  border-color: #aab4ff;
+  background: #181b3ee6;
+}
+.land-sign .little-stars {
+  fill: #c3cbff;
+  stroke: #c3cbff;
+}
+/* The map has never been opened yet */
+.land-sign.fresh {
+  border-color: #ffd98a;
+  box-shadow: 0 0 18px #aab4ff;
+}
+.land-sign.locked {
+  border-color: #6d6560;
+  background: #1b1614ee;
+  color: #c0b8b2;
+  cursor: default;
+}
+.land-sign.locked :is(svg, small) {
+  color: #aaa29b;
+}
+.land-sign.locked .little-stars {
+  fill: #aaa29b;
+  stroke: #aaa29b;
+}
+
+/* Beside the ship: the tales, and the one that was left */
+.land-below {
+  position: absolute;
+  --edge: max(1.1rem, env(safe-area-inset-bottom));
+  bottom: calc(var(--edge) - var(--lift, 0px));
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: 0.6rem;
+  width: max-content;
+  max-width: calc(100cqw - 1.8rem);
+  translate: -50% 0;
+}
+.land-below .land-sign {
+  position: static;
+  width: auto;
+  min-width: min(9.5rem, 43cqw);
+  min-height: 3.6rem;
+}
+.land-sign.main {
+  background: #f0a35f;
+  color: #170e0a;
+}
+.land-sign.main :is(svg, small) {
+  color: inherit;
+}
+
+.land-top {
+  position: absolute;
+  inset: 0.7rem 0.9rem auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.land-top .back {
+  margin: 0;
+  padding: 0 1rem 0 0.5rem;
+}
+.land-end {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+.land-level {
+  text-shadow: 0 1px 5px #000;
+}
+.land-top h1 {
+  position: absolute;
+  top: 3.3rem;
+  left: 50%;
+  font-size: 2.1rem;
+  line-height: 1;
+  white-space: nowrap;
+  text-shadow: 0 2px 12px #000;
+  translate: -50% 0;
+}
+
+@media (hover: hover) {
+  .land-sign:not(:disabled):hover {
+    background: #3a1a0ef2;
+  }
+  .land-sign.night:not(:disabled):hover {
+    background: #262b5cf2;
+  }
+  .land-sign.main:hover {
+    background: #ffbd80;
+  }
+}
+
+/* A short phone, or one on its side */
+.land.low {
+  .land-sign {
+    min-height: 2.75rem;
+    padding: 0.15rem min(0.8rem, 2.4cqw);
+  }
+  .land-sign > svg {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+  .land-below {
+    --edge: max(0.7rem, env(safe-area-inset-bottom));
+  }
+  .land-below .land-sign {
+    min-height: 3.2rem;
+  }
+  h1 {
+    font-size: 1.35rem;
+  }
+  .fits h1 {
+    position: static;
+    translate: none;
+  }
+}
+
+@media (min-width: 900px) {
+  .land-top {
+    inset: 1rem 1.6rem auto;
+  }
+  .land-top h1 {
+    top: 1rem;
+    font-size: max(2.6rem, 6.2cqh);
+  }
+  .land-sign {
+    min-height: 2.95em;
+    padding: 0.35em 0.9em;
+    gap: 0 0.45em;
+    /* They grow with the picture */
+    font-size: max(min(1.35rem, 2cqw), min(2.4cqh, 1.5cqw));
+  }
+  .land-sign > svg {
+    width: 1.65em;
+    height: 1.65em;
+  }
+  .land-sign small {
+    font-size: 0.86em;
+  }
+  .land-sign small svg {
+    width: 0.95em;
+    height: 0.95em;
+  }
+  .land-below {
+    --edge: 2.8cqh;
+  }
+  .land-below .land-sign {
+    min-width: 10.3em;
+    min-height: 3.1em;
+  }
+}

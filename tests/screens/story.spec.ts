@@ -1,5 +1,5 @@
 import type { Page } from '@playwright/test';
-import { expect, expectGoodScreen, play, test } from './helpers.ts';
+import { expect, expectGoodScreen, play, test, toTales } from './helpers.ts';
 
 const TALE = 'Orphée aux Enfers';
 const CHOICES = {
@@ -50,7 +50,7 @@ async function resume(page: Page, { step, used = [], save = {} }: Left) {
   }, JSON.stringify(kept));
   await page.goto('/');
   // It is on the second poster
-  await button(page, 'Entrer').click();
+  await toTales(page);
   await button(page, 'Suivant').click();
   await expect(page.getByText(/^2 sur/)).toBeAttached();
   await page.locator('.shelf').getByRole('button', { name: 'Reprendre' }).click();
@@ -281,6 +281,7 @@ test('with full reserves, everything is kept for later', async ({ page }) => {
 
 test('the lyre says where it is won, then what it does', async ({ page }) => {
   await page.goto('/?niveau=6');
+  await button(page, 'Entrer').click();
   await page.getByRole('button', { name: 'Collection', exact: true }).click();
   await button(page, 'Objets').click();
   const where = page.locator('.thing.none').filter({ hasText: TALE });

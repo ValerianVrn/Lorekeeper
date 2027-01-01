@@ -1,10 +1,12 @@
-import { expect, test } from 'vitest';
+import { describe, expect, it, test } from 'vitest';
 import { allCards, howWon } from '../../src/cards.ts';
 import { greece } from '../../src/content.ts';
 import {
+  enterTale,
   finishRun,
   keepOutfit,
   keepRun,
+  lastLeft,
   levelOf,
   markRead,
   preparationFor,
@@ -14,7 +16,13 @@ import {
 } from '../../src/game.ts';
 import type { Difficulty } from '../../src/rules/constants.ts';
 import { startRun } from '../../src/run.ts';
-import { newSave, type PreparedRun, type Save, type World } from '../../src/save/save.ts';
+import {
+  newSave,
+  type PreparedRun,
+  parseSave,
+  type Save,
+  type World,
+} from '../../src/save/save.ts';
 import { player } from '../player.ts';
 
 const episode = greece.episodes.find(({ id }) => id === 'theseus-minotaur');
@@ -177,4 +185,25 @@ test('a scene is marked as read once', () => {
   const read = markRead(newSave(), episode.id, 'tribute');
   expect(read.read).toEqual({ [episode.id]: ['tribute'] });
   expect(markRead(read, episode.id, 'tribute')).toBe(read);
+});
+
+describe('the tale left last', () => {
+  const start = () => ({ ...newSave(), settings: { ...newSave().settings, sensitive: true } });
+  const left = { run: { step: 'x', answers: [], settled: 0, defeats: 0 } };
+
+  it('is the one played last, even when it was only opened again', () => {
+    expect(lastLeft(start(), greece)).toBeUndefined();
+    let save = keepRun(keepRun(start(), 'theseus-minotaur', left), 'orpheus', left);
+    expect(lastLeft(save, greece)).toMatchObject({ episode: { id: 'orpheus' }, cycle: 'loves' });
+    save = enterTale(save, greece, 'theseus-minotaur');
+    expect(save.played).toBe('greek');
+    // The save keeps the order
+    const read = parseSave(JSON.stringify(save));
+    expect(lastLeft(read, greece)).toMatchObject({ episode: { id: 'theseus-minotaur' } });
+    expect(read.played).toBe('greek');
+  });
+
+  it('opens nothing for a tale that has no run', () => {
+    expect(enterTale(start(), greece, 'orpheus')).toEqual({ ...start(), played: 'greek' });
+  });
 });

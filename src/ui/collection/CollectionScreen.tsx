@@ -4,7 +4,9 @@ import { allCards, type CardEntry, cardsOf } from '../../cards.ts';
 import { type Mythology, ui } from '../../content.ts';
 import { worldOf } from '../../game.ts';
 import { CARD_KINDS } from '../../rules/constants.ts';
+import { allTales, finishedTales } from '../../unlocks.ts';
 import { useGame } from '../game.tsx';
+import { Counter } from '../library/Counters.tsx';
 import { KIND_ICONS, MythCard } from '../MythCard.tsx';
 import { useTitleFocus } from '../use.ts';
 import { CardScreen } from './CardScreen.tsx';
@@ -56,6 +58,11 @@ export function CollectionScreen({ back, content, cycle, onBack }: Props) {
         <h1 ref={title} tabIndex={-1}>
           {ui('collection.title')}
         </h1>
+        <Counter
+          icon="book"
+          of={[finishedTales(save, content), allTales(content)]}
+          name={ui('library.tales')}
+        />
         <button type="button" class="plain back" onClick={onBack}>
           <Icon name="left" />
           {back}
