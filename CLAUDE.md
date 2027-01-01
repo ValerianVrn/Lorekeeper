@@ -2,7 +2,7 @@
 
 A free web RPG to learn the world's mythologies by playing them: illustrated scenes, choices, duels, items and a card collection.
 
-**Current stage: lots 2b to 2e are built and played by the author.** The last two corrections of lot 2e (`docs/lot-2e-last-corrections.md`) are built, and wait for the author to play them. Lot 2f (`docs/lot-2f.md`) has two parts: the place of a mythology is defined, to build; weapons, forge and market are still being designed: build nothing of them.
+**Current stage: lots 2b to 2e are built and played by the author.** The last two corrections of lot 2e (`docs/lot-2e-last-corrections.md`) and part 1 of lot 2f, the place of a mythology, are built, and wait for the author to play them (`docs/roadmap.md`). Part 2 of lot 2f (`docs/lot-2f.md`), weapons, forge and market, is still being designed: build nothing of it.
 
 ## Key documents
 

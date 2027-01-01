@@ -76,9 +76,39 @@ The author played lot 2e on 2027-01-01: "very nice", "otherwise all good". The t
 - « Dans le Labyrinthe » was already 14 pixels too long for a screen of 360 × 640. The pictures of scenes are a little lower on phones of that size, and with the sign each picture takes the room that its text leaves.
 - A run begun before this version, whose « Demi-tour » was already used, shows no sign.
 
-### Lot 2f, part 1, the place: defined, to build
+### Lot 2f, part 1, the place: built, to play
 
-Defined in `docs/lot-2f.md`, drawn in `docs/art/mockups/lot-2f/place-forge-market.html`. After a mythology is chosen, the player arrives in a place where each destination is a part of the picture: constellations, collection, tales, then a forge and a market. Each choice has its own movement.
+Defined in `docs/lot-2f.md`, whose rules are now in `spec.md` (section 5, « The place of a mythology ») and `docs/screens.md` (2 and 2b). « Entrer » now leads to the coast of Greece, where each destination is a part of the picture. No number of a duel and no limit changed, and no save starts again.
+
+**What to play**
+
+- The first page, without touching anything for ten seconds, then « Entrer »
+- Each sign of the place, and the way back from each: « Constellations », « Collection », « Contes ». Then the same with a tap in the middle of the movement
+- A tale left in the middle with « Quitter le conte », then back to Greece: « Reprendre »
+- As a new player, in a private window: « Constellations » is closed until the first tale is finished
+- `?niveau=9`: 16 stars wait in the sky
+- All of it on a phone, then on a computer, then with « Réduire les animations »
+
+**What to judge**
+
+- Is arriving in Greece a pleasure?
+- Is it clear where everything is?
+- Are the movements elegant, and still pleasant the tenth time?
+- Are they smooth on your iPhone? Only Chrome could be measured here
+
+**Settled alone** (easy to change)
+
+- **Three frames instead of two.** The drawing had one for a computer and one for a phone. A short phone (360 × 640) has its own, so that « Constellations » no longer covers the temple, nor « Forge » the cave. The signs follow the picture in every window, tablets included.
+- On a phone, the volcano is a little higher than in the drawing, so that the sign of the forge is under the cave.
+- On a computer, the signs grow with the window, and « Constellations » is a little to the right, away from the roof of the temple.
+- The veil at the end of « Entrer » is dark, not white as in the drawing: a white one would be a flash over the whole screen.
+- On a phone, the big lightning falls closer to Zeus, or it would be outside the picture.
+- No spark leaves the volcano faster when « Forge » is chosen: nothing must fly out of it. The houses and the stall stay lit by the lava.
+- « Contes » alone is as wide as what it says.
+- The number of tales finished was told only on the first page: it is at the top of « Collection ».
+- « Reprendre » follows the tale played last, even one only opened again, and the list of tales chooses the same one.
+- « Comment jouer » explains the three new icons. « Forge » and « Marché » say « Bientôt ».
+- The movements of « Forge » and « Marché » exist, and only the tests can start them.
 
 ### Lot 2f, part 2, weapons, forge and market: being designed
 
@@ -299,7 +329,7 @@ Defined in `docs/lots-2b-2c.md`, whose rules are now in `spec.md`, `docs/screens
 3. **2c, the balance:** the seven duels hold at tale levels 1, 5, 10, 20 and 30
 4. **2c, the level of tales**, the new format of save, and « Jouer », which shows the difficulty and the level it proposes
 
-Lot 2f is being designed with the author: nothing of it is built before its own definition is approved.
+Part 2 of lot 2f is being designed with the author: nothing of it is built before its own definition is approved.
 
 **What to play**
 
