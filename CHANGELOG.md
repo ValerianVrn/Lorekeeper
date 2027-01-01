@@ -6,6 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- The place of Greece moves: smoke, stars and the ship while it is looked at, then one movement for each choice. The ship leaves, lamps light up in the temple, the other constellations draw themselves. A tap goes straight on, and nothing moves with reduced motion
 - The place of Greece, after « Entrer »: a coast at sunset, where each destination is a part of the picture. The constellations are in the sky, the collection in the temple, the tales at the ship, and « Reprendre » goes straight back to the tale played last. The forge and the market have their signs, closed for now
 - The first page keeps the poster, the name, the level and « Entrer ». It opens on the last mythology played. The number of tales finished is at the top of the collection
 - « Demi-tour » is announced before a choice: a small sign under the answers it works for, grey once used in the tale. On the smallest phones, the picture of a choice is a little lower, so that the longest scene stays in one screen
