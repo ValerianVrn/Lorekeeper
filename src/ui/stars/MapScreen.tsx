@@ -6,6 +6,7 @@ import { type Mythology, ui } from '../../content.ts';
 import {
   lightStar,
   openConstellations,
+  pourLethe,
   seeMap,
   starsWaiting,
   takeBackStar,
@@ -14,9 +15,11 @@ import {
 import { type ConstellationAbility, STATS } from '../../rules/constants.ts';
 import { isWhole, type Lit, litCount, litIn, starStats } from '../../rules/stars.ts';
 import { useGame } from '../game.tsx';
+import { Sheet } from '../Sheet.tsx';
 import { isCalm, useTitleFocus } from '../use.ts';
+import { LittleConstellation as Little } from './Little.tsx';
 import { current, waitingText } from './MapButton.tsx';
-import { showLight, showWhole } from './movements.ts';
+import { showDark, showLight, showWhole } from './movements.ts';
 import { StarMap, type Touched } from './StarMap.tsx';
 import './stars.css';
 
@@ -37,7 +40,7 @@ export function MapScreen({ mythology, onBack }: Props) {
   const { save, update } = useGame();
   const { constellations, text } = mythology;
   const title = useTitleFocus();
-  const { stars } = worldOf(save, mythology);
+  const { stars, lethe } = worldOf(save, mythology);
   const waiting = starsWaiting(save, mythology);
   const open = openConstellations(save, mythology).map(({ id }) => id);
   /** The place in the list of the constellation on the screen, and whether the whole map is */
@@ -49,6 +52,8 @@ export function MapScreen({ mythology, onBack }: Props) {
   const [undo, setUndo] = useState<string[]>([]);
   /** What the totals say: they wait for the light to arrive */
   const [told, tell] = useState<{ stars: Lit; gain?: Touched }>({ stars });
+  /** « Eau du Léthé » asks before it puts out the constellation on the screen */
+  const [pouring, pour] = useState(false);
   /** The star just lit, whose light runs along the line */
   const [lighting, setLighting] = useState<Touched>();
   const sky = useRef<SVGSVGElement>(null);
@@ -76,6 +81,14 @@ export function MapScreen({ mythology, onBack }: Props) {
     setLighting(undefined);
     // Back where it happens
     turn(constellations.findIndex((each) => each.id === id));
+  };
+  const darken = () => {
+    if (!shown) return;
+    showDark(sky.current, shown, litIn(stars, shown));
+    update((last) => pourLethe(last, mythology, shown.id));
+    // What it has put out cannot be taken back any more
+    setUndo(undo.filter((id) => id !== shown.id));
+    setLighting(undefined);
   };
   useLayoutEffect(() => {
     if (!lighting) return tell({ stars });
@@ -115,7 +128,7 @@ export function MapScreen({ mythology, onBack }: Props) {
       onPointerUp={(event) => {
         const start = from.current;
         from.current = undefined;
-        if (!start || whole) return;
+        if (!start || whole || pouring) return;
         const [across, down] = [event.clientX - start.x, event.clientY - start.y];
         if (Math.abs(across) < 50 || Math.abs(down) > 0.8 * Math.abs(across)) return;
         swiped.current = true;
@@ -228,9 +241,72 @@ export function MapScreen({ mythology, onBack }: Props) {
               </p>
             </>
           )}
+          {lethe > 0 && (
+            <button
+              type="button"
+              class="lethe-button"
+              aria-label={ui('stars.lethe', { name: text('lethe.name'), count: lethe })}
+              title={text('lethe.name')}
+              aria-haspopup="dialog"
+              disabled={whole || litIn(stars, shown).length === 0}
+              onClick={() => pour(true)}
+            >
+              <Icon name="lethe" />
+              {lethe}
+            </button>
+          )}
         </div>
         <Totals mythology={mythology} stars={told.stars} gain={told.gain} />
       </footer>
+      {pouring && (
+        <Sheet
+          title={text('lethe.name')}
+          class="lethe-sheet"
+          onClose={() => {
+            pour(false);
+            title.current?.focus();
+          }}
+        >
+          {(close) => (
+            <>
+              <p class="lethe-myth">{text('lethe.myth')}</p>
+              <ul class="lethe-does">
+                <li>
+                  <Little of={shown} />
+                  <b>{name('name')}</b>
+                </li>
+                <li>
+                  <StarGem />
+                  <span>
+                    +{litIn(stars, shown).length} {ui('stars.lethe-stars')}
+                  </span>
+                </li>
+                {shown.ability && isWhole(shown, stars) && (
+                  <li class="lost">
+                    <Icon name={ABILITY_ICONS[shown.ability]} />
+                    <span>
+                      {name('ability')} : {ui('stars.lethe-lost')}
+                    </span>
+                  </li>
+                )}
+              </ul>
+              <button type="button" class="button main" onClick={close}>
+                {ui('stars.lethe-keep')}
+              </button>
+              <button
+                type="button"
+                class="button"
+                onClick={() => {
+                  darken();
+                  close();
+                }}
+              >
+                {ui('stars.lethe-use')}
+              </button>
+            </>
+          )}
+        </Sheet>
+      )}
     </main>
   );
 }

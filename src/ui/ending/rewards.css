@@ -185,6 +185,14 @@
   width: 2.6rem;
   height: 2.6rem;
 }
+.won-tile.lethe {
+  --rarity: #8fb4ff;
+}
+.won-tile.lethe .icon {
+  width: 2.6rem;
+  height: 2.6rem;
+  color: var(--rarity);
+}
 .won-tile .laurels {
   flex-direction: column;
   font-weight: 600;

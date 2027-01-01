@@ -80,6 +80,8 @@ constellations:
   twins: { name: Les Gémeaux }
   water-bearer: { name: Le Verseau }
   sea-goat: { name: Le Capricorne }
+# Puts out a constellation
+lethe: { name: Eau du Léthé, myth: Le fleuve des Enfers où les morts boivent l’oubli }
 # Cards of whole cycles. Facts only, each with its source
 cards:
   theseus:

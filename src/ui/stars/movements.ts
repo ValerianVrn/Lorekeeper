@@ -117,6 +117,29 @@ export function showLight(
   };
 }
 
+/** « Eau du Léthé »: the light of each star falls, one after the other */
+export function showDark(
+  sky: SVGSVGElement | null,
+  constellation: Constellation,
+  places: readonly number[],
+) {
+  if (!sky || isCalm()) return;
+  for (const [index, place] of places.entries()) {
+    const star = constellation.stars[place];
+    if (!star) continue;
+    const at = `translate(${star.x}px, `;
+    spark(
+      sky,
+      { r: '22', fill: 'url(#star-divine)' },
+      [
+        { transform: `${at}${star.y}px)`, opacity: 1 },
+        { transform: `${at}${star.y + 90}px)`, opacity: 0 },
+      ],
+      { duration: 900, delay: 90 * index, easing: 'ease-in' },
+    );
+  }
+}
+
 /** Each star of a whole constellation answers in turn, then its ability lights up */
 export function showWhole(sky: SVGSVGElement | null, gift: HTMLElement | null) {
   if (isCalm()) return;

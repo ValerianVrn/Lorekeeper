@@ -26,7 +26,15 @@ import {
   type Wins,
   winXp,
 } from './rules/progress.ts';
-import { abilitiesOf, light, starStats, unlight, waitingStars } from './rules/stars.ts';
+import {
+  abilitiesOf,
+  light,
+  litIn,
+  putOut,
+  starStats,
+  unlight,
+  waitingStars,
+} from './rules/stars.ts';
 import { heroStats, itemSlots, profileStat, startingLevel } from './rules/stats.ts';
 import { answered, type Run } from './run.ts';
 import { newWorld, type PreparedRun, type Save, type SavedRun, type World } from './save/save.ts';
@@ -133,6 +141,18 @@ export const takeBackStar = (
   inWorld(save, mythology, {
     stars: unlight({ id: constellation }, worldOf(save, mythology).stars),
   });
+
+/** One Eau du Léthé puts out a whole constellation: its stars wait again, and what it gave stops */
+export function pourLethe(
+  save: Save,
+  mythology: Pick<Mythology, 'id'>,
+  constellation: string,
+): Save {
+  const { stars, lethe } = worldOf(save, mythology);
+  const dark = { id: constellation };
+  if (lethe === 0 || litIn(stars, dark).length === 0) return save;
+  return inWorld(save, mythology, { stars: putOut(dark, stars), lethe: lethe - 1 });
+}
 
 export const seeMap = (save: Save, mythology: Pick<Mythology, 'id'>): Save =>
   worldOf(save, mythology).mapSeen ? save : inWorld(save, mythology, { mapSeen: true });
@@ -261,6 +281,8 @@ export interface Rewards {
   constellation?: string;
   cards: string[];
   item?: string;
+  /** One Eau du Léthé: the first victory in Hard of a tale */
+  lethe?: true;
   /** Learned by finishing a story episode */
   technique?: TechniqueId;
   /** Difficulty opened by this win */
@@ -407,6 +429,7 @@ export function finishRun(
   const first = earlierWins === 0;
   const item = episode.items[difficulty];
   const isNew = first && !world.items.includes(item);
+  const lethe = first && difficulty === 'hard';
   const next = nextDifficulty(difficulty);
   const profile = mythology.heroes[episode.hero]?.profile ?? 'balanced';
   return [
@@ -414,7 +437,7 @@ export function finishRun(
       ...after,
       items: isNew ? [...world.items, item] : world.items,
       gifts: world.gifts + (first ? 0 : 1),
-      lethe: world.lethe + (first && difficulty === 'hard' ? 1 : 0),
+      lethe: world.lethe + (lethe ? 1 : 0),
     }),
     {
       difficulty,
@@ -431,6 +454,7 @@ export function finishRun(
       ...opens(save, mythology, episode),
       cards,
       ...(isNew && { item }),
+      ...(lethe && { lethe: true as const }),
       ...(first && next && { opened: next }),
       gifts: first ? 0 : 1,
     },

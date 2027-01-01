@@ -61,6 +61,9 @@ guide:
         text: "Ouverte par un conte. Ses sept étoiles allumées donnent un avantage à tous les héros",
       }
     undo: { name: Annuler, text: "Reprend la dernière étoile, avant de quitter la carte" }
+    lethe:
+      name: Eau du Léthé
+      text: "Gagnée à la première victoire en Difficile d’un conte. Rend les étoiles d’une constellation"
   duel:
     tab: Duel
     life:
@@ -204,6 +207,8 @@ rewards:
   # Beside « +2 » and a star
   stars: étoiles
   constellation: Nouvelle constellation
+  # Under what gives back the stars of a constellation
+  lethe: Pour la carte
   cards: Nouvelles cartes
   opened: Débloqué
 gifts:
@@ -282,6 +287,12 @@ stars:
   star: "{stat} +{value}"
   state: { lit: allumée, ready: à allumer, apart: pas encore reliée, none: aucune étoile à allumer }
   whole: complète
+  # What gives back the stars of a constellation: its button, then its sheet
+  lethe: "{name} : {count}"
+  lethe-stars: étoiles rendues
+  lethe-lost: perdu
+  lethe-use: Utiliser
+  lethe-keep: Garder
 scene:
   part: Scène {part} sur {parts}
   continue: Continuer

@@ -38,6 +38,7 @@ export const GUIDE: Record<GuideTab, Entry[]> = {
     { id: 'star', shape: 'star' },
     { id: 'constellation', shape: 'constellation' },
     { id: 'undo', icon: 'undo' },
+    { id: 'lethe', icon: 'lethe' },
   ],
   duel: [
     { id: 'life', shape: 'health' },

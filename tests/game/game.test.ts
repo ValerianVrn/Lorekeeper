@@ -75,6 +75,7 @@ test('Easy then Medium leads to level 6, with the cards of Medium and no card tw
   expect(last.opened).toBeUndefined();
   // One Eau du Léthé for the first victory in Hard, and no more
   expect(worldOf(hard, greece).lethe).toBe(1);
+  expect(last.lethe).toBe(true);
   expect(worldOf(finish('hard', hard)[0], greece).lethe).toBe(1);
 });
 
