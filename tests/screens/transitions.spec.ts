@@ -18,12 +18,16 @@ const button = (page: Page, name: string) => page.getByRole('button', { name });
 /** Somewhere without a button */
 const tap = (page: Page) =>
   page.locator('body').click({ position: { x: 40, y: 130 }, force: true });
-/** Taps, or presses Enter, until something shows: a new screen listens once it is drawn */
+/**
+ * Taps, or presses Enter, until something shows: a new screen listens once it is drawn. Never again once
+ * it is there, nor before a slow engine has drawn it: on a black screen, a second tap goes on
+ */
 const skipTo = (page: Page, shown: Locator, how: 'tap' | 'Enter' = 'tap') =>
   expect(async () => {
+    if (await shown.isVisible()) return;
     if (how === 'tap') await tap(page);
     else await page.keyboard.press(how);
-    await expect(shown).toBeVisible({ timeout: 300 });
+    await expect(shown).toBeVisible({ timeout: 1000 });
   }).toPass({ timeout: 3000 });
 /** Words that can already be read */
 const said = (page: Page) =>
