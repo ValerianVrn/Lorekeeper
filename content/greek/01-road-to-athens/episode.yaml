@@ -169,6 +169,7 @@ scenes:
       figures:
         - { id: cercyon, expression: worried, x: 330, y: 206, scale: 0.92 }
         - { id: theseus, expression: neutral, x: 0, y: 168 }
+    technique: hold
     next: host
 
   - id: off-the-ground
@@ -179,6 +180,7 @@ scenes:
       figures:
         - { id: cercyon, expression: surprised, x: 300, y: 165, scale: 0.98 }
         - { id: theseus, expression: determined, x: 60, y: 176 }
+    technique: hold
     next: host
 
   - id: host
@@ -275,6 +277,7 @@ duels:
     figure: theseus-club
     place: cliffs
     aids: []
+    technique: kick
     tuning:
       easy: { health: 2.1, strength: 0.474, prepare: 0.48 }
       medium: { health: 2.47, strength: 0.486, prepare: 0.48 }
@@ -286,6 +289,7 @@ duels:
     figure: theseus-club
     place: guest-room
     aids: []
+    technique: hammer
     tuning:
       easy: { health: 2.2, strength: 0.63, prepare: 0.31 }
       medium: { health: 1.6, strength: 1.545, prepare: 0.33 }

@@ -1,5 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { expect, test } from 'vitest';
+import { greece } from '../../src/content.ts';
+import { techniquesOf } from '../../src/game.ts';
 import { newSave, parseSave, VERSION } from '../../src/save/save.ts';
 import { eraseSave, loadSave, storeSave } from '../../src/save/storage.ts';
 
@@ -36,7 +38,9 @@ test.each(Array.from({ length: VERSION }, (_, index) => index + 1))(
 test('a save from before the story episodes keeps everything, and has none finished', () => {
   const old = parseSave(example(2));
   expect(old.stories).toEqual({});
-  expect({ ...parseSave(example(3)), stories: {} }).toEqual(old);
+  // The tale finished there has taught its technique since
+  const { techniques } = old;
+  expect({ ...parseSave(example(3)), stories: {}, techniques }).toEqual(old);
   expect(parseSave(example(3)).stories).toEqual({ orpheus: { finished: 1, clues: ['wedding'] } });
 });
 
@@ -63,6 +67,56 @@ test('in a save from before the levels of tales, what was won or begun keeps the
   expect(parseSave(example(4)).levels).toEqual({ 'theseus-minotaur': { easy: 3, medium: 5 } });
 });
 
+test('a save from before the techniques has those of the tales finished, or already taught in a run', () => {
+  const old = JSON.parse(example(4));
+  const learned = (more: object) =>
+    parseSave(JSON.stringify({ ...old, wins: {}, stories: {}, runs: {}, ...more })).techniques;
+  expect(learned({})).toEqual({ learned: [], taken: [], tried: {}, met: [] });
+  // Of any difficulty, and a count of 0 is not a win
+  expect(learned({ wins: { 'road-to-athens': { hard: 1 } } })).toEqual({
+    learned: ['kick', 'hold', 'hammer'],
+    taken: ['kick', 'hold'],
+    tried: {},
+    met: [],
+  });
+  expect(learned({ wins: { medusa: { easy: 0 } } }).learned).toEqual([]);
+  expect(learned({ stories: { orpheus: { finished: 1, clues: [] } } }).learned).toEqual(['song']);
+  const at = (episode: string, step: string) =>
+    learned({ runs: { [episode]: { run: { step, answers: [], settled: 0, defeats: 0 } } } })
+      .learned;
+  expect(at('road-to-athens', 'duel-sciron')).toEqual([]);
+  expect(at('road-to-athens', 'eleusis')).toEqual(['kick']);
+  // The scene that teaches it is still to be left
+  expect(at('road-to-athens', 'out-of-breath')).toEqual(['kick']);
+  expect(at('road-to-athens', 'duel-procrustes')).toEqual(['kick', 'hold']);
+  expect(at('road-to-athens', 'end')).toEqual(['kick', 'hold', 'hammer']);
+  expect(at('theseus-minotaur', 'duel-minotaur')).toEqual([]);
+  expect(at('theseus-minotaur', 'way-out')).toEqual(['charge']);
+  expect(at('medusa', 'lament')).toEqual(['gaze']);
+  expect(at('orpheus', 'climb')).toEqual([]);
+  // Those already kept stay as they are
+  expect(parseSave(example(5)).techniques).toEqual(JSON.parse(example(5)).techniques);
+});
+
+test('every technique of a tale is given to the saves that had already reached it', () => {
+  for (const episode of greece.episodes) {
+    const won =
+      episode.kind === 'battle'
+        ? { wins: { [episode.id]: { easy: 1 } } }
+        : { stories: { [episode.id]: { finished: 1, clues: [] } } };
+    const old = { ...JSON.parse(example(4)), wins: {}, stories: {}, runs: {}, ...won };
+    expect(parseSave(JSON.stringify(old)).techniques.learned).toEqual(techniquesOf(episode));
+    // After each step of an unfinished run, the same as what the game itself gives
+    if (episode.kind === 'story') continue;
+    for (const { id, next, technique } of [...episode.scenes, ...episode.duels]) {
+      if (!technique || !next) continue;
+      const run = { step: next, answers: [], settled: 0, defeats: 0 };
+      const left = { ...old, wins: {}, runs: { [episode.id]: { run } } };
+      expect(parseSave(JSON.stringify(left)).techniques.learned, id).toContain(technique);
+    }
+  }
+});
+
 test('what is stored comes back the same', () => {
   const storage = device();
   expect(loadSave(storage)).toEqual({ save: newSave(), unreadable: false });
@@ -80,6 +134,7 @@ test.each([
   '{"version":2,"level":2}',
   '{"version":3,"level":2}',
   '{"version":4,"level":2}',
+  '{"version":5,"level":2}',
   JSON.stringify({ ...newSave(), level: 'x' }),
 ])('an unreadable save is kept aside, and the player is told: %s', (text) => {
   const storage = device();

@@ -90,6 +90,9 @@ guide:
     add: { name: Place libre, text: Un objet ou un consommable à choisir }
     pause: { name: Pause, text: "Tout s’arrête. Le conte reprendra au même endroit" }
     settings: { name: Réglages, text: "Animations, taille du texte, progression" }
+    swap: { name: Échanger, text: "Une autre technique peut prendre la place" }
+    up: { name: Efficace, text: Cette technique répond à la façon de combattre de l’adversaire }
+    cross: { name: Sans effet, text: Cette technique ne fait rien de plus que son coup }
     help: { name: Aide, text: Ouvre cette page }
     expand: { name: Plein écran, text: Le jeu prend tout l’écran }
     shrink: { name: Quitter le plein écran, text: Le jeu revient dans sa fenêtre }
@@ -324,6 +327,22 @@ duel:
     protect: "Un grand coup se prépare. Se protéger en arrête presque tout."
     aid: "{name} : sert une seule fois et prend un tour. {effect}."
 # The page of a hero's power. Its words are with the hero
+# Moves learned in the tales, chosen before a duel
+techniques:
+  title: Techniques
+  new: Nouvelle technique
+  replace: "Remplacer {name}"
+  unknown: Façon de combattre encore inconnue
+  works: Efficace
+  fails: Sans effet
+  # Read by a screen reader, on a tile of a duel
+  tile: "{name} : {effect}"
+  used: déjà utilisé
+  # States that last in a duel
+  open: "Garde ouverte : les coups reçus font plus mal"
+  slowed: Adversaire ralenti
+  stopped: Adversaire immobile
+  faster: Adversaire plus rapide
 power:
   name: Pouvoir
   understood: Compris

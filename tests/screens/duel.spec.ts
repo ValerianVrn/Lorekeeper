@@ -125,7 +125,7 @@ test('an object says its name, then what it does, before it is used', async ({ p
   await openDuel(page);
   await heroTurn(page);
   const thread = button(page, 'Fil d’Ariane');
-  await expect(thread).toContainText('Fil d’Ariane');
+  await expect(thread).toHaveText('Fil');
   await thread.click();
   const sheet = page.getByRole('dialog', { name: 'Fil d’Ariane' });
   await expect(sheet).toContainText('Rend la vie perdue au dernier coup');
@@ -147,7 +147,9 @@ test('an object says its name, then what it does, before it is used', async ({ p
   }
   await use.click();
   await expect(sheet).toHaveCount(0);
-  await expect(thread).toHaveCount(0);
+  // It stays at its place, and does nothing more
+  await expect(thread).toHaveAccessibleName('Fil d’Ariane, déjà utilisé');
+  await expect(thread).toHaveClass(/used/);
   // The duel goes on
   await heroTurn(page);
 });

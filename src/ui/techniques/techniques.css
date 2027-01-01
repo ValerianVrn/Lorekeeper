@@ -1,0 +1,173 @@
+/* The techniques of the next duel, beside the hero in the announcement */
+.kit {
+  position: absolute;
+  z-index: 2;
+  top: max(0.9rem, env(safe-area-inset-top));
+  right: 0.8rem;
+  display: grid;
+  gap: 0.45rem;
+  width: min(6.3rem, 30vw);
+}
+.kit > p {
+  font-size: 0.95rem;
+  line-height: 1.1;
+  text-align: center;
+  color: #ffd9b0;
+}
+.kit-tile {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 0.15rem;
+  min-height: min(4.8rem, 12.6dvh);
+  padding: 0.3rem 0.2rem;
+  border: 2px solid #ffc65c;
+  border-radius: 14px;
+  background: #2a0c04d9;
+  box-shadow: 0 3px 14px #0007;
+  font-size: min(1rem, 4.7vw);
+  font-weight: 600;
+  line-height: 1.05;
+  text-align: center;
+  color: #fff0d6;
+}
+.kit-tile .icon {
+  width: 1.9rem;
+  height: 1.9rem;
+  color: #ffc65c;
+}
+.kit-tile .swap-sign {
+  position: absolute;
+  top: 0.15rem;
+  right: 0.3rem;
+}
+.kit-tile .swap-sign .icon {
+  width: 1rem;
+  height: 1rem;
+  color: #ffd9b0;
+}
+/* The head moves aside. The room under the line stays the same */
+.hero-half:has(.kit) .fighter-side {
+  width: calc(100% - min(5.4rem, 26vw));
+}
+
+/* The list that replaces one */
+.habit {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0.2rem 0 0.6rem;
+  line-height: 1.2;
+  color: #ffb39c;
+}
+.habit .icon {
+  flex: none;
+}
+.technique-line {
+  display: grid;
+  grid-template-columns: 2.2rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.8rem;
+  width: 100%;
+  min-height: 4rem;
+  margin-top: 0.5rem;
+  padding: 0.4rem 0.9rem;
+  border: 1px solid #7d5a2c;
+  border-radius: 12px;
+  background: #1f130a;
+  line-height: 1.15;
+  text-align: left;
+  color: var(--muted);
+}
+.technique-line b {
+  display: block;
+  font-size: 1.12rem;
+  font-weight: 600;
+  color: var(--text);
+}
+.sheet .technique-line > .icon {
+  width: 2.2rem;
+  height: 2.2rem;
+  color: #ffc65c;
+}
+.technique-line em {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.95rem;
+  font-style: normal;
+  color: #ffc65c;
+}
+.technique-line em .icon {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+.technique-line .no {
+  color: #c0ab98;
+}
+@media (hover: hover) {
+  button.kit-tile:hover,
+  .technique-line:hover {
+    background: #3a240d;
+  }
+}
+
+/* Just learned: in the scene, after the duel, or with the rewards */
+.new-technique {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.3rem 0.9rem;
+  border: 2px solid #ffc65c;
+  border-radius: 12px;
+  background: #2f1d0a;
+  line-height: 1.2;
+  text-align: left;
+}
+.new-technique .icon {
+  flex: none;
+  width: 2.3rem;
+  height: 2.3rem;
+  color: #ffc65c;
+}
+.new-technique small {
+  display: block;
+  color: #ffc65c;
+}
+.new-technique b {
+  margin-right: 0.5rem;
+  font-size: 1.12rem;
+  font-weight: 600;
+}
+
+/* On a phone, the picture of a scene leaves room for it */
+@media (max-width: 899px) {
+  .outcome:has(.new-technique) .picture {
+    height: clamp(9.5rem, 100dvh - 24.5rem, 84vw);
+  }
+}
+@media (min-width: 900px) {
+  .kit {
+    top: 7.2rem;
+    right: auto;
+    left: 3.4rem;
+    width: 8.2rem;
+    gap: 0.8rem;
+  }
+  .kit > p {
+    font-size: 1.15rem;
+  }
+  .kit-tile {
+    min-height: 6rem;
+    font-size: 1.15rem;
+  }
+  .kit-tile .icon {
+    width: 2.4rem;
+    height: 2.4rem;
+  }
+  .hero-half:has(.kit) .fighter-side {
+    width: calc(100% - 9.2rem);
+    margin-left: 9.2rem;
+  }
+}

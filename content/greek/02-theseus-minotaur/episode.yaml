@@ -311,6 +311,7 @@ duels:
     opponent: minotaur
     place: labyrinth
     aids: [ariadne-thread]
+    technique: charge
     tuning:
       easy: { health: 2.55, strength: 0.511, prepare: 0.45 }
       medium: { health: 2.53, strength: 0.716, prepare: 0.36 }

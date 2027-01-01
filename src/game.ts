@@ -10,6 +10,8 @@ import {
   POINTS_PER_LEVEL,
   STATS,
   type Stat,
+  TECHNIQUES_PER_DUEL,
+  type TechniqueId,
 } from './rules/constants.ts';
 import {
   addXp,
@@ -170,6 +172,8 @@ export interface Rewards {
   points: number;
   cards: string[];
   item?: string;
+  /** Learned by finishing a story episode */
+  technique?: TechniqueId;
   /** Difficulty opened by this win */
   opened?: Difficulty;
   /** Consumables won, to choose */
@@ -194,6 +198,66 @@ const addReasons = (before: Progress, reasons: readonly XpReason[]) =>
     before,
     reasons.reduce((sum, { xp }) => sum + xp, 0),
   );
+
+const unique = <Entry>(list: readonly Entry[]) => [...new Set(list)];
+
+/** Every technique a tale teaches, in the order of the tale */
+export const techniquesOf = (episode: LoadedEpisode): TechniqueId[] => {
+  const end = episode.kind === 'story' ? [episode] : [];
+  const reached = [...episode.scenes, ...episode.duels];
+  const order = (id: TechniqueId) =>
+    reached.find(({ technique }) => technique === id)?.part ?? Number.POSITIVE_INFINITY;
+  return unique([...reached, ...end].flatMap(({ technique }) => technique ?? [])).sort(
+    (a, b) => order(a) - order(b),
+  );
+};
+
+/** Kept whatever happens next. It fills a free place by itself */
+export function learn(save: Save, technique: TechniqueId | undefined): Save {
+  const { techniques } = save;
+  if (!technique || techniques.learned.includes(technique)) return save;
+  const { learned, taken } = techniques;
+  return {
+    ...save,
+    techniques: {
+      ...techniques,
+      learned: [...learned, technique],
+      taken: taken.length < TECHNIQUES_PER_DUEL ? [...taken, technique] : taken,
+    },
+  };
+}
+
+/** Those that could take the place of another */
+export const otherTechniques = ({ techniques: { learned, taken } }: Save) =>
+  learned.filter((id) => !taken.includes(id));
+
+/** One takes the place of another, for this duel and the next ones */
+export const swap = (save: Save, out: TechniqueId, technique: TechniqueId): Save =>
+  otherTechniques(save).includes(technique)
+    ? {
+        ...save,
+        techniques: {
+          ...save.techniques,
+          taken: save.techniques.taken.map((id) => (id === out ? technique : id)),
+        },
+      }
+    : save;
+
+export const tryOn = (save: Save, opponent: string, technique: TechniqueId): Save => ({
+  ...save,
+  techniques: {
+    ...save.techniques,
+    tried: {
+      ...save.techniques.tried,
+      [opponent]: unique([...(save.techniques.tried[opponent] ?? []), technique]),
+    },
+  },
+});
+
+export const meet = (save: Save, opponent: string): Save => ({
+  ...save,
+  techniques: { ...save.techniques, met: unique([...save.techniques.met, opponent]) },
+});
 
 /** Everything a finished battle episode gives, in one step: closing the game on the next screen loses nothing */
 export function finishRun(
@@ -293,10 +357,12 @@ export function finishStory(
   const earned = [...cardsWon(episode, run), ...cycleCards(played, mythology)];
   const cards = earned.filter((id) => !save.cards.includes(id));
   const { item } = episode;
+  const { technique } = episode;
+  const learns = technique && !save.techniques.learned.includes(technique);
   const wins = item && reached.clues.length === CLUES && !save.items.includes(item);
   return [
     {
-      ...played,
+      ...learn(played, technique),
       cards: [...save.cards, ...cards],
       items: wins ? [...save.items, item] : save.items,
       gifts: save.gifts + gains.gifts,
@@ -312,6 +378,7 @@ export function finishStory(
       points: POINTS_PER_LEVEL * (after.level - before.level),
       cards,
       ...(wins && { item }),
+      ...(learns && { technique }),
       gifts: gains.gifts,
     },
   ];

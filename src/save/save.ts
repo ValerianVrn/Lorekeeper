@@ -1,13 +1,18 @@
 // The player's progress: one versioned document. A change of format raises VERSION, adds a step in
 // `migrate` and an example of the old format in tests/save (spec.md, section 5).
 import type { Preparation } from '../battle.ts';
-import { DIFFICULTIES, type Difficulty } from '../rules/constants.ts';
+import {
+  DIFFICULTIES,
+  type Difficulty,
+  TECHNIQUES_PER_DUEL,
+  type TechniqueId,
+} from '../rules/constants.ts';
 import type { Progress, StoryProgress, Wins } from '../rules/progress.ts';
 import { type Points, recommendedLevel } from '../rules/stats.ts';
 import type { Run } from '../run.ts';
 import type { Lesson } from '../ui/duel/lessons.ts';
 
-export const VERSION = 4;
+export const VERSION = 5;
 
 export const TEXT_SIZES = ['small', 'normal', 'large'] as const;
 export type TextSize = (typeof TEXT_SIZES)[number];
@@ -37,6 +42,18 @@ export interface SavedRun {
 }
 export type PreparedRun = Required<SavedRun>;
 
+/** Moves learned in the tales. They belong to the player, whoever the hero is */
+export interface Techniques {
+  /** In the order they were learned */
+  learned: TechniqueId[];
+  /** Those of the next duel, and of the last one */
+  taken: TechniqueId[];
+  /** By opponent, those already used against them */
+  tried: Record<string, TechniqueId[]>;
+  /** Opponents already met in a duel, whose way of fighting is known */
+  met: string[];
+}
+
 export interface Save extends Progress {
   version: typeof VERSION;
   /** By hero */
@@ -52,6 +69,7 @@ export interface Save extends Progress {
   levels: Record<string, Partial<Record<Difficulty, number>>>;
   /** Story episodes finished, with the clues noticed in them */
   stories: Record<string, StoryProgress>;
+  techniques: Techniques;
   /** Scenes read, by episode */
   read: Record<string, string[]>;
   /** Actions and objects a duel has already introduced */
@@ -73,6 +91,7 @@ export const newSave = (): Save => ({
   wins: {},
   levels: {},
   stories: {},
+  techniques: { learned: [], taken: [], tried: {}, met: [] },
   read: {},
   lessons: [],
   settings: { calm: false, text: 'normal' },
@@ -97,6 +116,7 @@ function migrate(found: { version?: unknown; settings?: unknown }): Partial<Save
   // 3: story episodes, finished without a difficulty
   if (save.version === 2) save = { ...save, version: 3, stories: {} } as typeof save;
   if (save.version === 3) save = withLevels(save as Record<string, unknown>);
+  if (save.version === 4) save = withTechniques(save as Record<string, unknown>);
   if (save.version !== VERSION) throw new Error(`Unknown version: ${String(save.version)}`);
   return save as Partial<Save>;
 }
@@ -134,6 +154,46 @@ function withLevels(save: Record<string, unknown>) {
       ]),
     ),
   };
+}
+
+/** What version 5 gives for each tale, and the steps that come after it was learned, as they were then */
+const TAUGHT: { id: TechniqueId; episode: string; after: string[] }[] = [
+  {
+    id: 'kick',
+    episode: 'road-to-athens',
+    after: [
+      ...['eleusis', 'out-of-breath', 'off-the-ground', 'host', 'unmasked', 'awake'],
+      ...['duel-procrustes', 'river', 'banquet', 'end'],
+    ],
+  },
+  {
+    id: 'hold',
+    episode: 'road-to-athens',
+    after: ['host', 'unmasked', 'awake', 'duel-procrustes', 'river', 'banquet', 'end'],
+  },
+  { id: 'hammer', episode: 'road-to-athens', after: ['river', 'banquet', 'end'] },
+  {
+    id: 'charge',
+    episode: 'theseus-minotaur',
+    after: [
+      ...['way-out', 'flight', 'hulls', 'captives', 'duel-deucalion', 'naxos', 'delos', 'end'],
+    ],
+  },
+  { id: 'gaze', episode: 'medusa', after: ['winged-horse', 'lament', 'end'] },
+  { id: 'song', episode: 'orpheus', after: [] },
+];
+
+/** 5: techniques, from the tales finished and from those left in the middle */
+function withTechniques(save: Record<string, unknown>) {
+  const { wins = {}, stories = {}, runs = {} } = save as Partial<Save>;
+  const learned = TAUGHT.filter(
+    ({ episode, after }) =>
+      Object.values(wins[episode] ?? {}).some((count) => count > 0) ||
+      (stories[episode]?.finished ?? 0) > 0 ||
+      after.includes(runs[episode]?.run.step ?? ''),
+  ).map(({ id }) => id);
+  const taken = learned.slice(0, TECHNIQUES_PER_DUEL);
+  return { ...save, version: 5, techniques: { learned, taken, tried: {}, met: [] } };
 }
 
 /** Every part must be of the kind the game expects, or the whole save is set aside */

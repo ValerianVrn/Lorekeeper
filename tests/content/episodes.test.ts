@@ -55,13 +55,15 @@ describe.each(MYTHOLOGIES)('%s', (name, mythology) => {
       expect(PLACES).toHaveProperty(power.place);
       expect(ICON_NAMES).toContain(power.when);
     }
-    for (const id in mythology.opponents) text(`opponents.${id}.name`);
+    for (const [id, { fails }] of Object.entries(mythology.opponents))
+      for (const key of ['name', 'habit', ...(fails ? ['fails'] : [])])
+        text(`opponents.${id}.${key}`);
     for (const id of TECHNIQUE_IDS)
       for (const key of ['name', 'short', 'effect', 'used']) text(`techniques.${id}.${key}`);
     for (const id in mythology.items)
       for (const key of ['name', 'short']) text(`items.${id}.${key}`);
     for (const id in mythology.aids)
-      for (const key of ['name', 'effect', 'used']) text(`aids.${id}.${key}`);
+      for (const key of ['name', 'short', 'effect', 'used']) text(`aids.${id}.${key}`);
   });
 
   test('every cycle and tale has a name, and every made episode is in a cycle', () => {

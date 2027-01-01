@@ -11,6 +11,7 @@ import { FADE_IN, useFlow, useTap } from '../flow.ts';
 import { useGame } from '../game.tsx';
 import { Laurels } from '../Laurels.tsx';
 import { KIND_ICONS, MythCard } from '../MythCard.tsx';
+import { NewTechnique } from '../techniques/NewTechnique.tsx';
 import { isCalm, useTitleFocus } from '../use.ts';
 import { Clues } from './Clues.tsx';
 import { Gifts, mustChoose, roomLeft, SeveralGifts } from './Gifts.tsx';
@@ -62,7 +63,7 @@ export function RewardsScreen({ episode, rewards, onContinue }: Props) {
   const [reading, read] = useState<string>();
   const card = allCards(greece).find(({ id }) => id === reading);
   const [chosen, choose] = useState<string[]>([]);
-  const { before, after, reasons, stats, points, item, opened, clues } = rewards;
+  const { before, after, reasons, stats, points, item, opened, clues, technique } = rewards;
   /** A story episode can give several at once. Those left from another tale can be chosen here too */
   const places = Math.min(gifts, Math.max(1, rewards.gifts));
   const missing = clues ? chosen.length < Math.min(places, roomLeft(save)) : !chosen.length;
@@ -205,6 +206,11 @@ export function RewardsScreen({ episode, rewards, onContinue }: Props) {
 
       {clues && episode.kind === 'story' && (
         <Clues before={clues.before} lit={lit} item={episode.item} />
+      )}
+      {technique && (
+        <div class={`learned${seen('stats')}`}>
+          <NewTechnique id={technique} />
+        </div>
       )}
       {clues && item && (
         <ul class={lit < clues.now ? 'won unsaid' : 'won'} ref={wonList}>

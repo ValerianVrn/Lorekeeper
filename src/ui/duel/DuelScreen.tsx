@@ -4,16 +4,19 @@ import type { Duel } from '../../../content/schema.ts';
 import { Icon, type IconName, OBJECTS, type ObjectId } from '../../art/icons.tsx';
 import { FIGURES, PLACES } from '../../art/registry.tsx';
 import { greece, type LoadedEpisode, ui } from '../../content.ts';
-import { ABILITIES } from '../../rules/constants.ts';
+import { ABILITIES, type TechniqueId } from '../../rules/constants.ts';
 import {
   abilityMoment,
   canAct,
   type DuelSetup,
   type DuelState,
+  fails,
   type HeroAction,
+  isFaster,
   type Side,
 } from '../../rules/duel.ts';
 import { PowerPage } from '../power/PowerPage.tsx';
+import { NewTechnique } from '../techniques/NewTechnique.tsx';
 import { isCalm, useTitleFocus, useWide } from '../use.ts';
 import { AidSheet } from './AidSheet.tsx';
 import './duel.css';
@@ -27,7 +30,7 @@ import {
   powerIsNew,
   sameLesson,
 } from './lessons.ts';
-import { duelHint, duelLine } from './line.ts';
+import { duelHint, duelLine, techniqueLine } from './line.ts';
 import { type Anchor, Stage } from './stage.ts';
 import { nearness, stepsLeft } from './steps.ts';
 import { useDuel } from './useDuel.ts';
@@ -66,6 +69,10 @@ interface Props {
   /** What the player already knows. Empty in the first duel */
   known: Lesson[];
   onLearn: (lesson: Lesson) => void;
+  /** A technique is used against this opponent */
+  onTry: (technique: TechniqueId) => void;
+  /** Shown once the duel is won */
+  learns?: TechniqueId | undefined;
   /** With the objects that were not used */
   onEnd: (winner: Side, left: string[]) => void;
 }
@@ -81,6 +88,8 @@ export function DuelScreen(props: Props) {
     tools,
     known,
     onLearn,
+    onTry,
+    learns,
     onEnd,
   } = props;
   const names = {
@@ -157,9 +166,16 @@ export function DuelScreen(props: Props) {
     if (lost) end('opponent');
   }, [lost]);
 
+  /** Still there while the duel leaves */
+  const [taughtHere] = useState(learns);
+  /** The technique that has just done nothing: why stays there until the next action */
+  const [failed, fail] = useState<TechniqueId>();
   const choose = (action: HeroAction) => {
     if (!choosing || !canAct(state, action)) return;
     if (lesson) onLearn(lesson);
+    const technique = typeof action === 'object' && 'technique' in action && action.technique;
+    if (technique) onTry(technique);
+    fail(technique && fails(state, technique) ? technique : undefined);
     act(action);
   };
 
@@ -239,7 +255,15 @@ export function DuelScreen(props: Props) {
                   </li>
                 ))}
             </ul>
-            {side === 'hero' && <TrickSign left={state.hero.trick} />}
+            <div class="states">
+              {side === 'hero' && <TrickSign left={state.hero.trick} />}
+              {lasting(state, side).map(([icon, text]) => (
+                <span key={text} class="state">
+                  <Icon name={icon} />
+                  <span class="hidden">{ui(`techniques.${text}`)}</span>
+                </span>
+              ))}
+            </div>
           </div>
         ))}
         {tools && <div class="duel-tools">{tools}</div>}
@@ -254,7 +278,8 @@ export function DuelScreen(props: Props) {
             </b>
           )}
         </p>
-        {lesson && (
+        {failed && !won && <p class="lesson told-why">{techniqueLine(duel, failed, true)}</p>}
+        {lesson && !failed && (
           <p class="lesson">
             {lesson === 'reach'
               ? ui('duel.first.reach', { goal: episode.text(`${duel.id}.goal`) })
@@ -272,6 +297,9 @@ export function DuelScreen(props: Props) {
             <p>{lives(state, names, reach)}</p>
             {state.hero.trick > 0 && <p>{trickText(state.hero.trick)}</p>}
             {state.hero.dodging && <p>{ui('duel.dodge-ready')}</p>}
+            {(['hero', 'opponent'] as const).flatMap((side) =>
+              lasting(state, side).map(([, text]) => <p key={text}>{ui(`techniques.${text}`)}</p>),
+            )}
           </>
         )}
       </div>
@@ -279,6 +307,7 @@ export function DuelScreen(props: Props) {
       {won ? (
         <div class="duel-panel won">
           <p class="victory">{episode.text(`${duel.id}.victory`)}</p>
+          {taughtHere && <NewTechnique id={taughtHere} />}
           <button type="button" class="button main" onClick={() => end('hero')}>
             {ui('scene.continue')}
           </button>
@@ -321,20 +350,42 @@ export function DuelScreen(props: Props) {
               );
             })}
           </div>
-          <div class="aids">
-            {state.hero.aids.map(({ id }, index) => {
+          <div class="belt">
+            {(state.setup.techniques ?? []).map((technique) => {
+              const used = !state.hero.techniques.includes(technique);
+              const say = (key: string) => greece.text(`techniques.${technique}.${key}`);
+              const label = ui('techniques.tile', { name: say('name'), effect: say('effect') });
+              return (
+                <button
+                  key={technique}
+                  type="button"
+                  class={`belt-tile technique${used ? ' used' : ''}`}
+                  aria-label={used ? `${label}, ${ui('techniques.used')}` : label}
+                  aria-disabled={!choosing || !canAct(state, { technique })}
+                  data-off={!canAct(state, { technique }) || undefined}
+                  onClick={() => choose({ technique })}
+                >
+                  <Icon name={technique} />
+                  {say('short')}
+                </button>
+              );
+            })}
+            {carried(state).map(({ id, used }, index) => {
               const Shape = OBJECTS[id as ObjectId];
+              const name = greece.text(`aids.${id}.name`);
               return (
                 <button
                   key={`${id}-${index}`}
                   type="button"
-                  class={`aid${taught(lesson, { use: id })}`}
+                  class={`belt-tile aid${used ? ' used' : ''}${taught(lesson, { use: id })}`}
                   aria-haspopup="dialog"
-                  data-off={!canAct(state, { use: id }) || undefined}
-                  onClick={() => read(id)}
+                  aria-label={used ? `${name}, ${ui('techniques.used')}` : name}
+                  aria-disabled={used || undefined}
+                  data-off={used || !canAct(state, { use: id }) || undefined}
+                  onClick={() => !used && read(id)}
                 >
                   <Shape />
-                  {greece.text(`aids.${id}.name`)}
+                  {greece.text(`aids.${id}.short`)}
                 </button>
               );
             })}
@@ -357,6 +408,16 @@ export function DuelScreen(props: Props) {
   );
 }
 
+/** The objects of the duel, always at the same place: those already used stay there, dull */
+function carried({ setup, hero }: DuelState) {
+  const left = hero.aids.map(({ id }) => id);
+  return (setup.aids ?? []).map(({ id }) => {
+    const index = left.indexOf(id);
+    if (index >= 0) left.splice(index, 1);
+    return { id, used: index < 0 };
+  });
+}
+
 type Action = Exclude<HeroAction, object>;
 const ACTIONS: readonly Action[] = ['attack', 'trick', 'protect', 'ability'];
 const ICONS: Record<Exclude<Action, 'ability'>, IconName> = {
@@ -375,6 +436,17 @@ function there<Part>(part: Part | null): Part {
 }
 
 const trickText = (left: number) => ui(left < 1 ? 'duel.trick.weakened' : 'duel.trick.ready');
+
+/** What a technique or a habit changes for a while, shown under the bars of the fighter */
+function lasting(state: DuelState, side: Side): [IconName, string][] {
+  const { hero, opponent } = state;
+  if (side === 'hero') return hero.open ? [['charge', 'open']] : [];
+  return [
+    ...(isFaster(state) ? [['speed', 'faster'] as [IconName, string]] : []),
+    ...(opponent.slowed > 0 ? [['hammer', 'slowed'] as [IconName, string]] : []),
+    ...(opponent.stopped ? [['gaze', 'stopped'] as [IconName, string]] : []),
+  ];
+}
 
 /** Stays until an attack uses the trick. A blow that weakens it empties half of the sign */
 function TrickSign({ left }: { left: number }) {

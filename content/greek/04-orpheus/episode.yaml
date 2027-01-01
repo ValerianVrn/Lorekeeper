@@ -208,6 +208,7 @@ moment:
 
 ending: orpheus-hill
 item: orpheus-lyre
+technique: song
 
 cards:
   - { id: orpheus, kind: story }

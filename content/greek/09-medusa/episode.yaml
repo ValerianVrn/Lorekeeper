@@ -218,6 +218,7 @@ duels:
     place: gorgon-rocks
     goal: reach
     aids: [bronze-mirror]
+    technique: gaze
     tuning:
       easy: { health: 2.3, strength: 0.4, prepare: 0.46 }
       medium: { health: 1.88, strength: 0.689, prepare: 0.36 }

@@ -85,6 +85,8 @@ const scene = z
     outcome: z.literal(true).optional(),
     picture,
     choices: z.array(choice).min(2).optional(),
+    /** Learned when the scene is left */
+    technique: technique.optional(),
     next: id.optional(),
   })
   .refine((value) => Boolean(value.choices) !== Boolean(value.next), {
@@ -109,6 +111,8 @@ const duel = z.strictObject({
   goal: z.enum(GOALS).optional(),
   /** Objects given for this duel only */
   aids: z.array(id),
+  /** Learned when the duel is won */
+  technique: technique.optional(),
   tuning: z.strictObject({ easy: tuning, medium: tuning, hard: tuning }),
   next: id,
 });
@@ -161,6 +165,8 @@ const story = z
     moment,
     /** Unique item given by all the clues, when the myth has a famous one */
     item: id.optional(),
+    /** Learned when the tale is finished */
+    technique: technique.optional(),
     cards: z.array(z.strictObject({ id, kind: z.enum(['story', 'scenario']) })),
   })
   .refine(

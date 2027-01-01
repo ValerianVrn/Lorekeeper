@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- Techniques: six moves learned in the tales, for any hero. Two are taken into a duel and work once each, from a row of tiles above the actions; they can be changed before each duel and after a defeat. The list says how an opponent fights once met, and what worked or failed against them. The save has a new format, which gives the techniques of the tales already finished
+- The objects of a duel are tiles too, and stay there, dull, once used
 - Méduse is reached instead of beaten: « Avancer » takes the place of « Attaquer », her bar is the way left in steps, she comes closer with each one, and a blow received without protection drives Persée back
 - Each opponent has a habit, at every difficulty: Sciron kicks twice, Procuste gives back an attack on his guard, Taurus speeds up once half beaten, the Minotaur charges again, Deucalion guards himself when a trick is ready. The duels are tuned again
 - Rules of the six techniques, and automated duels with each pair. The game does not show them yet

@@ -2,9 +2,11 @@ import type { ComponentChildren } from 'preact';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import type { Choice, Scene } from '../../content/schema.ts';
 import { greece, type LoadedEpisode, ui } from '../content.ts';
+import type { TechniqueId } from '../rules/constants.ts';
 import { contradicts, type Skip } from '../run.ts';
 import { FADE_IN, FADE_OUT, LEAVING, LIT, useFlow, useTap } from './flow.ts';
 import { ScenePicture } from './ScenePicture.tsx';
+import { NewTechnique } from './techniques/NewTechnique.tsx';
 import { isCalm, useTitleFocus } from './use.ts';
 import { Words } from './Words.tsx';
 
@@ -14,6 +16,8 @@ type Refused = Extract<Choice, { against: true }>;
 interface Page {
   scene: Scene;
   refused?: Refused;
+  /** What it teaches, still there while it leaves */
+  learns?: TechniqueId | undefined;
   /** Back from an answer that contradicts the myth: this text was there a moment ago */
   again?: true;
 }
@@ -27,6 +31,8 @@ interface Props {
   paused: boolean;
   /** Buttons at the end of the top bar */
   tools?: ComponentChildren;
+  /** A technique learned when this scene is left */
+  learns?: TechniqueId | undefined;
   /** Keeps the answer at once, and gives what moves the screen on */
   onAnswer: (choice: Exclude<Choice, { against: true }>) => () => void;
   onContinue: () => void;
@@ -43,6 +49,7 @@ export function SceneScreen(props: Props) {
     covered,
     paused,
     tools,
+    learns,
     onAnswer,
     onContinue,
     skip,
@@ -50,7 +57,7 @@ export function SceneScreen(props: Props) {
   } = props;
   const { text } = episode;
   const flow = useFlow();
-  const [page, turn] = useState<Page>({ scene: next });
+  const [page, turn] = useState<Page>({ scene: next, learns });
   const [phase, setPhase] = useState<'silent' | 'saying' | 'ready'>('silent');
   const [chosen, choose] = useState<string>();
   const talk = useRef<HTMLDivElement>(null);
@@ -75,7 +82,7 @@ export function SceneScreen(props: Props) {
     if (!covered && phase === 'silent') speak(page);
   }, [covered]);
   useEffect(() => {
-    if (next !== scene) goTo({ scene: next });
+    if (next !== scene) goTo({ scene: next, learns });
   }, [next]);
   useLayoutEffect(() => {
     if (phase === 'ready' && !again && buttons.current) flow.play(buttons.current, FADE_IN, 600);
@@ -137,6 +144,7 @@ export function SceneScreen(props: Props) {
             onSaid={() => setPhase('ready')}
           />
           <div class={choices} ref={buttons}>
+            {page.learns && <NewTechnique id={page.learns} />}
             {scene.choices?.map((choice) => (
               <button
                 type="button"

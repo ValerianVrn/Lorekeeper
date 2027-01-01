@@ -87,7 +87,7 @@ export function useTap(active: boolean, onTap: () => void) {
   useEffect(() => {
     if (!active) return;
     const onButton = ({ target }: Event) =>
-      target instanceof Element && target.closest('button, .sheet, .layer');
+      target instanceof Element && target.closest('button, .kit, .sheet, .layer');
     const click = (event: Event) => {
       if (!onButton(event)) action.current();
     };
