@@ -150,10 +150,14 @@ No technique is in the best pair of all seven duels, and each is in a pair that 
 
 ### Lot 2e: decided so far, not to build
 
-Drawn in `docs/art/mockups/lot-2e/constellations.html`: the constellations are approved, the lighter hero setup waits for the author's opinion.
+Drawn in `docs/art/mockups/lot-2e/constellations.html`: the constellations are approved, the lighter hero setup waits for the author's opinion. The reasons for one world per mythology are in ADR 0013.
 
-- « Constellations » replace the points, for every mythology; each one draws its own shapes in stars (Yggdrasil for the North)
-- One map for the player, shared by all heroes and all mythologies, opened from the hero setup or the home page, between tales. A finished tale opens a constellation; levels give the stars to light
+- **Each mythology has its own map, with its own shape and name.** « Constellations » is the Greek one. Yggdrasil for the North and the twelve hours of the Douat for Egypt are directions, to research with each mythology
+- **Each mythology has its own level, XP and points**, from level 1. The level of a tale counts only the other tales of its mythology. An existing level becomes the Greek one
+- **Abilities, techniques, items and consumables work only in their own mythology**
+- The home page also shows a rank of the Lorekeeper, the sum of all levels. It changes nothing in duels; a reward for it may come later
+- All the heroes of a mythology share its map, opened from the hero setup or the home page, between tales. A finished tale opens a part of it; levels give the stars to light
+- Each constellation has a dominant stat, taken from its myth, on about half of its stars, mixed with two others
 - A lit star stays lit, with an undo until the page is left. A rare item, « Eau du Léthé », puts out one constellation and gives its stars back
 - A complete constellation gives an ability. About half help outside duels: L'œil des Grées tells how an opponent fights before the first duel, Fil d'Ariane allows one choice of a tale to be made again
 - Each hero has their own starting stats, instead of the same ones for Thésée and Persée
