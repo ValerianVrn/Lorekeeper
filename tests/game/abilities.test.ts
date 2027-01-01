@@ -28,7 +28,8 @@ import {
 import { newSave } from '../../src/save/save.ts';
 import { player } from '../player.ts';
 
-const ALL = [0, 1, 2, 3, 4, 5, 6];
+/** The stars of L’Agenouillé */
+const ALL = [0, 1, 2, 3, 4, 5, 6, 7, 8];
 const tale = (id: string) => {
   const found = greece.episodes.find((each) => each.id === id);
   if (!found) throw new Error(`No tale: ${id}`);
@@ -50,7 +51,7 @@ describe('« Rocher de Trézène »', () => {
     const worn = (stars: Record<string, number[]>, level: number) =>
       preparationFor(player({ level, items, stars }, { outfits }), greece, minotaur).items.length;
     expect(worn({}, 9)).toBe(2);
-    expect(worn({ kneeler: ALL.slice(0, 6) }, 9)).toBe(2);
+    expect(worn({ kneeler: ALL.slice(0, 8) }, 9)).toBe(2);
     expect(worn({ kneeler: ALL }, 9)).toBe(3);
     expect(worn({ kneeler: ALL }, 10)).toBe(4);
     expect(itemSlots(1, ['extra-item'])).toBe(2);
@@ -142,7 +143,7 @@ describe('« Eau du Léthé »', () => {
 
   test('it puts out one constellation, whose stars wait again and whose ability stops', () => {
     expect(abilitiesNow(rich, greece)).toEqual(['extra-item']);
-    expect(starsWaiting(rich, greece)).toBe(7);
+    expect(starsWaiting(rich, greece)).toBe(5);
     const poured = pourLethe(rich, greece, 'kneeler');
     expect(worldOf(poured, greece)).toMatchObject({ stars: { crown: [0, 1] }, lethe: 1 });
     expect(starsWaiting(poured, greece)).toBe(14);

@@ -267,8 +267,8 @@ duels:
     place: wood-road
     aids: []
     tuning:
-      easy: { health: 2.167, strength: 0.64, prepare: 0.516 }
-      medium: { health: 1.78, strength: 1.181, prepare: 0.54 }
+      easy: { health: 2.253, strength: 0.595, prepare: 0.514 }
+      medium: { health: 1.781, strength: 1.165, prepare: 0.544 }
       hard: { health: 2.144, strength: 1.033, prepare: 0.444 }
     next: isthmus
   - id: duel-sciron
@@ -280,7 +280,7 @@ duels:
     technique: kick
     tuning:
       easy: { health: 1.597, strength: 0.65, prepare: 0.48 }
-      medium: { health: 1.692, strength: 0.827, prepare: 0.47 }
+      medium: { health: 1.663, strength: 0.8, prepare: 0.464 }
       hard: { health: 1.925, strength: 0.791, prepare: 0.436 }
     next: eleusis
   - id: duel-procrustes
@@ -293,7 +293,7 @@ duels:
     tuning:
       easy: { health: 1.679, strength: 1.151, prepare: 0.337 }
       medium: { health: 1.804, strength: 1.647, prepare: 0.339 }
-      hard: { health: 1.973, strength: 1.967, prepare: 0.29 }
+      hard: { health: 2.28, strength: 1.447, prepare: 0.209 }
     next: river
 
 ending: king-and-son

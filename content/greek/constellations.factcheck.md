@@ -20,7 +20,7 @@
 |---|---|---|---|
 | L'Agenouillé | Thésée lifts the stone that hid his father's sword | *Astr.* 2.6: "Hegesianax, however, says that he is Theseus, who seems to be lifting the stone at Troezene"; "a sword under it". *Library* 3.16.1: "he pushed away the rock and took up the sandals and the sword" | True, as one opinion: 2.6 first says "Eratosthenes says he is Hercules", and names others. To be told with « certains » |
 | | Tale and ability, Rocher de Trézène | Same passages | Fits |
-| La Couronne | Ariane's crown | *Astr.* 2.5: "This is thought to be Ariadne's crown, placed by Father Liber among the constellations" | True |
+| La Couronne boréale | Ariane's crown | *Astr.* 2.5: "This is thought to be Ariadne's crown, placed by Father Liber among the constellations" | True |
 | | Tale and ability, Fil d'Ariane | *Library* E.1.9: "she gave Theseus a clue when he went in". In *Astr.* 2.5, it is the crown that lights the labyrinth: "for the gold and gems made a glow of light in the darkness" | Fits. The thread is not in 2.5: cite *Library* for it |
 | La Lyre | The lyre of Orphée | *Astr.* 2.7: "it was given to Orpheus"; the Muses "put as a memorial his lyre, pictured with stars, among the constellations" | True |
 | | Tale | *Astr.* 2.7: "grieving for his wife Eurydice, he descended to the Lower World" | Fits. The ability, Troisième technique, says nothing of the myth |
@@ -35,7 +35,7 @@
 | | Ability, Toujours en éveil | *Astr.* 2.6, on the dragon of the Hespérides: "which, it is thought, never was overcome by sleep or closed its eyes" | Doubtful: another story of the same constellation. See « Corrected » |
 | Pégase | The horse of Bellérophon | *Astr.* 2.18: "he had the horse Pegasus"; "the horse is said to have flown up and to have been put among the constellations by Jove" | True |
 | | Tale and ability, Envol | *Library* 2.3.2: "mounted his winged steed Pegasus"; "soaring on high shot down the Chimera from the height" | Fits |
-| Argo | Athéna put a speaking beam in the ship | *Astr.* 2.37: "Aeschylus and some others say that in the same place a speaking beam was added by Minerva". *Library* 1.9.16: "at the prow Athena fitted in a speaking timber from the oak of Dodona" | True |
+| Le Navire Argo | Athéna put a speaking beam in the ship | *Astr.* 2.37: "Aeschylus and some others say that in the same place a speaking beam was added by Minerva". *Library* 1.9.16: "at the prow Athena fitted in a speaking timber from the oak of Dodona" | True |
 | | Tale and ability, Poutre parlante | Same passages | Fits |
 | Les Gémeaux | Pollux gave half of his life to his brother | *Astr.* 2.22: "Homer states that Pollux granted to his brother one half of his life, so that they shine on alternate days" | True |
 | | Tale and ability, Jumeaux | *Astr.* 2.22: "many astronomers have called Castor and Pollux"; "when Lynceus and Idas were attacking Sparta, he perished there". *Library* 3.11.2: "every other day among the gods and among mortals" | Fits |
@@ -48,9 +48,9 @@
 ## French names
 
 - « Agenouillé », « Couronne », « Lyre », « Persée », « Cassiopée », « Lion », « Dragon », « Pégase », « Argo », « Gémeaux », « Verseau » and « Capricorne » are all in the tables of Zucker.
-- **L'Agenouillé** is the name for the ancient figure: Aratus, "men simply call him On His Knees [Engonasin]". The sky of today says [« Hercule »](https://fr.wikipedia.org/wiki/Hercule_(constellation)), and a player will not find « L'Agenouillé » on a modern map.
-- **La Couronne** is today [« la Couronne boréale »](https://fr.wikipedia.org/wiki/Couronne_bor%C3%A9ale). The short name is the ancient one.
-- **Argo** is no longer one constellation: [« le Navire Argo »](https://fr.wikipedia.org/wiki/Navire_Argo) was divided into smaller ones.
+- **L'Agenouillé** is the name for the ancient figure: Aratus, "men simply call him On His Knees [Engonasin]". The sky of today says [« Hercule »](https://fr.wikipedia.org/wiki/Hercule_(constellation)), where the same page says that a kneeling man was « le nom originel de la constellation ». A player will not find « L'Agenouillé » on a modern map: the game writes « Hercule aujourd'hui » under it.
+- **La Couronne boréale** is the [name of today](https://fr.wikipedia.org/wiki/Couronne_bor%C3%A9ale). The ancient one is shorter: « *Corona* ».
+- **Le Navire Argo** is the [usual French name](https://fr.wikipedia.org/wiki/Navire_Argo). It is no longer one constellation: « elle a été divisée en quatre constellations plus petites ».
 
 ## Corrected
 
@@ -64,18 +64,24 @@ Made in `docs/lot-2e.md` and `constellations.yaml`.
 
 ## Shapes
 
-Checked against the star catalogue of [d3-celestial](https://github.com/ofrohn/d3-celestial), by position. Each has the seven stars below, in the order of `constellations.yaml`, then moved a little so that a thumb fits around each. The first four follow the approved drawing, which was simplified by eye.
+Checked again on 2027-01-01 with the real figures of `docs/real-constellations.md`, star by star, against the catalogue of [d3-celestial](https://github.com/ofrohn/d3-celestial) (`stars.6.json`, `starnames.json`). Each star named below exists, and the right ascensions and declinations written in the definition are those of the catalogue, within 0.01°. Each figure was then projected as seen from the ground, north above and east on the left, and laid over the one of the game.
 
-| Constellation | Stars |
-|---|---|
-| Cassiopée | β, α, γ, κ, δ, ε, ι |
-| Le Lion | ε, ζ, γ, α, δ, β, θ |
-| Le Dragon | λ, α, ι, ζ, δ, ξ, β |
-| Pégase | ε, θ, ζ, α, β, then α of Andromède, which closes the square, and γ |
-| Argo | α, ε, ι of the Carène, κ, λ, γ of the Voiles, ζ of the Poupe |
-| Les Gémeaux | μ, ε, α (Castor), β (Pollux), δ, ζ, γ |
-| Le Verseau | ε, β, α, ζ, λ, δ, θ |
-| Le Capricorne | α, β, ψ, ζ, δ, ι, θ |
+| Constellation | Stars, in the order of `constellations.yaml` | Turned by | Shift of a star, mean and worst, in share of the figure |
+|---|---|---|---|
+| L'Agenouillé | θ, π, ε, ζ, η, δ, β, σ, τ of Hercule | 1° | 2 · 4% |
+| La Couronne boréale | θ, β, α, γ, δ, ε, ι | 0° | 3 · 6% |
+| La Lyre | ε, α (Véga), ζ, δ, γ, β | 0° | 1 · 3% |
+| Persée | η, γ, α, δ, ε, κ, ζ, β (Algol) | 0° | 3 · 7% |
+| Cassiopée | β, α, γ, δ, ε | 1° | 3 · 4% |
+| Le Lion | ε, μ, ζ, γ, η, α (Régulus), θ, δ, β | 1° | 2 · 5% |
+| Le Dragon | λ, α, ι, ζ, δ, ξ, β | 10° | 9 · 17% |
+| Pégase | ε, θ, ζ, α, γ, then α of Andromède, which closes the square, β, ι, κ, η, π | 1° | 2 · 4% |
+| Le Navire Argo | α, ε, ι of the Carène, κ, λ, γ of the Voiles, ζ of the Poupe | 10° | 9 · 19% |
+| Les Gémeaux | μ, ε, α (Castor), β (Pollux), δ, ζ, γ | 1° | 7 · 13% |
+| Le Verseau | ε, β, α, ζ, λ, δ, θ | 1° | 4 · 8% |
+| Le Capricorne | α, β, ψ, ζ, δ, ι, θ | 2° | 4 · 7% |
+
+The stars are moved only to leave room for a thumb. Le Dragon and Le Navire Argo, which the definition does not change, are the least exact: the dragon is flatter than the real one, and the ship is a few stars of a very large figure.
 
 ## Accepted inventions
 
@@ -85,4 +91,4 @@ Checked against the star catalogue of [d3-celestial](https://github.com/ofrohn/d
 
 ## Verdict
 
-**Passed**, with the three corrections above. No story is invented, every other reference to Hyginus is right, each constellation fits its tale, and the twelve French names are in use.
+**Passed**, with the three corrections above. No story is invented, every other reference to Hyginus is right, each constellation fits its tale, the twelve French names are in use, and every star is a real one.

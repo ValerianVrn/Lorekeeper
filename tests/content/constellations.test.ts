@@ -10,20 +10,31 @@ import { light } from '../../src/rules/stars.ts';
 const { constellations, cycles, episodes } = greece;
 const tales = cycles.flatMap((cycle) => cycle.episodes.map(({ id }) => id));
 
-test('the map follows the format: twelve constellations of seven stars, one for each tale', () => {
+test('the map follows the format: twelve constellations, one for each tale, and 90 stars', () => {
   constellationsSchema.parse(parse(readFileSync('content/greek/constellations.yaml', 'utf8')));
   expect(constellations).toHaveLength(12);
   expect(new Set(constellations.map(({ id }) => id)).size).toBe(12);
   expect(new Set(constellations.map(({ tale }) => tale)).size).toBe(12);
   for (const { tale } of constellations) expect(tales).toContain(tale);
+  // What a figure needs is free; what the whole map gives is not
+  for (const { id, stars } of constellations) {
+    expect(stars.length, id).toBeGreaterThanOrEqual(5);
+    expect(stars.length, id).toBeLessThanOrEqual(12);
+  }
+  expect(constellations.flatMap(({ stars }) => stars)).toHaveLength(90);
 });
 
 test('each stat is the main one of two constellations', () => {
-  const main = constellations.map(({ stars }) => {
+  const main = constellations.map(({ id, stars }) => {
     const counts = STATS.map((stat) => stars.filter((star) => star.stat === stat).length);
-    // Four of the main stat, two of the second, one of the third
-    expect([...counts].sort()).toEqual([0, 0, 0, 1, 2, 4]);
-    return STATS[counts.indexOf(4)];
+    // About half of the main stat, then the second, then the third
+    const [first = 0, second = 0, third = 0, ...none] = [...counts].sort((a, b) => b - a);
+    expect(none, id).toEqual([0, 0, 0]);
+    expect(first, id).toBeGreaterThan(second);
+    expect(Math.abs(first - stars.length / 2), id).toBeLessThanOrEqual(1);
+    expect(second, id).toBeGreaterThanOrEqual(third);
+    expect(third, id).toBeGreaterThanOrEqual(1);
+    return STATS[counts.indexOf(first)];
   });
   for (const stat of STATS) expect(main.filter((each) => each === stat)).toHaveLength(2);
 });

@@ -58,7 +58,7 @@ guide:
     constellation:
       {
         name: Constellation,
-        text: "Ouverte par un conte. Ses sept étoiles allumées donnent un avantage à tous les héros",
+        text: "Ouverte par un conte. Toutes ses étoiles allumées donnent un avantage à tous les héros",
       }
     undo: { name: Annuler, text: "Reprend la dernière étoile, avant de quitter la carte" }
     lethe:

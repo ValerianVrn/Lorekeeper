@@ -52,32 +52,36 @@ The whole Minotaur episode, in three rounds: the tale and its screens; then rule
 
 ### Lot 2e: ready, to be played by the author
 
-Defined in `docs/lot-2e.md`, whose rules are now in `spec.md` (3.1 to 3.9 and « Saves »), `docs/screens.md` and `docs/greek-cycles.md`. Everything is on `develop`: the map of the twelve constellations, the lighter hero setup, the four abilities, Eau du Léthé, the starting stats of Thésée and Persée, and the new format of save. Every limit of balance holds, and none was changed.
-
-`docs/real-constellations.md` comes next, before the author plays if possible: it changes the stars, the shapes and three names, not the way the map works. Nothing of it is built.
+Defined in `docs/lot-2e.md`, whose rules are now in `spec.md` (3.1 to 3.9 and « Saves »), `docs/screens.md` and `docs/greek-cycles.md`. Everything is on `develop`: the map of the twelve constellations with their real figures (`docs/real-constellations.md`), the lighter hero setup, the four abilities, Eau du Léthé, the starting stats of Thésée and Persée, and the new format of save. Every limit of balance holds, and none was changed.
 
 **What to play**
 
 - La route d'Athènes as a new player, in a private window: the rewards name L'Agenouillé, and « Constellations » appears on the first page
-- Your own save: two stars for each level wait to be lit, and one Eau du Léthé is there for each tale won in Difficile
+- Your own save: every star waits to be lit, two for each level, those lit on the older figures too, and one Eau du Léthé is there for each tale won in Difficile
 - `?niveau=9`, with 16 stars to light: L'Agenouillé gives one more place for items, La Couronne boréale lets one choice be made again
+- The whole map, closed and open, then a tap on a figure: each one is a real constellation, with its real stars
 - `?niveau=12` for Medium and Hard, with what the whole constellations give
 
 **What to judge**
 
+- Is each constellation recognised at once by someone who knows the real one?
 - Is lighting a star a pleasure? Does the choice of a path matter?
 - Is the hero setup quick and clear?
-- Are the four abilities worth their seven stars?
+- Are the four abilities worth their stars, from six to nine?
 - Do Thésée and Persée feel different in a duel?
 
 **Answered by the author on 2027-01-01**
 
 - **A fourth item, late in the game.** With « Rocher de Trézène », each common or rare item added to the two expected stays within 95%. But at tale level 20 (level 28 in Hard), a player has three places without the ability, and four with it. With four items well chosen, unique ones included, the careful player goes over 95% in 56 combinations out of 136, in five duels of seven, up to 99.8%. Three items without the ability already reach 99.5% against Périphétès, with the Harpè d'adamant. So it is the items that add up, more than the ability. Where the duels are first met, nothing goes over 94%. **It stays:** a good reward for who has everything. To look at again with lot 2f, since weapons add power.
-- **Stars that wait.** Only four tales exist, so only 28 stars can be lit: who trains above level 15 keeps stars waiting until new tales come. **It stays.**
+- **Stars that wait.** Only four tales exist, so only 30 stars can be lit: who trains above level 16 keeps stars waiting until new tales come. **It stays.**
 
 **Settled alone** (easy to change)
 
-- The order of the stats is the same in every constellation: main, second, main, second, then the three large ones, main, third, main.
+- Vie and Force changed places between two stars of L'Agenouillé (δ and τ), so that Taurus in Medium holds: his last star gives Vie.
+- Procuste's guard gives back × 0.14 · 0.16 · 0.17 instead of 0.15 · 0.2 · 0.25, and the look of Méduse drives back 16% instead of 13% in Hard. Ten of the 21 tunings changed. No limit did.
+- On the whole map, a name of more than 14 letters takes two lines, and « Le Lion » is a little to the right, away from the ship. In large text, a long name over its stars is a little smaller.
+- Le Navire Argo is 75 lower, as defined. No other place of the definition was moved.
+- « Hercule aujourd'hui » is there while L'Agenouillé is closed too.
 - « The home page shows once the button of the map »: the button glows until the map has been opened once, then stays without glowing.
 - The level on the first page is the one of each mythology.
 - « A whole constellation » put out by Eau du Léthé means all its lit stars: one that is not complete can be put out too. The drop is beside what the constellation gives, dull when nothing is lit there. The question shows the constellation, the stars that come back and the ability that is lost.
@@ -92,63 +96,60 @@ Defined in `docs/lot-2e.md`, whose rules are now in `spec.md` (3.1 to 3.9 and «
 
 **Open**
 
-- The margins are thin: 8 of the 21 duels are within half a point of a limit. A new tale, a new item or the real figures will ask to tune again.
+- The margins are thin: 8 of the 21 duels are within half a point of a limit. A new tale or a new item will ask to tune again.
+- **Le Dragon and Le Navire Argo** were kept as they are, as defined, and are the two least like the real ones (`content/greek/constellations.factcheck.md`). Should they have the same care as the others?
 - The eight other abilities come with their tales.
 
 **Results of the balance, without any ability or technique.** Share of 1,000 automated duels won, from the worst to the best, over every path of answers and the five tale levels together, with stars lit evenly:
 
 | Player | Duel | Easy | Medium | Hard |
 |---|---|---|---|---|
-| Careful (limits 95 to 100, 80 to 97, 55 to 85) | Périphétès | 99 to 100 | 83 to 94 | 57 to 79 |
-|  | Sciron | 95 to 100 | 80 to 96 | 61 to 75 |
-|  | Procuste | 97 to 100 | 83 to 93 | 55 to 82 |
-|  | Taurus | 99 to 100 | 82 to 97 | 56 to 75 |
-|  | The Minotaur | 100 | 83 to 95 | 59 to 77 |
-|  | Deucalion | 98 to 99 | 83 to 92 | 59 to 68 |
-|  | Méduse | 99 to 100 | 85 to 94 | 55 to 79 |
-| Distracted (60 to 95, 25 to 65, 5 to 50) | Périphétès | 66 to 91 | 42 to 64 | 7 to 39 |
-|  | Sciron | 63 to 83 | 27 to 46 | 6 to 13 |
-|  | Procuste | 66 to 84 | 29 to 45 | 5 to 21 |
-|  | Taurus | 64 to 92 | 25 to 65 | 12 to 35 |
-|  | The Minotaur | 65 to 92 | 25 to 65 | 5 to 30 |
-|  | Deucalion | 69 to 85 | 34 to 52 | 16 to 24 |
-|  | Méduse | 62 to 86 | 32 to 58 | 12 to 29 |
-| Only attacks (at most 80, 35, 10) | Périphétès | 17 to 57 | 0 to 28 | 0 to 2 |
-|  | Sciron | 54 to 79 | 18 to 31 | 1 to 7 |
-|  | Procuste | 42 to 78 | 6 to 20 | 0 to 1 |
-|  | Taurus | 30 to 66 | 3 to 33 | 0 to 3 |
-|  | The Minotaur | 49 to 72 | 7 to 25 | 0 |
-|  | Deucalion | 43 to 76 | 6 to 19 | 1 to 2 |
-|  | Méduse | 17 to 78 | 2 to 21 | 0 to 4 |
-| Careful, turns (6 to 16) | Périphétès | 9.9 to 11.4 | 8.0 to 8.6 | 9.0 to 9.6 |
-|  | Sciron | 7.7 to 8.5 | 7.7 to 8.5 | 7.8 to 9.0 |
-|  | Procuste | 7.5 to 9.2 | 7.8 to 9.0 | 7.9 to 8.6 |
-|  | Taurus | 7.6 to 8.7 | 9.9 to 11.4 | 7.5 to 9.0 |
-|  | The Minotaur | 9.0 to 11.1 | 9.1 to 11.6 | 9.6 to 12.5 |
-|  | Deucalion | 10.4 to 12.8 | 11.9 to 14.0 | 11.0 to 12.7 |
-|  | Méduse | 8.7 to 11.8 | 7.0 to 9.5 | 9.5 to 12.2 |
+| Careful (limits 95 to 100, 80 to 97, 55 to 85) | Périphétès | 99 to 100 | 83 to 94 | 61 to 81 |
+|  | Sciron | 96 to 100 | 83 to 95 | 61 to 75 |
+|  | Procuste | 95 to 100 | 84 to 92 | 57 to 74 |
+|  | Taurus | 96 to 100 | 85 to 97 | 56 to 78 |
+|  | The Minotaur | 98 to 100 | 83 to 95 | 56 to 82 |
+|  | Deucalion | 98 to 99 | 83 to 92 | 58 to 71 |
+|  | Méduse | 100 | 84 to 94 | 59 to 84 |
+| Distracted (60 to 95, 25 to 65, 5 to 50) | Périphétès | 62 to 93 | 41 to 65 | 13 to 42 |
+|  | Sciron | 63 to 83 | 34 to 48 | 7 to 15 |
+|  | Procuste | 67 to 84 | 31 to 44 | 6 to 11 |
+|  | Taurus | 78 to 94 | 25 to 63 | 10 to 38 |
+|  | The Minotaur | 65 to 91 | 25 to 64 | 5 to 33 |
+|  | Deucalion | 74 to 87 | 34 to 50 | 15 to 23 |
+|  | Méduse | 62 to 85 | 32 to 59 | 6 to 28 |
+| Only attacks (at most 80, 35, 10) | Périphétès | 15 to 71 | 0 to 23 | 0 to 3 |
+|  | Sciron | 57 to 79 | 23 to 34 | 1 to 7 |
+|  | Procuste | 35 to 78 | 7 to 19 | 0 to 2 |
+|  | Taurus | 50 to 72 | 3 to 34 | 0 to 4 |
+|  | The Minotaur | 49 to 72 | 7 to 27 | 0 to 1 |
+|  | Deucalion | 53 to 71 | 6 to 19 | 0 to 2 |
+|  | Méduse | 17 to 80 | 2 to 19 | 0 |
+| Careful, turns (6 to 16) | Périphétès | 10.3 to 11.9 | 8.2 to 8.7 | 9.2 to 9.7 |
+|  | Sciron | 7.7 to 8.5 | 7.7 to 8.5 | 7.8 to 9.1 |
+|  | Procuste | 7.5 to 9.2 | 7.9 to 9.1 | 9.3 to 10.2 |
+|  | Taurus | 7.0 to 8.0 | 10.6 to 12.5 | 8.5 to 9.8 |
+|  | The Minotaur | 9.0 to 11.8 | 9.1 to 11.7 | 9.5 to 12.6 |
+|  | Deucalion | 9.7 to 15.1 | 12.1 to 14.2 | 10.7 to 13.3 |
+|  | Méduse | 8.7 to 11.6 | 7.1 to 9.5 | 7.7 to 10.3 |
 
 Around it, where a new player meets the duel, then at tale level 20. The last two columns are with the ability, its constellation lit first:
 
 | Duel | Careful in Hard, three levels under | Weakest way through the map in Medium (at least 30) | Best pair of techniques in Hard (at most 95) | Best three, where first possible · at 20 (at most 95) | One more common or rare item (at most 95) |
 |---|---|---|---|---|---|
-| Périphétès | 1 to 2 · 20 to 29 | 94 · 86 | 90 · 91 | 93.9 · 93.1 | 92.4 · 93.7 |
-| Sciron | 0 · 22 to 23 | 94 · 83 | 87 · 90 | 89.6 · 91.3 | 93.4 · 93.8 |
-| Procuste | 8 to 10 · 33 to 39 | 85 · 78 | 84 · 91 | 95.0 · 92.9 | 86.1 · 89.0 |
-| Taurus | 0 · 7 to 12 | 83 · 84 | 87 · 89 | 91.6 · 95.0 | 93.4 · 93.9 |
-| The Minotaur | 0 to 2 · 12 to 24 | 83 · 85 | 82 · 90 | 90.7 · 94.9 | 92.8 · 94.9 |
-| Deucalion | 11 to 15 · 29 to 34 | 82 · 83 | 77 · 83 | 85.2 · 87.4 | 86.7 · 88.4 |
-| Méduse | 2 to 11 · 15 to 48 | 87 · 81 | 93 · 86 | 85.3 · 86.3 | 90.4 · 87.4 |
+| Périphétès | 1 to 3 · 21 to 29 | 91 · 85 | 91 · 92 | 93.8 · 93.1 | 93.7 · 93.5 |
+| Sciron | 0 · 23 | 94 · 88 | 87 · 90 | 88.9 · 90.1 | 93.4 · 94.2 |
+| Procuste | 6 to 10 · 30 to 34 | 86 · 76 | 74 · 81 | 80.6 · 82.0 | 78.8 · 83.6 |
+| Taurus | 0 · 4 to 10 | 83 · 80 | 86 · 88 | 92.0 · 89.4 | 92.6 · 92.5 |
+| The Minotaur | 0 to 2 · 14 to 24 | 82 · 90 | 85 · 89 | 92.3 · 91.2 | 92.6 · 93.5 |
+| Deucalion | 11 to 16 · 29 to 36 | 80 · 81 | 78 · 82 | 84.6 · 86.2 | 89.1 · 89.1 |
+| Méduse | 8 to 25 · 29 to 48 | 82 · 76 | 89 · 89 | 88.9 · 87.8 | 89.1 · 86.9 |
 
 A careful player already knows the habits and plays every answer, so « Œil des Grées » and « Fil d'Ariane » change no number.
 
-**A whole game**, over the 49 tales in the order of the list, with every difficulty won once: level 29, 56 stars lit out of 84 (67%), never more than 5 waiting, and Easy never above the player.
+**A whole game**, over the 49 tales in the order of the list, with every difficulty won once: level 29, 56 stars lit out of 90 (62%), never more than 3 waiting, and Easy never above the player.
 
 Yggdrasil for the North and the twelve hours of the Douat for Egypt are directions for the maps to come, to research with each mythology. A reward for the rank of the Lorekeeper may come later.
-
-### Real figures for the constellations: defined, to build right after 2e
-
-`docs/real-constellations.md`: real stars, as many as each figure needs, and real names. Before the author plays lot 2e. Lot 2e is built, so it can begin.
 
 ### Lot 2d: ready, to be played by the author
 

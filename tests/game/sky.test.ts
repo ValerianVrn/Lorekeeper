@@ -54,7 +54,7 @@ test('a whole game lights 60 to 70% of the map, and few stars ever wait', () => 
   expect(kinds).toHaveLength(tales.length);
   const { level, lit, waiting } = play();
   const all = greece.constellations.flatMap(({ stars }) => stars).length;
-  expect(all).toBe(84);
+  expect(all).toBe(90);
   expect(litCount(lit)).toBe(starsAt(level));
   expect(Math.max(...waiting)).toBeLessThanOrEqual(6);
   expect(litCount(lit) / all).toBeGreaterThanOrEqual(0.6);
@@ -65,7 +65,7 @@ describe('the map of a player', () => {
   const won = { wins: { 'road-to-athens': { easy: 1 } } };
   const lit = (save: Save) => worldOf(save, greece).stars;
   const lightAll = (save: Save, id: string) =>
-    [0, 1, 2, 3, 4, 5, 6].reduce((last, place) => lightStar(last, greece, id, place), save);
+    [...Array(9).keys()].reduce((last, place) => lightStar(last, greece, id, place), save);
 
   test('lights a star that waits, in an open constellation', () => {
     const start = player({ level: 2 }, won);

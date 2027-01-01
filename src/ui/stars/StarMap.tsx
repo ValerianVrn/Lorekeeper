@@ -308,7 +308,7 @@ function Name({ of: { stars, 'name-shift': shift = 0 }, name, state, kind, onPre
         height={bottom - top + 48 + 37 * lines.length}
         rx="30"
       />
-      <text x={middle + shift} y={bottom + (lines.length > 1 ? 42 : 48)}>
+      <text x={middle + shift} y={bottom + 48}>
         {lines.map((line, index) => (
           <tspan key={line} x={middle + shift} dy={index && '1em'}>
             {/* A space, for those who hear the name */}

@@ -45,13 +45,13 @@ test('a star is lit by a tap, gives its stat, and can be taken back until the ma
   await expectGoodScreen(page);
   // One end of the figure first: the others touch no lit star yet
   await expect(star(page, /à allumer$/)).toHaveCount(1);
-  await expect(star(page, /pas encore reliée$/)).toHaveCount(6);
+  await expect(star(page, /pas encore reliée$/)).toHaveCount(8);
 
   await star(page, /^Force \+5, à allumer$/).click();
   await expect(star(page, /^Force \+5, allumée$/)).toHaveCount(1);
   await expect(total(page, 'strength')).toHaveText('+5');
   await waiting(page, '5 étoiles à allumer');
-  await expect(page.locator('.star-count')).toHaveText('1 / 7');
+  await expect(page.locator('.star-count')).toHaveText('1 / 9');
   await star(page, /^Vitesse \+2, à allumer$/).click();
   await expect(total(page, 'speed')).toHaveText('+2');
 
@@ -74,9 +74,9 @@ test('a star is lit by a tap, gives its stat, and can be taken back until the ma
 });
 
 test('a whole constellation gives its ability, and no star is left to light', async ({ page }) => {
-  await openMap(page, 4);
+  await openMap(page, 5);
   await turnTo(page, 'L’Agenouillé');
-  for (let left = 6; left > 0; left--) {
+  for (let left = 8; left > 0; left--) {
     await star(page, /, à allumer$/)
       .first()
       .click();
@@ -86,13 +86,13 @@ test('a whole constellation gives its ability, and no star is left to light', as
     );
   }
   await expect(star(page, /aucune étoile à allumer$/)).toHaveCount(1);
-  await expect(page.locator('.star-count')).toHaveText('6 / 7');
+  await expect(page.locator('.star-count')).toHaveText('8 / 9');
   await expect(page.locator('.star-gift.whole')).toHaveCount(0);
   // One more level
   await page.evaluate(() => {
-    const save = JSON.parse(localStorage.getItem('lorekeeper-trial-4') ?? '');
-    save.worlds.greek.level = 5;
-    localStorage.setItem('lorekeeper-trial-4', JSON.stringify(save));
+    const save = JSON.parse(localStorage.getItem('lorekeeper-trial-5') ?? '');
+    save.worlds.greek.level = 6;
+    localStorage.setItem('lorekeeper-trial-5', JSON.stringify(save));
   });
   await page.reload();
   await page.locator('.map-button').click();
@@ -232,7 +232,7 @@ test('« Eau du Léthé » puts out a constellation after a question, and its st
   await expect(button(page, /^Eau du Léthé/)).toHaveCount(0);
   await page.evaluate(() => {
     const save = JSON.parse(localStorage.getItem('lorekeeper-trial-9') ?? '');
-    Object.assign(save.worlds.greek, { lethe: 1, stars: { kneeler: [0, 1, 2, 3, 4, 5, 6] } });
+    Object.assign(save.worlds.greek, { lethe: 1, stars: { kneeler: [0, 1, 2, 3, 4, 5, 6, 7, 8] } });
     localStorage.setItem('lorekeeper-trial-9', JSON.stringify(save));
   });
   await page.reload();
@@ -241,12 +241,12 @@ test('« Eau du Léthé » puts out a constellation after a question, and its st
   // Nothing is lit there
   await expect(button(page, 'Eau du Léthé : 1')).toBeDisabled();
   await turnTo(page, 'L’Agenouillé');
-  await waiting(page, '9 étoiles à allumer');
+  await waiting(page, '7 étoiles à allumer');
   await expectGoodScreen(page);
 
   const sheet = page.getByRole('dialog', { name: 'Eau du Léthé' });
   await button(page, 'Eau du Léthé : 1').click();
-  for (const text of ['L’Agenouillé', '+7 étoiles rendues', 'Perte : Rocher de Trézène'])
+  for (const text of ['L’Agenouillé', '+9 étoiles rendues', 'Perte : Rocher de Trézène'])
     await expect(sheet).toContainText(text);
   await expectGoodScreen(page);
   await button(page, 'Garder').click();
@@ -258,7 +258,7 @@ test('« Eau du Léthé » puts out a constellation after a question, and its st
   await expect(sheet).toHaveCount(0);
   await waiting(page, '16 étoiles à allumer');
   await expect(page.locator('.star-gift.whole')).toHaveCount(0);
-  await expect(page.locator('.star-count')).toHaveText('0 / 7');
+  await expect(page.locator('.star-count')).toHaveText('0 / 9');
   await expect(total(page, 'strength')).toHaveText('+0');
   // The last one is used, and nothing is left to take back
   await expect(button(page, /^Eau du Léthé/)).toHaveCount(0);

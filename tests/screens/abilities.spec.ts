@@ -13,7 +13,8 @@ import {
 } from './helpers.ts';
 
 const button = (page: Page, name: string | RegExp) => page.getByRole('button', { name });
-const ALL = [0, 1, 2, 3, 4, 5, 6];
+/** The stars of L’Agenouillé */
+const ALL = [0, 1, 2, 3, 4, 5, 6, 7, 8];
 const TECHNIQUES = ['hammer', 'hold', 'gaze', 'charge', 'kick', 'song'];
 
 /** Changes what the player of that level has in Greece, and in the run that was left */
