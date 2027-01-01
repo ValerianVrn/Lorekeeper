@@ -106,7 +106,7 @@ The stars of one mythology, lit for all its protagonists. The player reads « Co
 _Avoid_: Sky, tree, talents
 
 **Constellation**:
-A part of the map, opened by one episode, which gives an ability once its seven stars are lit.
+A part of the map, opened by one episode, which gives an ability once all its stars are lit.
 
 **Eau du Léthé**:
 A rare object won with the first victory in Hard of each battle episode, which puts out a constellation and gives its stars back. Used on the map only.

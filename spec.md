@@ -181,6 +181,11 @@ At the tale level where a new player meets the duel, and at tale level 20, they 
 - Two written rules of the automated careful player were wrong: he spent Marteau de Procuste in place of the hero's power, or of a trick that a blow could spoil, and the Chant in place of a dodge that was ready.
 - A third technique was worth more than the third star it costs: several duels went over 95%. The blows of four techniques, the habits of Taurus, of the Minotaur and of Méduse, and the effects *more health* and *enraged* were lowered a little, and the duels tuned again.
 
+**What the real figures of the constellations found**, with five to eleven stars in each:
+
+- A constellation with nine stars gives its main stat in larger steps, which swift opponents and the first levels feel most. The third stat on a large star helped again: L'Agenouillé gives Vie with his last star.
+- A new player in Hard has one constellation, whole already three levels before: training there adds less than it did. Procuste's guard gives back a little less at every difficulty, and the look of Méduse drives back a little more in Hard (3.8).
+
 **An item that makes the opponent lose their energy** when the hero protects himself was tried for the Lyre d'Orphée: it gains nothing, because the big blow only comes one turn later, once the guard is over (28 · 58% against the Minotaur, less than with nothing). Stopping time for the hero is worth more than sending it back for the opponent.
 
 **Les sandales ailées**, against three opponents of level 12 in Hard, in automated duels. The careful player wins 22% against a swift one without the ability, and 55% by keeping it for the big blows. Used every time it is ready, it falls to 8%. A dodge that waited for the next blow, however late, was always worth using (71% and more), so it only lasts until the next turn. Without the energy given back, Divin changed nothing.
@@ -194,11 +199,11 @@ The abilities of the other heroes are not simulated yet.
 | Habit | Opponent | Easy · Medium · Hard |
 |---|---|---|
 | Strikes twice: an attack is followed by another, × 0.4 | Sciron | 20 · 35 · 50% of attacks |
-| Thorny guard: a normal attack on his guard is given back. A trick that is ready avoids it | Procuste | × 0.15 · 0.2 · 0.25 |
+| Thorny guard: a normal attack on his guard is given back. A trick that is ready avoids it | Procuste | × 0.14 · 0.16 · 0.17 |
 | Second wind: faster once he has half of his health or less | Taurus | Vitesse × 1.05 · 1.07 · 1.21 |
 | Charges again: a big blow is followed by the preparation of another, never three | The Minotaur | 30 · 33 · 33% of big blows |
 | Reads tricks: takes his guard when a trick is ready | Deucalion | 40 · 50 · 60% of his turns, beside his usual guards |
-| Pushes back: a blow received without protection gives back a part of the way | Méduse | 2% for a bite; 8 · 12 · 13% for her look |
+| Pushes back: a blow received without protection gives back a part of the way | Méduse | 2% for a bite; 8 · 12 · 16% for her look |
 
 **A goal** is what wins a duel, and belongs to its content: beating the opponent, or `reach`, reaching them. The formulas are the same, so every stat, item, trick and object keeps its use. Only the display changes: « Avancer » instead of « Attaquer », and the health of the opponent shown as the way left, always 60 steps from its start, whatever the level. What a blow gives back never goes past that start, and a guard or a dodge gives back nothing. Only protecting oneself never wins, and lasts no longer than against the other opponents (at most 44 turns).
 
@@ -229,13 +234,16 @@ The abilities of the other heroes are not simulated yet.
 
 ### 3.9 Stars
 
-A mythology has one map, shared by its heroes. Greece has twelve constellations of seven stars, 84 in all (`content/greek/constellations.yaml`, `docs/greek-cycles.md`).
+A mythology has one map, shared by its heroes. Greece has twelve constellations and 90 stars (`content/greek/constellations.yaml`, `docs/greek-cycles.md`).
+
+- A constellation has the name, the shape and the tale of a real one. Its stars are real stars at their real places, seen from the ground: north above, east on the left. They are moved only to leave room for a thumb, and never change their order from left to right or from top to bottom.
+- **The number of stars is free**, from five to about a dozen: what the figure needs to be recognised. What is limited is the whole map: a whole game must light 60 to 70% of it.
 
 - A constellation opens when its tale is finished for the first time, at any difficulty.
-- The first star of a figure can be lit at once, the others when they touch a lit one. The last three are large. Each constellation has four stars of its main stat, two of a second, one of a third, and each stat is the main one twice.
-- A lit star stays lit. « Annuler » takes back the last ones until the map is left. Stars can wait as long as wanted.
+- The first star of a figure can be lit at once, the others when they touch a lit one. It is at one end of the figure. The last three are large. The main stat has about half of the stars, then the second, then the third, and each stat is the main one of two constellations.
+- A lit star stays lit. The place of a star in its list never changes, since saves refer to it. « Annuler » takes back the last ones until the map is left. Stars can wait as long as wanted.
 - A run keeps the stars it began with, at every difficulty: none is lit between a defeat and the next try.
-- A player who finishes the 49 tales with every difficulty won once has 56 stars, 67% of the map, and never more than 5 waiting (`tests/game/sky.test.ts`).
+- A player who finishes the 49 tales with every difficulty won once has 56 stars, 62% of the map, and never more than 3 waiting (`tests/game/sky.test.ts`).
 
 **A whole constellation gives an ability**, for every hero of the mythology, as soon as its last star is lit. There is nothing to equip. Four exist, one for each tale made:
 
@@ -341,7 +349,7 @@ item: orpheus-lyre
 
 ### Saves
 
-One versioned document. By mythology: level, XP, lit stars, Eau du Léthé, items, consumables, techniques learned, taken, and tried against each opponent, opponents met. For all of them: cards, finished episodes by difficulty, the level of each difficulty won, story episodes with their clues, scenes read, settings, unfinished runs with their level and the stats the hero began with. A newer game must read every older version; each change of format comes with a test on a saved example. The game asks the browser to keep the data and suggests installing after the first finished episode. An unreadable save is never erased silently: it is kept aside and the player is told. This holds from the first release on: until then only the author plays, and a new format may start a new save (`CLAUDE.md`, « Rules »).
+One versioned document. By mythology: level, XP, lit stars, Eau du Léthé, items, consumables, techniques learned, taken, and tried against each opponent, opponents met. For all of them: cards, finished episodes by difficulty, the level of each difficulty won, story episodes with their clues, scenes read, settings, unfinished runs with their level and the stats the hero began with. A newer game must read every older version; each change of format comes with a test on a saved example. When the stars of a map change, those already lit there wait to be lit again, and nothing else is lost. The game asks the browser to keep the data and suggests installing after the first finished episode. An unreadable save is never erased silently: it is kept aside and the player is told. This holds from the first release on: until then only the author plays, and a new format may start a new save (`CLAUDE.md`, « Rules »).
 
 ### Online part, just before the public release
 

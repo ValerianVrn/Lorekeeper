@@ -9,12 +9,12 @@ import {
   HABITS,
   type HabitId,
   ITEM_EFFECTS,
+  LEAST_STARS,
   type Nature,
   PROFILES,
   type Profile,
   RARITIES,
   RESISTANCES,
-  STARS_PER_CONSTELLATION,
   STATS,
   STYLES,
   type Style,
@@ -288,7 +288,7 @@ export const constellationsSchema = z.array(
     /** In their order: the first can be lit at once */
     stars: z
       .array(z.strictObject({ stat: z.enum(STATS), x: z.number(), y: z.number() }))
-      .length(STARS_PER_CONSTELLATION),
+      .min(LEAST_STARS),
     /** Pairs of places in `stars` */
     lines: z.array(z.tuple([z.number().int(), z.number().int()])).min(1),
   }),

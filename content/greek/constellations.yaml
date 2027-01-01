@@ -1,91 +1,92 @@
-# The Greek map of stars (docs/lot-2e.md, section 2). Each constellation opens when its tale is finished,
-# has seven stars, and gives its ability once they are all lit. The first star is at one end of the figure,
-# and the last three are large. Places are in the units of the whole map, about 1240 wide; the shapes are
-# simplified from the real ones. An id, and the place of a star in its list, never change: saves refer to them.
+# The Greek map of stars (spec.md, 3.9). Each constellation opens when its tale is finished, and gives its
+# ability once its stars are all lit: as many as its real figure needs. The first star is at one end of the
+# figure, and the last three are large. They are real stars at their real places, seen from the ground: north
+# above, east on the left (constellations.factcheck.md). Places are in the units of the whole map, about 1240
+# wide. An id, and the place of a star in its list, never change: saves refer to them.
 # An ability, and the figure drawn behind the stars, are left out until the tale is made
 # L'Agenouillé: some say that he is Thésée, who lifts the stone (Hyginus, Astronomica 2.6)
 - id: kneeler
   tale: road-to-athens
   ability: extra-item
   figure: theseus
-  name-shift: -30
   stars:
-    - { stat: strength, x: 500, y: 610 }
-    - { stat: speed, x: 415, y: 560 }
-    - { stat: strength, x: 330, y: 605 }
-    - { stat: speed, x: 262, y: 565 }
-    - { stat: strength, x: 395, y: 450 }
-    - { stat: health, x: 305, y: 420 }
-    - { stat: strength, x: 440, y: 355 }
-  lines: [[0, 1], [1, 2], [2, 3], [1, 4], [4, 5], [4, 6]]
+    - { stat: strength, x: 352, y: 418 }
+    - { stat: speed, x: 462, y: 424 }
+    - { stat: strength, x: 499, y: 500 }
+    - { stat: speed, x: 556, y: 491 }
+    - { stat: strength, x: 547, y: 399 }
+    - { stat: strength, x: 462, y: 579 }
+    - { stat: strength, x: 582, y: 623 }
+    - { stat: speed, x: 573, y: 347 }
+    - { stat: health, x: 610, y: 300 }
+  lines: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 1], [2, 5], [3, 6], [4, 7], [7, 8]]
 # La Couronne: Ariadne's crown (2.5)
 - id: crown
   tale: theseus-minotaur
   ability: choose-again
   figure: ariadne
-  name-shift: -26
   stars:
-    - { stat: cunning, x: 262, y: 490 }
-    - { stat: divine, x: 203, y: 497 }
-    - { stat: cunning, x: 150, y: 468 }
-    - { stat: divine, x: 121, y: 412 }
-    - { stat: cunning, x: 127, y: 348 }
-    - { stat: defense, x: 168, y: 299 }
-    - { stat: cunning, x: 232, y: 280 }
+    - { stat: cunning, x: 255, y: 295 }
+    - { stat: divine, x: 285, y: 356 }
+    - { stat: cunning, x: 257, y: 419 }
+    - { stat: divine, x: 199, y: 427 }
+    - { stat: cunning, x: 146, y: 449 }
+    - { stat: defense, x: 102, y: 411 }
+    - { stat: cunning, x: 85, y: 336 }
   lines: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6]]
 # La Lyre: the lyre of Orphée (2.7)
 - id: lyre
   tale: orpheus
   ability: third-technique
   figure: orpheus
-  name-shift: 22
   stars:
-    - { stat: divine, x: 600, y: 610 }
-    - { stat: cunning, x: 600, y: 520 }
-    - { stat: divine, x: 555, y: 430 }
-    - { stat: cunning, x: 570, y: 320 }
-    - { stat: divine, x: 668, y: 310 }
-    - { stat: health, x: 660, y: 420 }
-    - { stat: divine, x: 512, y: 262 }
-  lines: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 1], [3, 6]]
+    - { stat: divine, x: 733, y: 443 }
+    - { stat: cunning, x: 784, y: 470 }
+    - { stat: divine, x: 735, y: 501 }
+    - { stat: cunning, x: 680, y: 521 }
+    - { stat: health, x: 653, y: 640 }
+    - { stat: divine, x: 707, y: 619 }
+  lines: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 2]]
 # Persée: the eye of the Grées (Apollodorus, Library 2.4.2)
 - id: perseus
   tale: medusa
   ability: known-styles
   figure: perseus
   stars:
-    - { stat: speed, x: 715, y: 620 }
-    - { stat: defense, x: 800, y: 565 }
-    - { stat: speed, x: 860, y: 470 }
-    - { stat: defense, x: 822, y: 392 }
-    - { stat: speed, x: 900, y: 610 }
-    - { stat: cunning, x: 975, y: 690 }
-    - { stat: speed, x: 965, y: 535 }
-  lines: [[0, 1], [1, 2], [2, 3], [1, 4], [4, 5], [4, 6]]
+    - { stat: speed, x: 993, y: 470 }
+    - { stat: defense, x: 947, y: 505 }
+    - { stat: speed, x: 914, y: 552 }
+    - { stat: defense, x: 863, y: 580 }
+    - { stat: speed, x: 845, y: 663 }
+    - { stat: defense, x: 944, y: 602 }
+    - { stat: cunning, x: 852, y: 756 }
+    - { stat: speed, x: 945, y: 660 }
+  lines: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 6], [2, 5], [5, 7]]
 # Cassiopée (2.10)
 - id: cassiopeia
   tale: andromeda
   stars:
-    - { stat: defense, x: 1175, y: 410 }
-    - { stat: divine, x: 1115, y: 460 }
-    - { stat: defense, x: 1072, y: 380 }
-    - { stat: divine, x: 1130, y: 335 }
-    - { stat: defense, x: 1008, y: 398 }
-    - { stat: health, x: 950, y: 330 }
-    - { stat: defense, x: 890, y: 272 }
-  lines: [[0, 1], [1, 2], [2, 3], [2, 4], [4, 5], [5, 6]]
+    - { stat: defense, x: 1211, y: 336 }
+    - { stat: divine, x: 1141, y: 383 }
+    - { stat: defense, x: 1105, y: 308 }
+    - { stat: health, x: 1039, y: 317 }
+    - { stat: defense, x: 975, y: 255 }
+  lines: [[0, 1], [1, 2], [2, 3], [3, 4]]
 # Le Lion (2.24)
 - id: lion
   tale: first-labours
+  name-shift: 66
   stars:
-    - { stat: strength, x: 1118, y: 735 }
-    - { stat: defense, x: 1062, y: 700 }
-    - { stat: strength, x: 1025, y: 762 }
-    - { stat: defense, x: 1050, y: 855 }
-    - { stat: strength, x: 925, y: 775 }
-    - { stat: health, x: 850, y: 835 }
-    - { stat: strength, x: 920, y: 850 }
-  lines: [[0, 1], [1, 2], [2, 3], [2, 4], [4, 5], [5, 6], [6, 3]]
+    - { stat: strength, x: 1202, y: 896 }
+    - { stat: defense, x: 1168, y: 849 }
+    - { stat: strength, x: 1114, y: 882 }
+    - { stat: defense, x: 1093, y: 936 }
+    - { stat: strength, x: 1142, y: 967 }
+    - { stat: defense, x: 1133, y: 1024 }
+    - { stat: strength, x: 955, y: 982 }
+    - { stat: health, x: 955, y: 923 }
+    - { stat: strength, x: 860, y: 992 }
+  lines: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 7], [7, 3], [6, 8], [7, 8]]
 # Le Dragon (2.3 and 2.6)
 - id: dragon
   tale: giants
@@ -102,25 +103,29 @@
 - id: pegasus
   tale: chimera
   stars:
-    - { stat: speed, x: 905, y: 190 }
-    - { stat: strength, x: 850, y: 225 }
-    - { stat: speed, x: 795, y: 180 }
-    - { stat: strength, x: 740, y: 148 }
-    - { stat: speed, x: 745, y: 55 }
-    - { stat: divine, x: 628, y: 45 }
-    - { stat: speed, x: 618, y: 145 }
-  lines: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 3]]
+    - { stat: speed, x: 893, y: 296 }
+    - { stat: strength, x: 826, y: 337 }
+    - { stat: speed, x: 746, y: 286 }
+    - { stat: strength, x: 686, y: 238 }
+    - { stat: speed, x: 510, y: 238 }
+    - { stat: divine, x: 522, y: 85 }
+    - { stat: speed, x: 689, y: 96 }
+    - { stat: strength, x: 834, y: 126 }
+    - { stat: speed, x: 892, y: 123 }
+    - { stat: divine, x: 742, y: 73 }
+    - { stat: speed, x: 827, y: 40 }
+  lines: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 3], [6, 7], [7, 8], [6, 9], [9, 10]]
 # Argo (2.37)
 - id: argo
   tale: argo
   stars:
-    - { stat: health, x: 1110, y: 1090 }
-    - { stat: strength, x: 1020, y: 1150 }
-    - { stat: health, x: 940, y: 1150 }
-    - { stat: strength, x: 870, y: 1095 }
-    - { stat: health, x: 880, y: 1005 }
-    - { stat: cunning, x: 955, y: 1030 }
-    - { stat: health, x: 985, y: 960 }
+    - { stat: health, x: 1110, y: 1165 }
+    - { stat: strength, x: 1020, y: 1225 }
+    - { stat: health, x: 940, y: 1225 }
+    - { stat: strength, x: 870, y: 1170 }
+    - { stat: health, x: 880, y: 1080 }
+    - { stat: cunning, x: 955, y: 1105 }
+    - { stat: health, x: 985, y: 1035 }
   lines: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [5, 1]]
 # Les Gémeaux (2.22)
 - id: twins

@@ -14,7 +14,7 @@ import { recommendedLevel } from '../rules/stats.ts';
 import type { Run } from '../run.ts';
 import type { Lesson } from '../ui/duel/lessons.ts';
 
-export const VERSION = 6;
+export const VERSION = 7;
 
 export const TEXT_SIZES = ['small', 'normal', 'large'] as const;
 export type TextSize = (typeof TEXT_SIZES)[number];
@@ -138,6 +138,7 @@ function migrate(found: { version?: unknown; settings?: unknown }): Partial<Save
   if (save.version === 3) save = withLevels(save as Record<string, unknown>);
   if (save.version === 4) save = withTechniques(save as Record<string, unknown>);
   if (save.version === 5) save = withWorlds(save as unknown as Version5);
+  if (save.version === 6) save = withRealFigures(save as Partial<Save> & { version: 6 });
   if (save.version !== VERSION) throw new Error(`Unknown version: ${String(save.version)}`);
   return save as Partial<Save>;
 }
@@ -260,7 +261,7 @@ function withWorlds(save: Version5) {
   };
   return {
     ...others,
-    version: VERSION,
+    version: 6,
     worlds: { greek },
     outfits: Object.fromEntries(
       Object.entries(outfits).map(([hero, { points: _, ...outfit }]) => [hero, outfit]),
@@ -274,6 +275,19 @@ function withWorlds(save: Version5) {
         return [episode, { ...run, preparation: { ...kept, stats, abilities: [] } }];
       }),
     ),
+  };
+}
+
+/**
+ * 7: the constellations of Greece have the stars of the real ones, and a place no longer means the same
+ * star. Those that were lit wait to be lit again. An unfinished run keeps the strength it began with
+ */
+function withRealFigures(save: Omit<Partial<Save>, 'version'>) {
+  const { greek, ...others } = save.worlds ?? {};
+  return {
+    ...save,
+    version: VERSION,
+    ...(save.worlds && { worlds: { ...others, ...(greek && { greek: { ...greek, stars: {} } }) } }),
   };
 }
 

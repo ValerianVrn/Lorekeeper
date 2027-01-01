@@ -181,6 +181,30 @@ describe('a save from before the constellations', () => {
   });
 });
 
+describe('a save from before the real figures of the constellations', () => {
+  test('takes back the stars lit in Greece, which wait again, and loses nothing else', () => {
+    const old = JSON.parse(example(6));
+    const save = parseSave(example(6));
+    expect(save).toEqual({
+      ...old,
+      version: VERSION,
+      worlds: { greek: { ...old.worlds.greek, stars: {} } },
+    });
+    // Level 6: two for each level above the first, the four that were lit included
+    expect(starsWaiting({ ...old, version: VERSION }, greece)).toBe(6);
+    expect(starsWaiting(save, greece)).toBe(10);
+    expect(openConstellations(save, greece).map(({ id }) => id)).toEqual(['crown', 'lyre']);
+  });
+
+  test('leaves the stars of another mythology, and those lit since', () => {
+    const old = JSON.parse(example(6));
+    const norse = { ...old.worlds.greek, stars: { ash: [0, 1] } };
+    const save = parseSave(JSON.stringify({ ...old, worlds: { ...old.worlds, norse } }));
+    expect(save.worlds.norse).toEqual(norse);
+    expect(parseSave(example(7)).worlds.greek?.stars).toEqual({ crown: [0, 1, 2, 3, 4] });
+  });
+});
+
 test('what is stored comes back the same', () => {
   const storage = device();
   expect(loadSave(storage)).toEqual({ save: newSave(), unreadable: false });
@@ -200,6 +224,7 @@ test.each([
   '{"version":4,"level":2}',
   '{"version":5,"level":2}',
   '{"version":6,"level":2}',
+  '{"version":7,"level":2}',
   JSON.stringify(player({ level: 'x' as never })),
   JSON.stringify(player({ stars: undefined as never })),
   JSON.stringify({ ...newSave(), worlds: { greek: null } }),

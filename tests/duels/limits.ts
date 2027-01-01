@@ -91,7 +91,8 @@ export function starsOf(sky: Sky, who: Who): { map: Constellations; lit: Lit } {
   const open = [...map, ...wanted.filter((each) => !map.includes(each))];
   const count = starsAt(who.level);
   if (who.first) return { map: open, lit: lightFirst(open, count, who.first) };
-  let lit = lightEvenly(wanted, Math.min(count, 7 * wanted.length));
+  const first = wanted.reduce((sum, { stars }) => sum + stars.length, 0);
+  let lit = lightEvenly(wanted, Math.min(count, first));
   lit = lightEvenly(open, count - litCount(lit), lit);
   return { map: open, lit };
 }

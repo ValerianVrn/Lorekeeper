@@ -1,6 +1,6 @@
 # Real figures for the constellations
 
-Approved by the author on 2027-01-01. It corrects section 2 of `docs/lot-2e.md`, which limited every constellation to seven stars: the figures were poorer than the real ones, and the first four were drawn by eye. When it is built, its rules move to `spec.md`, 3.9, and `docs/greek-cycles.md` in the same pull request.
+Approved by the author on 2027-01-01. It corrects section 2 of `docs/lot-2e.md`, which limited every constellation to seven stars: the figures were poorer than the real ones, and the first four were drawn by eye. **Built**: its rules are in `spec.md`, 3.9, `docs/screens.md` and `docs/greek-cycles.md`. What was settled while building, and the results, are in `docs/roadmap.md`.
 
 Drawing: `docs/art/mockups/lot-2e/real-constellations.svg`. A filled circle is the first star, a large one is worth two points.
 
@@ -50,10 +50,12 @@ Le Dragon, Les Gémeaux, Le Verseau and Le Capricorne already have real places: 
 | 2 | ε | 255.07, +30.93 | Force | 499, 500 |
 | 3 | ζ | 250.32, +31.60 | Vitesse | 556, 491 |
 | 4 | η | 250.72, +38.92 | Force | 547, 399 |
-| 5 | δ | 258.76, +24.84 | Vie | 462, 579 |
+| 5 | δ | 258.76, +24.84 | Force | 462, 579 |
 | 6 | β | 247.56, +21.49 | Force | 582, 623 |
 | 7 | σ | 248.53, +42.44 | Vitesse | 573, 347 |
-| 8 | τ | 244.94, +46.31 | Force | 610, 300 |
+| 8 | τ | 244.94, +46.31 | Vie | 610, 300 |
+
+Vie and Force changed places between δ and τ while the duels were tuned (section 5, point 3).
 
 Lines: 0-1, 1-2, 2-3, 3-4, 4-1, 2-5, 3-6, 4-7, 7-8
 

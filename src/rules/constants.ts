@@ -41,7 +41,8 @@ export const POINT_POWER = 5;
 
 /** 3.1: stars lit on the map of a mythology */
 export const STARS_PER_LEVEL = 2;
-export const STARS_PER_CONSTELLATION = 7;
+/** As many as a figure needs: its first star, then at least another one before the large ones */
+export const LEAST_STARS = 5;
 /** The last ones of a constellation are worth two points, the others one */
 export const LARGE_STARS = 3;
 /** What a whole constellation gives to every hero of the mythology */
@@ -137,7 +138,7 @@ export const HABITS = {
   /** An attack is followed by a second one */
   'strikes-twice': { chance: { easy: 0.2, medium: 0.35, hard: 0.5 }, multiplier: 0.4 },
   /** A normal attack on his guard is given back */
-  'thorny-guard': { multiplier: { easy: 0.15, medium: 0.2, hard: 0.25 } },
+  'thorny-guard': { multiplier: { easy: 0.14, medium: 0.16, hard: 0.17 } },
   /** Faster once he has no more than that share of his health */
   'second-wind': { under: 0.5, speed: { easy: 1.05, medium: 1.07, hard: 1.21 } },
   /** A big blow is followed by the preparation of another, never three */
@@ -147,7 +148,7 @@ export const HABITS = {
   /** A blow received without protection gives back that share of the way */
   'pushes-back': {
     attack: { easy: 0.02, medium: 0.02, hard: 0.02 },
-    big: { easy: 0.08, medium: 0.12, hard: 0.13 },
+    big: { easy: 0.08, medium: 0.12, hard: 0.16 },
   },
 } satisfies Record<string, object>;
 export type HabitId = keyof typeof HABITS;

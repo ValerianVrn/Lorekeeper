@@ -19,7 +19,7 @@ Every gameplay text is a few words with an icon, never a sentence, and never « 
 
 ## 2. The twelve constellations
 
-**To change once the whole lot is built:** `docs/real-constellations.md` replaces the number of stars, the shapes and three names. Until then, what follows holds.
+**Changed since:** `docs/real-constellations.md`, built too, replaces the number of stars (90 in all, as many as each figure needs), how the stats share them, the shapes and three names. Where it differs from what follows, it is right.
 
 Seven stars each, 84 in all. Four have the main stat, two the second, one the third. Each stat is the main one twice. A whole game of Greece, with every difficulty won once, gives 56 stars: two thirds of the map.
 
@@ -87,4 +87,4 @@ A new version of the format, with a test on a saved example. In an older save, l
 4. A whole game is simulated, as today: Easy is never above the player, stars waiting are never more than 6, and at the end 60 to 70% of the map is lit.
 5. If a limit cannot hold, change the value of a star, an ability or a duel, never the limit. If that fails, stop on that point and write the numbers in `docs/roadmap.md` for the author.
 
-**The author judges:** is lighting stars a pleasure? Does the choice of a path matter? Is the setup page quick and clear? Are the four abilities worth their seven stars?
+**The author judges:** is lighting stars a pleasure? Does the choice of a path matter? Is the setup page quick and clear? Are the four abilities worth their stars?
