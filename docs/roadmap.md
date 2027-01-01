@@ -1,6 +1,6 @@
 # Roadmap
 
-The author validates each **lot** by playing it. Nothing from the next lot starts before that. Inside lots 3 and 4, the next cycle may start while the author plays the last one. Cloud agents work without supervision inside a lot.
+The author validates each **lot** by playing it. Nothing from the next lot starts before that. Inside lots 3 and 4, the next mythology or cycle may start while the author plays the last one. Cloud agents work without supervision inside a lot.
 
 ## Lot 0: design everything (finished on 2026-12-27)
 
@@ -11,7 +11,7 @@ The full path is in `docs/screens.md`, drawn in `docs/art/mockups/full-path.html
 | State | Screens |
 |---|---|
 | Approved | Every screen |
-| At the start of lot 4 | Egyptian and Celtic posters |
+| In lot 3, with each mythology | Egyptian and Celtic posters |
 
 Then, in order:
 
@@ -36,7 +36,9 @@ Then, in order:
 
 `spec.md`, section 2, says what each lot adds and what the author judges.
 
-- **1a** one duel · **1b** the whole Minotaur episode · **2** three more episodes, made with the recipe · **2b** the power of a hero and the club · **2c** the level of tales · **2d** techniques · **2e** constellations · **2f** weapons · **audio** music and sounds · **3** the rest of Greece, cycle by cycle · **4** Norse, Egyptian and Celtic, one after another
+- **1a** one duel · **1b** the whole Minotaur episode · **2** three more episodes, made with the recipe · **2b** the power of a hero and the club · **2c** the level of tales · **2d** techniques · **2e** constellations · **2f** weapons · **3** a first taste of Norse, Egyptian and Celtic, two tales each · **audio** music and sounds · **4** the rest of the tales, cycle by cycle, in every mythology
+
+The author changed this order on 2027-01-01 (questions 241 to 243): the rest of Greece came first before. A new mythology must be content work only, and that was never tried. It is better to learn what does not fit after 4 tales than after 49, and the look, the map, the techniques and the weapons of a mythology need the author more than more Greek tales do. Until lot 4, Greece keeps its four tales.
 
 ### Lot 1a: validated by the author
 

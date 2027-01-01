@@ -20,12 +20,12 @@ A game where adding an episode, a cycle or a mythology is **content work only**:
 | 2d | A trial of six techniques, opponents with habits, and a duel whose goal is to reach Méduse: 3.8 | Is choosing two techniques fun? Does it change how a duel is played? |
 | 2e | Constellations instead of points, four abilities, and a new hero setup: 3.9, `docs/lot-2e.md` and `docs/lot-2e-corrections.md` | Is lighting stars a pleasure? Does the choice of a path matter? Is the setup quick and clear? |
 | 2f | Weapons that change a normal attack. Not designed yet | To define with the author |
-| Audio | After lot 2f: music for each mythology, places and duels, and sound effects, from real recordings with a free licence. Until then the game is silent, without sound settings | Does sound add something? |
-| 3 | The rest of Greece, one cycle after another | Each cycle, by playing it |
-| 4 | Norse, Egyptian, Celtic: for each, the list of cycles first, then one episode, then its cycles | The list, the look, then each cycle |
+| 3 | A first taste of each other mythology, Norse, then Egyptian, then Celtic: its list of tales, its look and its map, then two tales, one with duels and one story. Each one is corrected by what the one before taught | Does the game work for every mythology? Then, for each, the list, the look, and the two tales |
+| Audio | After lot 3: music for each mythology, places and duels, and sound effects, from real recordings with a free licence. Until then the game is silent, without sound settings | Does sound add something? |
+| 4 | The rest of the tales, one cycle after another, in every mythology | Each cycle, by playing it |
 | Online | Just before the public release: save codes, reports. They need storage paid by use, and until then only the author plays | Do they work, and are they worth it? |
 
-What does not exist yet shows « Bientôt ». From lot 3, work on the next cycle may start while the author plays the last one; feedback on a finished cycle comes first.
+What does not exist yet shows « Bientôt ». In lots 3 and 4, work on the next mythology or cycle may start while the author plays the last one; feedback on what is finished comes first.
 
 ## 3. Rules and formulas
 
