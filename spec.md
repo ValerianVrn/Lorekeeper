@@ -422,7 +422,7 @@ One required GitHub check named `build` passes only when all of them do. The scr
 
 Every lot, and every cycle, is done when the checks pass and the author can play it at the `develop` address. Agents then list what to play and what to judge. At the end of a lot they stop and wait.
 
-- **1a:** on a phone, choose a difficulty, place points, play the gate scene, win and lose against the Minotaur at each difficulty, pause.
+- **1a:** on a phone, choose a difficulty, prepare the hero, play the gate scene, win and lose against the Minotaur at each difficulty, pause.
 - **1b:** play from first launch to rewards in each difficulty, win every card except the cycle card, understand every stat and icon without outside help, close and resume, play offline.
 - **2:** make three episodes with section 4 without changing the engine for them.
 - **Online:** continue a game on another device with a code; send a report.

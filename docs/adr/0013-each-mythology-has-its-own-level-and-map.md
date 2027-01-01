@@ -1,6 +1,6 @@
 # Each mythology has its own level and map
 
-Accepted on 2027-01-01, to build in lot 2e. It changes ADR 0012, where the level of a tale counts the tales of every mythology.
+Accepted on 2027-01-01, built in lot 2e. It changes ADR 0012, where the level of a tale counts the tales of every mythology.
 
 **Context.** Constellations will replace points. They come from Greek lore: a single map for all mythologies would put Yggdrasil among Greek stars, and let Greek abilities and items work in Norse tales. With a map for each mythology but one shared level, a strong player would start a second mythology with dozens of points to place at once, and few parts of the map open.
 

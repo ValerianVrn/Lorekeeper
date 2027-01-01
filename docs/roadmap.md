@@ -50,6 +50,106 @@ The whole Minotaur episode, in three rounds: the tale and its screens; then rule
 
 **Answers still open** are with the questions of lot 2, below.
 
+### Lot 2e: ready, to be played by the author
+
+Defined in `docs/lot-2e.md`, whose rules are now in `spec.md` (3.1 to 3.9 and « Saves »), `docs/screens.md` and `docs/greek-cycles.md`. Everything is on `develop`: the map of the twelve constellations, the lighter hero setup, the four abilities, Eau du Léthé, the starting stats of Thésée and Persée, and the new format of save. Every limit of balance holds, and none was changed.
+
+`docs/real-constellations.md` comes next, before the author plays if possible: it changes the stars, the shapes and three names, not the way the map works. Nothing of it is built.
+
+**What to play**
+
+- La route d'Athènes as a new player, in a private window: the rewards name L'Agenouillé, and « Constellations » appears on the first page
+- Your own save: two stars for each level wait to be lit, and one Eau du Léthé is there for each tale won in Difficile
+- `?niveau=9`, with 16 stars to light: L'Agenouillé gives one more place for items, La Couronne lets one choice be made again
+- `?niveau=12` for Medium and Hard, with what the whole constellations give
+
+**What to judge**
+
+- Is lighting a star a pleasure? Does the choice of a path matter?
+- Is the hero setup quick and clear?
+- Are the four abilities worth their seven stars?
+- Do Thésée and Persée feel different in a duel?
+
+**Questions for the author**
+
+- **A fourth item, late in the game.** With « Rocher de Trézène », each common or rare item added to the two expected stays within 95%. But at tale level 20 (level 28 in Hard), a player has three places without the ability, and four with it. With four items well chosen, unique ones included, the careful player goes over 95% in 56 combinations out of 136, in five duels of seven, up to 99.8%. Three items without the ability already reach 99.5% against Périphétès, with the Harpè d'adamant. So it is the items that add up, more than the ability. Where the duels are first met, nothing goes over 94%. Is it a good reward for who has everything, or should items be worth less when they are many?
+- **Stars that wait.** Only four tales exist, so only 28 stars can be lit: who trains above level 15 keeps stars waiting until new tales come.
+
+**Settled alone** (easy to change)
+
+- The order of the stats is the same in every constellation: main, second, main, second, then the three large ones, main, third, main.
+- « The home page shows once the button of the map »: the button glows until the map has been opened once, then stays without glowing.
+- The level on the first page is the one of each mythology.
+- « A whole constellation » put out by Eau du Léthé means all its lit stars: one that is not complete can be put out too. The drop is beside what the constellation gives, dull when nothing is lit there. The question shows the constellation, the stars that come back and the ability that is lost.
+- The style revealed by « Œil des Grées » is written in the announcement of the duel too, not only in the list of techniques.
+- With a third technique on a phone, the icons go beside the names, or the line between the two fighters would cut the last tile.
+- The hero setup shows what items add to a stat instead of its percentage of points.
+- An unfinished run of before keeps its strength. At a high level, its items may be worth up to 5 more than before.
+- Items are worth a share of 130 + 17 × level: the heroes grow faster by themselves now.
+- So that stars and abilities stay within the limits, the big blows of the swift style are stronger, those of the two others weaker, and some habits, four techniques and two effects of choices weigh a little less (`spec.md`, 3.4, 3.6 and 3.8).
+- Two written rules of the automated careful player were corrected, and automated players now count first the tales that are made (`spec.md`, 3.7 and 3.9).
+- Three sentences of the definition were corrected after the fact check: L'Agenouillé, Persée and Le Dragon.
+
+**Open**
+
+- The margins are thin: 8 of the 21 duels are within half a point of a limit. A new tale, a new item or the real figures will ask to tune again.
+- The eight other abilities come with their tales.
+
+**Results of the balance, without any ability or technique.** Share of 1,000 automated duels won, from the worst to the best, over every path of answers and the five tale levels together, with stars lit evenly:
+
+| Player | Duel | Easy | Medium | Hard |
+|---|---|---|---|---|
+| Careful (limits 95 to 100, 80 to 97, 55 to 85) | Périphétès | 99 to 100 | 83 to 94 | 57 to 79 |
+|  | Sciron | 95 to 100 | 80 to 96 | 61 to 75 |
+|  | Procuste | 97 to 100 | 83 to 93 | 55 to 82 |
+|  | Taurus | 99 to 100 | 82 to 97 | 56 to 75 |
+|  | The Minotaur | 100 | 83 to 95 | 59 to 77 |
+|  | Deucalion | 98 to 99 | 83 to 92 | 59 to 68 |
+|  | Méduse | 99 to 100 | 85 to 94 | 55 to 79 |
+| Distracted (60 to 95, 25 to 65, 5 to 50) | Périphétès | 66 to 91 | 42 to 64 | 7 to 39 |
+|  | Sciron | 63 to 83 | 27 to 46 | 6 to 13 |
+|  | Procuste | 66 to 84 | 29 to 45 | 5 to 21 |
+|  | Taurus | 64 to 92 | 25 to 65 | 12 to 35 |
+|  | The Minotaur | 65 to 92 | 25 to 65 | 5 to 30 |
+|  | Deucalion | 69 to 85 | 34 to 52 | 16 to 24 |
+|  | Méduse | 62 to 86 | 32 to 58 | 12 to 29 |
+| Only attacks (at most 80, 35, 10) | Périphétès | 17 to 57 | 0 to 28 | 0 to 2 |
+|  | Sciron | 54 to 79 | 18 to 31 | 1 to 7 |
+|  | Procuste | 42 to 78 | 6 to 20 | 0 to 1 |
+|  | Taurus | 30 to 66 | 3 to 33 | 0 to 3 |
+|  | The Minotaur | 49 to 72 | 7 to 25 | 0 |
+|  | Deucalion | 43 to 76 | 6 to 19 | 1 to 2 |
+|  | Méduse | 17 to 78 | 2 to 21 | 0 to 4 |
+| Careful, turns (6 to 16) | Périphétès | 9.9 to 11.4 | 8.0 to 8.6 | 9.0 to 9.6 |
+|  | Sciron | 7.7 to 8.5 | 7.7 to 8.5 | 7.8 to 9.0 |
+|  | Procuste | 7.5 to 9.2 | 7.8 to 9.0 | 7.9 to 8.6 |
+|  | Taurus | 7.6 to 8.7 | 9.9 to 11.4 | 7.5 to 9.0 |
+|  | The Minotaur | 9.0 to 11.1 | 9.1 to 11.6 | 9.6 to 12.5 |
+|  | Deucalion | 10.4 to 12.8 | 11.9 to 14.0 | 11.0 to 12.7 |
+|  | Méduse | 8.7 to 11.8 | 7.0 to 9.5 | 9.5 to 12.2 |
+
+Around it, where a new player meets the duel, then at tale level 20. The last two columns are with the ability, its constellation lit first:
+
+| Duel | Careful in Hard, three levels under | Weakest way through the map in Medium (at least 30) | Best pair of techniques in Hard (at most 95) | Best three, where first possible · at 20 (at most 95) | One more common or rare item (at most 95) |
+|---|---|---|---|---|---|
+| Périphétès | 1 to 2 · 20 to 29 | 94 · 86 | 90 · 91 | 93.9 · 93.1 | 92.4 · 93.7 |
+| Sciron | 0 · 22 to 23 | 94 · 83 | 87 · 90 | 89.6 · 91.3 | 93.4 · 93.8 |
+| Procuste | 8 to 10 · 33 to 39 | 85 · 78 | 84 · 91 | 95.0 · 92.9 | 86.1 · 89.0 |
+| Taurus | 0 · 7 to 12 | 83 · 84 | 87 · 89 | 91.6 · 95.0 | 93.4 · 93.9 |
+| The Minotaur | 0 to 2 · 12 to 24 | 83 · 85 | 82 · 90 | 90.7 · 94.9 | 92.8 · 94.9 |
+| Deucalion | 11 to 15 · 29 to 34 | 82 · 83 | 77 · 83 | 85.2 · 87.4 | 86.7 · 88.4 |
+| Méduse | 2 to 11 · 15 to 48 | 87 · 81 | 93 · 86 | 85.3 · 86.3 | 90.4 · 87.4 |
+
+A careful player already knows the habits and plays every answer, so « Œil des Grées » and « Fil d'Ariane » change no number.
+
+**A whole game**, over the 49 tales in the order of the list, with every difficulty won once: level 29, 56 stars lit out of 84 (67%), never more than 5 waiting, and Easy never above the player.
+
+Yggdrasil for the North and the twelve hours of the Douat for Egypt are directions for the maps to come, to research with each mythology. A reward for the rank of the Lorekeeper may come later.
+
+### Real figures for the constellations: defined, to build right after 2e
+
+`docs/real-constellations.md`: real stars, as many as each figure needs, and real names. Before the author plays lot 2e. Lot 2e is built, so it can begin.
+
 ### Lot 2d: ready, to be played by the author
 
 Defined in `docs/lot-2d.md`, whose rules are now in `spec.md` (3.8 and « Saves »), `docs/screens.md` and `docs/greek-cycles.md`. Everything is on `develop`: the six techniques, the habit of each opponent, the way to Méduse, the choice before a duel, the row of tiles, and the new format of save. Every limit of balance holds.
@@ -147,14 +247,6 @@ Around it, where a new player meets the duel, then at tale level 20:
 | Méduse | 65 | Marteau + Charge, +19 | Ruade + Regard, +0 | 89 | 11 | 10 | 0 |
 
 No technique is in the best pair of all seven duels, and each is in a pair that helps.
-
-### Lot 2e: defined, not built yet
-
-`docs/lot-2e.md` says what to build: constellations instead of points, a lighter hero setup, four abilities. ADR 0013 and ADR 0014 give the reasons. Yggdrasil for the North and the twelve hours of the Douat for Egypt are directions for the maps to come, to research with each mythology. A reward for the rank of the Lorekeeper may come later.
-
-### Real figures for the constellations: defined, to build right after 2e
-
-`docs/real-constellations.md`: real stars, as many as each figure needs, and real names. Before the author plays lot 2e.
 
 ### Lots 2b and 2c: ready, to be played by the author
 

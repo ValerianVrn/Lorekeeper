@@ -1,7 +1,7 @@
 # The twelve constellations: fact check
 
 - Date: 2027-01-01
-- Text checked: the table of `docs/lot-2e.md`, section 2. No French player text exists yet: it is to be checked when written
+- Text checked: the table of `docs/lot-2e.md`, section 2. Then the French texts of `constellations` and `lethe` in `content/greek/texts.fr.yaml`: names of the table, effects that are rules of the game, and one fact, the river Léthé
 - By a reviewer who did not write the table. Every passage quoted was opened and read on that day, in English translation
 
 ## Sources

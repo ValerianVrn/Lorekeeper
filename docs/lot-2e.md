@@ -1,6 +1,6 @@
 # Lot 2e: constellations
 
-Approved by the author on 2027-01-01. This file says what to build; when a part is built, its rules move to `spec.md`, `docs/screens.md` and `docs/greek-cycles.md` in the same pull request.
+Approved by the author on 2027-01-01, and **built**. Its rules are now in `spec.md`, `docs/screens.md` and `docs/greek-cycles.md`: where a word differs, they are right. What was settled while building is in `docs/roadmap.md`.
 
 Drawing: `docs/art/mockups/lot-2e/constellations.html`, the hero setup and the map, where stars can be lit. The numbers in it are not those of the game, and where a word differs, this file is right. The reasons are in ADR 0013 and ADR 0014.
 
