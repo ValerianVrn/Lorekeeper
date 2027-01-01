@@ -94,7 +94,7 @@ Defined in `docs/lot-2f.md`, whose rules are now in `spec.md` (section 5, « The
 - Is arriving in Greece a pleasure?
 - Is it clear where everything is?
 - Are the movements elegant, and still pleasant the tenth time?
-- Are they smooth on your iPhone? Only Chrome could be measured here
+- Are they smooth on an iPhone? Only Chrome could be measured here: 60 frames a second at rest and 51 to 55 during a movement, with the processor slowed 4 times
 
 **Settled alone** (easy to change)
 
@@ -109,6 +109,10 @@ Defined in `docs/lot-2f.md`, whose rules are now in `spec.md` (section 5, « The
 - « Reprendre » follows the tale played last, even one only opened again, and the list of tales chooses the same one.
 - « Comment jouer » explains the three new icons. « Forge » and « Marché » say « Bientôt ».
 - The movements of « Forge » and « Marché » exist, and only the tests can start them.
+
+**Open**
+
+- In large text, on a phone held on its side or a tablet held upright, the closed signs « Forge » and « Marché » touch a little. They will have to be looked at again when they open, in part 2.
 
 ### Lot 2f, part 2, weapons, forge and market: defined, to build
 
