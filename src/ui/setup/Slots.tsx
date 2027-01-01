@@ -4,7 +4,7 @@ import { Icon, type IconName, OBJECTS, type ObjectId } from '../../art/icons.tsx
 import type { Preparation } from '../../battle.ts';
 import { greece, type LoadedEpisode, ui } from '../../content.ts';
 import { suits, worldOf } from '../../game.ts';
-import { CONSUMABLES_PER_RUN, SLOT_LEVELS } from '../../rules/constants.ts';
+import { CONSUMABLES_PER_RUN, SLOT_LEVELS, type Stat } from '../../rules/constants.ts';
 import { itemBonus, itemSlots, type StatItem, wear } from '../../rules/stats.ts';
 import type { World } from '../../save/save.ts';
 import { useGame } from '../game.tsx';
@@ -211,7 +211,9 @@ function ItemSheet({ preparation, usable, index, onChange, onClose }: ItemSheetP
   const { level, items } = preparation;
   const current = items[index];
   const things = (ids: readonly string[]) => ids.flatMap((id) => greece.items[id] ?? []);
-  const stats = (ids: readonly string[]) => wear(preparation.stats, level, things(ids));
+  /** Without half points, as the setup shows it */
+  const shown = (ids: readonly string[], stat: Stat) =>
+    Math.round(wear(preparation.stats, level, things(ids))[stat]);
   const without = placed(items, index, undefined);
   return (
     <PickSheet
@@ -236,8 +238,8 @@ function ItemSheet({ preparation, usable, index, onChange, onClose }: ItemSheetP
         return (
           <>
             <Icon name={stat} />
-            {ui(`stats.${stat}`)} {stats(without)[stat]} →{' '}
-            <b>{stats(placed(items, index, id))[stat]}</b>
+            {ui(`stats.${stat}`)} {shown(without, stat)} →{' '}
+            <b>{shown(placed(items, index, id), stat)}</b>
           </>
         );
       }}

@@ -399,8 +399,8 @@ Playable drawing: `docs/art/mockups/orpheus.html`, approved.
 
 ### Explaining the game
 
-- In the hero setup, each stat shows in blue what the items add. Its gauge has no number: a full one is worth 2 × (130 + 17 × level), for the six stats and every hero, so that none is full before level 29, with the best items and the stars of one stat lit first (`tests/rules/stats.test.ts`). Behind the « i », one line per stat says what it is for, without numbers.
-- A visible « i » opens one short description per stat, without numbers.
+- In the hero setup, each stat shows in blue what the items add. Its gauge has three parts, in this order: orange for the hero at their level, gold for the lit stars, blue for the items. A dark line separates them, a part that adds nothing is not drawn, and the smallest is still wide enough to be seen. The gauge has no number: a full one is worth 2 × (130 + 17 × level), for the six stats and every hero, so that none is full before level 29, with the best items and the stars of one stat lit first (`tests/rules/stats.test.ts`).
+- A visible « i » opens one short description per stat, with what makes it: « Thésée 285 », a star « +20 », the items worn « +30 », each in the colour of its part. What adds nothing is left out. The three add up to the number shown, which has no half points.
 - Duel buttons show an icon and a name, without numbers. A technique says what it does before the duel, so a tap uses it at once; for a screen reader, its tile says its name and its effect. A number appears on a fighter when a blow lands.
 - « Comment jouer » opens from the hero setup, a duel and the settings. A test checks that every icon of the interface is in it.
 - The first duel introduces the actions one at a time.

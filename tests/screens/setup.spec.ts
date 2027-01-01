@@ -75,7 +75,8 @@ test('the power and the gauge follow the items, and everything fits in one scree
   await button(page, 'Couronne d’Ariane').click();
   await button(page, 'Laisser la place libre').click();
   await expect(page.locator('.setup-mine')).toHaveText('Puissance 1\u00a0360');
-  await expect.poll(async () => (await added.boundingBox())?.width).toBe(0);
+  // A part that adds nothing is not drawn
+  await expect(added).toHaveCount(0);
   // The gauge has no words: the value beside it is enough
   await expect(page.locator('.gauge').first()).toHaveAttribute('aria-hidden', 'true');
   // A free place that can be filled is a button, one with nothing to put in it is not
@@ -106,17 +107,52 @@ test.describe('a new player', () => {
   });
 });
 
-test('the « i » describes every stat, without numbers', async ({ page }) => {
-  await openSetup(page, 4);
+test('the « i » describes every stat, and says where its number comes from', async ({ page }) => {
+  await openSetup(page, 6);
   const info = button(page, 'Les caractéristiques');
   await info.click();
   const help = page.locator('.stat-help');
   await expect(help.locator('dt')).toHaveCount(6);
   await expect(help).toContainText('Plus elle est haute, plus les coups blessent.');
-  expect(await help.innerText()).not.toMatch(/\d/);
+  // No star is lit yet, and what adds nothing is left out
+  await expect(help.locator('.amounts')).toHaveText([
+    'Thésée 250',
+    'Thésée 245',
+    'Thésée 245',
+    'Thésée 305',
+    'Thésée 150 Objets +45',
+    'Thésée 155 Objets +10',
+  ]);
   await expectGoodScreen(page);
   await info.click();
   await expect(help).toHaveCount(0);
+});
+
+test('the lit stars have their own part in the gauges, which grows after the map', async ({
+  page,
+}) => {
+  await openSetup(page, 6);
+  const gold = page.locator('.gauge .lit');
+  await expect(gold).toHaveCount(0);
+  await button(page, 'Constellations').click();
+  const ready = page.getByRole('button', { name: /à allumer$/ });
+  const star =
+    (await ready.first().getAttribute('aria-label')) ?? (await ready.first().innerText());
+  const [, name = '', value = ''] = star.match(/(\S+) \+(\d+)/) ?? [];
+  await ready.first().click();
+  await button(page, 'Retour').click();
+  const row = stat(page, name);
+  await expect(row).toHaveClass('grown');
+  await expect(gold).toHaveCount(1);
+  await expectGoodScreen(page);
+  // As small as it is, it is seen, between the hero and the items
+  expect((await row.locator('.lit').boundingBox())?.width).toBeGreaterThanOrEqual(6);
+  await expect(row.locator('.filled > i').nth(1)).toHaveClass('lit');
+  await button(page, 'Les caractéristiques').click();
+  await expect(
+    page.locator('.stat-help > div').filter({ hasText: name }).locator('.amounts'),
+  ).toContainText(`Constellations +${value}`);
+  await expectGoodScreen(page);
 });
 
 test('every difficulty can be chosen, and the setup is what the duel uses', async ({ page }) => {
