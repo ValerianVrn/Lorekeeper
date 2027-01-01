@@ -50,7 +50,20 @@ The whole Minotaur episode, in three rounds: the tale and its screens; then rule
 
 **Answers still open** are with the questions of lot 2, below.
 
-### Lot 2e: ready, to be played by the author
+### Lot 2e, last corrections: defined, to build
+
+The author played lot 2e on 2027-01-01: "very nice", "otherwise all good". Two corrections are defined in `docs/lot-2e-last-corrections.md`: what the stars add has its own part in the gauges, and « Demi-tour » is shown before a choice.
+
+### Lot 2f, weapons: being designed
+
+Approved by the author on 2027-01-01 (questions 238 to 240). Nothing is built before the whole definition is approved.
+
+- **A weapon has its own place** in the hero setup, apart from the items: one is carried. « Massue de Périphétès », « Épée d'Égée » and « Harpè d'adamant » become weapons, and each hero starts with a simple one. This frees places for items, so Hard has to be balanced again.
+- **It changes how the normal attack plays**, not only its strength: one strength and one weakness each, in a few words. None is simply the best.
+- **Each hero has the weapons of their own myth.** Today any hero can carry the Harpè.
+
+### Lot 2e: played by the author
+
 
 Defined in `docs/lot-2e.md`, whose rules are now in `spec.md` (3.1 to 3.9 and « Saves »), `docs/screens.md` and `docs/greek-cycles.md`. Everything is on `develop`: the map of the twelve constellations with their real figures (`docs/real-constellations.md`), the four abilities, Eau du Léthé, the starting stats of Thésée and Persée, and the new format of save. What the author corrected after playing on a computer is there too (`docs/lot-2e-corrections.md`): a new hero setup, « Demi-tour » instead of « Fil d'Ariane » for the ability of La Couronne boréale, and real figures for Le Dragon and Le Navire Argo. The author's other remarks on lot 2e are still to come. Every limit of balance holds, and none was changed.
 
