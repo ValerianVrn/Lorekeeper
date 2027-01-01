@@ -1,99 +1,121 @@
-/* Phone: one column, the hero as large as the room that is left. Computer: the hero on the left */
+/* The place fills the back, with the hero in front of it. Phone: one column, the hero as large as the
+   room that is left. Computer: the stats, the hero, what is carried, then one row at the bottom */
 .setup {
+  position: relative;
   display: flex;
   flex-direction: column;
   min-height: 100dvh;
 }
-.banner {
+.setup-tools {
+  position: absolute;
+  z-index: 2;
+  inset: 0.5rem 0.6rem auto;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.setup-tools > .pill:first-child {
+  margin-right: auto;
+}
+/* A small one here: the figure, the stars that wait, and the name where there is room */
+.setup-tools .map-button {
+  width: auto;
+  min-height: 2.75rem;
+  gap: 0.35rem;
+  padding: 0 0.7rem;
+}
+.setup-tools .map-button .little-stars {
+  display: block;
+  order: -1;
+  width: 1.5rem;
+  height: 1.75rem;
+  margin: 0;
+}
+.setup-tools .map-button .stars-waiting {
+  min-width: 0;
+  margin: 0;
+}
+
+.setup-hero {
   position: relative;
   flex: 1 0 auto;
   display: flex;
   align-items: flex-end;
-  min-height: 11.5rem;
+  min-height: 12.5rem;
   overflow: hidden;
 }
-.banner > svg {
+.setup-back,
+.setup-back > svg,
+.setup-back::after {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
 }
-.banner > .banner-hero {
-  inset: 3rem -0.6rem -1.6rem auto;
-  width: 72%;
-  height: calc(100% - 1.4rem);
+.setup-back > .setup-figure {
+  inset: 3.4rem -2rem -1.2rem auto;
+  width: 78%;
+  height: calc(100% - 2.2rem);
   overflow: visible;
-  filter: drop-shadow(0 0 26px #ffb27055);
+  filter: drop-shadow(0 0 30px #ffb27055);
 }
-.banner::after {
+.setup-back::after {
   content: "";
-  position: absolute;
-  inset: 0;
   background:
-    linear-gradient(#0b070577, #0b070500 26% 58%, var(--ground) 99%),
-    linear-gradient(90deg, #0b0705d9 30%, #0b070500 66%);
+    linear-gradient(#0b070566, #0b070500 30% 60%, var(--ground) 99%),
+    linear-gradient(90deg, #0b0705d0 25%, #0b070500 65%);
   pointer-events: none;
 }
-.banner-text {
+.setup-name {
   position: relative;
   z-index: 1;
-  width: 70%;
-  padding: 3.4rem 0 0.3rem 1.1rem;
+  width: 78%;
+  padding: 3.6rem 0 0.4rem 1.1rem;
   line-height: 1.2;
-  text-shadow: 0 1px 6px #000;
+  text-shadow:
+    0 1px 6px #000,
+    0 0 2px #000;
 }
-.banner h1 {
-  font-size: 2.1rem;
+.setup-name h1 {
+  font-size: 2.25rem;
   color: #f6d9bd;
 }
 /* The power, which opens its page */
-.banner-power {
+.setup-power {
   width: 100%;
   min-height: 2.75rem;
   padding: 0.1rem 0;
   border: 0;
   background: none;
-  font-size: 0.95rem;
-  line-height: 1.15;
+  font-size: 1rem;
+  line-height: 1.2;
   text-align: left;
   text-shadow: inherit;
 }
-.banner-power b {
+.setup-power b {
   display: flex;
   align-items: center;
   gap: 0.35rem;
-  margin-bottom: 0.1rem;
-  font-size: 1.125rem;
+  margin-bottom: 0.35rem;
+  font-size: 1.25rem;
   font-weight: 600;
   color: #ffc65c;
 }
-.banner-power .icon {
+.setup-power .icon {
   width: 1.2rem;
   height: 1.2rem;
   color: inherit;
 }
-/* One line at the top: the way back on the left, the collection and the guide on the right */
-.banner-tools {
-  position: absolute;
-  z-index: 2;
-  inset: 0.4rem 0.6rem auto;
-  display: flex;
-  align-items: center;
-  gap: 0.3rem;
-}
-.banner-tools > .collection-button {
-  margin-left: auto;
-}
 
-/* The six stats: what they are worth, and in blue what the items add */
+/* The six stats: what they are worth, what the items add in blue, and a gauge with the same scale */
 .setup-stats {
   position: relative;
-  padding: 0 1rem;
+  z-index: 1;
+  padding: 0.3rem 1.1rem 0;
 }
 .explain {
   position: absolute;
-  z-index: 1;
-  right: 0.6rem;
+  right: 0.5rem;
   bottom: 100%;
   display: grid;
   place-items: center;
@@ -104,13 +126,14 @@
   background: none;
 }
 .info {
-  width: 1.4rem;
-  height: 1.4rem;
-  border: 1.6px solid currentColor;
+  width: 1.65rem;
+  height: 1.65rem;
+  border: 1.5px solid currentColor;
   border-radius: 50%;
+  background: #0b070599;
   color: var(--muted);
   font:
-    italic 600 0.95rem / 1.2rem Georgia,
+    italic 600 1rem / 1.45rem Georgia,
     serif;
 }
 [aria-expanded="true"] .info {
@@ -118,10 +141,67 @@
   background: var(--text);
   color: var(--ground);
 }
+.six {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8rem 1.5rem;
+  margin: 0;
+}
+.six > div {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  column-gap: 0.45rem;
+  line-height: 1;
+}
+.six dt {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  white-space: nowrap;
+}
+.six .icon {
+  flex: none;
+  position: relative;
+  top: -0.08em;
+  align-self: center;
+  width: 1.25rem;
+  height: 1.25rem;
+}
+.six small {
+  margin-left: auto;
+  font-size: 0.95em;
+  font-weight: 600;
+  color: #8ec5ff;
+}
+.six dd {
+  display: contents;
+}
+.six output {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #fff0d6;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.gauge {
+  grid-column: 1 / -1;
+  display: flex;
+  height: 5px;
+  margin-top: 0.3rem;
+  border-radius: 3px;
+  background: #ffffff1f;
+  overflow: hidden;
+}
+.gauge i {
+  background: linear-gradient(90deg, #a85a30, #f0a35f);
+}
+.gauge .added {
+  background: #8ec5ff;
+}
 .stat-help {
   display: grid;
   gap: 0.35rem;
-  margin: 0 0 0.6rem;
+  margin: 0.8rem 0 0;
   padding: 0.6rem 0.8rem;
   border-left: 3px solid var(--accent);
   border-radius: 5px;
@@ -146,55 +226,10 @@
 .stat-help dd {
   margin: 0;
 }
-
-.six {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  margin: 0;
-}
-.six > div {
-  display: grid;
-  grid-template: "icon value" auto "name name" auto / auto auto;
-  justify-content: center;
-  align-items: center;
-  column-gap: 0.45rem;
-  padding: 0.4rem 0 0.3rem;
-  line-height: 1.05;
-}
-.six > :nth-child(n + 4) {
-  border-top: 1px solid #6a3b2466;
-}
-.six > :not(:nth-child(3n)) {
-  border-right: 1px solid #6a3b2466;
-}
-.six dt {
-  display: contents;
-}
-.six dt span {
-  grid-area: name;
-  text-align: center;
-  font-size: 0.95rem;
-  color: var(--muted);
-}
-.six dd {
-  grid-area: value;
-  position: relative;
-  margin: 0;
-}
-.six output {
-  font-size: 1.5rem;
-  font-weight: 600;
-  color: #fff0d6;
-}
-.six small {
-  font-size: inherit;
-  font-weight: 600;
-  color: #8ec5ff;
-}
-.six .from-items output {
-  color: #8ec5ff;
-}
 @media (prefers-reduced-motion: no-preference) {
+  .gauge i {
+    transition: width 0.3s ease-out;
+  }
   .six .grown output {
     display: inline-block;
     animation: grown 1.8s ease-out;
@@ -208,119 +243,170 @@
   }
 }
 
-.setup-gear {
-  padding: 0.25rem 1rem 0;
-}
-/* Three items or four, then two consumables, a little apart */
+/* Three items or four, then two consumables, smaller and a little apart */
 .slots {
+  position: relative;
+  z-index: 1;
   display: flex;
-  justify-content: center;
-  gap: 0.45rem;
-  margin: 0.55rem 0 0;
-  padding: 0;
+  justify-content: space-between;
+  --tile: 3.9rem;
+  gap: 0.5rem;
+  margin: 1rem 0 0;
+  padding: 0 1.1rem;
   list-style: none;
 }
 .slots > li {
-  flex: 0 1 3.35rem;
-  min-width: 2.75rem;
+  flex: 0 1 4.1rem;
+}
+.slots > .aid-slot {
+  --tile: 3.4rem;
+  flex-basis: 3.9rem;
 }
 .slots > :not(.aid-slot) + .aid-slot {
-  margin-left: 0.6rem;
+  margin-left: auto;
 }
-/* Four items and two consumables */
-@media (max-width: 899px) {
-  .slots:has(> :nth-child(6)) {
-    gap: min(0.45rem, 1.5vw);
-  }
-  .slots:has(> :nth-child(6)) > li {
-    min-width: 44px;
-  }
-  .slots:has(> :nth-child(6)) .rarity small {
-    gap: 0.1rem;
-    padding: 0 0.1rem;
-    font-size: min(0.9rem, 3.9vw);
-  }
-  .slots:has(> :nth-child(6)) .rarity small .icon {
-    width: 0.8rem;
-    height: 0.8rem;
-  }
+.gear {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 0.25rem;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: min(1rem, 4.1vw);
+  line-height: 1.1;
+  text-align: center;
 }
-.slot {
-  position: relative;
+.tile {
   display: grid;
   place-items: center;
-  align-content: center;
-  width: 100%;
+  width: min(100%, var(--tile));
   aspect-ratio: 1;
-  padding: 0;
-  border: 1.5px solid #6a4a37;
-  border-radius: 50%;
-  background: radial-gradient(circle at 50% 30%, #2c1b11, #130a06);
-  line-height: 1;
-  color: var(--muted);
+  border: 2px solid #8d6a50;
+  border-radius: 22%;
+  background: radial-gradient(circle at 50% 25%, #3a2517, #130a06);
 }
-.slot .object {
-  width: 1.9rem;
-  height: 1.9rem;
+.tile .object {
+  width: 64%;
+  height: 64%;
 }
-.slot .icon {
-  width: 1.25rem;
-  height: 1.25rem;
+.tile .icon {
+  width: 1.45rem;
+  height: 1.45rem;
   color: inherit;
 }
-.slot small {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.15rem;
-  font-size: 0.9rem;
+.gear-words {
+  display: grid;
+  justify-items: center;
+  white-space: nowrap;
+}
+.gear-words b {
   font-weight: 600;
-}
-/* What an item adds, over the edge of its circle */
-.slot.rarity small {
-  position: absolute;
-  bottom: -0.4rem;
-  left: 50%;
-  translate: -50%;
-  padding: 0 0.3rem;
-  border-radius: 1rem;
-  background: var(--ground);
-  color: var(--rarity);
-}
-.slot.rarity small .icon,
-.slot.locked .icon {
-  width: 0.95rem;
-  height: 0.95rem;
-}
-.slot.locked small {
-  margin-top: 0.15rem;
-  font-size: 0.8rem;
-  font-weight: 400;
-}
-.slot.locked {
-  border-color: #55504c;
-  background: none;
-  color: #aaa29b;
-}
-/* A place where something can be put, and one with nothing to put in it */
-.slot.empty,
-.slot.free {
-  border-style: dashed;
-  background: none;
-}
-.slot.empty {
-  border: 2px dashed #f3dfc9;
   color: #fff0d6;
 }
-.slot.free .icon {
-  opacity: 0.55;
+.gear-words small {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: inherit;
 }
-.slot.rarity {
-  border: 2px solid var(--rarity);
+.gear-words .icon {
+  width: 1.05rem;
+  height: 1.05rem;
+  color: inherit;
 }
-button.slot {
-  color: var(--text);
+.gear.rarity .tile {
+  border-color: var(--rarity);
+  background: radial-gradient(
+    circle at 50% 25%,
+    color-mix(in srgb, var(--rarity) 30%, #10151c),
+    #10100f
+  );
 }
+.gear.rarity small {
+  font-weight: 600;
+  color: var(--rarity);
+}
+.gear:is(.locked, .none) {
+  color: #aaa29b;
+}
+.gear:is(.locked, .none) .tile {
+  border: 1.5px solid #55504c;
+  background: #0b070588;
+}
+.gear.none .tile {
+  opacity: 0.6;
+}
+/* A place where something can be put */
+.gear.empty .tile {
+  border: 2px dashed #f3dfc9;
+  background: #0b070588;
+  color: #fff0d6;
+}
+@media (hover: hover) {
+  button.gear:hover .tile {
+    filter: brightness(1.25);
+  }
+}
+@media (max-width: 899px) {
+  .setup-tools .map-button b {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .setup .long {
+    display: none;
+  }
+  /* Four items and two consumables: the names go, never what they add */
+  .slots.many {
+    gap: 0.3rem;
+  }
+  .slots.many b {
+    display: none;
+  }
+  .slots.many .gear-words small {
+    gap: 0.1rem;
+  }
+}
+@media (max-width: 379px) {
+  .setup-tools {
+    inset-inline: 0.4rem;
+    gap: 0.25rem;
+  }
+  .setup-tools > .pill {
+    padding-inline: 0.7rem;
+  }
+  .six {
+    column-gap: 1.1rem;
+  }
+  .six dt {
+    gap: 0.3rem;
+  }
+  .six .icon {
+    width: 1.1rem;
+    height: 1.1rem;
+  }
+}
+/* Large words need the whole width: the page scrolls, and « Commencer » stays */
+@media (max-width: 479px) {
+  [data-text="large"] .setup-tools > .collection-button {
+    width: 2.75rem;
+    padding: 0;
+    justify-content: center;
+    gap: 0;
+    font-size: 0;
+  }
+  [data-text="large"] .setup-hero {
+    min-height: 15rem;
+  }
+  [data-text="large"] .six {
+    grid-template-columns: 1fr;
+  }
+}
+
 .picks-change {
   display: flex;
   align-items: center;
@@ -335,43 +421,87 @@ button.slot {
   color: var(--accent);
 }
 
-/* One bar in three parts. The chosen one is filled, and the others step back, still easy to read */
+.setup-low {
+  position: relative;
+  z-index: 1;
+}
+@media (max-width: 899px) {
+  /* « Commencer » stays in sight for the whole page, not for this part of it */
+  .setup-low {
+    display: contents;
+  }
+}
+.setup-mine {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  margin: 0.7rem 1.1rem 0.45rem;
+  line-height: 1;
+}
+.setup-mine small {
+  font-size: 1.125rem;
+  color: var(--muted);
+}
+.setup-mine b {
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: #fff0d6;
+  font-variant-numeric: lining-nums;
+}
+/* The chosen difficulty is filled, and the others step back, still easy to read */
 .difficulties {
+  margin: 0 1.1rem;
+  padding: 0;
+  border: 0;
+}
+.difficulties legend {
+  padding: 0;
+  color: var(--muted);
+}
+.difficulties > div {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  margin: 0.8rem 0 0;
-  padding: 0;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  overflow: hidden;
+  gap: 0.5rem;
+}
+@media (max-width: 899px) {
+  .difficulties legend {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
 }
 .difficulty {
   display: grid;
   place-items: center;
   align-content: center;
-  min-height: 4.1rem;
+  min-height: 4.6rem;
   padding: 0.25rem 0.1rem;
-  border: 0;
-  background: none;
-  line-height: 1.12;
-  color: #b3a08d;
-}
-.difficulty + .difficulty {
-  border-left: 1px solid var(--line);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #0b070599;
+  line-height: 1.15;
+  color: #c9b5a1;
 }
 .difficulty .laurels {
   flex-direction: column;
   gap: 0;
-}
-.difficulty:disabled .laurels {
-  opacity: 0.5;
+  font-weight: 600;
 }
 .difficulty small {
-  font-size: 0.9rem;
-  color: #a8927e;
+  font-size: 1rem;
+  font-variant-numeric: lining-nums;
 }
 .difficulty:disabled {
   cursor: default;
+}
+.difficulty:disabled:not([aria-pressed="true"]) {
+  border-color: #55504c;
+  color: #aaa29b;
+}
+.difficulty:disabled .wreaths {
+  opacity: 0.5;
 }
 .shut .icon {
   width: 0.95rem;
@@ -380,147 +510,344 @@ button.slot {
   vertical-align: -0.1rem;
   color: inherit;
 }
-.difficulty[aria-pressed="false"] .wreaths {
-  opacity: 0.6;
-}
 .difficulty[aria-pressed="true"] {
+  border-color: var(--laurel);
   background: var(--laurel);
-  font-weight: 600;
   color: #160b05;
 }
 .difficulty[aria-pressed="true"] :is(small, .icon) {
   color: inherit;
 }
-.difficulties:disabled .difficulty[aria-pressed="false"] {
-  opacity: 0.35;
-}
-.difficulty:focus-visible {
-  outline-offset: -4px;
+.difficulty[aria-pressed="true"] .wreaths {
+  opacity: 1;
 }
 .setup-begin {
   position: sticky;
   z-index: 3;
   bottom: 0;
-  padding: 0.65rem 1rem max(0.8rem, env(safe-area-inset-bottom));
+  padding: 0.75rem 1.1rem max(0.9rem, env(safe-area-inset-bottom));
   background: linear-gradient(#0b070500, var(--ground) 30%);
 }
-.setup-begin .choice {
+.setup-begin .choice.main {
   width: 100%;
-  min-height: 3rem;
-  border-radius: 10px;
-  font-size: 1.2rem;
+  min-height: 3.1rem;
+  border-radius: 12px;
+  background: #f0a35f;
+  font-size: 1.3rem;
 }
-.setup-begin .choice small {
-  margin-left: 0.5rem;
-  font-size: 1.05rem;
-  color: inherit;
+@media (hover: hover) {
+  .setup-begin .choice.main:hover {
+    background: #ffbd80;
+  }
 }
 
 /* The smallest phones keep everything in one screen */
 @media (max-height: 700px) and (max-width: 899px) {
-  .banner {
-    min-height: 9.5rem;
+  .setup-hero {
+    min-height: 10rem;
   }
-  .banner h1 {
-    font-size: 1.8rem;
+  .setup-name {
+    padding-top: 3.2rem;
   }
-  .banner-text {
-    padding-top: 3rem;
+  .setup-name h1 {
+    font-size: 1.9rem;
   }
   /* What it does is enough there: the page says the rest */
-  .banner-power .when {
+  .setup-power .when {
     display: none;
   }
+  .six {
+    row-gap: 0.5rem;
+  }
+  .six output {
+    font-size: 1.35rem;
+  }
+  .slots {
+    margin-top: 0.7rem;
+  }
+  .slots {
+    --tile: 3.3rem;
+  }
+  .slots > .aid-slot {
+    --tile: 2.9rem;
+  }
+  .setup-mine {
+    margin-block: 0.5rem 0.35rem;
+  }
+  .setup-mine b {
+    font-size: 1.5rem;
+  }
+  .difficulty {
+    min-height: 4.2rem;
+  }
   .setup-begin {
-    padding-block: 0.5rem max(0.6rem, env(safe-area-inset-bottom));
+    padding-block: 0.55rem max(0.6rem, env(safe-area-inset-bottom));
   }
 }
 
 @media (min-width: 900px) {
+  /* Everything grows with the window: one unit is 10 px at 1440 × 900. The words follow their setting too */
   .setup {
+    --u: max(7.2px, min(1.1111vh, 0.6944vw));
+    --t: calc(var(--u) * var(--words, 1));
     display: grid;
     grid-template:
-      "hero stats" auto
-      "hero gear" 1fr
-      "hero begin" auto / 5fr 6fr;
-    min-height: max(100dvh, 38rem);
+      "tools tools tools" auto
+      "stats hero gear" 1fr
+      "low low low" auto / calc(33 * var(--u)) 1fr calc(33 * var(--u));
+    column-gap: calc(2.4 * var(--u));
+    /* On a very wide window, the sides stay near the hero */
+    padding: 0 max(7.2 * var(--u), 50vw - 78 * var(--u));
+    overflow: clip;
   }
-  .banner {
+  [data-text="small"] .setup {
+    --words: 0.9375;
+  }
+  [data-text="large"] .setup {
+    --words: 1.1875;
+  }
+  .setup .short {
+    display: none;
+  }
+
+  .setup-tools {
+    grid-area: tools;
+    position: relative;
+    inset: auto;
+    gap: calc(1.2 * var(--u));
+    margin: calc(2.2 * var(--u)) calc(-4 * var(--u)) 0;
+  }
+  .setup-tools .map-button {
+    gap: 0.6rem;
+    padding: 0 1.1rem;
+  }
+
+  .setup-hero {
     grid-area: hero;
+    position: static;
     min-height: 0;
+    margin: 0 calc(-2.4 * var(--u));
+    justify-content: center;
+    overflow: visible;
   }
-  .banner > .banner-hero {
-    inset: 4rem 0 0;
+  .setup-back > .setup-figure {
+    inset: calc(6 * var(--u)) auto auto calc(50% - 31 * var(--u));
+    width: calc(62 * var(--u));
+    height: calc(100% - 21 * var(--u));
+  }
+  .setup-back::after {
+    background:
+      radial-gradient(ellipse 34% 62% at 50% 42%, #0b070500 40%, #0b0705c7 100%),
+      linear-gradient(#0b070500 52%, #0b0705 84%);
+  }
+  .setup-name {
     width: 100%;
-    height: calc(100% - 6rem);
+    padding: 0 0 calc(1.6 * var(--u));
+    text-align: center;
+    text-shadow:
+      0 1px 6px #000,
+      0 0 3px #000;
   }
-  .banner::after {
-    background: linear-gradient(#0b070533, #0b070500 30% 50%, var(--ground) 96%);
+  .setup-name h1 {
+    font-size: calc(6 * var(--t));
+    line-height: 1;
+    text-shadow: 0 2px 14px #000;
   }
-  .banner-text {
-    width: 100%;
-    padding: 0 1.6rem 1.6rem;
+  .setup-power {
+    width: auto;
+    font-size: max(1rem, 2 * var(--t));
     line-height: 1.25;
+    text-align: center;
   }
-  .banner h1 {
-    font-size: 2.9rem;
+  .setup-power b {
+    justify-content: center;
+    margin-block: calc(0.8 * var(--u)) calc(0.5 * var(--u));
+    font-size: calc(2.5 * var(--t));
   }
-  .banner-power {
-    font-size: 1.1rem;
+  .setup-power .power-step > span {
+    justify-content: center;
+    align-items: center;
   }
-  .banner-power b {
-    font-size: 1.4rem;
-  }
-  .banner-tools {
-    inset: 1rem 1.2rem auto;
-  }
+
   .setup-stats {
+    --row: max(7.05 * var(--u), 5.4 * var(--t));
     grid-area: stats;
-    padding: 2.6rem 2rem 0;
+    align-self: start;
+    margin-top: calc(7.8 * var(--u));
+    padding: 0;
+    font-size: calc(2.3 * var(--t));
   }
   .explain {
-    top: 0.3rem;
-    right: 1.4rem;
-    bottom: auto;
+    right: -0.5rem;
+  }
+  .six {
+    grid-template-columns: 1fr;
+    grid-auto-rows: var(--row);
+    gap: 0;
   }
   .six > div {
-    padding: 1rem 0 0.8rem;
+    align-content: center;
   }
-  .six output {
-    font-size: 2.2rem;
-  }
-  .six dt span {
-    font-size: 1.1rem;
+  .six dt {
+    gap: 0.45em;
   }
   .six .icon {
-    width: 1.6rem;
-    height: 1.6rem;
+    width: 1.2em;
+    height: 1.2em;
   }
+  .six output {
+    font-size: calc(3.4 * var(--t));
+  }
+  .gauge {
+    margin-top: calc(0.8 * var(--u));
+  }
+  /* Each description beside its stat */
   .stat-help {
-    grid-template-columns: 1fr 1fr;
-    column-gap: 1.4rem;
+    position: absolute;
+    inset: 0 auto auto calc(100% + 2 * var(--u));
+    grid-auto-rows: var(--row);
+    gap: 0;
+    width: calc(38 * var(--u));
+    margin: 0;
+    padding: 0 calc(1.6 * var(--u));
+    border-left-width: 3px;
+    background: #2a180e;
+    font-size: max(1rem, 1.9 * var(--t));
+    line-height: 1.2;
   }
-  .setup-gear {
-    grid-area: gear;
-    display: grid;
-    align-content: space-evenly;
-    padding: 1rem 2rem 0;
+  .stat-help div {
+    display: flex;
+    align-items: center;
   }
+  .stat-help dt {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  /* One under the other, then the consumables in one row */
   .slots {
-    gap: 0.9rem;
+    --tile: calc(10.4 * var(--u));
+    grid-area: gear;
+    align-self: start;
+    display: grid;
+    grid-template-columns: repeat(2, auto) 1fr;
+    gap: calc(1.8 * var(--u)) calc(1.4 * var(--u));
+    margin-top: calc(7.8 * var(--u));
+    padding: 0;
+    font-size: calc(2.2 * var(--t));
   }
-  .slots > li {
-    flex-basis: 4.4rem;
+  .slots.many {
+    --tile: calc(9.2 * var(--u));
+    row-gap: calc(1.4 * var(--u));
+    margin-top: calc(3.6 * var(--u));
   }
-  .slot .object {
-    width: 2.5rem;
-    height: 2.5rem;
+  .slots > :not(.aid-slot) {
+    grid-column: 1 / -1;
   }
-  .difficulty {
-    min-height: 5.6rem;
+  .slots > :not(.aid-slot) + .aid-slot {
+    margin-left: 0;
+  }
+  .gear {
+    grid-template-columns: var(--tile) 1fr;
+    justify-items: start;
+    align-items: center;
+    gap: calc(1.8 * var(--u));
+    font-size: inherit;
+    line-height: 1.25;
+    text-align: left;
+  }
+  .gear-words {
+    justify-items: start;
+    white-space: normal;
+  }
+  .gear-words .icon {
+    width: 0.9em;
+    height: 0.9em;
+  }
+  .tile {
+    border-radius: calc(1.6 * var(--u));
+  }
+  .tile .icon {
+    width: calc(2.8 * var(--u));
+    height: calc(2.8 * var(--u));
+  }
+  .aid-slot .gear {
+    grid-template-columns: auto;
+    gap: calc(0.5 * var(--u));
+    min-width: calc(7.6 * var(--u));
+    font-size: max(1rem, 1.8 * var(--t));
+    line-height: 1.1;
+  }
+  .slots > .aid-slot {
+    --tile: calc(7.6 * var(--u));
+  }
+
+  .setup-low {
+    grid-area: low;
+    position: sticky;
+    z-index: 2;
+    bottom: 0;
+    display: grid;
+    grid-template-columns: calc(19 * var(--u)) 1fr calc(30 * var(--u));
+    align-items: end;
+    gap: calc(3.6 * var(--u));
+    padding-bottom: calc(3.4 * var(--u));
+    font-size: max(1rem, 2 * var(--t));
+  }
+  .setup-mine {
+    display: block;
+    margin: 0 0 calc(1.2 * var(--u));
+  }
+  .setup-mine small {
+    display: block;
+    font-size: max(1rem, 1.8 * var(--t));
+  }
+  .setup-mine b {
+    font-size: calc(5 * var(--t));
+  }
+  .difficulties {
+    margin: 0;
+  }
+  .difficulties legend {
+    margin-bottom: calc(0.7 * var(--u));
+    font-size: max(1rem, 1.8 * var(--t));
+  }
+  .difficulties > div {
+    gap: calc(1.2 * var(--u));
+  }
+  .difficulty small {
+    font-size: inherit;
+  }
+  .difficulty .wreaths .icon {
+    width: 1.15em;
+    height: 1.15em;
+  }
+  .difficulty,
+  .setup-begin .choice.main {
+    height: max(8.6 * var(--u), 7.4 * var(--t));
+    min-height: 2.75rem;
   }
   .setup-begin {
-    grid-area: begin;
-    padding: 1.2rem 2rem 1.6rem;
+    position: static;
+    padding: 0;
+    background: none;
+  }
+  .setup-begin .choice.main {
+    font-size: calc(2.7 * var(--t));
+  }
+}
+
+/* A tablet held upright */
+@media (min-width: 900px) and (max-aspect-ratio: 11 / 10) {
+  .setup-stats,
+  .slots {
+    align-self: center;
+  }
+  .setup-back > .setup-figure {
+    inset-inline: calc(50% - 39 * var(--u)) auto;
+    width: calc(78 * var(--u));
   }
 }

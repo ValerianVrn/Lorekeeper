@@ -1,6 +1,7 @@
 import {
   type ConstellationAbility,
   type Difficulty,
+  GAUGE_SHARE,
   type HabitId,
   HERO_BASE,
   HERO_SPEED,
@@ -88,6 +89,9 @@ export function power(
   const stats = wear(heroStats(profile, level), level, items);
   return STATS.reduce((sum, stat) => sum + stats[stat], 0) + points * POINT_POWER;
 }
+
+/** What a full gauge is worth in the hero setup: the same for the six stats and for every hero */
+export const fullGauge = (level: number) => GAUGE_SHARE * itemBase(level);
 
 /** « Rocher de Trézène » adds one to those of the level */
 export const itemSlots = (level: number, abilities: readonly ConstellationAbility[] = []) =>

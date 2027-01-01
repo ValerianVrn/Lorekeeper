@@ -18,7 +18,7 @@ A game where adding an episode, a cycle or a mythology is **content work only**:
 | 2b | The power of a hero explained, and Thésée's club | Is the power clear? |
 | 2c | The level of tales follows the player, and duels are fair at every level | Is the next tale still a challenge? |
 | 2d | A trial of six techniques, opponents with habits, and a duel whose goal is to reach Méduse: 3.8 | Is choosing two techniques fun? Does it change how a duel is played? |
-| 2e | Constellations instead of points, four abilities, and a lighter hero setup: 3.9 and `docs/lot-2e.md` | Is lighting stars a pleasure? Does the choice of a path matter? Is the setup quick and clear? |
+| 2e | Constellations instead of points, four abilities, and a new hero setup: 3.9, `docs/lot-2e.md` and `docs/lot-2e-corrections.md` | Is lighting stars a pleasure? Does the choice of a path matter? Is the setup quick and clear? |
 | 2f | Weapons that change a normal attack. Not designed yet | To define with the author |
 | Audio | After lot 2f: music for each mythology, places and duels, and sound effects, from real recordings with a free licence. Until then the game is silent, without sound settings | Does sound add something? |
 | 3 | The rest of Greece, one cycle after another | Each cycle, by playing it |
@@ -399,7 +399,7 @@ Playable drawing: `docs/art/mockups/orpheus.html`, approved.
 
 ### Explaining the game
 
-- In the hero setup, each stat shows in blue what the items add. Behind the « i », one line per stat says what it is for, without numbers.
+- In the hero setup, each stat shows in blue what the items add. Its gauge has no number: a full one is worth 2 × (130 + 17 × level), for the six stats and every hero, so that none is full before level 29, with the best items and the stars of one stat lit first (`tests/rules/stats.test.ts`). Behind the « i », one line per stat says what it is for, without numbers.
 - A visible « i » opens one short description per stat, without numbers.
 - Duel buttons show an icon and a name, without numbers. A technique says what it does before the duel, so a tap uses it at once; for a screen reader, its tile says its name and its effect. A number appears on a fighter when a blow lands.
 - « Comment jouer » opens from the hero setup, a duel and the settings. A test checks that every icon of the interface is in it.

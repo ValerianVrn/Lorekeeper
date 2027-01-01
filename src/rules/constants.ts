@@ -63,6 +63,8 @@ export const RARITIES = ['common', 'rare', 'unique'] as const;
 export type Rarity = (typeof RARITIES)[number];
 /** An item gives a share of start + perLevel × level */
 export const ITEM_BASE = { start: 130, perLevel: 17 };
+/** A full gauge of the hero setup, as a share of the same: no stat fills it before level 29 */
+export const GAUGE_SHARE = 2;
 export const ITEM_SHARE: Record<Rarity, number> = { common: 0.1, rare: 0.2, unique: 0.3 };
 /** Small effects of rare and unique items, once in each duel */
 export const ITEM_EFFECTS = [

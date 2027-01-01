@@ -7,7 +7,7 @@ import { levelOf, winsOf, worldOf } from '../../game.ts';
 import { DIFFICULTIES, type Difficulty, STATS, type Stats } from '../../rules/constants.ts';
 import { isOpen } from '../../rules/progress.ts';
 import { litPoints } from '../../rules/stars.ts';
-import { power, recommendedPower, wear } from '../../rules/stats.ts';
+import { fullGauge, power, recommendedPower, wear } from '../../rules/stats.ts';
 import { thousands } from '../../texts.ts';
 import { useGame } from '../game.tsx';
 import { Laurels } from '../Laurels.tsx';
@@ -54,15 +54,27 @@ export function SetupScreen(props: Props) {
   const stats = wear(preparation.stats, level, worn);
   const lit = litPoints(greece.constellations, worldOf(save, greece).stars);
 
+  const full = fullGauge(level);
+  const share = (value: number) => `${Math.min(100, (100 * value) / full)}%`;
+
   return (
     <main class="setup">
-      <header class="banner">
-        <Banner hero={episode.hero} />
-        <div class="banner-text">
+      <header class="setup-tools">
+        <button type="button" class="pill" onClick={onBack}>
+          {ui('setup.back')}
+        </button>
+        {onMap && <MapButton mythology={greece} onOpen={onMap} />}
+        <CollectionButton onOpen={onCollection} />
+        <LayerButton layer="guide" />
+      </header>
+
+      <div class="setup-hero">
+        <Backdrop hero={episode.hero} />
+        <div class="setup-name">
           <h1 ref={title} tabIndex={-1}>
             {greece.text(`${hero}.name`)}
           </h1>
-          <button type="button" class="banner-power" onClick={() => read(true)}>
+          <button type="button" class="setup-power" onClick={() => read(true)}>
             <b>
               <span class="hidden">{ui('power.name')}</span> {ability}
               <Icon name="right" />
@@ -70,14 +82,7 @@ export function SetupScreen(props: Props) {
             <PowerSteps hero={episode.hero} />
           </button>
         </div>
-        <div class="banner-tools">
-          <button type="button" class="pill" onClick={onBack}>
-            {ui('setup.back')}
-          </button>
-          <CollectionButton onOpen={onCollection} />
-          <LayerButton layer="guide" />
-        </div>
-      </header>
+      </div>
 
       <section class="setup-stats">
         <button
@@ -91,19 +96,21 @@ export function SetupScreen(props: Props) {
         </button>
         <dl class="six">
           {STATS.map((stat) => {
-            const added = stats[stat] - preparation.stats[stat];
-            const grown = before && preparation.stats[stat] > before[stat];
+            const own = preparation.stats[stat];
+            const added = stats[stat] - own;
             return (
-              <div key={stat} class={`${added ? 'from-items' : ''}${grown ? ' grown' : ''}`}>
+              <div key={stat} class={before && own > before[stat] ? 'grown' : ''}>
                 <dt>
                   <Icon name={stat} />
-                  <span>
-                    {ui(`stats.${stat}`)}
-                    {added > 0 && <small> +{added}</small>}
-                  </span>
+                  {ui(`stats.${stat}`)}
+                  {added > 0 && <small> +{added}</small>}
                 </dt>
                 <dd>
                   <output>{stats[stat]}</output>
+                  <span class="gauge" aria-hidden="true">
+                    <i style={{ width: share(own) }} />
+                    <i class="added" style={{ width: share(added) }} />
+                  </span>
                 </dd>
               </div>
             );
@@ -124,75 +131,70 @@ export function SetupScreen(props: Props) {
         )}
       </section>
 
-      <div class="setup-gear">
-        {onMap && <MapButton mythology={greece} onOpen={onMap} />}
-        <Slots episode={episode} preparation={preparation} onChange={onChange} />
-        <fieldset class="difficulties" disabled={resuming}>
-          <legend class="hidden">{ui('setup.recommended')}</legend>
-          {DIFFICULTIES.map((each, index) => {
-            const open = isOpen(wins, each);
-            return (
-              <button
-                key={each}
-                type="button"
-                class={`difficulty ${each}`}
-                aria-pressed={each === difficulty}
-                disabled={!open}
-                onClick={() => onChange({ ...preparation, difficulty: each })}
-              >
-                <Laurels difficulty={each} />
-                {open ? (
-                  <small>{thousands(recommendedPower(levelAt(each)))}</small>
-                ) : (
-                  <small class="shut">
-                    <Icon name="lock" />
-                    {ui('setup.after', {
-                      difficulty: ui(`difficulty.${DIFFICULTIES[index - 1] ?? each}`),
-                    })}
-                  </small>
-                )}
-              </button>
-            );
-          })}
-        </fieldset>
-      </div>
+      <Slots episode={episode} preparation={preparation} onChange={onChange} />
 
-      <div class="setup-begin">
-        <button type="button" class="choice main" onClick={onBegin}>
-          {resuming ? (
-            ui('setup.resume')
-          ) : (
-            <>
-              {ui('setup.begin')}{' '}
-              <small>
-                {ui('setup.power', { power: thousands(power(profile, level, lit, worn)) })}
-              </small>
-            </>
-          )}
-        </button>
+      <div class="setup-low">
+        <p class="setup-mine">
+          <small>{ui('setup.power')}</small> <b>{thousands(power(profile, level, lit, worn))}</b>
+        </p>
+        <fieldset class="difficulties" disabled={resuming}>
+          <legend>{ui('setup.recommended')}</legend>
+          <div>
+            {DIFFICULTIES.map((each, index) => {
+              const open = isOpen(wins, each);
+              return (
+                <button
+                  key={each}
+                  type="button"
+                  class={`difficulty ${each}`}
+                  aria-pressed={each === difficulty}
+                  disabled={!open}
+                  onClick={() => onChange({ ...preparation, difficulty: each })}
+                >
+                  <Laurels difficulty={each} />
+                  {open ? (
+                    <small>{thousands(recommendedPower(levelAt(each)))}</small>
+                  ) : (
+                    <small class="shut">
+                      <Icon name="lock" />
+                      {ui('setup.after', {
+                        difficulty: ui(`difficulty.${DIFFICULTIES[index - 1] ?? each}`),
+                      })}
+                    </small>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        </fieldset>
+        <div class="setup-begin">
+          <button type="button" class="choice main" onClick={onBegin}>
+            {ui(resuming ? 'setup.resume' : 'setup.begin')}
+          </button>
+        </div>
       </div>
       {reading && <PowerPage hero={episode.hero} onClose={() => read(false)} />}
     </main>
   );
 }
 
-/** The hero stands in front of the place, whole head and shoulders, whatever the size of the screen */
-function Banner({ hero }: { hero: string }) {
+/** The hero in front of the place, whole head and shoulders, whatever the size of the screen */
+function Backdrop({ hero }: { hero: string }) {
   const Place = PLACES.palace;
   const Hero = FIGURES[hero];
   return (
-    <>
+    <div class="setup-back">
       <svg viewBox="60 40 640 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         {Place && <Place />}
       </svg>
       <svg
-        class="banner-hero"
+        class="setup-figure"
         viewBox="30 40 260 300"
         preserveAspectRatio="xMaxYMax meet"
         aria-hidden="true"
       >
         {Hero && <Hero expression="determined" />}
       </svg>
-    </>
+    </div>
   );
 }

@@ -3,6 +3,35 @@ import { expect, expectGoodScreen, jump, leaveSetup, openSetup, play, test } fro
 
 const button = (page: Page, name: string) =>
   page.getByRole('button', { name: new RegExp(`^${name}`) });
+/** No word of the setup is cut, leaves the window or covers another one */
+async function expectNothingCut(page: Page) {
+  const wrong = await page.evaluate(() => {
+    const words = [
+      ...document.querySelectorAll(
+        '.setup-tools > *, .six :is(small, output), .gear-words > *, .difficulty, .setup-mine > *',
+      ),
+    ].filter((word) => word.getBoundingClientRect().width > 1);
+    // The letters alone: a font keeps empty room above and under them
+    const boxes = words.map((word) => {
+      const { x, y, width, height } = word.getBoundingClientRect();
+      return new DOMRect(x, y + 0.2 * height, width, 0.6 * height);
+    });
+    return words.flatMap((word, index) => {
+      const { left, right, top, bottom } = boxes[index] as DOMRect;
+      const covers = boxes.some(
+        (other, at) =>
+          at > index &&
+          Math.min(right, other.right) - Math.max(left, other.left) > 1 &&
+          Math.min(bottom, other.bottom) - Math.max(top, other.top) > 1,
+      );
+      const cut = left < 0 || right > innerWidth || word.scrollWidth > word.clientWidth + 1;
+      // What is written in a line has no width of its own
+      const inline = getComputedStyle(word).display === 'inline';
+      return covers || (cut && !inline) ? [word.textContent] : [];
+    });
+  });
+  expect(wrong).toEqual([]);
+}
 const stat = (page: Page, name: string) => page.locator('.six > div').filter({ hasText: name });
 
 test('the hero, six stats, the map, what is carried, the difficulties: everything in one screen', async ({
@@ -14,12 +43,15 @@ test('the hero, six stats, the map, what is carried, the difficulties: everythin
   await expect(stat(page, 'Divin')).toHaveText('Divin +45195');
   await expect(stat(page, 'Vitesse')).toHaveText('Vitesse +10165');
   await expect(stat(page, 'Vie')).toHaveText('Vie250');
-  await expect(button(page, 'Commencer')).toHaveText('Commencer puissance 1\u00a0405');
+  await expect(button(page, 'Commencer')).toHaveText('Commencer');
+  await expect(page.locator('.setup-mine')).toHaveText('Puissance 1\u00a0405');
   for (const text of ['normal', 'large']) {
     await page.evaluate((size) => {
       document.documentElement.dataset.text = size;
     }, text);
     await expectGoodScreen(page);
+    await expectNothingCut(page);
+    await expect(button(page, 'Commencer')).toBeInViewport({ ratio: 1 });
   }
   await page.evaluate(() => {
     document.documentElement.dataset.text = 'normal';
@@ -27,6 +59,29 @@ test('the hero, six stats, the map, what is carried, the difficulties: everythin
   for (const name of ['Retour', 'Collection', 'Constellations', 'Couronne d’Ariane', 'Difficile'])
     await expect(button(page, name)).toBeInViewport({ ratio: 1 });
   await expect(button(page, 'Commencer')).toBeInViewport({ ratio: 1 });
+});
+
+test('the power and the gauge follow the items, and everything fits in one screen', async ({
+  page,
+}) => {
+  await openSetup(page, 6);
+  const fits = () =>
+    page.evaluate(
+      () => document.documentElement.scrollHeight <= document.documentElement.clientHeight,
+    );
+  expect(await fits()).toBe(true);
+  const added = stat(page, 'Divin').locator('.gauge .added');
+  expect((await added.boundingBox())?.width).toBeGreaterThan(5);
+  await button(page, 'Couronne d’Ariane').click();
+  await button(page, 'Laisser la place libre').click();
+  await expect(page.locator('.setup-mine')).toHaveText('Puissance 1\u00a0360');
+  await expect.poll(async () => (await added.boundingBox())?.width).toBe(0);
+  // The gauge has no words: the value beside it is enough
+  await expect(page.locator('.gauge').first()).toHaveAttribute('aria-hidden', 'true');
+  // A free place that can be filled is a button, one with nothing to put in it is not
+  await expect(page.locator('.gear.empty')).toHaveCount(2);
+  await expect(page.locator('.gear.locked')).toHaveText(/niveau 10/);
+  await expectNothingCut(page);
 });
 
 test('the map is there once a tale is finished, and beginning with stars that wait asks nothing', async ({
