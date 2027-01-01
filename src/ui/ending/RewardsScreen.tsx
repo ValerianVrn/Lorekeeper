@@ -189,7 +189,7 @@ export function RewardsScreen({ episode, rewards, onContinue }: Props) {
           <span class="hidden">{ui('level')} </span>
           {level}
           {/* Two stars for each level, as it rings */}
-          {level > before.level && turn !== 'end' && (
+          {level > before.level && turn === 'level' && (
             <span class="level-stars" aria-hidden="true">
               +{STARS_PER_LEVEL} <StarGem />
             </span>

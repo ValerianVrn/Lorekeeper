@@ -373,7 +373,7 @@ Playable drawing: `docs/art/mockups/orpheus.html`, approved.
 
 ### Explaining the game
 
-- In the hero setup, each stat shows what its points change for the hero, in percent (« Dégâts +21 % »), as they are placed. These numbers come from the rules, never from a written text. They never announce the damage of a blow, which depends on the opponent.
+- In the hero setup, each stat shows in blue what the items add. Behind the « i », one line per stat says what it is for, without numbers.
 - A visible « i » opens one short description per stat, without numbers.
 - Duel buttons show an icon and a name, without numbers. A technique says what it does before the duel, so a tap uses it at once; for a screen reader, its tile says its name and its effect. A number appears on a fighter when a blow lands.
 - « Comment jouer » opens from the hero setup, a duel and the settings. A test checks that every icon of the interface is in it.

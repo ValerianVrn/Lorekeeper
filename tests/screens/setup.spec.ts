@@ -11,8 +11,8 @@ test('the hero, six stats, the map, what is carried, the difficulties: everythin
   await openSetup(page, 6);
   await expect(page.getByRole('heading', { name: 'Thésée' })).toBeFocused();
   // What the items add is in blue, beside the value
-  await expect(stat(page, 'Divin')).toHaveText('Divin190+45');
-  await expect(stat(page, 'Vitesse')).toHaveText('Vitesse165+10');
+  await expect(stat(page, 'Divin')).toHaveText('Divin +45190');
+  await expect(stat(page, 'Vitesse')).toHaveText('Vitesse +10165');
   await expect(stat(page, 'Vie')).toHaveText('Vie255');
   await expect(button(page, 'Commencer')).toHaveText('Commencer puissance 1\u00a0405');
   for (const text of ['normal', 'large']) {

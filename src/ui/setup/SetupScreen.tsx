@@ -97,11 +97,13 @@ export function SetupScreen(props: Props) {
               <div key={stat} class={`${added ? 'from-items' : ''}${grown ? ' grown' : ''}`}>
                 <dt>
                   <Icon name={stat} />
-                  <span>{ui(`stats.${stat}`)}</span>
+                  <span>
+                    {ui(`stats.${stat}`)}
+                    {added > 0 && <small> +{added}</small>}
+                  </span>
                 </dt>
                 <dd>
                   <output>{stats[stat]}</output>
-                  {added > 0 && <small>+{added}</small>}
                 </dd>
               </div>
             );

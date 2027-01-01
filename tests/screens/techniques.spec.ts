@@ -157,7 +157,8 @@ test('a technique acts at once, works once, and one that fails says why', async 
   await button(page, 'Prise du lutteur : Brise sa garde').click();
   await expect(page.locator('.told-why')).toHaveCount(0);
   const tried = await page.evaluate(
-    () => JSON.parse(localStorage.getItem('lorekeeper-trial-6') ?? '').techniques.tried,
+    () =>
+      JSON.parse(localStorage.getItem('lorekeeper-trial-6') ?? '').worlds.greek.techniques.tried,
   );
   expect(tried).toEqual({ minotaur: ['kick', 'hold'] });
 });

@@ -20,7 +20,7 @@ function spark(
 ) {
   const circle = document.createElementNS(SVG, 'circle');
   for (const [name, value] of Object.entries(shape)) circle.setAttribute(name, value);
-  circle.classList.add('spark');
+  circle.classList.add('star-spark');
   sky.append(circle);
   const leave = () => circle.remove();
   const animation = circle.animate(steps, { fill: 'both', ...options });

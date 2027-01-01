@@ -72,7 +72,14 @@
   height: 2.2rem;
   margin-left: auto;
 }
+/* No room beside large words */
+@media (max-width: 420px) {
+  [data-text="large"] .map-button .little-stars {
+    display: none;
+  }
+}
 .map-button .stars-waiting {
+  margin-left: auto;
   min-width: 2.9rem;
   justify-content: flex-end;
 }
@@ -195,7 +202,7 @@
 }
 .star-light,
 .star-call,
-.spark {
+.star-spark {
   transform-box: fill-box;
   transform-origin: center;
 }
@@ -249,16 +256,16 @@
   display: none;
 }
 .star-sky.far .star,
-.spark {
+.star-spark {
   pointer-events: none;
 }
-.spark.ring {
+.star-spark.ring {
   fill: none;
   stroke: currentColor;
   stroke-width: 2;
 }
 /* A light that runs is placed from the corner of the map */
-.spark:not(.ring) {
+.star-spark:not(.ring) {
   transform-box: view-box;
   transform-origin: 0 0;
 }
