@@ -28,6 +28,7 @@ const LINES = {
   charge: 'M4 5C4 11 8 12 12 12C16 12 20 11 20 5M8 12C8 18 10 21 12 21C14 21 16 18 16 12',
   gaze: 'M5 12C7.5 7.5 16.5 7.5 19 12C16.5 16.5 7.5 16.5 5 12ZM13.8 12A1.8 1.8 0 1 1 10.2 12A1.8 1.8 0 1 1 13.8 12ZM12 5V2M6 6.5L4 4.5M18 6.5L20 4.5M12 19V22M6 17.5L4 19.5M18 17.5L20 19.5',
   song: 'M6 3C3 9 5 18 12 19C19 18 21 9 18 3M5 7H19M10 7V18M14 7V18M9 22H15',
+  techniques: 'M3 4H11V12H3ZM13 4H21V12H13ZM8 14H16V22H8Z',
   up: 'M12 20V5M5 12L12 5L19 12',
   cross: 'M6 6L18 18M18 6L6 18',
   flag: 'M5 21V4C9 2 13 6 19 4V14C13 16 9 12 5 14',
@@ -71,6 +72,15 @@ export function Icon({ name }: { name: IconName }) {
     </svg>
   );
 }
+
+/** A star with four points, in a square of 24: what a level gives */
+export const STAR =
+  'M12 1.5C12.7 8.5 15.5 11.3 22.5 12C15.5 12.7 12.7 15.5 12 22.5C11.300 15.5 8.5 12.7 1.5 12C8.5 11.3 11.3 8.5 12 1.5Z';
+export const StarGem = () => (
+  <svg class="star-gem" viewBox="0 0 24 24" aria-hidden="true">
+    <path d={STAR} />
+  </svg>
+);
 
 export function PauseIcon() {
   return (

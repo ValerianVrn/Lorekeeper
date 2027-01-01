@@ -18,7 +18,7 @@ A game where adding an episode, a cycle or a mythology is **content work only**:
 | 2b | The power of a hero explained, and Thésée's club | Is the power clear? |
 | 2c | The level of tales follows the player, and duels are fair at every level | Is the next tale still a challenge? |
 | 2d | A trial of six techniques, opponents with habits, and a duel whose goal is to reach Méduse: 3.8 | Is choosing two techniques fun? Does it change how a duel is played? |
-| 2e | Constellations instead of points, four abilities, and a lighter hero setup: `docs/lot-2e.md` | Is lighting stars a pleasure? Does the choice of a path matter? Is the setup quick and clear? |
+| 2e | Constellations instead of points, four abilities, and a lighter hero setup: 3.9 and `docs/lot-2e.md` | Is lighting stars a pleasure? Does the choice of a path matter? Is the setup quick and clear? |
 | 2f | Weapons that change a normal attack. Not designed yet | To define with the author |
 | Audio | After lot 2f: music for each mythology, places and duels, and sound effects, from real recordings with a free licence. Until then the game is silent, without sound settings | Does sound add something? |
 | 3 | The rest of Greece, one cycle after another | Each cycle, by playing it |
@@ -33,18 +33,20 @@ There is no standard formula for role-playing games. These are built around the 
 
 ### 3.1 Heroes
 
-**Base(L) = 135 + 15 × L**, where L is the player's level. Stats are rounded to 5.
+**Base(L) = 137 + 17 × L**, where L is the player's level in that mythology. Stats are rounded to 5.
 
-| Profile | Vie | Force | Défense | Ruse | Divin | For example |
-|---|---|---|---|---|---|---|
-| Balanced | 1 | 1 | 1 | 1.35 | 0.65 | Thésée, Persée, Jason |
-| Strong | 1.15 | 1.1 | 1.05 | 0.95 | 0.75 | Héraclès, Achille, Pollux |
-| Clever | 0.95 | 0.95 | 0.9 | 1.5 | 0.7 | Ulysse, Atalante |
-| Divine | 1 | 0.95 | 0.95 | 1 | 1.1 | Athéna, Apollon, Zeus |
+| Profile | Vie | Force | Défense | Ruse | Divin | Vitesse | For example |
+|---|---|---|---|---|---|---|---|
+| Balanced | 1 | 1 | 1 | 1.35 | 0.65 | | Jason |
+| Bold | 1.05 | 1.03 | 1.03 | 1.27 | 0.62 | | Thésée |
+| Winged | 0.99, then −10 | 0.98 | 1.01 | 1.34 | 0.68 | +10 | Persée |
+| Strong | 1.15 | 1.1 | 1.05 | 0.95 | 0.75 | | Héraclès, Achille, Pollux |
+| Clever | 0.95 | 0.95 | 0.9 | 1.5 | 0.7 | | Ulysse, Atalante |
+| Divine | 1 | 0.95 | 0.95 | 1 | 1.1 | | Athéna, Apollon, Zeus |
 
-- A stat is its multiplier × Base. Vitesse is always 150. A new profile is allowed if its five multipliers add up to 5.
-- Five **points** per level. Each adds: Vie, Force, Défense +5; Ruse +10; Divin +8; Vitesse +2. At most 5 × (2 + L / 3) points in one stat (L / 3 rounded down), and never more than 25 in Vitesse. At level 4: 20 points, at most 15 in one stat.
-- **Power** is the sum of the six stats with items. Each placed point counts for 5, whatever its stat, so that moving points never changes the power.
+- A stat is its multiplier × Base. Vitesse is 150 + 0.75 × L, up to level 43, where the whole map can be lit. A new profile is allowed if its five multipliers add up to 5; what it adds to Vitesse is taken from Vie. So every hero has the same power at the same level.
+- Two **stars** for each level gained: none at level 1, 22 at level 12 (3.9). A small one is worth one point: Vie, Force, Défense +5; Ruse +10; Divin +8; Vitesse +2. A large one is worth two.
+- **Power** is the sum of the six stats with items, without the stars, then 5 for each point of the lit stars, whatever their stat, so that no way through the map looks stronger. It grows by about 100 for each level: 14 from the two stars, the rest by itself.
 
 ### 3.2 Time
 
@@ -52,11 +54,11 @@ A bar fills in 3 seconds × 150 / Vitesse. When the player's bar is full, **ever
 
 ### 3.3 Actions
 
-**Ref(L) = 135 + 19.4 × L**: what a balanced hero has at that level in Vie, Force or Défense, with their points spread out. A whole duel is measured by it, so that it stays the same at every level.
+**Ref(L) = 134.5 + 19.45 × L**: what a balanced hero has at that level in Vie, Force or Défense, with their stars lit evenly. A whole duel is measured by it, so that it stays the same at every level.
 
 **Blow = Ref(opponent's level) / 4 × attacker's Force / target's Défense × multiplier × luck**
 
-**Luck** is drawn evenly between 0.85 and 1.15 for each blow, on both sides, so that no fixed sequence wins and each point helps a little. Coup pour coup has none of its own: it sends back the blow as it was received. The opponent's choice of move varies too.
+**Luck** is drawn evenly between 0.85 and 1.15 for each blow, on both sides, so that no fixed sequence wins and each star helps a little. Coup pour coup has none of its own: it sends back the blow as it was received. The opponent's choice of move varies too.
 
 | Action | Effect |
 |---|---|
@@ -73,15 +75,15 @@ A bar fills in 3 seconds × 150 / Vitesse. When the player's bar is full, **ever
 
 ### 3.4 Opponents
 
-An opponent has Défense = Ref × *r*, Vie = Ref × *v* / *r* and Force = Ref × *f*. **Resistance *r*** changes what the player sees, not the difficulty: less health, but each blow takes less. It is 1.8 for a human, whose health is then about the hero's, and 1.5 for a monster, who keeps clearly more. Coup pour coup is divided by *r* too. Checked on the three duels of the Minotaur tale: win rates stay within two points. Their style gives the rest. The Vitesse of a style is × (90 + L) / 98, up to level 30: opponents become faster as the hero's own points make him faster, and he keeps the same small lead.
+An opponent has Défense = Ref × *r*, Vie = Ref × *v* / *r* and Force = Ref × *f*. **Resistance *r*** changes what the player sees, not the difficulty: less health, but each blow takes less. It is 1.8 for a human, whose health is then about the hero's, and 1.5 for a monster, who keeps clearly more. Coup pour coup is divided by *r* too. Checked on the three duels of the Minotaur tale: win rates stay within two points. Their style gives the rest. The Vitesse of a style is × (90 + L) / 98, up to level 43: opponents become faster as the hero does, and he keeps the same small lead.
 
 | Style | Vitesse | Attack / prepare / protect | Big blow | *v*, *f* Easy | Medium | Hard |
 |---|---|---|---|---|---|---|
-| Swift (Taurus) | 150 | 62 / 38 / 0 % | × 2.5 | 1.2, 0.85 | 1.3, 0.75 | 1.05, 0.95 |
-| Heavy (Minotaur) | 120 | 55 / 45 / 0 % | × 2.8 | 1.4, 0.8 | 1.4, 1.1 | 1.4, 1.4 |
-| Guarded (Deucalion) | 140 | 38 / 24 / 38 % | × 2.4 | 1.2, 1 | 1.8, 0.85 | 1.8, 1.15 |
+| Swift (Taurus) | 150 | 62 / 38 / 0 % | × 2.9 | 1.2, 0.85 | 1.3, 0.75 | 1.05, 0.95 |
+| Heavy (Minotaur) | 120 | 55 / 45 / 0 % | × 2.7 | 1.4, 0.8 | 1.4, 1.1 | 1.4, 1.4 |
+| Guarded (Deucalion) | 140 | 38 / 24 / 38 % | × 2 | 1.2, 1 | 1.8, 0.85 | 1.8, 1.15 |
 
-- A protected opponent takes 35% from normal attacks until their next turn. A tricked attack gets through, but loses the bonus of the trick: it counts as a normal blow, × 1. The trick is better kept until the guard is lowered. An ability ignores the guard.
+- A protected opponent takes half from normal attacks until their next turn. A tricked attack gets through, but loses the bonus of the trick: it counts as a normal blow, × 1. The trick is better kept until the guard is lowered. An ability ignores the guard.
 - A hint is always shown while a big blow is being prepared.
 - These *v* and *f* suit a balanced hero. **They are a starting point**: each duel is then tuned for its own hero (section 4, step 3).
 - A new style may be added when the myth asks for it, with one clear thing to learn.
@@ -89,7 +91,7 @@ An opponent has Défense = Ref × *r*, Vie = Ref × *v* / *r* and Force = Ref ×
 
 ### 3.5 Levels and difficulty
 
-- **Tale level**, from the number *N* of *other* tales the player has finished, battle or story, in any mythology and at any difficulty: the whole part of 0.5 + √(0.25 + 8.4 × N). It gives 1, 3, 4, 5, 6 for N = 0 to 4, then 9 for 9 and 14 for 24. Playing a tale again does not count twice. The reasons are in ADR 0012.
+- **Tale level**, from the number *N* of *other* tales of the same mythology the player has finished, battle or story, at any difficulty: the whole part of 0.5 + √(0.25 + 8.4 × N). It gives 1, 3, 4, 5, 6 for N = 0 to 4, then 9 for 9 and 14 for 24. Playing a tale again does not count twice. The reasons are in ADR 0012 and ADR 0013.
 - **Recommended level**: the tale level in Easy, + 3 in Medium, + 8 in Hard. In Easy it is never above the player's own level. Recommended power is 825 + 100 × that level: 925, 1,225 and 1,725 for a first tale. Hard asks for training: winning Easy then Medium leads to level 6 after a first tale.
 - **It is set when the player starts the tale**, and stays the same in that run, through defeats, retries and pauses. A run given up and started again takes the level of that day.
 - **The first win at a difficulty fixes its level for good.** The other difficulties of the same tale keep following the rule until they are won.
@@ -101,7 +103,7 @@ An opponent has Défense = Ref × *r*, Vie = Ref × *v* / *r* and Force = Ref ×
 - Going from level L to the next costs 100 × L XP.
 - First win: Easy 600, Medium 900, Hard 1,200. Then 50%, and 25% for every later win at the same difficulty. 20% less per level above the recommended one. Never under 25% of the first win, whatever the replays and the level: training always pays. An answer that only looks closer, without changing a duel, adds 10% of the first win.
 - Story episode: 200 XP the first time, and 20 for each of its five clues, once each. Consumables: one for finishing it the first time, one at two clues, one at four. Played again, it only pays for the clues, and the steps, not reached before.
-- **Items** give a share of Base(L), rounded to 5: common 10%, rare 20%, unique 30%, so +20, +40, +60 at level 4. On Vitesse: +10, +15, +20 at level 8, growing as the Vitesse of opponents does (3.4). A second item on the same stat counts half.
+- **Items** give a share of 130 + 17 × L, rounded to 5: common 10%, rare 20%, unique 30%, so +20, +40, +60 at level 4. On Vitesse: +10, +15, +20 at level 8, growing as the Vitesse of opponents does (3.4). A second item on the same stat counts half.
 - Rare and unique items also have one small effect in duels, taken from their myth, such as a first protection that takes no time. It must change a decision, not only add damage. The stat is lowered if needed, so that the whole stays worth its rarity in automated duels. Common items only add to a stat. Each effect works once in a duel:
 
 | Item | Effect | Stat | Careful player in Hard, after either answer |
@@ -118,11 +120,11 @@ An opponent has Défense = Ref × *r*, Vie = Ref × *v* / *r* and Force = Ref ×
 - Item slots: one at level 1, two at level 3, three at level 10. Two consumables per run, at most five of each owned.
 - The first win at a difficulty gives its item; later wins give one consumable, chosen among three.
 - In Easy, each retry has +10% health, up to +50%.
-- **Effects of choices**, always told by an outcome scene (section 4): *full bar*, energy at 100% at the start; *less energy*, the opponent's bar starts 50% late; *more health*, 10%; *less health*, 25%, because it always comes with an opponent who strikes first; *enraged*, Force × 1.1 and Défense × 0.85; *less defense*, Défense × 0.85; *plain hints*, each big blow is announced plainly with its icon, instead of being hinted at.
+- **Effects of choices**, always told by an outcome scene (section 4): *full bar*, energy at 100% at the start; *less energy*, the opponent's bar starts 50% late; *more health*, 10%; *less health*, 25%, because it always comes with an opponent who strikes first; *enraged*, Force × 1.1 and Défense × 0.85; *less defense*, Défense × 0.84; *plain hints*, each big blow is announced plainly with its icon, instead of being hinted at.
 
 ### 3.7 Balance limits
 
-Automated players play each duel 1,000 times, with a fixed random seed, at the recommended level of **tale levels 1, 5, 10, 20 and 30**, after every path of answers, with points spread out and the items expected at that point: none in Easy, one common in Medium, a common and a rare in Hard. The build fails outside these limits:
+Automated players play each duel 1,000 times, with a fixed random seed, at the recommended level of **tale levels 1, 5, 10, 20 and 30**, after every path of answers, with their stars lit evenly where the map is open, and the items expected at that point: none in Easy, one common in Medium, a common and a rare in Hard. The build fails outside these limits:
 
 | Automated player | Easy | Medium | Hard |
 |---|---|---|---|
@@ -132,7 +134,7 @@ Automated players play each duel 1,000 times, with a fixed random seed, at the r
 
 A careful duel lasts 6 to 16 player turns.
 
-At the tale level where a new player meets the duel, and at tale level 20, they also check that every one-stat build wins at least 30% in Medium with a careful player, that no single item or consumable makes them win more than 95% in Hard, that each level of training helps in Hard, and that three levels under the first Hard of the game the careful player wins under 10%.
+At the tale level where a new player meets the duel, and at tale level 20, they also check that a careful player who always lights the stars of one stat first, and goes through others only to reach them, wins at least 30% in Medium, that no single item or consumable makes them win more than 95% in Hard, that each level of training helps in Hard, and that three levels under the first Hard of the game the careful player wins under 10%.
 
 **What was checked** with a throwaway simulation: with the table in 3.4, results stay about the same from level 1 to 40, and their average is within the limits. A single level can fall outside, mostly against swift opponents (Taurus in Medium at level 4: careful 72%), which is why each duel is tuned. Tuning only *v* and *f* for the three other profiles, against the opponents that suited them least, reached the careful and attack-only limits in 11 cases out of 12; the last was one point over. Over the 49 Greek tales in the order of the list, a player who wins every difficulty once is 2 to 5 levels under the Hard of the next tale until the twentieth, except the very first ones, then at most 2 under and 1 above (`tests/game/progress.test.ts`).
 
@@ -170,6 +172,14 @@ At the tale level where a new player meets the duel, and at tale level 20, they 
 - A hero who plays exactly three turns for two of his opponent's makes results jump from one level to the next. The heavy style went from 115 to 120 to stay away from it.
 - Two answers that each let the hero act early add up too much against a swift opponent. Training on the deck before Taurus now gives health instead of the first move.
 
+**What lot 2e found**, with stars instead of points:
+
+- Lit evenly, stars give the stats that points spread out did, within 5%, as long as the map is open. A level 9 player with one constellation has 9 stars waiting, and is about 4% weaker: three levels of training are worth much more.
+- An automated player lights only what a real one can: the tales before theirs in the list are finished, and their own from Medium on.
+- A hero stronger in Force helps the player who only attacks more than the careful one: Thésée has more Vie and Défense than the base, and a little more Force.
+- Fewer stars of one stat early in the game make results vary more from one tale level to another, and swift opponents feel it most: a difference of 3% in Vitesse can change a win rate by 10 points. Three changes brought every duel back inside the limits. The third stat of a constellation is one of its large stars. The big blows of a swift opponent are stronger, which only punishes those who do not read them. And the habits that weigh most on a distracted player are lighter in Hard.
+- Two written rules of the automated careful player were wrong: he spent Marteau de Procuste in place of the hero's power, or of a trick that a blow could spoil, and the Chant in place of a dodge that was ready.
+
 **An item that makes the opponent lose their energy** when the hero protects himself was tried for the Lyre d'Orphée: it gains nothing, because the big blow only comes one turn later, once the guard is over (28 · 58% against the Minotaur, less than with nothing). Stopping time for the hero is worth more than sending it back for the opponent.
 
 **Les sandales ailées**, against three opponents of level 12 in Hard, in automated duels. The careful player wins 22% against a swift one without the ability, and 55% by keeping it for the big blows. Used every time it is ready, it falls to 8%. A dodge that waited for the next blow, however late, was always worth using (71% and more), so it only lasts until the next turn. Without the energy given back, Divin changed nothing.
@@ -182,10 +192,10 @@ The abilities of the other heroes are not simulated yet.
 
 | Habit | Opponent | Easy · Medium · Hard |
 |---|---|---|
-| Strikes twice: an attack is followed by another, × 0.7 | Sciron | 20 · 35 · 50% of attacks |
-| Thorny guard: a normal attack on his guard is given back. A trick that is ready avoids it | Procuste | × 0.3 · 0.45 · 0.6 |
-| Second wind: faster once he has half of his health or less | Taurus | Vitesse × 1.05 · 1.1 · 1.25 |
-| Charges again: a big blow is followed by the preparation of another, never three | The Minotaur | 30 · 40 · 45% of big blows |
+| Strikes twice: an attack is followed by another, × 0.4 | Sciron | 20 · 35 · 50% of attacks |
+| Thorny guard: a normal attack on his guard is given back. A trick that is ready avoids it | Procuste | × 0.15 · 0.2 · 0.25 |
+| Second wind: faster once he has half of his health or less | Taurus | Vitesse × 1.05 · 1.1 · 1.2 |
+| Charges again: a big blow is followed by the preparation of another, never three | The Minotaur | 30 · 35 · 35% of big blows |
 | Reads tricks: takes his guard when a trick is ready | Deucalion | 40 · 50 · 60% of his turns, beside his usual guards |
 | Pushes back: a blow received without protection gives back a part of the way | Méduse | 2% for a bite; 8 · 12 · 15% for her look |
 
@@ -215,6 +225,16 @@ The abilities of the other heroes are not simulated yet.
 - Stopping or emptying the energy of the opponent for one turn only moves their blow: with a blow of × 0.2 or 0.5, Ruade and Regard de pierre gained nothing, as the first try at the Lyre d'Orphée (3.7). At × 0.8 they are worth about 10 points.
 - Marteau de Procuste over two turns won up to 33 points against the Minotaur, and up to 100% of the duels: one turn is enough.
 - A technique must replace an attack or a guard, not a trick, which is worth more than Prise du lutteur.
+
+### 3.9 Stars
+
+A mythology has one map, shared by its heroes. Greece has twelve constellations of seven stars, 84 in all (`content/greek/constellations.yaml`, `docs/greek-cycles.md`).
+
+- A constellation opens when its tale is finished for the first time, at any difficulty.
+- The first star of a figure can be lit at once, the others when they touch a lit one. The last three are large. Each constellation has four stars of its main stat, two of a second, one of a third, and each stat is the main one twice.
+- A lit star stays lit. « Annuler » takes back the last ones until the map is left. Stars can wait as long as wanted.
+- A run keeps the stars it began with, at every difficulty: none is lit between a defeat and the next try.
+- A player who finishes the 49 tales with every difficulty won once has 56 stars, 67% of the map, and never more than 5 waiting (`tests/game/sky.test.ts`).
 
 ## 4. Making an episode
 
@@ -303,7 +323,7 @@ item: orpheus-lyre
 
 ### Saves
 
-One versioned document: level, XP, points, items, consumables, cards, finished episodes by difficulty, the level of each difficulty won, story episodes with their clues, techniques learned, taken, and tried against each opponent, opponents met, scenes read, settings, unfinished runs with their level. A newer game must read every older version; each change of format comes with a test on a saved example. The game asks the browser to keep the data and suggests installing after the first finished episode. An unreadable save is never erased silently: it is kept aside and the player is told.
+One versioned document. By mythology: level, XP, lit stars, Eau du Léthé, items, consumables, techniques learned, taken, and tried against each opponent, opponents met. For all of them: cards, finished episodes by difficulty, the level of each difficulty won, story episodes with their clues, scenes read, settings, unfinished runs with their level and the stats the hero began with. A newer game must read every older version; each change of format comes with a test on a saved example. The game asks the browser to keep the data and suggests installing after the first finished episode. An unreadable save is never erased silently: it is kept aside and the player is told.
 
 ### Online part, just before the public release
 

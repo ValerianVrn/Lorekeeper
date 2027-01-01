@@ -366,3 +366,57 @@
     grid-template-columns: 1fr 1fr;
   }
 }
+
+/* Two stars for each level, over its medal */
+.medal {
+  position: relative;
+}
+.level-stars {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+  translate: -50%;
+  font-size: 1.1rem;
+  font-weight: 600;
+  white-space: nowrap;
+  color: #ffd98a;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .level-stars {
+    animation: rise 0.45s ease-out;
+  }
+}
+.grown-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+}
+/* What the tale has opened on the map: the same night as its button */
+.new-constellation {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  padding: 0.5rem 1rem;
+  border: 1px solid #8b97da;
+  border-radius: 12px;
+  background: radial-gradient(ellipse at 20% -30%, #46529f, #181b3e 75%);
+  line-height: 1.2;
+  text-align: left;
+}
+.new-constellation .little-stars {
+  flex: none;
+  width: 3.4rem;
+  height: 3rem;
+}
+.new-constellation small {
+  display: block;
+  color: #b9c1ec;
+}
+.new-constellation b {
+  font: 600 1.2rem var(--display);
+  color: #f4e6c0;
+}

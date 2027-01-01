@@ -6,7 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
-- Rules of the stars, the map of the twelve Greek constellations, and automated players that light them. The game does not show them yet
+- Constellations instead of points. Each level gives two stars, lit for good on a map of twelve Greek constellations, which open with their tales. A star gives a little of one stat to every hero, and its light runs along the line to it. « Annuler » takes the last ones back until the map is left. The map opens from the first page and from the hero setup, once a tale is finished
+- A lighter hero setup: the hero, the six stats, the map, what is carried, the difficulties, in one screen. Nothing is placed or moved any more
+- The rewards show two stars for each level, and the constellation that a tale opens
+- Level, XP, stars, techniques, items and consumables belong to a mythology, and the level of a tale counts the other tales of its own. The save has a new format, which reads the older ones: points are forgotten, two stars for each level wait to be lit, and an unfinished run keeps its strength
+- Thésée and Persée no longer have the same stats: he has more Force and Vie, Persée more Vitesse and Divin. Every stat grows by itself a little more with the level, and the seven duels are tuned again
+- Rules of the stars, the map of the twelve Greek constellations, and automated players that light them
 - Techniques: six moves learned in the tales, for any hero. Two are taken into a duel and work once each, from a row of tiles above the actions; they can be changed before each duel and after a defeat. The list says how an opponent fights once met, and what worked or failed against them. The save has a new format, which gives the techniques of the tales already finished
 - A tap on a technique, before a duel, says what it does, even with no other to choose. The two arrows on its tile are gone
 - The list of techniques shows the face of the opponent beside how they fight, grey with a padlock until they have been met

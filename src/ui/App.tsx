@@ -9,6 +9,7 @@ import { CyclesScreen } from './library/CyclesScreen.tsx';
 import { FirstScreen } from './library/FirstScreen.tsx';
 import { MythologiesScreen } from './library/MythologiesScreen.tsx';
 import { Play } from './Play.tsx';
+import { MapScreen } from './stars/MapScreen.tsx';
 
 export const App = () => (
   <GameProvider>
@@ -18,7 +19,7 @@ export const App = () => (
 
 /** Where the player is, from docs/screens.md. Only the way back is remembered */
 interface Place {
-  screen: 'mythologies' | 'cycles' | 'play' | 'collection';
+  screen: 'mythologies' | 'cycles' | 'play' | 'collection' | 'map';
   /** Where the collection was opened */
   from?: 'mythologies' | 'cycles';
   mythology?: string;
@@ -58,6 +59,8 @@ function Screens() {
         onBack={() => go({ screen: place.from ?? 'cycles' })}
       />
     );
+  if (screen === 'map' && content)
+    return <MapScreen mythology={content} onBack={() => go({ screen: 'mythologies' })} />;
   if (screen === 'cycles' && mythology && content)
     return (
       <>
@@ -78,6 +81,7 @@ function Screens() {
       at={place.mythology}
       onMove={(id) => setPlace({ screen: 'mythologies', mythology: id })}
       onCards={(id) => go({ screen: 'collection', mythology: id, from: 'mythologies' })}
+      onMap={(id) => go({ screen: 'map', mythology: id })}
       onEnter={(id) => go({ screen: 'cycles', mythology: id })}
     />
   );

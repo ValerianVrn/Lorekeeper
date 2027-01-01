@@ -1,11 +1,11 @@
 import { useState } from 'preact/hooks';
-import { Icon, OBJECTS, type ObjectId } from '../../art/icons.tsx';
+import { Icon, type IconName, OBJECTS, type ObjectId } from '../../art/icons.tsx';
 import type { Preparation } from '../../battle.ts';
 import { greece, type LoadedEpisode, ui } from '../../content.ts';
-import { suits } from '../../game.ts';
+import { suits, worldOf } from '../../game.ts';
 import { CONSUMABLES_PER_RUN, SLOT_LEVELS } from '../../rules/constants.ts';
-import { heroStats, itemBonus, type StatItem } from '../../rules/stats.ts';
-import type { Save } from '../../save/save.ts';
+import { itemBonus, itemSlots, type StatItem, wear } from '../../rules/stats.ts';
+import type { World } from '../../save/save.ts';
 import { useGame } from '../game.tsx';
 import { PickSheet } from './PickSheet.tsx';
 
@@ -19,21 +19,25 @@ type Open = { kind: 'item' | 'consumable'; index: number };
 
 /** What the hero carries: items first, then the consumables. Icons and numbers, names for a screen reader */
 export function Slots({ episode, preparation, onChange }: Props) {
-  const { save } = useGame();
-  const { level, items, consumables } = preparation;
+  const world = worldOf(useGame().save, greece);
+  const { level, abilities, items, consumables } = preparation;
+  const slots = itemSlots(level, abilities);
+  const all = SLOT_LEVELS.length + itemSlots(level, abilities) - itemSlots(level);
   const [open, setOpen] = useState<Open>();
-  const usable = save.items.filter((id) => suits(greece, id, episode.hero));
+  const usable = world.items.filter((id) => suits(greece, id, episode.hero));
   const free = usable.some((id) => !items.includes(id));
   const close = () => setOpen(undefined);
   return (
     <>
       <ul class="slots">
-        {SLOT_LEVELS.map((from, index) => {
+        {Array.from({ length: all }, (_, index) => {
           const id = items[index];
           const item = id ? greece.items[id] : undefined;
-          if (level < from)
+          // One more from the map leaves those of the levels as they are
+          const from = SLOT_LEVELS[index - (all - SLOT_LEVELS.length)] ?? 0;
+          if (index >= slots)
             return (
-              <li key={from} class="slot locked">
+              <li key={index} class="slot locked">
                 <Icon name="lock" />
                 <small>{ui('setup.slot-locked', { level: from })}</small>
               </li>
@@ -42,13 +46,15 @@ export function Slots({ episode, preparation, onChange }: Props) {
             // The slots fill from the left
             if (!free || index > items.length)
               return (
-                <li key={from} class="slot">
-                  <small>{ui('setup.slot-empty')}</small>
+                <li key={index} class="slot free">
+                  <Icon name="add" />
+                  <span class="hidden">{ui('setup.slot-empty')}</span>
                 </li>
               );
             return (
-              <li key={from}>
+              <li key={index}>
                 <SlotButton
+                  icon="add"
                   label={ui('setup.choose-item')}
                   onOpen={() => setOpen({ kind: 'item', index })}
                 />
@@ -58,7 +64,7 @@ export function Slots({ episode, preparation, onChange }: Props) {
           const value = itemBonus(level, item.stat, [item]);
           const Shape = OBJECTS[id as ObjectId];
           return (
-            <li key={from}>
+            <li key={index}>
               <button
                 type="button"
                 class={`slot rarity ${item.rarity}`}
@@ -79,15 +85,17 @@ export function Slots({ episode, preparation, onChange }: Props) {
         {Array.from({ length: CONSUMABLES_PER_RUN }, (_, index) => {
           const id = consumables[index];
           if (!id) {
-            if (index > consumables.length || stock(save, consumables).length === 0)
+            if (index > consumables.length || stock(world, consumables).length === 0)
               return (
-                <li key={`aid-${index}`} class="slot small-slot">
-                  <small>{ui('setup.slot-empty')}</small>
+                <li key={`aid-${index}`} class="slot free aid-slot">
+                  <Icon name="flask" />
+                  <span class="hidden">{ui('setup.slot-empty')}</span>
                 </li>
               );
             return (
-              <li key={`aid-${index}`}>
+              <li key={`aid-${index}`} class="aid-slot">
                 <SlotButton
+                  icon="flask"
                   label={ui('setup.choose-consumable')}
                   onOpen={() => setOpen({ kind: 'consumable', index })}
                 />
@@ -96,7 +104,7 @@ export function Slots({ episode, preparation, onChange }: Props) {
           }
           const Shape = OBJECTS[id as ObjectId];
           return (
-            <li key={`aid-${index}`}>
+            <li key={`aid-${index}`} class="aid-slot">
               <button
                 type="button"
                 class="slot"
@@ -124,7 +132,7 @@ export function Slots({ episode, preparation, onChange }: Props) {
         <PickSheet
           title={ui('setup.choose-consumable')}
           current={consumables[open.index]}
-          picks={stock(save, consumables, open.index).map(([id, count]) => ({
+          picks={stock(world, consumables, open.index).map(([id, count]) => ({
             id,
             name: greece.text(`aids.${id}.name`),
             gives: greece.text(`aids.${id}.effect`),
@@ -140,15 +148,15 @@ export function Slots({ episode, preparation, onChange }: Props) {
   );
 }
 
-const SlotButton = ({ label, onOpen }: { label: string; onOpen: () => void }) => (
+const SlotButton = (props: { icon: IconName; label: string; onOpen: () => void }) => (
   <button
     type="button"
     class="slot empty"
     aria-haspopup="dialog"
-    aria-label={label}
-    onClick={onOpen}
+    aria-label={props.label}
+    onClick={props.onOpen}
   >
-    <Icon name="add" />
+    <Icon name={props.icon} />
   </button>
 );
 
@@ -162,13 +170,12 @@ const placed = (list: readonly string[], index: number, id: string | undefined) 
 };
 
 /** Consumables left at home, and the one in this slot */
-const stock = (save: Save, carried: readonly string[], index = -1) =>
+const stock = ({ consumables }: World, carried: readonly string[], index = -1) =>
   Object.entries(greece.aids)
     .filter(([, { consumable }]) => consumable)
     .map(([id]): [string, number] => [
       id,
-      (save.consumables[id] ?? 0) -
-        carried.filter((each, at) => each === id && at !== index).length,
+      (consumables[id] ?? 0) - carried.filter((each, at) => each === id && at !== index).length,
     ])
     .filter(([, count]) => count > 0);
 
@@ -178,12 +185,11 @@ interface ItemSheetProps extends Props {
   onClose: () => void;
 }
 
-function ItemSheet({ episode, preparation, usable, index, onChange, onClose }: ItemSheetProps) {
-  const { level, points, items } = preparation;
-  const profile = greece.heroes[episode.hero]?.profile ?? 'balanced';
+function ItemSheet({ preparation, usable, index, onChange, onClose }: ItemSheetProps) {
+  const { level, items } = preparation;
   const current = items[index];
   const things = (ids: readonly string[]) => ids.flatMap((id) => greece.items[id] ?? []);
-  const stats = (ids: readonly string[]) => heroStats(profile, level, points, things(ids));
+  const stats = (ids: readonly string[]) => wear(preparation.stats, level, things(ids));
   const without = placed(items, index, undefined);
   return (
     <PickSheet

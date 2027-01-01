@@ -1,5 +1,6 @@
 import { Icon, OBJECTS, type ObjectId } from '../../art/icons.tsx';
 import { type Mythology, ui } from '../../content.ts';
+import { worldOf } from '../../game.ts';
 import { CLUES, DIFFICULTIES } from '../../rules/constants.ts';
 import { itemBonus } from '../../rules/stats.ts';
 import { LeftGifts, ownedText } from '../ending/Gifts.tsx';
@@ -9,6 +10,7 @@ import { Laurels } from '../Laurels.tsx';
 /** Consumables first, then items: for the whole mythology, then for one hero */
 export function ItemsPage({ content }: { content: Mythology }) {
   const { save } = useGame();
+  const world = worldOf(save, content);
   const ids = Object.keys(content.items);
   const heroes = Object.keys(content.heroes);
   return (
@@ -20,7 +22,7 @@ export function ItemsPage({ content }: { content: Mythology }) {
           .filter(([, { consumable }]) => consumable)
           .map(([id]) => {
             const Shape = OBJECTS[id as ObjectId];
-            const count = save.consumables[id] ?? 0;
+            const count = world.consumables[id] ?? 0;
             return (
               <li key={id} class={count ? 'thing' : 'thing none'}>
                 <Shape />
@@ -52,6 +54,7 @@ export function ItemsPage({ content }: { content: Mythology }) {
 
 function Items({ title, ids, content }: { title: string; ids: string[]; content: Mythology }) {
   const { save } = useGame();
+  const world = worldOf(save, content);
   if (ids.length === 0) return null;
   return (
     <>
@@ -61,14 +64,14 @@ function Items({ title, ids, content }: { title: string; ids: string[]; content:
           const item = content.items[id];
           if (!item) return null;
           const Shape = OBJECTS[id as ObjectId];
-          if (!save.items.includes(id))
+          if (!world.items.includes(id))
             return (
               <li key={id} class="thing none">
                 <Shape />
                 <Where id={id} content={content} />
               </li>
             );
-          const value = itemBonus(save.level, item.stat, [item]);
+          const value = itemBonus(world.level, item.stat, [item]);
           return (
             <li key={id} class={`thing rarity ${item.rarity}`}>
               <Shape />

@@ -26,11 +26,14 @@ import {
   secondsLeft,
   techniqueDamage,
 } from '../../src/rules/duel.ts';
-import { heroStats, type OpponentKind, opponentStats } from '../../src/rules/stats.ts';
+import { type OpponentKind, opponentStats } from '../../src/rules/stats.ts';
 
 const start = (kind: Partial<OpponentKind> = {}, more: Partial<DuelSetup> = {}): DuelState =>
   createDuel({
-    stats: heroStats('balanced', 4),
+    stats: {
+      ...{ health: 195, strength: 195, defense: 195 },
+      ...{ cunning: 265, divine: 125, speed: 150 },
+    },
     ability: 'juste-retour',
     opponent: opponentStats({ style: 'guarded', nature: 'human', ...kind }, 4, {
       health: 2,
@@ -114,7 +117,7 @@ describe('techniques', () => {
     const [kicked, [soft]] = use(guarded, 'kick');
     expect(kicked.opponent.protected).toBe(true);
     expect(soft).toMatchObject({ softened: true });
-    expect(techniqueDamage(guarded, 'kick')).toBeCloseTo(techniqueDamage(start(), 'kick') * 0.35);
+    expect(techniqueDamage(guarded, 'kick')).toBeCloseTo(techniqueDamage(start(), 'kick') * 0.5);
   });
 
   test('the hammer halves the speed of the opponent until the end of their next turn', () => {

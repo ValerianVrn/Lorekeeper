@@ -2,57 +2,63 @@
 # has seven stars, and gives its ability once they are all lit. The first star is at one end of the figure,
 # and the last three are large. Places are in the units of the whole map, about 1240 wide; the shapes are
 # simplified from the real ones. An id, and the place of a star in its list, never change: saves refer to them.
-# An ability is left out until its tale is made
-# L'Agenouillé: Thésée lifts the stone (Hyginus, Astronomica 2.6)
+# An ability, and the figure drawn behind the stars, are left out until the tale is made
+# L'Agenouillé: some say that he is Thésée, who lifts the stone (Hyginus, Astronomica 2.6)
 - id: kneeler
   tale: road-to-athens
   ability: extra-item
+  figure: theseus
+  name-shift: -30
   stars:
     - { stat: strength, x: 500, y: 610 }
     - { stat: speed, x: 415, y: 560 }
     - { stat: strength, x: 330, y: 605 }
-    - { stat: health, x: 262, y: 565 }
+    - { stat: speed, x: 262, y: 565 }
     - { stat: strength, x: 395, y: 450 }
-    - { stat: speed, x: 305, y: 420 }
+    - { stat: health, x: 305, y: 420 }
     - { stat: strength, x: 440, y: 355 }
   lines: [[0, 1], [1, 2], [2, 3], [1, 4], [4, 5], [4, 6]]
 # La Couronne: Ariadne's crown (2.5)
 - id: crown
   tale: theseus-minotaur
   ability: choose-again
+  figure: ariadne
   stars:
     - { stat: cunning, x: 262, y: 490 }
     - { stat: divine, x: 203, y: 497 }
     - { stat: cunning, x: 150, y: 468 }
-    - { stat: defense, x: 121, y: 412 }
+    - { stat: divine, x: 121, y: 412 }
     - { stat: cunning, x: 127, y: 348 }
-    - { stat: divine, x: 168, y: 299 }
+    - { stat: defense, x: 168, y: 299 }
     - { stat: cunning, x: 232, y: 280 }
   lines: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6]]
 # La Lyre: the lyre of Orphée (2.7)
 - id: lyre
   tale: orpheus
   ability: third-technique
+  figure: orpheus
+  name-shift: 22
   stars:
     - { stat: divine, x: 600, y: 610 }
     - { stat: cunning, x: 600, y: 520 }
     - { stat: divine, x: 555, y: 430 }
-    - { stat: health, x: 570, y: 320 }
+    - { stat: cunning, x: 570, y: 320 }
     - { stat: divine, x: 668, y: 310 }
-    - { stat: cunning, x: 660, y: 420 }
+    - { stat: health, x: 660, y: 420 }
     - { stat: divine, x: 512, y: 262 }
   lines: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 1], [3, 6]]
-# Persée: the eye of the Grées (2.12)
+# Persée: the eye of the Grées (Apollodorus, Library 2.4.2)
 - id: perseus
   tale: medusa
   ability: known-styles
+  figure: perseus
   stars:
     - { stat: speed, x: 715, y: 620 }
     - { stat: defense, x: 800, y: 565 }
     - { stat: speed, x: 860, y: 470 }
-    - { stat: cunning, x: 822, y: 392 }
+    - { stat: defense, x: 822, y: 392 }
     - { stat: speed, x: 900, y: 610 }
-    - { stat: defense, x: 975, y: 690 }
+    - { stat: cunning, x: 975, y: 690 }
     - { stat: speed, x: 965, y: 535 }
   lines: [[0, 1], [1, 2], [2, 3], [1, 4], [4, 5], [4, 6]]
 # Cassiopée (2.10)
@@ -62,9 +68,9 @@
     - { stat: defense, x: 1175, y: 410 }
     - { stat: divine, x: 1115, y: 460 }
     - { stat: defense, x: 1072, y: 380 }
-    - { stat: health, x: 1130, y: 335 }
+    - { stat: divine, x: 1130, y: 335 }
     - { stat: defense, x: 1008, y: 398 }
-    - { stat: divine, x: 950, y: 330 }
+    - { stat: health, x: 950, y: 330 }
     - { stat: defense, x: 890, y: 272 }
   lines: [[0, 1], [1, 2], [2, 3], [2, 4], [4, 5], [5, 6]]
 # Le Lion (2.24)
@@ -74,21 +80,21 @@
     - { stat: strength, x: 1118, y: 735 }
     - { stat: defense, x: 1062, y: 700 }
     - { stat: strength, x: 1025, y: 762 }
-    - { stat: health, x: 1050, y: 855 }
+    - { stat: defense, x: 1050, y: 855 }
     - { stat: strength, x: 925, y: 775 }
-    - { stat: defense, x: 850, y: 835 }
+    - { stat: health, x: 850, y: 835 }
     - { stat: strength, x: 920, y: 850 }
   lines: [[0, 1], [1, 2], [2, 3], [2, 4], [4, 5], [5, 6], [6, 3]]
-# Le Dragon (2.3)
+# Le Dragon (2.3 and 2.6)
 - id: dragon
   tale: giants
   stars:
     - { stat: defense, x: 470, y: 65 }
     - { stat: strength, x: 341, y: 100 }
     - { stat: defense, x: 273, y: 160 }
-    - { stat: divine, x: 190, y: 100 }
+    - { stat: strength, x: 190, y: 100 }
     - { stat: defense, x: 85, y: 80 }
-    - { stat: strength, x: 140, y: 160 }
+    - { stat: divine, x: 140, y: 160 }
     - { stat: defense, x: 185, y: 212 }
   lines: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6]]
 # Pégase (2.18)
@@ -98,9 +104,9 @@
     - { stat: speed, x: 905, y: 190 }
     - { stat: strength, x: 850, y: 225 }
     - { stat: speed, x: 795, y: 180 }
-    - { stat: divine, x: 740, y: 148 }
+    - { stat: strength, x: 740, y: 148 }
     - { stat: speed, x: 745, y: 55 }
-    - { stat: strength, x: 628, y: 45 }
+    - { stat: divine, x: 628, y: 45 }
     - { stat: speed, x: 618, y: 145 }
   lines: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 3]]
 # Argo (2.37)
@@ -110,9 +116,9 @@
     - { stat: health, x: 1110, y: 1090 }
     - { stat: strength, x: 1020, y: 1150 }
     - { stat: health, x: 940, y: 1150 }
-    - { stat: cunning, x: 870, y: 1095 }
+    - { stat: strength, x: 870, y: 1095 }
     - { stat: health, x: 880, y: 1005 }
-    - { stat: strength, x: 955, y: 1030 }
+    - { stat: cunning, x: 955, y: 1030 }
     - { stat: health, x: 985, y: 960 }
   lines: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [5, 1]]
 # Les Gémeaux (2.22)
@@ -122,9 +128,9 @@
     - { stat: health, x: 780, y: 880 }
     - { stat: speed, x: 720, y: 830 }
     - { stat: health, x: 620, y: 765 }
-    - { stat: strength, x: 580, y: 830 }
+    - { stat: speed, x: 580, y: 830 }
     - { stat: health, x: 640, y: 890 }
-    - { stat: speed, x: 695, y: 935 }
+    - { stat: strength, x: 695, y: 935 }
     - { stat: health, x: 755, y: 985 }
   lines: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6]]
 # Le Verseau (2.29)
@@ -134,9 +140,9 @@
     - { stat: divine, x: 540, y: 1115 }
     - { stat: health, x: 425, y: 1070 }
     - { stat: divine, x: 320, y: 1030 }
-    - { stat: defense, x: 235, y: 1030 }
+    - { stat: health, x: 235, y: 1030 }
     - { stat: divine, x: 160, y: 1110 }
-    - { stat: health, x: 135, y: 1195 }
+    - { stat: defense, x: 135, y: 1195 }
     - { stat: divine, x: 285, y: 1115 }
   lines: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [2, 6]]
 # Le Capricorne (2.28)
@@ -146,8 +152,8 @@
     - { stat: cunning, x: 540, y: 735 }
     - { stat: defense, x: 525, y: 800 }
     - { stat: cunning, x: 435, y: 915 }
-    - { stat: speed, x: 300, y: 885 }
+    - { stat: defense, x: 300, y: 885 }
     - { stat: cunning, x: 215, y: 790 }
-    - { stat: defense, x: 300, y: 790 }
+    - { stat: speed, x: 300, y: 790 }
     - { stat: cunning, x: 380, y: 795 }
   lines: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 1]]

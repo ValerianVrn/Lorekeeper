@@ -52,9 +52,16 @@ test('pausing after a victory leaves the beaten opponent down', async ({ page })
   await page.evaluate(() => {
     const key = 'lorekeeper-trial-30';
     const save = JSON.parse(localStorage.getItem(key) ?? '');
-    const points = { health: 30, strength: 40, defense: 40, cunning: 40 };
+    const stats = {
+      health: 900,
+      strength: 950,
+      defense: 900,
+      cunning: 1300,
+      divine: 400,
+      speed: 200,
+    };
     for (const saved of Object.values<{ preparation: object }>(save.runs))
-      Object.assign(saved.preparation, { difficulty: 'easy', points });
+      Object.assign(saved.preparation, { difficulty: 'easy', stats });
     localStorage.setItem(key, JSON.stringify(save));
   });
   await jump(page, 'in-the-dark');

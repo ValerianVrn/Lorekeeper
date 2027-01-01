@@ -100,11 +100,9 @@ export const test = base.extend<{
   ],
 });
 
-/** Leaves the hero setup without placing every point */
-export async function leaveSetup(page: Page, name = 'Commencer') {
-  await page.getByRole('button', { name }).click();
-  await page.getByRole('button', { name: 'Commencer quand même' }).click();
-}
+/** Leaves the hero setup: stars that wait ask nothing */
+export const leaveSetup = (page: Page, name = 'Commencer') =>
+  page.getByRole('button', { name }).click();
 
 /** Goes on from another scene or duel of the tale, as if the player had left there */
 export async function jump(page: Page, step: string) {

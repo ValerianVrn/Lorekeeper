@@ -20,9 +20,12 @@ test('the first win: the end of the story, then everything it gives', async ({ p
 
   await expect(page.getByRole('heading', { name: 'Le Minotaure' })).toBeFocused();
   const rewards = page.locator('main');
-  for (const text of ['+600 XP', '+45', '+15', 'Sandales d’Égée', 'Moyen', 'Débloqué'])
+  for (const text of ['+600 XP', '+55', '+6', 'Sandales d’Égée', 'Moyen', 'Débloqué'])
     await expect(rewards).toContainText(text);
   await expect(page.locator('.medal')).toHaveText(/4$/);
+  // Two stars for each level, and the part of the map that the tale opens
+  await expect(page.locator('.grown-stars')).toHaveText(/^\+6 ?étoiles$/);
+  await expect(page.locator('.new-constellation')).toHaveText('Nouvelle constellationLa Couronne');
   await expect(page.locator('.reasons li')).toHaveText([/Conte fini en Facile\+600 XP/]);
   await expect(page.locator('.won-cards li')).toHaveText([/^Le MinotaureConte terminé$/]);
   await expectGoodScreen(page);
@@ -31,7 +34,7 @@ test('the first win: the end of the story, then everything it gives', async ({ p
   await page.reload();
   await play(page);
   await expect(page.getByRole('button', { name: /^Moyen/ })).toBeEnabled();
-  await expect(page.getByText('Points à placer : 20', { exact: true })).toBeAttached();
+  await expect(page.locator('.map-button')).toContainText('6 étoiles à allumer');
 });
 
 test.describe('at their real pace', () => {
@@ -55,7 +58,9 @@ test.describe('at their real pace', () => {
     await expect(goOn).toBeHidden();
     await expect(medal).toHaveText(/4$/, { timeout: 15_000 });
     // Each level rang on the way
-    expect((await levels()).map((text) => text.slice(-1))).toEqual(['1', '2', '3', '4']);
+    const rung = (await levels()).map((text) => text.replace(/\+2 ?$/, '').slice(-1));
+    // The two stars of a level leave its medal at the end: the same level is then said again
+    expect(rung.filter((level, index) => level !== rung[index - 1])).toEqual(['1', '2', '3', '4']);
     await expect(page.locator('.won-cards li')).toBeHidden();
     await expect(page.locator('.grown')).toBeVisible();
     await page.locator('body').click({ position: { x: 20, y: 200 }, force: true });
@@ -172,7 +177,7 @@ async function replayWith(page: Page, consumables: Record<string, number>, gifts
         save.runs,
       ))
         preparation.difficulty = 'easy';
-      Object.assign(save, { consumables: owned, gifts: kept });
+      Object.assign(save.worlds.greek, { consumables: owned, gifts: kept });
       localStorage.setItem(key, JSON.stringify(save));
     },
     [consumables, gifts] as const,

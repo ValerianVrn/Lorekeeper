@@ -58,7 +58,7 @@ _Avoid_: Turn, action points
 
 **Ability**:
 The one power unique to a protagonist, taken from their myth, which must recharge after use.
-_Avoid_: Special, skill. The player reads « Pouvoir »
+_Avoid_: Special, skill. The player reads « Pouvoir ». What a whole constellation gives is an ability of the map: the player reads only its name
 
 **Technique**:
 A move learned from a tale, which any protagonist can take into a duel and use once in it.
@@ -67,14 +67,6 @@ _Avoid_: Ability (it belongs to one protagonist), skill
 **Habit**:
 The way of fighting particular to one opponent, which some techniques answer and one cannot.
 _Avoid_: Style (shared by several opponents), pattern
-
-**Constellation**:
-A part of the Greek map of stars, opened by one tale, which gives an ability once complete.
-_Avoid_: Sky, tree
-
-**Star**:
-A lasting stat increase, two of which are given by each level, lit beside another one on the map.
-_Avoid_: Point (until lot 2e), node
 
 **Goal**:
 What wins a duel: beating the opponent, or something else, such as reaching them.
@@ -92,10 +84,10 @@ A line of text suggesting that the opponent is preparing a big blow.
 ## Progression
 
 **Level**:
-The player's rank, shared by all protagonists and raised with XP.
+The player's rank in one mythology, shared by its protagonists and raised with XP.
 
 **Tale level**:
-The strength of an episode in Easy. It follows the number of other episodes finished, until a first win fixes it.
+The strength of an episode in Easy. It follows the number of other episodes of the mythology finished, until a first win fixes it.
 
 **XP**:
 What the player earns from episodes to raise their level.
@@ -105,11 +97,22 @@ _Avoid_: Lore
 One of Vie, Force, Défense, Ruse, Divin and Vitesse.
 _Avoid_: Attribute, characteristic
 
-**Point**:
-A small stat increase, five of which are given by each level, which the player can move before each run.
+**Star**:
+A lasting stat increase, two of which are given by each level, lit beside another one on the map.
+_Avoid_: Point, node
+
+**Map**:
+The stars of one mythology, lit for all its protagonists. The player reads « Constellations » in Greece.
+_Avoid_: Sky, tree, talents
+
+**Constellation**:
+A part of the map, opened by one episode, which gives an ability once its seven stars are lit.
+
+**Eau du Léthé**:
+A rare object won with the first victory in Hard of each battle episode, which puts out a constellation and gives its stars back.
 
 **Power**:
-The total of a protagonist's stats, points and items, compared with what a difficulty recommends.
+The total of a protagonist's stats, stars and items, compared with what a difficulty recommends.
 
 **Item**:
 An object from a myth carried into duels for its effect.

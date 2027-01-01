@@ -14,15 +14,21 @@ import {
   nextTurn,
   opponentAct,
 } from '../../src/rules/duel.ts';
-import { heroStats, type OpponentKind, opponentStats } from '../../src/rules/stats.ts';
+import { type OpponentKind, opponentStats } from '../../src/rules/stats.ts';
 
-/** The Minotaur's kind, at level 4: 135 + 19.4 × 4, then × 1.5 for a monster */
+/** The Minotaur's kind, at level 4: 134.5 + 19.45 × 4, then × 1.5 for a monster */
 const heavy = { style: 'heavy', nature: 'monster' } as const;
-const REF = 212.6;
+const REF = 212.3;
 const DEFENSE = REF * 1.5;
 
+/** A hero of level 4, with more Force and Défense than most */
+const STATS = {
+  ...{ health: 195, strength: 245, defense: 220 },
+  ...{ cunning: 265, divine: 125, speed: 150 },
+};
+
 const setup = (more: Partial<DuelSetup> = {}): DuelSetup => ({
-  stats: heroStats('balanced', 4, { strength: 10, defense: 5 }),
+  stats: STATS,
   ability: 'juste-retour',
   opponent: opponentStats(heavy, 4, { health: 1.4, strength: 1.1 }),
   difficulty: 'easy',
@@ -63,7 +69,7 @@ test('luck changes each blow by 15% at most, on both sides, and evens out', () =
   const preparing = { ...duel, opponent: { ...duel.opponent, preparing: true } };
   const cases = [
     { expected: attackDamage(duel), step: (seed: number) => heroAct({ ...duel, seed }, 'attack') },
-    { expected: blowTaken(duel, 2.8), step: (seed: number) => opponentAct({ ...preparing, seed }) },
+    { expected: blowTaken(duel, 2.7), step: (seed: number) => opponentAct({ ...preparing, seed }) },
   ];
   for (const { expected, step } of cases) {
     const blows = manyBlows(step);
@@ -217,7 +223,7 @@ test('a guard cancels the bonus of a trick, whole or weakened, and only while it
     opponent: { ...duel.opponent, protected: guarded },
   });
   const plain = attackDamage(facing(false, 0));
-  expect(attackDamage(facing(true, 0))).toBeCloseTo(plain * 0.35);
+  expect(attackDamage(facing(true, 0))).toBeCloseTo(plain * 0.5);
   expect(attackDamage(facing(true, 0.5))).toBeCloseTo(plain);
   expect(attackDamage(facing(true, 1))).toBeCloseTo(plain);
   expect(attackDamage(facing(false, 1))).toBeCloseTo(plain * (1 + 265 / REF));
@@ -251,7 +257,7 @@ test('an opponent who charges again does it twice at most, always announced', ()
         opponent,
         difficulty: 'hard',
         seed,
-        stats: { ...heroStats('balanced', 4), health: 1e6 },
+        stats: { ...STATS, health: 1e6 },
       }),
     );
     let charges = 0;
@@ -342,7 +348,7 @@ test('an answer can lower the defense of the opponent, or make their big blows p
   const duel = createDuel(
     setup({ effects: [{ kind: 'less-defense', who: 'opponent' }, { kind: 'plain-hints' }] }),
   );
-  expect(attackDamage(duel) / attackDamage(plain)).toBeCloseTo(1 / 0.85);
+  expect(attackDamage(duel) / attackDamage(plain)).toBeCloseTo(1 / 0.84);
   expect(blowTaken(duel, 1)).toBe(blowTaken(plain, 1));
   expect([plain.opponent.plain, duel.opponent.plain]).toEqual([false, true]);
 });
@@ -388,7 +394,7 @@ test('the winged sandals dodge a blow that comes before the next turn', () => {
 
 test('a dodge gives energy back, more with Divin', () => {
   const regained = (divine: number) => {
-    const stats = heroStats('balanced', 4, { divine });
+    const stats = { ...STATS, strength: 195, defense: 195, divine: 125 + 8 * divine };
     const [after] = opponentDoes(act(winged({ stats }), 'ability'), 'dodge');
     return after.hero.energy;
   };

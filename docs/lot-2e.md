@@ -23,13 +23,13 @@ Seven stars each, 84 in all. Four have the main stat, two the second, one the th
 
 | Constellation | Opens with | Main, second, third stat | Ability | Shown as | From the myth |
 |---|---|---|---|---|---|
-| L'Agenouillé | La route d'Athènes | Force, Vitesse, Vie | Rocher de Trézène | +1 objet | Thésée lifts the stone that hid his father's sword (Hyginus, *Astronomica* 2.6) |
+| L'Agenouillé | La route d'Athènes | Force, Vitesse, Vie | Rocher de Trézène | +1 objet | Some say that he is Thésée, who lifts the stone that hid his father's sword (Hyginus, *Astronomica* 2.6) |
 | La Couronne | Le Minotaure | Ruse, Divin, Défense | Fil d'Ariane | 1 choix refait par conte | Ariane's crown (2.5) |
 | La Lyre | Orphée aux Enfers | Divin, Ruse, Vie | Troisième technique | +1 technique | The lyre of Orphée (2.7) |
-| Persée | Méduse | Vitesse, Défense, Ruse | Œil des Grées | Styles révélés | He takes the one eye of the Grées (2.12) |
+| Persée | Méduse | Vitesse, Défense, Ruse | Œil des Grées | Styles révélés | He takes the one eye of the Grées (Apollodorus, *Library* 2.4.2) |
 | Cassiopée | Andromède | Défense, Divin, Vie | Vantardise | +20 % XP en Difficile | She boasted of a beauty above the Néréides (2.10) |
 | Le Lion | Les premiers travaux | Force, Défense, Vie | Peau du lion | Premier coup ÷ 2 | The first labour of Héraclès (2.24) |
-| Le Dragon | La guerre des Géants | Défense, Force, Divin | Toujours en éveil | Jamais surpris | Thrown at Athéna by the Giants, she threw it to the stars (2.3) |
+| Le Dragon | La guerre des Géants | Défense, Force, Divin | Toujours en éveil | Jamais surpris | Some say that it is the dragon of the Hespérides, which never slept (2.6); others, that the Giants threw it at Athéna, and that she threw it to the stars (2.3) |
 | Pégase | Bellérophon et la Chimère | Vitesse, Force, Divin | Envol | Départ à mi-barre | The horse of Bellérophon (2.18) |
 | Argo | Le voyage de l'Argo | Vie, Force, Ruse | Poutre parlante | Grands coups annoncés | Athéna put a speaking beam in the ship (2.37) |
 | Les Gémeaux | Castor et Pollux | Vie, Vitesse, Force | Jumeaux | 1 technique × 2 | Pollux gave half of his life to his brother (2.22) |

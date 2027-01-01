@@ -3,31 +3,20 @@ import { Icon } from '../../art/icons.tsx';
 import { FIGURES, PLACES } from '../../art/registry.tsx';
 import type { Preparation } from '../../battle.ts';
 import { greece, type LoadedBattle, ui } from '../../content.ts';
-import { levelOf, winsOf } from '../../game.ts';
-import { DIFFICULTIES, type Difficulty, STATS, type Stat } from '../../rules/constants.ts';
+import { levelOf, winsOf, worldOf } from '../../game.ts';
+import { DIFFICULTIES, type Difficulty, STATS, type Stats } from '../../rules/constants.ts';
 import { isOpen } from '../../rules/progress.ts';
-import {
-  canAddPoint,
-  heroStats,
-  mostPoints,
-  placedPoints,
-  pointsAt,
-  power,
-  reachablePoints,
-  recommendedPower,
-  type StatItem,
-} from '../../rules/stats.ts';
+import { litPoints } from '../../rules/stars.ts';
+import { power, recommendedPower, wear } from '../../rules/stats.ts';
 import { thousands } from '../../texts.ts';
 import { useGame } from '../game.tsx';
 import { Laurels } from '../Laurels.tsx';
 import { PowerPage } from '../power/PowerPage.tsx';
 import { PowerSteps } from '../power/PowerSteps.tsx';
+import { MapButton } from '../stars/MapButton.tsx';
 import { CollectionButton, LayerButton } from '../Tools.tsx';
 import { useTitleFocus } from '../use.ts';
-import { statGains } from './gains.ts';
 import { Slots } from './Slots.tsx';
-import { StatTile } from './StatTile.tsx';
-import { UnusedSheet } from './UnusedSheet.tsx';
 import './setup.css';
 
 interface Props {
@@ -38,37 +27,32 @@ interface Props {
   runLevel?: number | undefined;
   onBack: () => void;
   onCollection: () => void;
+  /** Left out before the first finished tale, and during a run, which keeps its stars */
+  onMap?: (() => void) | undefined;
+  /** What the hero had before the map was opened: what has grown shines once */
+  before?: Stats | undefined;
   onBegin: () => void;
 }
 
 export function SetupScreen(props: Props) {
-  const { episode, preparation, onChange, runLevel, onBack, onCollection, onBegin } = props;
-  const { level, points, items, difficulty } = preparation;
+  const { episode, preparation, onChange, runLevel, before } = props;
+  const { onBack, onCollection, onMap, onBegin } = props;
+  const { level, items, difficulty } = preparation;
   const title = useTitleFocus();
   const { save } = useGame();
   const wins = winsOf(save, episode.id);
   const resuming = runLevel !== undefined;
   const levelAt = (each: Difficulty) =>
-    each === difficulty && resuming ? runLevel : levelOf(save, episode.id, each);
+    each === difficulty && resuming ? runLevel : levelOf(save, greece, episode.id, each);
   const [explaining, explain] = useState(false);
-  const [warning, warn] = useState(false);
   const [reading, read] = useState(false);
 
   const hero = `heroes.${episode.hero}`;
   const ability = greece.text(`${hero}.ability`);
   const profile = greece.heroes[episode.hero]?.profile ?? 'balanced';
-  const worn = items.flatMap((id): StatItem[] => {
-    const item = greece.items[id];
-    return item ? [item] : [];
-  });
-  const stats = heroStats(profile, level, points, worn);
-  const left = pointsAt(level) - placedPoints(points);
-  const [duel] = episode.duels;
-  const place = (stat: Stat, wanted: number) => {
-    const placed = Math.max(0, Math.min(wanted, reachablePoints(level, points, stat)));
-    if (placed !== (points[stat] ?? 0))
-      onChange({ ...preparation, points: { ...points, [stat]: placed } });
-  };
+  const worn = items.flatMap((id) => greece.items[id] ?? []);
+  const stats = wear(preparation.stats, level, worn);
+  const lit = litPoints(greece.constellations, worldOf(save, greece).stars);
 
   return (
     <main class="setup">
@@ -95,37 +79,34 @@ export function SetupScreen(props: Props) {
         </div>
       </header>
 
-      <section class="setup-points" aria-labelledby="points-title">
-        <div class="points">
-          <h2 id="points-title">{ui('setup.points')}</h2>
-          <span class={left ? 'gem' : 'gem used'} />
-          <span class="points-left" aria-hidden="true">
-            {left}
-          </span>
-          <span class="hidden" role="status">
-            {ui('setup.points-left', { points: left })}
-          </span>
-          <button
-            type="button"
-            class="round"
-            aria-label={ui('setup.explain')}
-            aria-expanded={explaining}
-            onClick={() => explain(!explaining)}
-          >
-            <span class="info">i</span>
-          </button>
-          {left === pointsAt(level) && <span class="points-tip">{ui('setup.slide')}</span>}
-          <button
-            type="button"
-            class="round undo"
-            aria-label={ui('setup.undo')}
-            title={ui('setup.undo')}
-            aria-disabled={left === pointsAt(level)}
-            onClick={() => onChange({ ...preparation, points: {} })}
-          >
-            <Icon name="undo" />
-          </button>
-        </div>
+      <section class="setup-stats">
+        <button
+          type="button"
+          class="explain"
+          aria-label={ui('setup.explain')}
+          aria-expanded={explaining}
+          onClick={() => explain(!explaining)}
+        >
+          <span class="info">i</span>
+        </button>
+        <dl class="six">
+          {STATS.map((stat) => {
+            const added = stats[stat] - preparation.stats[stat];
+            const grown = before && preparation.stats[stat] > before[stat];
+            return (
+              <div key={stat} class={`${added ? 'from-items' : ''}${grown ? ' grown' : ''}`}>
+                <dt>
+                  <Icon name={stat} />
+                  <span>{ui(`stats.${stat}`)}</span>
+                </dt>
+                <dd>
+                  <output>{stats[stat]}</output>
+                  {added > 0 && <small>+{added}</small>}
+                </dd>
+              </div>
+            );
+          })}
+        </dl>
         {explaining && (
           <dl class="stat-help">
             {STATS.map((stat) => (
@@ -139,24 +120,10 @@ export function SetupScreen(props: Props) {
             ))}
           </dl>
         )}
-        <ul class="tiles">
-          {STATS.map((stat) => (
-            <StatTile
-              key={stat}
-              stat={stat}
-              value={stats[stat]}
-              placed={points[stat] ?? 0}
-              most={mostPoints(level, stat)}
-              canAdd={canAddPoint(level, points, stat)}
-              gains={duel ? statGains(episode, duel, preparation, stat) : { points: 0, items: 0 }}
-              effect={ui(`setup.effect.${stat}`, { ability })}
-              onPlace={(wanted) => place(stat, wanted)}
-            />
-          ))}
-        </ul>
       </section>
 
       <div class="setup-gear">
+        {onMap && <MapButton mythology={greece} onOpen={onMap} />}
         <Slots episode={episode} preparation={preparation} onChange={onChange} />
         <fieldset class="difficulties" disabled={resuming}>
           <legend class="hidden">{ui('setup.recommended')}</legend>
@@ -189,14 +156,20 @@ export function SetupScreen(props: Props) {
       </div>
 
       <div class="setup-begin">
-        <button type="button" class="choice main" onClick={() => (left ? warn(true) : onBegin())}>
-          {resuming
-            ? ui('setup.resume')
-            : ui('setup.begin', { power: thousands(power(profile, level, points, worn)) })}
+        <button type="button" class="choice main" onClick={onBegin}>
+          {resuming ? (
+            ui('setup.resume')
+          ) : (
+            <>
+              {ui('setup.begin')}{' '}
+              <small>
+                {ui('setup.power', { power: thousands(power(profile, level, lit, worn)) })}
+              </small>
+            </>
+          )}
         </button>
       </div>
       {reading && <PowerPage hero={episode.hero} onClose={() => read(false)} />}
-      {warning && <UnusedSheet points={left} onStay={() => warn(false)} onBegin={onBegin} />}
     </main>
   );
 }
@@ -212,8 +185,8 @@ function Banner({ hero }: { hero: string }) {
       </svg>
       <svg
         class="banner-hero"
-        viewBox="30 56 260 274"
-        preserveAspectRatio="xMidYMax meet"
+        viewBox="30 40 260 300"
+        preserveAspectRatio="xMaxYMax meet"
         aria-hidden="true"
       >
         {Hero && <Hero expression="determined" />}

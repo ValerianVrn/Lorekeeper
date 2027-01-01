@@ -1,10 +1,10 @@
 # Heroes of Greece. One profile (spec.md, section 3.1) and one ability each, the same in all their episodes.
 # `power` is the page that explains the ability: the place behind the hero, and the icon of when to use it
 theseus:
-  profile: balanced
+  profile: bold
   ability: juste-retour
   power: { place: wood-road, when: big-blow }
 perseus:
-  profile: balanced
+  profile: winged
   ability: winged-sandals
   power: { place: nymph-garden, when: big-blow }

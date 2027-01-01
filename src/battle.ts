@@ -1,15 +1,24 @@
 // Puts together what a duel needs: the player's hero, the episode's numbers, and earlier choices.
 import type { Duel } from '../content/schema.ts';
 import type { LoadedBattle, Mythology } from './content.ts';
-import { type Difficulty, RETRY_HEALTH, type TechniqueId } from './rules/constants.ts';
+import {
+  type ConstellationAbility,
+  type Difficulty,
+  RETRY_HEALTH,
+  type Stats,
+  type TechniqueId,
+} from './rules/constants.ts';
 import type { DuelEffect, DuelSetup } from './rules/duel.ts';
-import { heroStats, opponentLevel, opponentStats, type Points } from './rules/stats.ts';
+import { opponentLevel, opponentStats, wear } from './rules/stats.ts';
 
 /** What the player brings to an episode */
 export interface Preparation {
   level: number;
   difficulty: Difficulty;
-  points: Points;
+  /** The hero without items: the level, and the stars lit when the run began */
+  stats: Stats;
+  /** Of the constellations that were whole then */
+  abilities: readonly ConstellationAbility[];
   /** Ids of the items worn, then of the consumables carried */
   items: readonly string[];
   consumables: readonly string[];
@@ -35,13 +44,13 @@ export function duelSetup(
     techniques?: readonly TechniqueId[];
   },
 ): DuelSetup {
-  const { level, difficulty, points, items, consumables } = preparation;
+  const { level, difficulty, stats, items, consumables } = preparation;
   const hero = pick(mythology.heroes, episode.hero);
   const opponent = pick(mythology.opponents, duel.opponent);
   const worn = items.map((id) => pick(mythology.items, id));
   const retry = Math.min(RETRY_HEALTH.most, RETRY_HEALTH.perDefeat * (extra.defeats ?? 0));
   return {
-    stats: heroStats(hero.profile, level, points, worn),
+    stats: wear(stats, level, worn),
     ability: hero.ability,
     opponent: opponentStats(
       opponent,

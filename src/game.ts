@@ -4,10 +4,11 @@ import type { LoadedBattle, LoadedEpisode, LoadedStory, Mythology } from './cont
 import {
   CLUES,
   CONSUMABLES_PER_RUN,
+  type ConstellationAbility,
   DIFFICULTIES,
   type Difficulty,
   MOST_OWNED,
-  POINTS_PER_LEVEL,
+  STARS_PER_LEVEL,
   STATS,
   type Stat,
   TECHNIQUES_PER_DUEL,
@@ -25,15 +26,24 @@ import {
   type Wins,
   winXp,
 } from './rules/progress.ts';
-import { itemSlots, placedPoints, pointsAt, profileStat, startingLevel } from './rules/stats.ts';
+import { abilitiesOf, light, starStats, unlight, waitingStars } from './rules/stars.ts';
+import { heroStats, itemSlots, profileStat, startingLevel } from './rules/stats.ts';
 import { answered, type Run } from './run.ts';
-import type { Outfit, PreparedRun, Save, SavedRun } from './save/save.ts';
+import { newWorld, type PreparedRun, type Save, type SavedRun, type World } from './save/save.ts';
 import { cycleCards, isFinished } from './unlocks.ts';
 
 const without = <Entry>(table: Record<string, Entry>, id: string) => {
   const { [id]: _, ...others } = table;
   return others;
 };
+
+/** What the player has in a mythology: nothing yet, before its first tale */
+export const worldOf = (save: Pick<Save, 'worlds'>, { id }: Pick<Mythology, 'id'>): World =>
+  save.worlds[id] ?? newWorld();
+const inWorld = (save: Save, { id }: Pick<Mythology, 'id'>, change: Partial<World>): Save => ({
+  ...save,
+  worlds: { ...save.worlds, [id]: { ...worldOf(save, { id }), ...change } },
+});
 
 export const winsOf = (save: Save, episode: string): Wins => save.wins[episode] ?? {};
 
@@ -53,49 +63,126 @@ export const suits = ({ items }: Pick<Mythology, 'items'>, id: string, hero: str
   return Boolean(item) && (!item?.heroes || item.heroes.includes(hero));
 };
 
-/** Other tales finished, battle or story, in any mythology and any difficulty */
-const otherTales = (save: Save, episode: string) =>
-  [...new Set([...Object.keys(save.wins), ...Object.keys(save.stories)])].filter(
-    (id) => id !== episode && isFinished(save, id),
-  ).length;
+type Tales = Pick<Mythology, 'id' | 'cycles'>;
+
+/** Other tales of the same mythology finished, battle or story, at any difficulty */
+const otherTales = (save: Save, { cycles }: Tales, episode: string) =>
+  cycles
+    .flatMap(({ episodes }) => episodes)
+    .filter(({ id }) => id !== episode && isFinished(save, id)).length;
 
 /** The level of a difficulty: fixed by its first win, or the one it would have if the tale started now */
-export const levelOf = (save: Save, episode: string, difficulty: Difficulty): number =>
+export const levelOf = (
+  save: Save,
+  mythology: Tales,
+  episode: string,
+  difficulty: Difficulty,
+): number =>
   save.levels[episode]?.[difficulty] ??
-  startingLevel(otherTales(save, episode), difficulty, save.level);
+  startingLevel(otherTales(save, mythology, episode), difficulty, worldOf(save, mythology).level);
 
 /** The hardest difficulty that is open and suits the player's level */
-export function suggestedDifficulty(save: Save, { id }: Pick<LoadedBattle, 'id'>): Difficulty {
+export function suggestedDifficulty(
+  save: Save,
+  mythology: Tales,
+  { id }: Pick<LoadedBattle, 'id'>,
+): Difficulty {
   const wins = winsOf(save, id);
+  const { level } = worldOf(save, mythology);
   const ready = DIFFICULTIES.filter(
-    (difficulty) => isOpen(wins, difficulty) && levelOf(save, id, difficulty) <= save.level,
+    (difficulty) => isOpen(wins, difficulty) && levelOf(save, mythology, id, difficulty) <= level,
   );
   return ready.at(-1) ?? 'easy';
+}
+
+/** The constellations whose tale is finished */
+export const openConstellations = (
+  save: Pick<Save, 'wins' | 'stories'>,
+  { constellations }: Pick<Mythology, 'constellations'>,
+) => constellations.filter(({ tale }) => isFinished(save, tale));
+
+/** The map is there from the first finished tale on */
+export const hasMap = (save: Save, { cycles }: Pick<Mythology, 'cycles'>) =>
+  cycles.some(({ episodes }) => episodes.some(({ id }) => isFinished(save, id)));
+
+export const starsWaiting = (save: Save, mythology: Pick<Mythology, 'id'>) => {
+  const { level, stars } = worldOf(save, mythology);
+  return waitingStars(level, stars);
+};
+
+/** A star that waits is lit, if its constellation is open and it touches a lit one */
+export function lightStar(
+  save: Save,
+  mythology: Pick<Mythology, 'id' | 'constellations'>,
+  constellation: string,
+  place: number,
+): Save {
+  const found = openConstellations(save, mythology).find(({ id }) => id === constellation);
+  if (!found || starsWaiting(save, mythology) === 0) return save;
+  const { stars } = worldOf(save, mythology);
+  const lit = light(found, stars, place);
+  return lit === stars ? save : inWorld(save, mythology, { stars: lit });
+}
+
+/** The last star lit in this constellation waits again */
+export const takeBackStar = (
+  save: Save,
+  mythology: Pick<Mythology, 'id'>,
+  constellation: string,
+): Save =>
+  inWorld(save, mythology, {
+    stars: unlight({ id: constellation }, worldOf(save, mythology).stars),
+  });
+
+export const seeMap = (save: Save, mythology: Pick<Mythology, 'id'>): Save =>
+  worldOf(save, mythology).mapSeen ? save : inWorld(save, mythology, { mapSeen: true });
+
+/** Those that already work. The others say « Bientôt » on the map, whole or not */
+export const READY_ABILITIES: readonly ConstellationAbility[] = [];
+
+/**
+ * The hero as they are now, with the stars lit since. What is worn too is checked again: a slot can be
+ * gone. Only before a run: one that has begun keeps what it began with
+ */
+export function readied(
+  save: Save,
+  mythology: Pick<Mythology, 'id' | 'heroes' | 'constellations'>,
+  { hero }: Pick<LoadedBattle, 'hero'>,
+  preparation: Pick<Preparation, 'difficulty' | 'items' | 'consumables'>,
+): Preparation {
+  const { level, stars } = worldOf(save, mythology);
+  const { heroes, constellations } = mythology;
+  const abilities = abilitiesOf(constellations, stars).filter((id) => READY_ABILITIES.includes(id));
+  return {
+    ...preparation,
+    level,
+    stats: heroStats(heroes[hero]?.profile ?? 'balanced', level, starStats(constellations, stars)),
+    abilities,
+    items: preparation.items.slice(0, itemSlots(level, abilities)),
+  };
 }
 
 /** What this hero wore last, as far as the player still can */
 export function preparationFor(
   save: Save,
-  mythology: Pick<Mythology, 'items'>,
+  mythology: Mythology,
   episode: LoadedBattle,
 ): Preparation {
-  const { level } = save;
-  const last: Outfit = save.outfits[episode.hero] ?? { points: {}, items: [], consumables: [] };
-  const left = { ...save.consumables };
-  return {
-    level,
-    difficulty: suggestedDifficulty(save, episode),
-    points: placedPoints(last.points) > pointsAt(level) ? {} : last.points,
-    items: last.items
-      .filter((id) => save.items.includes(id) && suits(mythology, id, episode.hero))
-      .slice(0, itemSlots(level)),
+  const world = worldOf(save, mythology);
+  const last = save.outfits[episode.hero] ?? { items: [], consumables: [] };
+  const left = { ...world.consumables };
+  return readied(save, mythology, episode, {
+    difficulty: suggestedDifficulty(save, mythology, episode),
+    items: last.items.filter(
+      (id) => world.items.includes(id) && suits(mythology, id, episode.hero),
+    ),
     consumables: last.consumables
       .filter((id) => {
         left[id] = (left[id] ?? 0) - 1;
         return left[id] >= 0;
       })
       .slice(0, CONSUMABLES_PER_RUN),
-  };
+  });
 }
 
 export const keepRun = (save: Save, episode: string, saved: SavedRun): Save => ({
@@ -108,23 +195,20 @@ export const dropRun = (save: Save, episode: string): Save => ({
 });
 
 /** The hero will find the same outfit next time */
-export function keepOutfit(
-  save: Save,
-  hero: string,
-  { points, items, consumables }: Preparation,
-): Save {
-  const outfit = { points, items: [...items], consumables: [...consumables] };
+export function keepOutfit(save: Save, hero: string, { items, consumables }: Preparation): Save {
+  const outfit = { items: [...items], consumables: [...consumables] };
   return { ...save, outfits: { ...save.outfits, [hero]: outfit } };
 }
 
 /** Consumables leave the stock when the duel that used them is over for good: a retry gives them back */
 export function spend(
   save: Save,
+  mythology: Pick<Mythology, 'id'>,
   saved: PreparedRun,
   left: readonly string[],
 ): [Save, PreparedRun] {
   const remaining = [...left];
-  const consumables = { ...save.consumables };
+  const consumables = { ...worldOf(save, mythology).consumables };
   const kept = saved.preparation.consumables.filter((id) => {
     const index = remaining.indexOf(id);
     if (index >= 0) {
@@ -135,7 +219,7 @@ export function spend(
     return false;
   });
   return [
-    { ...save, consumables },
+    inWorld(save, mythology, { consumables }),
     { ...saved, preparation: { ...saved.preparation, consumables: kept } },
   ];
 }
@@ -166,10 +250,12 @@ export interface Rewards {
   reasons: XpReason[];
   before: Progress;
   after: Progress;
-  /** What the hero gained by rising in level, before points and items */
+  /** What the hero gained by rising in level, before stars and items */
   stats: { stat: Stat; before: number; after: number }[];
-  /** New points to place */
-  points: number;
+  /** New stars to light */
+  stars: number;
+  /** Opened on the map by this tale */
+  constellation?: string;
   cards: string[];
   item?: string;
   /** Learned by finishing a story episode */
@@ -212,52 +298,74 @@ export const techniquesOf = (episode: LoadedEpisode): TechniqueId[] => {
   );
 };
 
+/** Techniques taken into a duel */
+export const techniqueSlots = (_abilities: readonly ConstellationAbility[] = []) =>
+  TECHNIQUES_PER_DUEL;
+
 /** Kept whatever happens next. It fills a free place by itself */
-export function learn(save: Save, technique: TechniqueId | undefined): Save {
-  const { techniques } = save;
+export function learn(
+  save: Save,
+  mythology: Pick<Mythology, 'id'>,
+  technique: TechniqueId | undefined,
+): Save {
+  const { techniques } = worldOf(save, mythology);
   if (!technique || techniques.learned.includes(technique)) return save;
-  const { learned, taken } = techniques;
-  return {
-    ...save,
-    techniques: {
-      ...techniques,
-      learned: [...learned, technique],
-      taken: taken.length < TECHNIQUES_PER_DUEL ? [...taken, technique] : taken,
-    },
-  };
+  return inWorld(save, mythology, {
+    techniques: { ...techniques, learned: [...techniques.learned, technique] },
+  });
 }
 
+/** Those of the next duel: the ones chosen last, then the first learned while there is room */
+export const takenTechniques = (
+  { techniques: { learned, taken } }: Pick<World, 'techniques'>,
+  abilities: readonly ConstellationAbility[] = [],
+): TechniqueId[] => unique([...taken, ...learned]).slice(0, techniqueSlots(abilities));
+
 /** Those that could take the place of another */
-export const otherTechniques = ({ techniques: { learned, taken } }: Save) =>
-  learned.filter((id) => !taken.includes(id));
+export const otherTechniques = (
+  world: Pick<World, 'techniques'>,
+  abilities: readonly ConstellationAbility[] = [],
+) => {
+  const taken = takenTechniques(world, abilities);
+  return world.techniques.learned.filter((id) => !taken.includes(id));
+};
 
 /** One takes the place of another, for this duel and the next ones */
-export const swap = (save: Save, out: TechniqueId, technique: TechniqueId): Save =>
-  otherTechniques(save).includes(technique)
-    ? {
-        ...save,
-        techniques: {
-          ...save.techniques,
-          taken: save.techniques.taken.map((id) => (id === out ? technique : id)),
-        },
-      }
-    : save;
+export function swap(
+  save: Save,
+  mythology: Pick<Mythology, 'id'>,
+  [out, technique]: [TechniqueId, TechniqueId],
+  abilities: readonly ConstellationAbility[] = [],
+): Save {
+  const world = worldOf(save, mythology);
+  if (!otherTechniques(world, abilities).includes(technique)) return save;
+  const taken = takenTechniques(world, abilities).map((id) => (id === out ? technique : id));
+  return inWorld(save, mythology, { techniques: { ...world.techniques, taken } });
+}
 
-export const tryOn = (save: Save, opponent: string, technique: TechniqueId): Save => ({
-  ...save,
-  techniques: {
-    ...save.techniques,
-    tried: {
-      ...save.techniques.tried,
-      [opponent]: unique([...(save.techniques.tried[opponent] ?? []), technique]),
-    },
-  },
-});
+export function tryOn(
+  save: Save,
+  mythology: Pick<Mythology, 'id'>,
+  opponent: string,
+  technique: TechniqueId,
+): Save {
+  const { techniques } = worldOf(save, mythology);
+  const known = techniques.tried[opponent] ?? [];
+  const tried = { ...techniques.tried, [opponent]: unique([...known, technique]) };
+  return inWorld(save, mythology, { techniques: { ...techniques, tried } });
+}
 
-export const meet = (save: Save, opponent: string): Save => ({
-  ...save,
-  techniques: { ...save.techniques, met: unique([...save.techniques.met, opponent]) },
-});
+export function meet(save: Save, mythology: Pick<Mythology, 'id'>, opponent: string): Save {
+  const { techniques } = worldOf(save, mythology);
+  const met = unique([...techniques.met, opponent]);
+  return inWorld(save, mythology, { techniques: { ...techniques, met } });
+}
+
+/** The constellation that a tale opens, the first time it is finished */
+function opens(save: Save, { constellations }: Mythology, { id }: LoadedEpisode) {
+  const found = constellations.find(({ tale }) => tale === id);
+  return found && !isFinished(save, id) ? { constellation: found.id } : {};
+}
 
 /** Everything a finished battle episode gives, in one step: closing the game on the next screen loses nothing */
 export function finishRun(
@@ -267,11 +375,12 @@ export function finishRun(
   { run, preparation, level: recommended }: PreparedRun,
 ): [Save, Rewards] {
   const { difficulty } = preparation;
+  const world = worldOf(save, mythology);
   const wins = winsOf(save, episode.id);
   const earlierWins = wins[difficulty] ?? 0;
-  const before = { level: save.level, xp: save.xp };
+  const before = { level: world.level, xp: world.xp };
   const reasons: XpReason[] = [
-    { xp: winXp(difficulty, { earlierWins, levelsAbove: save.level - recommended }) },
+    { xp: winXp(difficulty, { earlierWins, levelsAbove: world.level - recommended }) },
     ...answered(episode, run)
       .filter(({ choice }) => choice.noticed)
       .map(({ scene, choice }) => ({
@@ -283,7 +392,6 @@ export function finishRun(
 
   const played: Save = {
     ...dropRun(save, episode.id),
-    ...after,
     wins: { ...save.wins, [episode.id]: { ...wins, [difficulty]: earlierWins + 1 } },
     // The first win fixes the level for good
     levels: {
@@ -295,16 +403,16 @@ export function finishRun(
   const cards = earned.filter((id) => !save.cards.includes(id));
   const first = earlierWins === 0;
   const item = episode.items[difficulty];
-  const isNew = first && !save.items.includes(item);
+  const isNew = first && !world.items.includes(item);
   const next = nextDifficulty(difficulty);
   const profile = mythology.heroes[episode.hero]?.profile ?? 'balanced';
   return [
-    {
-      ...played,
-      cards: [...save.cards, ...cards],
-      items: isNew ? [...save.items, item] : save.items,
-      gifts: save.gifts + (first ? 0 : 1),
-    },
+    inWorld({ ...played, cards: [...save.cards, ...cards] }, mythology, {
+      ...after,
+      items: isNew ? [...world.items, item] : world.items,
+      gifts: world.gifts + (first ? 0 : 1),
+      lethe: world.lethe + (first && difficulty === 'hard' ? 1 : 0),
+    }),
     {
       difficulty,
       replayed: !first,
@@ -316,7 +424,8 @@ export function finishRun(
         before: profileStat(profile, before.level, stat),
         after: profileStat(profile, after.level, stat),
       })).filter((gain) => gain.after > gain.before),
-      points: POINTS_PER_LEVEL * (after.level - before.level),
+      stars: STARS_PER_LEVEL * (after.level - before.level),
+      ...opens(save, mythology, episode),
       cards,
       ...(isNew && { item }),
       ...(first && next && { opened: next }),
@@ -347,26 +456,29 @@ export function finishStory(
     ...(gains.finished ? [{ xp: gains.finished }] : []),
     ...(gains.clues ? [{ xp: gains.clues, clues: found }] : []),
   ];
-  const before = { level: save.level, xp: save.xp };
+  const world = worldOf(save, mythology);
+  const before = { level: world.level, xp: world.xp };
   const after = addReasons(before, reasons);
   const played: Save = {
     ...dropRun(save, episode.id),
-    ...after,
     stories: { ...save.stories, [episode.id]: reached },
   };
   const earned = [...cardsWon(episode, run), ...cycleCards(played, mythology)];
   const cards = earned.filter((id) => !save.cards.includes(id));
   const { item } = episode;
   const { technique } = episode;
-  const learns = technique && !save.techniques.learned.includes(technique);
-  const wins = item && reached.clues.length === CLUES && !save.items.includes(item);
+  const learns = technique && !world.techniques.learned.includes(technique);
+  const wins = item && reached.clues.length === CLUES && !world.items.includes(item);
   return [
-    {
-      ...learn(played, technique),
-      cards: [...save.cards, ...cards],
-      items: wins ? [...save.items, item] : save.items,
-      gifts: save.gifts + gains.gifts,
-    },
+    inWorld(
+      learn({ ...played, cards: [...save.cards, ...cards] }, mythology, technique),
+      mythology,
+      {
+        ...after,
+        items: wins ? [...world.items, item] : world.items,
+        gifts: world.gifts + gains.gifts,
+      },
+    ),
     {
       clues: { before: known.clues.length, now: reached.clues.length },
       replayed: known.finished > 0,
@@ -375,7 +487,8 @@ export function finishStory(
       after,
       // They belong to a hero who fights
       stats: [],
-      points: POINTS_PER_LEVEL * (after.level - before.level),
+      stars: STARS_PER_LEVEL * (after.level - before.level),
+      ...opens(save, mythology, episode),
       cards,
       ...(wins && { item }),
       ...(learns && { technique }),
@@ -384,14 +497,14 @@ export function finishStory(
   ];
 }
 
-export const canTakeGift = ({ gifts, consumables }: Save, id: string) =>
+export const canTakeGift = ({ gifts, consumables }: World, id: string) =>
   gifts > 0 && (consumables[id] ?? 0) < MOST_OWNED;
 
-export const takeGift = (save: Save, id: string): Save =>
-  canTakeGift(save, id)
-    ? {
-        ...save,
-        gifts: save.gifts - 1,
-        consumables: { ...save.consumables, [id]: (save.consumables[id] ?? 0) + 1 },
-      }
-    : save;
+export function takeGift(save: Save, mythology: Pick<Mythology, 'id'>, id: string): Save {
+  const world = worldOf(save, mythology);
+  if (!canTakeGift(world, id)) return save;
+  return inWorld(save, mythology, {
+    gifts: world.gifts - 1,
+    consumables: { ...world.consumables, [id]: (world.consumables[id] ?? 0) + 1 },
+  });
+}

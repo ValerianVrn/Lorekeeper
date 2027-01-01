@@ -49,13 +49,13 @@ test('in Easy, a defeat leaves every way open, with a little more health', async
   await speedUp(page);
   await begin(page, 1);
   await toDuel(page);
-  await expectFullHealth(page, 150);
+  await expectFullHealth(page, 165);
   await lose(page);
   await expect(choices(page)).toHaveText([/Reprendre/, /Changer/, /dernier choix/]);
   await expectGoodScreen(page);
 
   await press(page, 'Reprendre le duel');
-  await expectFullHealth(page, 165);
+  await expectFullHealth(page, 182);
   await lose(page);
   await press(page, 'Revenir au dernier choix');
   await expect(page.getByRole('heading', { name: 'Dans le Labyrinthe' })).toBeFocused();
@@ -68,9 +68,10 @@ test('in Easy, the setup can change after a defeat, but not the difficulty', asy
   await lose(page);
   await press(page, 'Changer la préparation');
   await expect(page.getByRole('button', { name: /^Moyen/ })).toBeDisabled();
-  await press(page, 'Ajouter un point en Vie');
+  // The run keeps its stars: none can be lit before it ends
+  await expect(page.locator('.map-button')).toHaveCount(0);
   await leaveSetup(page, 'Reprendre le duel');
-  await expectFullHealth(page, 171);
+  await expectFullHealth(page, 182);
 });
 
 test('in Medium, the duel starts again as it was, or the tale does', async ({ page }) => {
@@ -80,7 +81,7 @@ test('in Medium, the duel starts again as it was, or the tale does', async ({ pa
   await lose(page);
   await expect(choices(page)).toHaveText([/Reprendre/, /Recommencer/]);
   await press(page, 'Reprendre le duel');
-  await expectFullHealth(page, 225);
+  await expectFullHealth(page, 255);
   await lose(page);
   await press(page, 'Recommencer le conte');
   await expect(page.getByRole('button', { name: 'Commencer' })).toBeVisible();

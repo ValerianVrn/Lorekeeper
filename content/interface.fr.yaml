@@ -53,8 +53,14 @@ guide:
     cunning: { name: Ruse, text: L’attaque qui suit une ruse est plus forte }
     divine: { name: Divin, text: Le pouvoir du héros est plus puissant }
     speed: { name: Vitesse, text: Le tour du héros revient plus vite }
-    points: { name: Points, text: "Cinq par niveau, à déplacer avant chaque conte" }
-    undo: { name: Retirer, text: Reprend tous les points placés }
+    star:
+      { name: Étoile, text: "Deux par niveau. Une étoile allumée le reste, et augmente une force" }
+    constellation:
+      {
+        name: Constellation,
+        text: "Ouverte par un conte. Ses sept étoiles allumées donnent un avantage à tous les héros",
+      }
+    undo: { name: Annuler, text: "Reprend la dernière étoile, avant de quitter la carte" }
   duel:
     tab: Duel
     life:
@@ -84,12 +90,13 @@ guide:
     path: { name: Chemin, text: Cartes gagnées par un choix }
     cup: { name: Coupe, text: Cartes gagnées en Moyen ou en Difficile }
     crown: { name: Couronne, text: Carte d’un cycle entier }
-    flask: { name: Fiole, text: Un consommable à gagner }
+    flask: { name: Fiole, text: "Un consommable, à gagner ou à choisir" }
     lock: { name: Cadenas, text: Pas encore ouvert }
     rarities: { name: Cadre d’un objet, text: "Commun, rare, unique" }
-    add: { name: Place libre, text: Un objet ou un consommable à choisir }
+    add: { name: Place libre, text: Un objet à choisir }
     pause: { name: Pause, text: "Tout s’arrête. Le conte reprendra au même endroit" }
     settings: { name: Réglages, text: "Animations, taille du texte, progression" }
+    techniques: { name: Techniques, text: "Coups appris dans les contes, à choisir avant un duel" }
     up: { name: Efficace, text: Cette technique répond à la façon de combattre de l’adversaire }
     cross: { name: Sans effet, text: Cette technique ne fait rien de plus que son coup }
     help: { name: Aide, text: Ouvre cette page }
@@ -194,7 +201,9 @@ rewards:
   clue-prize: "À {count} détails : {prize}"
   consumable: un consommable
   level: "Niveau {level}"
-  points: points
+  # Beside « +2 » and a star
+  stars: étoiles
+  constellation: Nouvelle constellation
   cards: Nouvelles cartes
   opened: Débloqué
 gifts:
@@ -223,13 +232,6 @@ difficulty:
   hard: Difficile
 setup:
   back: Retour
-  points: Points
-  points-left: "Points à placer : {points}"
-  undo: Retirer tous les points
-  add: "Ajouter un point en {stat}"
-  remove: "Retirer un point en {stat}"
-  # Shown until a first point is placed
-  slide: Glisser pour remplir
   explain: "Les caractéristiques, à quoi ça sert ?"
   slot-empty: Libre
   choose-item: Choisir un objet
@@ -241,13 +243,9 @@ setup:
   slot-locked: "niv. {level}"
   bonus: "{stat} +{value}"
   recommended: Puissance conseillée
-  begin: Commencer, puissance {power}
+  begin: Commencer
+  power: puissance {power}
   resume: Reprendre le duel
-  # Shown when points are left
-  unused: "{points} points à placer"
-  unused-one: 1 point à placer
-  place: Les placer
-  begin-anyway: Commencer quand même
   # What rare and unique items do, once in each duel
   item-effect:
     steady-trick: "Première ruse : un coup reçu ne l’affaiblit pas"
@@ -257,14 +255,6 @@ setup:
     double-trick: "Première ruse : elle sert pour deux attaques"
     last-stroke: "Adversaire presque vaincu : une attaque suffit"
     swift-aid: "Premier objet utilisé en duel : il ne prend pas de tour"
-  # What each stat changes. The screen adds how much, in percent, from the rules
-  effect:
-    health: Santé
-    strength: Dégâts
-    defense: Dégâts subis
-    cunning: Bonus de ruse
-    divine: "{ability}"
-    speed: Attente
   # Behind the « i », without numbers
   help:
     health: "Ce que le héros peut perdre en duel avant de tomber."
@@ -273,6 +263,25 @@ setup:
     cunning: "Renforce l’attaque qui suit une ruse, sauf contre une garde."
     divine: "Renforce le pouvoir : {ability}."
     speed: "Le tour du héros revient plus vite."
+# The map of a mythology's stars
+stars:
+  # Read by a screen reader, for the number beside a star
+  waiting-none: Aucune étoile à allumer
+  waiting-one: 1 étoile à allumer
+  waiting: "{count} étoiles à allumer"
+  undo: Annuler
+  whole-map: Voir toutes les constellations
+  closer: Rapprocher
+  before: Constellation précédente
+  after: Constellation suivante
+  lit: "{count} étoiles allumées sur {all}"
+  # A constellation whose tale is not finished
+  closed: Fermée
+  tale: "Conte : {tale}"
+  # Read by a screen reader: a star, then its state
+  star: "{stat} +{value}"
+  state: { lit: allumée, ready: à allumer, apart: pas encore reliée, none: aucune étoile à allumer }
+  whole: complète
 scene:
   part: Scène {part} sur {parts}
   continue: Continuer
@@ -364,7 +373,7 @@ defeat:
   more-health: Avec un peu plus de vie
   same-setup: Même préparation
   change-setup: Changer la préparation
-  points: Placer les points autrement
+  outfit: Objets et consommables
   last-choice: Revenir au dernier choix
   restart: Recommencer le conte
   new-setup: Nouvelle préparation

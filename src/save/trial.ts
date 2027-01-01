@@ -5,7 +5,7 @@ import { techniquesOf } from '../game.ts';
 import { type Difficulty, TECHNIQUES_PER_DUEL, type TechniqueId } from '../rules/constants.ts';
 import type { Wins } from '../rules/progress.ts';
 import { itemSlots, recommendedLevel, taleLevel } from '../rules/stats.ts';
-import { newSave, type Save } from './save.ts';
+import { newSave, newWorld, type Save } from './save.ts';
 import { KEY } from './storage.ts';
 
 export interface Trial {
@@ -36,7 +36,7 @@ function wonAt(level: number) {
     cards.push(...episode.cards.filter(({ kind }) => kinds.includes(kind)).map(({ id }) => id));
   }
   const techniques = {
-    ...newSave().techniques,
+    ...newWorld().techniques,
     learned,
     taken: learned.slice(0, TECHNIQUES_PER_DUEL),
   };
@@ -47,25 +47,26 @@ function wonAt(level: number) {
 export function trialFrom(address: string): Trial | undefined {
   const level = Number(new URLSearchParams(address).get('niveau'));
   if (!Number.isInteger(level) || level < 1 || level > 60) return undefined;
-  const won = wonAt(level);
-  const started = won.items.length > 0;
+  const { wins, levels, cards, items, techniques } = wonAt(level);
+  const started = items.length > 0;
   const model = newSave();
   const worn = (hero: string) =>
-    won.items
-      .filter((id) => greece.items[id]?.heroes?.includes(hero) ?? true)
-      .slice(-itemSlots(level));
+    items.filter((id) => greece.items[id]?.heroes?.includes(hero) ?? true).slice(-itemSlots(level));
   return {
     key: `${KEY}-trial-${level}`,
     save: {
       ...model,
-      ...won,
-      level,
-      consumables: started ? { ambrosia: 2, 'maron-wine': 2, moly: 2 } : {},
+      ...{ wins, levels, cards },
+      // Their stars wait, to be lit
+      worlds: {
+        [greece.id]: {
+          ...newWorld(),
+          ...{ level, items, techniques },
+          consumables: started ? { ambrosia: 2, 'maron-wine': 2, moly: 2 } : {},
+        },
+      },
       outfits: Object.fromEntries(
-        Object.keys(greece.heroes).map((hero) => [
-          hero,
-          { points: {}, items: worn(hero), consumables: [] },
-        ]),
+        Object.keys(greece.heroes).map((hero) => [hero, { items: worn(hero), consumables: [] }]),
       ),
       settings: { ...model.settings, sensitive: true },
     },

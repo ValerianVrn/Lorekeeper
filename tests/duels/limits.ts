@@ -1,17 +1,20 @@
 // The limits of spec.md, section 3.7, and what an automated player brings to a duel. Shared by the
 // balance tests and by `npm run tune`
-import type { Battle, Duel, Episode } from '../../content/schema.ts';
+import type { Battle, Constellations, Duel, Episode } from '../../content/schema.ts';
 import {
+  type ConstellationAbility,
   type Difficulty,
-  MAX_SPEED_POINTS,
-  STATS,
+  type Profile,
   type Stat,
+  type Stats,
   TECHNIQUE_IDS,
   type TechniqueId,
 } from '../../src/rules/constants.ts';
 import type { DuelEffect } from '../../src/rules/duel.ts';
-import { mostPoints, type Points, pointsAt } from '../../src/rules/stats.ts';
+import { type Lit, litCount, starStats, starsAt } from '../../src/rules/stars.ts';
+import { heroStats, taleLevel } from '../../src/rules/stats.ts';
 import { attackOnly, careful, distracted } from './players.ts';
+import { lightEvenly, lightFirst, openMap } from './stars.ts';
 
 export const LIMITS = {
   easy: { careful: [95, 100], distracted: [60, 95], attackOnly: [0, 80] },
@@ -43,29 +46,52 @@ export const expectedItems = ({
   medium: [easy],
   hard: [easy, medium],
 });
-const ORDER: Stat[] = [
-  'strength',
-  'defense',
-  ...STATS.filter((stat) => stat !== 'strength' && stat !== 'defense'),
-];
 
-/** One point in each stat in turn, starting with the most obvious. Vitesse stops at its limit */
-export function spreadPoints(count: number, among: readonly Stat[] = ORDER): Points {
-  const points: Points = {};
-  for (let left = count, index = 0; left > 0; index++) {
-    const stat = among[index % among.length] as Stat;
-    if (stat === 'speed' && (points.speed ?? 0) >= MAX_SPEED_POINTS) continue;
-    points[stat] = (points[stat] ?? 0) + 1;
-    left--;
-  }
-  return points;
+/** Other tales finished, the fewest that give this tale level. Greece has 48 others at most */
+export function othersAt(tale: number): number {
+  let others = 0;
+  while (taleLevel(others) < tale && others < 48) others++;
+  return others;
 }
 
-/** As many points as allowed in one stat, the others spread out */
-export function oneStat(level: number, stat: Stat): Points {
-  const most = Math.min(pointsAt(level), mostPoints(level, stat));
-  const others = ORDER.filter((other) => other !== stat);
-  return { ...spreadPoints(pointsAt(level) - most, others), [stat]: most };
+type Sky = Parameters<typeof openMap>[0];
+/** Who plays a duel: a hero at some level, who has met the tale after some others */
+export interface Who {
+  profile: Profile;
+  tale: string;
+  level: number;
+  /** The tale level of the run, and its difficulty: from Medium, the tale has been finished once */
+  taleLevel: number;
+  /** Tales that must be finished to reach this one, whatever its level */
+  before: number;
+  difficulty: Difficulty;
+  /** Lights the stars of this stat first. Evenly when left out */
+  first?: Stat | undefined;
+  /** Makes the constellations of these abilities whole first */
+  whole?: readonly ConstellationAbility[];
+}
+
+/** The stars lit by an automated player, as far as the map is open */
+export function starsOf(sky: Sky, who: Who): { map: Constellations; lit: Lit } {
+  const won = who.difficulty !== 'easy';
+  const others = Math.max(who.before, othersAt(who.taleLevel));
+  const map = openMap(sky, others, { tale: who.tale, won });
+  const wanted = sky.constellations.filter(
+    ({ ability }) => ability && who.whole?.includes(ability),
+  );
+  // A player can have finished its tale before, whatever the order of the list
+  const open = [...map, ...wanted.filter((each) => !map.includes(each))];
+  const count = starsAt(who.level);
+  if (who.first) return { map: open, lit: lightFirst(open, count, who.first) };
+  let lit = lightEvenly(wanted, Math.min(count, 7 * wanted.length));
+  lit = lightEvenly(open, count - litCount(lit), lit);
+  return { map: open, lit };
+}
+
+/** The hero without items, as the game counts them */
+export function statsOf(sky: Sky, who: Who): Stats {
+  const { map, lit } = starsOf(sky, who);
+  return heroStats(who.profile, who.level, starStats(map, lit));
 }
 
 /** What the player may have answered since the last duel, one entry for each path */

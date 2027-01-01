@@ -11,6 +11,7 @@ import {
 import { DIFFICULTIES, type Difficulty } from '../../src/rules/constants.ts';
 import { startRun } from '../../src/run.ts';
 import { newSave, type Save } from '../../src/save/save.ts';
+import { player } from '../player.ts';
 
 const tale = (id: string) => {
   const episode = greece.episodes.find((each) => each.id === id);
@@ -26,12 +27,12 @@ const orpheus = greece.episodes.find(({ kind }) => kind === 'story');
 if (orpheus?.kind !== 'story') throw new Error('No story');
 
 const levels = (save: Save, { id }: { id: string }) =>
-  DIFFICULTIES.map((difficulty) => levelOf(save, id, difficulty));
+  DIFFICULTIES.map((difficulty) => levelOf(save, greece, id, difficulty));
 const win = (save: Save, episode: typeof road, difficulty: Difficulty, level?: number) =>
   finishRun(save, greece, episode, {
     run: startRun(episode),
     preparation: { ...preparationFor(save, greece, episode), difficulty },
-    level: level ?? levelOf(save, episode.id, difficulty),
+    level: level ?? levelOf(save, greece, episode.id, difficulty),
   })[0];
 
 test('any tale can be the first one: 1, then 3 and 8 more', () => {
@@ -40,7 +41,7 @@ test('any tale can be the first one: 1, then 3 and 8 more', () => {
 });
 
 test('other tales finished raise it, battle or story, once each', () => {
-  const strong = { ...newSave(), level: 20 };
+  const strong = player({ level: 20 });
   const one = win(strong, road, 'easy');
   expect(levels(one, medusa)).toEqual([3, 6, 11]);
   // Playing one again, or harder, does not count twice
@@ -50,18 +51,20 @@ test('other tales finished raise it, battle or story, once each', () => {
   expect(levels(two, medusa)).toEqual([4, 7, 12]);
   const [same] = finishStory(two, greece, orpheus, startRun(orpheus));
   expect(levels(same, medusa)).toEqual([4, 7, 12]);
-  // A tale of another mythology counts as much
+  // A tale of another mythology counts for nothing here (ADR 0013)
   const norse = { ...two, wins: { ...two.wins, 'thor-fishing': { easy: 1 } } };
-  expect(levels(norse, medusa)).toEqual([5, 8, 13]);
+  expect(levels(norse, medusa)).toEqual([4, 7, 12]);
 });
 
 test('Easy is never above the player, the others can be', () => {
-  const wins = Object.fromEntries(['a', 'b', 'c', 'd'].map((id) => [id, { easy: 1 }]));
-  expect(levels({ ...newSave(), level: 2, wins }, road)).toEqual([2, 9, 14]);
+  const wins = Object.fromEntries(
+    ['medusa', 'andromeda', 'echo', 'midas'].map((id) => [id, { easy: 1 }]),
+  );
+  expect(levels(player({ level: 2 }, { wins }), road)).toEqual([2, 9, 14]);
 });
 
 test('the first win fixes the level of its difficulty for good, and the others go on', () => {
-  const start = { ...newSave(), level: 20 };
+  const start = player({ level: 20 });
   const won = win(win(start, road, 'easy'), minotaur, 'easy');
   expect(won.levels).toEqual({ 'road-to-athens': { easy: 1 }, 'theseus-minotaur': { easy: 3 } });
   expect(levels(won, road)).toEqual([1, 6, 11]);
@@ -71,16 +74,16 @@ test('the first win fixes the level of its difficulty for good, and the others g
 });
 
 test('a win fixes the level the run began with, whatever was finished since', () => {
-  const begun = levelOf(newSave(), road.id, 'easy');
-  const [since] = finishStory({ ...newSave(), level: 9 }, greece, orpheus, startRun(orpheus));
-  expect(levelOf(since, road.id, 'easy')).toBe(3);
+  const begun = levelOf(newSave(), greece, road.id, 'easy');
+  const [since] = finishStory(player({ level: 9 }), greece, orpheus, startRun(orpheus));
+  expect(levelOf(since, greece, road.id, 'easy')).toBe(3);
   expect(win(since, road, 'easy', begun).levels[road.id]).toEqual({ easy: 1 });
 });
 
 test('the suggested difficulty is the hardest one open that suits the player', () => {
   const wins = { [road.id]: { easy: 1, medium: 1 } };
   const at = (level: number, more = {}) =>
-    suggestedDifficulty({ ...newSave(), level, wins: { ...wins, ...more } }, road);
+    suggestedDifficulty(player({ level }, { wins: { ...wins, ...more } }), greece, road);
   expect([3, 4, 8, 9].map((level) => at(level))).toEqual(['easy', 'medium', 'medium', 'hard']);
   // The same player, once another tale is finished
   expect(at(9, { [medusa.id]: { easy: 1 } })).toBe('medium');

@@ -2,6 +2,7 @@ import { useState } from 'preact/hooks';
 import { Icon } from '../../art/icons.tsx';
 import { type CardEntry, cardsOf, cardText, howWon } from '../../cards.ts';
 import {
+  greece,
   type LoadedBattle,
   type LoadedEpisode,
   type Mythology,
@@ -194,8 +195,8 @@ function OpenCycle(props: OpenProps) {
 function NextLevel({ episode }: { episode: LoadedBattle }) {
   const { save } = useGame();
   const run = save.runs[episode.id];
-  const difficulty = run?.preparation?.difficulty ?? suggestedDifficulty(save, episode);
-  const level = run?.level ?? levelOf(save, episode.id, difficulty);
+  const difficulty = run?.preparation?.difficulty ?? suggestedDifficulty(save, greece, episode);
+  const level = run?.level ?? levelOf(save, greece, episode.id, difficulty);
   return (
     <>
       <Laurels difficulty={difficulty} silent />

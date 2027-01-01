@@ -1,0 +1,521 @@
+/* One colour for each stat, always beside its icon and its value */
+.stat-health {
+  color: #ff9a86;
+}
+.stat-strength {
+  color: #ffb866;
+}
+.stat-defense {
+  color: #b3de95;
+}
+.stat-cunning {
+  color: #dcaeff;
+}
+.stat-divine {
+  color: #fff0a6;
+}
+.stat-speed {
+  color: #97dcff;
+}
+.star-gem {
+  flex: none;
+  width: 1.15rem;
+  height: 1.15rem;
+  fill: #ffe3a0;
+  filter: drop-shadow(0 0 5px #ffc65c);
+}
+.stars-waiting {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1;
+  color: #ffd98a;
+}
+.little-stars {
+  overflow: visible;
+  fill: #8b97da;
+  stroke: #8b97da;
+}
+.little-stars path {
+  fill: none;
+}
+.little-stars circle {
+  stroke: none;
+}
+.little-stars .on {
+  fill: #ffe3a0;
+  stroke: #ffe3a0;
+}
+
+/* To the map: a piece of night, in the hero setup and on the first page */
+.map-button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  width: 100%;
+  min-height: 3rem;
+  padding: 0 1rem;
+  border: 1px solid #8b97da88;
+  border-radius: 1.5rem;
+  background: radial-gradient(ellipse at 60% -30%, #46529f, #181b3e 75%);
+  text-shadow: none;
+}
+.map-button b {
+  font: 600 1.08rem var(--display);
+  color: #e9ecff;
+}
+.map-button .little-stars {
+  width: 3.4rem;
+  height: 2.2rem;
+  margin-left: auto;
+}
+.map-button .stars-waiting {
+  min-width: 2.9rem;
+  justify-content: flex-end;
+}
+/* Never opened yet */
+.map-button.fresh {
+  border-color: #ffd98a;
+  box-shadow: 0 0 16px #8b97daaa;
+}
+@media (hover: hover) {
+  .map-button:hover {
+    background: radial-gradient(ellipse at 60% -30%, #5a69bd, #20244f 75%);
+  }
+}
+
+/* The map fills the window */
+.star-map {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  min-height: 30rem;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 34%, #262d5e, #12142f 58%, #090a1a);
+  color: #e9ecff;
+  user-select: none;
+  -webkit-user-select: none;
+}
+/* The Milky Way */
+.star-dust {
+  position: absolute;
+  inset: -10%;
+  background: radial-gradient(ellipse 26% 80% at 50% 50%, #8f9bff1f, #0000);
+  transform: rotate(38deg);
+}
+.star-figure {
+  position: absolute;
+  top: 42%;
+  left: 50%;
+  width: min(100%, 52dvh);
+  aspect-ratio: 320 / 440;
+  opacity: 0;
+  filter: grayscale(1) sepia(1) hue-rotate(190deg) saturate(1.6) brightness(0.95);
+  mask: radial-gradient(ellipse 50% 50% at 50% 50%, #000 30%, #0000 96%);
+  transform: translate(-50%, -50%);
+  transition: opacity 0.9s;
+  pointer-events: none;
+}
+.star-figure.here {
+  opacity: 0.17;
+}
+.star-figure.here.whole {
+  opacity: 0.4;
+}
+.star-sky {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  touch-action: pan-y;
+}
+.star-sky > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Lines */
+.star-lines {
+  fill: none;
+  stroke-linecap: round;
+}
+.line {
+  stroke: #8b97da;
+  stroke-width: 1.2;
+  opacity: 0.5;
+}
+.line-glow {
+  stroke: #ffc65c;
+  stroke-width: 9;
+  opacity: 0.16;
+}
+.line-light {
+  stroke: #ffe3a0;
+  stroke-width: 2.2;
+}
+.whole .line-glow {
+  stroke-width: 14;
+  opacity: 0.28;
+}
+.closed .line {
+  opacity: 0.3;
+}
+.closed-star {
+  fill: #8b97da;
+  opacity: 0.6;
+}
+
+/* Stars */
+.constellation {
+  transition: opacity 0.5s;
+}
+.constellation.away {
+  opacity: 0.18;
+  pointer-events: none;
+}
+.star {
+  cursor: default;
+  outline: none;
+}
+.star.ready {
+  cursor: pointer;
+}
+.star-hit {
+  fill: transparent;
+}
+.star:focus-visible .star-hit,
+.constellation-name:focus-visible .star-hit {
+  stroke: #fff;
+  stroke-width: 2;
+}
+.star-light,
+.star-call,
+.spark {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.star-light path {
+  fill: #fff;
+}
+.star-dot {
+  fill: #0f1230;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  opacity: 0.7;
+}
+.star.ready .star-dot {
+  fill: currentColor;
+  opacity: 1;
+}
+.star-call {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+}
+.star-gives {
+  opacity: 0.75;
+}
+.star-gives path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.star-gives text {
+  fill: currentColor;
+  stroke: #12142f;
+  stroke-width: 4;
+  paint-order: stroke;
+  font-size: 15px;
+  font-weight: 600;
+}
+[data-text="large"] .star-gives text {
+  font-size: 18px;
+}
+:is(.lit, .ready) > .star-gives {
+  opacity: 1;
+}
+.lit > .star-gives text {
+  fill: #fff;
+}
+.far .star-gives,
+.away .star-gives {
+  display: none;
+}
+.star-sky.far .star,
+.spark {
+  pointer-events: none;
+}
+.spark.ring {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+/* A light that runs is placed from the corner of the map */
+.spark:not(.ring) {
+  transform-box: view-box;
+  transform-origin: 0 0;
+}
+.constellation-name {
+  cursor: pointer;
+  outline: none;
+}
+.constellation-name text {
+  fill: #e9ecff;
+  stroke: #12142f;
+  stroke-width: 8;
+  paint-order: stroke;
+  font: 600 37px var(--display);
+  text-anchor: middle;
+}
+.constellation-name.whole text {
+  fill: #ffe3a0;
+}
+.constellation-name.closed text {
+  fill: #a3acd8;
+}
+
+/* Over the sky: the way back, the stars that wait, then the name */
+.star-bar {
+  position: absolute;
+  inset: max(0.5rem, env(safe-area-inset-top)) 0.6rem auto;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.star-bar .pill {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0 1rem 0 0.6rem;
+}
+.star-bar .pill,
+.star-bar .star-round {
+  background: #0c0e25aa;
+  color: #d5dcff;
+}
+.star-bar .stars-waiting {
+  margin: 0 0.4rem 0 auto;
+  font-size: 1.4rem;
+}
+.star-round {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+}
+.star-map .icon {
+  color: inherit;
+}
+.star-round .icon {
+  width: 1.35rem;
+  height: 1.35rem;
+}
+.star-name {
+  position: absolute;
+  inset: 3.7rem 0.5rem auto;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  text-align: center;
+  line-height: 1.15;
+  pointer-events: none;
+}
+.star-name button {
+  pointer-events: auto;
+}
+.star-name h2 {
+  margin-top: 0.35rem;
+  font-size: 1.6rem;
+  color: #f4e6c0;
+  text-shadow: 0 0 14px #ffc65c55;
+}
+.star-name p {
+  font-size: 1rem;
+  color: #b9c1ec;
+}
+.star-name .closed h2 {
+  color: #b3b6c8;
+  text-shadow: none;
+}
+
+/* What a whole constellation gives, then the six totals */
+.star-low {
+  position: relative;
+  display: grid;
+  gap: 0.6rem;
+  width: min(100%, 40rem);
+  margin: auto;
+  padding: 0.4rem 1rem max(0.8rem, env(safe-area-inset-bottom));
+}
+.star-gift {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  min-height: 3.2rem;
+  line-height: 1.15;
+  color: #b9c1ec;
+}
+.star-gift b {
+  display: block;
+  font-weight: 600;
+  color: #ffe3a0;
+}
+.star-sign {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  color: #ffd98a;
+}
+.star-sign::before {
+  content: "";
+  position: absolute;
+  inset: 15%;
+  border: 1.5px solid #ffd98a;
+  background: #1a1d42;
+  transform: rotate(45deg);
+}
+.star-sign > * {
+  position: relative;
+}
+.star-gift.whole .star-sign {
+  color: #1a1230;
+}
+.star-gift.whole .star-sign::before {
+  background: #ffc65c;
+  box-shadow: 0 0 16px #ffc65caa;
+}
+.star-gift.closed .star-sign {
+  color: #aaadc0;
+}
+.star-gift.closed .star-sign::before {
+  border-color: #7c7f96;
+  background: #17182b;
+}
+.star-gift.closed :is(b, p) {
+  color: #b3b6c8;
+}
+.star-count {
+  margin-left: auto;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.star-totals {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  margin: 0;
+  padding-top: 0.55rem;
+  border-top: 1px solid #59639f77;
+}
+.star-totals div {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-weight: 600;
+  line-height: 1.1;
+}
+.star-totals dt {
+  display: contents;
+}
+.star-totals dt span {
+  order: 2;
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: #b9c1ec;
+}
+.star-totals .icon {
+  width: 1.3rem;
+  height: 1.3rem;
+}
+.star-totals dd {
+  margin: 0;
+}
+.star-totals .none {
+  color: #9aa0bd;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .star-halo {
+    animation: twinkle 4.5s ease-in-out infinite alternate;
+  }
+  .star-call {
+    animation: star-call 2.2s ease-out infinite;
+  }
+  .star-totals .grown {
+    animation: star-grown 1.3s ease-out;
+  }
+  .map-button.fresh {
+    animation: map-fresh 2.4s ease-in-out infinite alternate;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .star-figure,
+  .constellation {
+    transition: none;
+  }
+}
+.calm :is(.star-figure, .constellation) {
+  transition: none;
+}
+@keyframes twinkle {
+  to {
+    opacity: 0.55;
+  }
+}
+@keyframes star-call {
+  from {
+    transform: scale(0.55);
+    opacity: 0.95;
+  }
+  to {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+@keyframes star-grown {
+  20% {
+    color: #fff;
+    text-shadow: 0 0 14px currentColor;
+    transform: translateY(-0.25rem) scale(1.35);
+  }
+}
+@keyframes map-fresh {
+  to {
+    box-shadow: 0 0 26px #b9c4ffdd;
+  }
+}
+
+@media (min-width: 900px) {
+  .star-name {
+    inset: 1.2rem 50% auto auto;
+    align-items: center;
+    gap: 1rem;
+    width: 30rem;
+    transform: translateX(50%);
+  }
+  .star-name h2 {
+    font-size: 2.1rem;
+  }
+  .star-bar {
+    inset: 1rem 1.2rem auto;
+  }
+  /* Fewer pixels for each unit of the map than on a phone */
+  .constellation-name text {
+    font-size: 27px;
+  }
+}
