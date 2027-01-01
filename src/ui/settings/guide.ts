@@ -1,5 +1,6 @@
 // What « Comment jouer » explains. A test checks that every icon of the game is here.
 import type { IconName, ObjectId } from '../../art/icons.tsx';
+import { TECHNIQUE_IDS } from '../../rules/constants.ts';
 
 export const GUIDE_TABS = ['stats', 'duel', 'symbols'] as const;
 export type GuideTab = (typeof GUIDE_TABS)[number];
@@ -12,6 +13,8 @@ export interface Entry {
   /** Drawn by the guide itself, as on the screens */
   /** The power of the hero of that id, with the words of its own page */
   hero?: true;
+  /** Hidden until it is learned */
+  technique?: true;
   shape?: 'gem' | 'power' | 'health' | 'energy' | 'words' | 'laurels' | 'rarities' | 'pause';
 }
 
@@ -36,6 +39,7 @@ export const GUIDE: Record<GuideTab, Entry[]> = {
     { id: 'power', shape: 'power' },
     { id: 'theseus', icon: 'juste-retour', hero: true },
     { id: 'perseus', icon: 'winged-sandals', hero: true },
+    ...TECHNIQUE_IDS.map((id) => ({ id, icon: id, technique: true as const })),
     { id: 'big-blow', icon: 'big-blow' },
     { id: 'hint', shape: 'words' },
     { id: 'eye', icon: 'eye' },
@@ -68,6 +72,9 @@ export const GUIDE: Record<GuideTab, Entry[]> = {
     { id: 'add', icon: 'add' },
     { id: 'pause', shape: 'pause' },
     { id: 'settings', icon: 'settings' },
+    { id: 'swap', icon: 'swap' },
+    { id: 'up', icon: 'up' },
+    { id: 'cross', icon: 'cross' },
     { id: 'help', icon: 'help' },
     { id: 'expand', icon: 'expand' },
     { id: 'shrink', icon: 'shrink' },

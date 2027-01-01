@@ -5,18 +5,21 @@ import { Icon } from '../art/icons.tsx';
 import { FIGURES } from '../art/registry.tsx';
 import { greece, type LoadedEpisode } from '../content.ts';
 import './face-to-face.css';
+import { Kit } from './techniques/Kit.tsx';
 import { useWide } from './use.ts';
 
 interface Props {
   episode: LoadedEpisode;
   duel: Duel;
   title: Ref<HTMLHeadingElement>;
+  /** Another technique was chosen for this duel */
+  onSwap: () => void;
   /** The button that begins the duel */
   children: ComponentChildren;
 }
 
 /** A duel, never announced like a place: the screen is cut in two, the hero above, the opponent below */
-export function FaceToFace({ episode, duel, title, children }: Props) {
+export function FaceToFace({ episode, duel, title, onSwap, children }: Props) {
   const [hero, opponent] = [
     greece.text(`heroes.${episode.hero}.name`),
     greece.text(`opponents.${duel.opponent}.name`),
@@ -31,6 +34,7 @@ export function FaceToFace({ episode, duel, title, children }: Props) {
           {hero}
         </p>
         <Fighter id={episode.hero} />
+        <Kit opponent={duel.opponent} onSwap={onSwap} />
       </div>
       <div class="half opponent-half">
         <Fighter id={duel.opponent} />

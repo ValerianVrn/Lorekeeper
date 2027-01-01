@@ -60,7 +60,7 @@ function movement(stage: Stage, event: DuelEvent, steps: number) {
     case 'prepare':
       return stage.prepare();
     case 'song':
-      return stage.aid('cancel', 0);
+      return stage.sing(event.failed);
     case 'aid':
       return stage.aid(event.effect, event.healed);
     case 'end':

@@ -33,6 +33,8 @@ export function GuideLayer({ tab: first, onClose }: { tab: GuideTab; onClose: ()
           const item = entry.object && greece.items[entry.object];
           // An item not won yet stays a surprise
           if (item && !save.items.includes(entry.id)) return null;
+          if (entry.technique && !save.techniques.learned.some((id) => id === entry.id))
+            return null;
           const [name, text] = words(tab, entry);
           return (
             <div key={entry.id}>
@@ -51,7 +53,9 @@ export function GuideLayer({ tab: first, onClose }: { tab: GuideTab; onClose: ()
   );
 }
 
-function words(tab: GuideTab, { id, object, hero }: Entry): [string, string] {
+function words(tab: GuideTab, { id, object, hero, technique }: Entry): [string, string] {
+  if (technique)
+    return [greece.text(`techniques.${id}.name`), greece.text(`techniques.${id}.effect`)];
   if (hero)
     return [`${greece.text(`heroes.${id}.name`)} : ${greece.text(`heroes.${id}.ability`)}`, ''];
   if (object && greece.items[object]) {

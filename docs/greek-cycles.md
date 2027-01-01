@@ -80,6 +80,19 @@ One protagonist, one ability, valid in all their episodes. It comes from their m
 | Ulysse | Mille tours | Prepares a trick that cannot be lost, and acts again at once | Homer calls him the man of many turns |
 | Zeus | La foudre | A heavy blow that ignores protection | The thunderbolt given by the Cyclopes |
 
+## Techniques
+
+Moves learned from a tale, which belong to the player: any hero can take two into a duel. A trial of six, in lot 2d; about twelve are planned. Rules and numbers are in `spec.md`, 3.8. The quotes were read in English translation on 2027-01-01.
+
+| Technique | Learned | From the myth |
+|---|---|---|
+| Ruade | Sciron, once beaten | He had strangers wash his feet, then would "kick them off into the sea" (Plutarch, *Theseus* 10) |
+| Prise du lutteur | Cercyon, after the wrestling scene, whatever the answer | Thésée beat him "mainly by his skill", and "was the first to discover the art of wrestling" (Pausanias 1.39.3) |
+| Marteau de Procuste | Procuste, once beaten | He laid the short men on the big bed "and hammered them, to make them fit the bed" (Apollodorus, *Epitome* 1.4). It was to be « Sangles », but neither this passage nor Plutarch 11 speaks of straps |
+| Charge | The Minotaur, once beaten | Invented, from his head of a bull, as in the tale |
+| Regard de pierre | Méduse, once reached | The Gorgons "turned to stone such as beheld them" (Apollodorus 2.4.2) |
+| Chant d'Orphée | Orphée aux Enfers, once finished | At his song, "Ixion's twisting wheel stood wonder-bound" (Ovid, *Metamorphoses* 10) |
+
 ## To watch
 
 - The Cyclops is blinded, not killed: the duel needs a goal such as holding out until he sleeps.

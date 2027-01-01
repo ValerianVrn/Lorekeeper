@@ -1,7 +1,8 @@
 // Until the public release: `?niveau=9` in the address lends a player of that level, for the author
 // and the tests. Their progress is kept apart, so the real one is never touched.
 import { greece } from '../content.ts';
-import type { Difficulty } from '../rules/constants.ts';
+import { techniquesOf } from '../game.ts';
+import { type Difficulty, TECHNIQUES_PER_DUEL, type TechniqueId } from '../rules/constants.ts';
 import type { Wins } from '../rules/progress.ts';
 import { itemSlots, recommendedLevel, taleLevel } from '../rules/stats.ts';
 import { newSave, type Save } from './save.ts';
@@ -18,6 +19,7 @@ function wonAt(level: number) {
   const levels: Save['levels'] = {};
   const items: string[] = [];
   const cards: string[] = [];
+  const learned: TechniqueId[] = [];
   // A story episode is left to play: it asks for no level
   for (const episode of greece.episodes) {
     if (episode.kind === 'story') continue;
@@ -28,11 +30,17 @@ function wonAt(level: number) {
     const medium = level >= from('medium') + 2;
     wins[episode.id] = { easy: 1, ...(medium && { medium: 1 }) };
     levels[episode.id] = { easy: from('easy'), ...(medium && { medium: from('medium') }) };
+    learned.push(...techniquesOf(episode));
     items.push(episode.items.easy, ...(medium ? [episode.items.medium] : []));
     const kinds = ['story', ...(medium ? ['medium'] : [])];
     cards.push(...episode.cards.filter(({ kind }) => kinds.includes(kind)).map(({ id }) => id));
   }
-  return { wins, levels, items, cards };
+  const techniques = {
+    ...newSave().techniques,
+    learned,
+    taken: learned.slice(0, TECHNIQUES_PER_DUEL),
+  };
+  return { wins, levels, items, cards, techniques };
 }
 
 /** What someone of this level would usually own (spec.md, sections 3.5 and 3.7) */

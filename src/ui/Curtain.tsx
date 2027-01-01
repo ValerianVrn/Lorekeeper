@@ -44,6 +44,8 @@ interface Props {
   /** The screen under it can change */
   onBlack: () => void;
   onDone: () => void;
+  /** Another technique was chosen for the duel it announces */
+  onSwap: () => void;
   /** Stays over it: what the last answer gave */
   children?: ComponentChildren;
 }
@@ -52,7 +54,7 @@ interface Props {
  * Fades to black, says where we are and how we got there, or puts both fighters face to face, and
  * waits for the player
  */
-export function Curtain({ episode, arrival, black, onBlack, onDone, children }: Props) {
+export function Curtain({ episode, arrival, black, onBlack, onDone, onSwap, children }: Props) {
   const curtain = useRef<HTMLDialogElement>(null);
   const said = useRef<HTMLDivElement>(null);
   const title = useRef<HTMLHeadingElement>(null);
@@ -121,7 +123,7 @@ export function Curtain({ episode, arrival, black, onBlack, onDone, children }: 
     >
       {'duel' in arrival ? (
         <div ref={said} class={phase === 'closing' ? 'versus later' : 'versus'}>
-          <FaceToFace episode={episode} duel={arrival.duel} title={title}>
+          <FaceToFace episode={episode} duel={arrival.duel} title={title} onSwap={onSwap}>
             {button}
           </FaceToFace>
         </div>

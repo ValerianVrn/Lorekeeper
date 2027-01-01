@@ -1,5 +1,7 @@
 // The movements of a duel, ported from docs/art/mockups/full-path.html, « The duel, in motion ».
 // Everything runs on Web Animations, including the waits: pausing them all stops time.
+import { iconLine } from '../../art/icons.tsx';
+import type { TechniqueId } from '../../rules/constants.ts';
 import type { AidEffect, BlowKind, DuelEvent, Side } from '../../rules/duel.ts';
 
 export interface StageElements {
@@ -105,9 +107,19 @@ export class Stage {
 
   /** `steps`: how many are made, or lost */
   blow(
-    { from, kind, damage, softened, broke, pushed }: Extract<DuelEvent, { type: 'blow' }>,
+    {
+      from,
+      kind,
+      damage,
+      softened,
+      broke,
+      pushed,
+      technique,
+      failed,
+    }: Extract<DuelEvent, { type: 'blow' }>,
     steps = 0,
   ): Timing {
+    if (technique) return this.technique(technique, damage, failed, this.steps?.(steps));
     if (from === 'hero' && this.steps) return this.walk(kind, this.steps(steps), broke);
     if (pushed && this.steps) this.number('opponent', `+${this.steps(steps)}`, RED, 50, 600);
     if (this.calm) return this.still(from === 'hero' ? 'opponent' : 'hero', damage);
@@ -262,6 +274,101 @@ export class Stage {
           1700,
         );
     return { impact: 0, end: winner === 'hero' ? 3200 : 2100 };
+  }
+
+  /** The song: waves that leave the hero. The opponent stops, unless they are deaf to it */
+  sing(failed = false): Timing {
+    if (this.calm) return { impact: 0, end: 700 };
+    const { hero } = this.anchors;
+    this.go(this.on.hero, [move(0), move(0, -16, 1.02), move(0)], 0, 900, {
+      easing: 'ease-in-out',
+    });
+    for (let index = 0; index < 4; index++)
+      this.ring(hero.x + 70 + index * 46, hero.y - 30, index * 130, GOLD, 6);
+    this.stamp('song', 420, failed);
+    return { impact: 450, end: 1150 };
+  }
+
+  /** Each technique has its own short movement, and its sign on the opponent */
+  private technique(id: TechniqueId, damage: number, failed = false, steps?: string): Timing {
+    const number = `−${steps ?? damage}`;
+    if (this.calm) {
+      this.number('opponent', number, GOLD, 58, 0);
+      return { impact: 100, end: 800 };
+    }
+    const { x, y } = this.anchors.opponent;
+    const hit = 395;
+    const { hero, opponent } = this.on;
+    const walks = steps !== undefined;
+    if (id === 'gaze') {
+      const from = this.anchors.hero;
+      const [eyeX, eyeY] = [from.x + 14, from.y - 26];
+      this.draw(
+        `<path d="M${eyeX} ${eyeY - 6}L${x} ${y - 60}V${y + 50}L${eyeX} ${eyeY + 6}Z" fill="#e6f2b8" opacity=".6"/>`,
+        80,
+        [
+          { clipPath: 'inset(-20% 100% -20% 0)', opacity: 1 },
+          { clipPath: 'inset(-20% 0 -20% 0)', opacity: 1, offset: 0.4 },
+          { clipPath: 'inset(-20% 0 -20% 0)', opacity: 0 },
+        ],
+        760,
+      );
+    } else if (walks) this.go(hero, [move(0), move(50, -14), move(100), move(0)], 0, 800);
+    else if (id === 'kick')
+      this.go(
+        hero,
+        [
+          move(0),
+          { ...move(-30, 0, 1, -8), offset: 0.28, easing: 'cubic-bezier(.7, 0, 1, .5)' },
+          { ...move(185, -20, 1, -16), offset: 0.5 },
+          { ...move(185, -20, 1, -16), offset: 0.64 },
+          move(0),
+        ],
+        0,
+        780,
+      );
+    else this.lunge(hero, id === 'charge' ? 240 : 190);
+
+    if (!walks) {
+      if (id === 'hold' && !failed)
+        this.go(opponent, [move(0), move(20, -46, 1, 7), move(0, -40, 1, -4), move(0)], hit, 620);
+      else if (id === 'hammer' && !failed)
+        this.go(
+          opponent,
+          [-7, 6, -4, 3, 0].map((turn) => move(0, 0, 1, turn)),
+          hit,
+          620,
+        );
+      else this.struck('opponent', hit + 30, id === 'charge' && !failed ? 60 : 20, 0.4);
+    }
+    const strong = id === 'charge' && !failed;
+    this.sparks(x - 20, y, hit + 30, GOLD, strong ? 24 : 12, strong ? 1.6 : 1);
+    this.shake(hit + 30, strong ? 14 : 6);
+    this.stamp(id, hit, failed);
+    this.number('opponent', number, GOLD, strong ? 74 : 56, hit + 60);
+    return { impact: hit + 60, end: hit + 850 };
+  }
+
+  /** The sign of a technique over the chest of the opponent, crossed out when it did nothing */
+  private stamp(id: TechniqueId, at: number, failed: boolean) {
+    const { x, y } = this.anchors.opponent;
+    const line = (path: string, color: string, width: number) =>
+      `<path d="${path}" fill="none" stroke="${color}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round"/>`;
+    const sign = iconLine(id);
+    const cross = failed
+      ? line(iconLine('cross'), '#120504', 5) + line(iconLine('cross'), RED, 2.6)
+      : '';
+    this.draw(
+      `<g transform="translate(${x - 48} ${y + 10}) scale(4)"><circle cx="12" cy="12" r="16" fill="#1b0f09" opacity=".72"/>${line(sign, failed ? '#b9a48d' : GOLD, 2)}${cross}</g>`,
+      at,
+      [
+        { transform: 'scale(.4)', opacity: 0 },
+        { transform: 'scale(1.1)', opacity: 1, offset: 0.2 },
+        { transform: 'scale(1)', opacity: 1, offset: 0.75 },
+        { transform: 'scale(1)', opacity: 0 },
+      ],
+      850,
+    );
   }
 
   /** A few steps towards the opponent, who comes closer. Longer after a trick */

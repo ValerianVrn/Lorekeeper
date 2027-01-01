@@ -191,7 +191,7 @@ The abilities of the other heroes are not simulated yet.
 
 **A goal** is what wins a duel, and belongs to its content: beating the opponent, or `reach`, reaching them. The formulas are the same, so every stat, item, trick and object keeps its use. Only the display changes: « Avancer » instead of « Attaquer », and the health of the opponent shown as the way left, always 60 steps from its start, whatever the level. What a blow gives back never goes past that start, and a guard or a dodge gives back nothing. Only protecting oneself never wins, and lasts no longer than against the other opponents (at most 44 turns).
 
-**A technique** is a move that any hero can take into a duel, two at a time, each used once.
+**A technique** is a move learned from a tale. It belongs to the player: any hero can take it into a duel, two at a time, each used once. It is learned at its moment of the tale (`docs/greek-cycles.md`), even in the middle, and kept after a defeat or a run given up. It fills a free place by itself. The two taken can change before each duel and after each defeat, at every difficulty; points and items stay locked as before.
 
 | Technique | id | Blow | Effect | Fails against |
 |---|---|---|---|---|
@@ -205,6 +205,8 @@ The abilities of the other heroes are not simulated yet.
 - It uses the turn, except the Chant. It neither uses nor gains from a trick or the Vin de Maron, and the effects of items are for the four actions only.
 - A guard softens its blow, as it does a normal attack, but gives nothing back.
 - One that fails still lands its blow, and is used up.
+
+- « Efficace » is written for the techniques in the `answers` of the opponent (`opponents.yaml`), « Sans effet » for the one in `fails`, once tried against them. Their habit is told once they have been met in a duel.
 
 **Limits with techniques.** The limits of 3.7 hold without any. With them, a careful player who uses them well, in Hard, after every path, at the tale level where the duel is met and at 20, over the fifteen pairs: no pair wins more than 95%; the best wins at least 8 points more than none, and at least 8 more than the worst; none does worse than none by more than 3 points.
 
@@ -266,7 +268,7 @@ tests/          rules, automated duels, content, screens
 
 ### Episode format
 
-An episode has a `kind`: `battle` or `story`. A story episode has no duel, no `items` by difficulty and no `episodesBefore`; `episodesBefore` says how many tales are finished when a new player meets a battle: only the balance tests and lent players use it. A story episode has its strong `moment` and, sometimes, one `item`. `noticed` marks the answer that uses a clue. The schema refuses anything but five clues in five choices.
+An episode has a `kind`: `battle` or `story`. A story episode has no duel, no `items` by difficulty and no `episodesBefore`; `episodesBefore` says how many tales are finished when a new player meets a battle: only the balance tests and lent players use it. A story episode has its strong `moment` and, sometimes, one `item`. `noticed` marks the answer that uses a clue. `technique`, on a scene, a duel or a story episode, is the one learned when it is left, won or finished. The schema refuses anything but five clues in five choices.
 
 Texts are referenced by key, so that a language can be added without touching the structure: the texts of the scene `labyrinth` are under `labyrinth` in `texts.fr.yaml`. An answer that changes a duel has a `labels` list there: what the duel recalls, one label for each effect. A scene in a new place or moment has an `opening` there: the `name` on the black screen, a few words of `detail`, and the `link`. A duel has an `announce`: a few words about the opponent. One with another goal than beating them has `goal: reach`, a `goal` text, and the opponent a `far` place: where they stand at the start of the way. The schema is `content/schema.ts`.
 
@@ -301,7 +303,7 @@ item: orpheus-lyre
 
 ### Saves
 
-One versioned document: level, XP, points, items, consumables, cards, finished episodes by difficulty, the level of each difficulty won, story episodes with their clues, scenes read, settings, unfinished runs with their level. A newer game must read every older version; each change of format comes with a test on a saved example. The game asks the browser to keep the data and suggests installing after the first finished episode. An unreadable save is never erased silently: it is kept aside and the player is told.
+One versioned document: level, XP, points, items, consumables, cards, finished episodes by difficulty, the level of each difficulty won, story episodes with their clues, techniques learned, taken, and tried against each opponent, opponents met, scenes read, settings, unfinished runs with their level. A newer game must read every older version; each change of format comes with a test on a saved example. The game asks the browser to keep the data and suggests installing after the first finished episode. An unreadable save is never erased silently: it is kept aside and the player is told.
 
 ### Online part, just before the public release
 
@@ -353,7 +355,7 @@ Playable drawing: `docs/art/mockups/orpheus.html`, approved.
 
 - In the hero setup, each stat shows what its points change for the hero, in percent (« Dégâts +21 % »), as they are placed. These numbers come from the rules, never from a written text. They never announce the damage of a blow, which depends on the opponent.
 - A visible « i » opens one short description per stat, without numbers.
-- Duel buttons show an icon and a name, without numbers. A number appears on a fighter when a blow lands.
+- Duel buttons show an icon and a name, without numbers. A technique says what it does before the duel, so a tap uses it at once; for a screen reader, its tile says its name and its effect. A number appears on a fighter when a blow lands.
 - « Comment jouer » opens from the hero setup, a duel and the settings. A test checks that every icon of the interface is in it.
 - The first duel introduces the actions one at a time.
 - **The power of a hero** (« Pouvoir » is the word the player reads for an ability) has one page, full screen: the hero, « Pouvoir de Thésée » and its name, one sentence of the myth that gives the reason, two pictures with a few words, when to use it then what it does, and « Compris ». It opens in a duel, with time stopped, just before the first turn it can be used, once per hero; it can be read again from the hero setup and from the pause of a duel. The hero setup and « Comment jouer » use the same words and pictures.

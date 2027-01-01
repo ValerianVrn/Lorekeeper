@@ -8,14 +8,18 @@ import {
   finishStory,
   keepOutfit,
   keepRun,
+  learn,
   levelOf,
   markRead,
+  meet,
+  otherTechniques,
   preparationFor,
   type Rewards,
   spend,
   storyOf,
+  tryOn,
 } from '../game.ts';
-import { CLUE_XP } from '../rules/constants.ts';
+import { CLUE_XP, type TechniqueId } from '../rules/constants.ts';
 import { noticedXp } from '../rules/progress.ts';
 import {
   answer,
@@ -98,6 +102,10 @@ export function Play({ episode, cycle, onLeave }: Props) {
   const preparation = saved?.preparation ?? draft;
   const difficulty = preparation?.difficulty;
 
+  /** What this moment of the tale teaches, if it is new */
+  const toLearn = (technique: TechniqueId | undefined) =>
+    technique && !save.techniques.learned.includes(technique) ? technique : undefined;
+
   const readIds = save.read[episode.id] ?? [];
   /** The story never closes a pause opened just before it moved on */
   const uncover = () => show((what) => (what === 'pause' ? what : undefined));
@@ -136,6 +144,8 @@ export function Play({ episode, cycle, onLeave }: Props) {
             uncover();
           }}
           onDone={() => draw(undefined)}
+          // The duel behind is made again with it
+          onSwap={() => setVisit((count) => count + 1)}
         >
           {!duelling && <Gains {...gains} />}
         </Curtain>
@@ -143,6 +153,12 @@ export function Play({ episode, cycle, onLeave }: Props) {
       {!duelling && <Gains {...gains} first />}
     </>
   );
+
+  /** Another try is announced again when there is another technique to choose */
+  function retry() {
+    if (!saved || !lost || otherTechniques(save).length === 0) return show(undefined);
+    draw({ arrival: { duel: lost }, to: saved.run, black: false });
+  }
 
   function screen() {
     if (battle && preparation) {
@@ -172,7 +188,7 @@ export function Play({ episode, cycle, onLeave }: Props) {
           duel={lost}
           difficulty={difficulty}
           lastChoice={saved && lastChoice(saved.run)}
-          onRetry={() => show(undefined)}
+          onRetry={retry}
           onChangeSetup={() => show('setup')}
           onLastChoice={() => {
             if (saved) goTo(backToLastChoice(saved.run))();
@@ -199,7 +215,7 @@ export function Play({ episode, cycle, onLeave }: Props) {
           onCollection={() => browse(true)}
           onBack={() => (saved ? show('defeat') : onLeave())}
           onBegin={() => {
-            if (saved) return show(undefined);
+            if (saved) return retry();
             const run = startRun(episode);
             // Set now, and kept through defeats and pauses
             update((last) => {
@@ -219,7 +235,8 @@ export function Play({ episode, cycle, onLeave }: Props) {
     update((last) => {
       const current = last.runs[episode.id];
       if (!current) return last;
-      const seen = markRead(last, episode.id, current.run.step);
+      const left = episode.scenes.find(({ id }) => id === current.run.step);
+      const seen = learn(markRead(last, episode.id, current.run.step), left?.technique);
       return keepRun(seen, episode.id, { ...current, run: next });
     });
     return () => moveTo(next);
@@ -273,6 +290,7 @@ export function Play({ episode, cycle, onLeave }: Props) {
             covered={Boolean(curtain)}
             paused={over === 'pause' || covered}
             tools={tools}
+            learns={toLearn(scene.technique)}
             onAnswer={(choice) => {
               const card =
                 choice.card && !save.cards.includes(choice.card) ? choice.card : undefined;
@@ -317,13 +335,14 @@ export function Play({ episode, cycle, onLeave }: Props) {
       seed: Date.now(),
       recommended: ready.level,
       effects: duelEffects(episode, run),
+      techniques: save.techniques.taken,
       defeats: run.defeats,
     };
     const finish = (winner: 'hero' | 'opponent', left: string[]) => {
       if (winner === 'hero') {
         const won = winDuel(run, duel);
         update((last) => {
-          const [next, rest] = spend(last, ready, left);
+          const [next, rest] = spend(learn(meet(last, duel.opponent), duel.technique), ready, left);
           return keepRun(next, episode.id, { ...rest, run: won });
         });
         moveTo(won);
@@ -332,8 +351,9 @@ export function Play({ episode, cycle, onLeave }: Props) {
       const beaten = { ...run, defeats: run.defeats + 1 };
       update((last) => {
         // In Hard, one defeat ends the run, and what was used is lost
-        if (difficulty === 'hard') return dropRun(spend(last, ready, left)[0], episode.id);
-        return keepRun(last, episode.id, { ...saved, run: beaten });
+        const met = meet(last, duel.opponent);
+        if (difficulty === 'hard') return dropRun(spend(met, ready, left)[0], episode.id);
+        return keepRun(met, episode.id, { ...saved, run: beaten });
       });
       setShown(beaten);
       prepare(ready.preparation);
@@ -354,6 +374,8 @@ export function Play({ episode, cycle, onLeave }: Props) {
           tools={tools}
           known={save.lessons}
           onLearn={(lesson) => update((last) => ({ ...last, lessons: [...last.lessons, lesson] }))}
+          onTry={(technique) => update((last) => tryOn(last, duel.opponent, technique))}
+          learns={toLearn(duel.technique)}
           onEnd={finish}
         />
         {pause}

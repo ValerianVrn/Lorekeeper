@@ -94,21 +94,35 @@ heroes:
   # Heroes of story episodes never fight: only a name
   orpheus:
     name: Orphée
+# `habit` is their way of fighting, `fails` what the narrator says when a technique does nothing to them
 opponents:
   minotaur:
     name: Le Minotaure
+    habit: Prépare souvent un second grand coup après le premier
+    fails: "Autant frapper un mur : il ne recule pas."
   taurus:
     name: Taurus
+    habit: Accélère quand il a perdu la moitié de sa vie
+    fails: "Ce lutteur encaisse ta charge, bien campé sur ses jambes."
   deucalion:
     name: Deucalion
+    habit: Se met souvent en garde quand une ruse est prête
+    fails: "Sous son casque, il n’entend pas ton chant."
   periphetes:
     name: Périphétès
+    habit: "Des coups simples, et un grand coup bien visible"
   sciron:
     name: Sciron
+    habit: Frappe souvent deux fois de suite
+    fails: "Ce coup de pied, il le connaît mieux que toi."
   procrustes:
     name: Procuste
+    habit: "Rend les coups portés sur sa garde, sauf après une ruse"
+    fails: "Son propre marteau ne l’étourdit pas."
   medusa:
     name: Méduse
+    habit: Chaque coup reçu sans protection fait reculer
+    fails: "Elle dort : aucun regard ne peut la figer."
 items:
   aegeus-sandals: { name: Sandales d’Égée, short: Sandales }
   ariadne-crown: { name: Couronne d’Ariane, short: Couronne }
@@ -149,17 +163,30 @@ techniques:
     effect: "Annule son grand coup, sans prendre le tour"
     used: Ton chant apaise sa colère. À toi encore.
 aids:
-  ambrosia: { name: Ambroisie, effect: Rend de la vie, used: "L’ambroisie te rend des forces." }
+  ambrosia:
+    {
+      name: Ambroisie,
+      short: Ambroisie,
+      effect: Rend de la vie,
+      used: "L’ambroisie te rend des forces.",
+    }
   maron-wine:
     name: Vin de Maron
+    short: Vin
     effect: "Coup plus fort, moins de protection"
     used: "Le vin de Maron te brûle la gorge."
-  moly: { name: Moly, effect: Annule le grand coup préparé, used: "Le moly brise son élan." }
+  moly:
+    name: Moly
+    short: Moly
+    effect: Annule le grand coup préparé
+    used: "Le moly brise son élan."
   bronze-mirror:
     name: Bouclier-miroir
+    short: Miroir
     effect: Renvoie son regard avant qu’il frappe
     used: "Le bronze renvoie son regard. Ses yeux se referment."
   ariadne-thread:
     name: Fil d’Ariane
+    short: Fil
     effect: Rend la vie perdue au dernier coup
     used: "Le fil te ramène à un couloir sûr."
