@@ -66,6 +66,18 @@
   line-height: 1.25;
   text-align: right;
 }
+/* What wins the duel, when it is not to beat the opponent */
+.aim {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  color: #ffd98a;
+}
+.aim .icon {
+  color: inherit;
+}
 .versus .choice.main {
   width: 100%;
   margin-top: 0.3rem;

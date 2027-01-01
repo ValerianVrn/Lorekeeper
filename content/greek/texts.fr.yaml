@@ -128,11 +128,11 @@ techniques:
     short: Prise
     effect: Brise sa garde
     used: "Tu saisis, tu tires : plus de garde."
-  straps:
-    name: Sangles
-    short: Sangles
+  hammer:
+    name: Marteau de Procuste
+    short: Marteau
     effect: Sa barre va 2 fois moins vite
-    used: Les sangles se serrent autour de ses bras.
+    used: Le coup résonne. Ses gestes ralentissent.
   charge:
     name: Charge
     short: Charge

@@ -161,7 +161,7 @@ At the tale level where a new player meets the duel, and at tale level 20, they 
 
 - `npm run tune` searches the values of a duel on every path in a few seconds. The six duels fit without leaving their style.
 - Two answers that help too differently cannot share a duel: an *enraged* Procuste against one surprised in his sleep (*full bar*) stayed 25 to 30 points apart in Hard, whatever *v* and *f*. With *less defense* instead, they are 15 apart. Change an effect before the numbers.
-- A figure who cannot be awake, or must not be fought hand to hand, can still give a duel: in Méduse, the snakes strike and the big blow is a look, with the same rules. The opponent has a `gaze` flag, for the drawing only.
+- A figure who cannot be awake, or must not be fought hand to hand, can still give a duel: in Méduse, the snakes strike and the big blow is a look, with the same rules. Since lot 2d she is reached, not beaten (3.8). The opponent has a `gaze` flag, for the drawing only.
 - « Item expected at that point » is now the one the tale itself gives, so that a new tale never changes the tuning of an older one.
 
 **What lot 2c found**, when every duel had to hold from tale level 1 to 30:
@@ -187,6 +187,9 @@ The abilities of the other heroes are not simulated yet.
 | Second wind: faster once he has half of his health or less | Taurus | Vitesse × 1.05 · 1.1 · 1.25 |
 | Charges again: a big blow is followed by the preparation of another, never three | The Minotaur | 30 · 40 · 45% of big blows |
 | Reads tricks: takes his guard when a trick is ready | Deucalion | 40 · 50 · 60% of his turns, beside his usual guards |
+| Pushes back: a blow received without protection gives back a part of the way | Méduse | 2% for a bite; 8 · 12 · 15% for her look |
+
+**A goal** is what wins a duel, and belongs to its content: beating the opponent, or `reach`, reaching them. The formulas are the same, so every stat, item, trick and object keeps its use. Only the display changes: « Avancer » instead of « Attaquer », and the health of the opponent shown as the way left, always 60 steps from its start, whatever the level. What a blow gives back never goes past that start, and a guard or a dodge gives back nothing. Only protecting oneself never wins, and lasts no longer than against the other opponents (at most 44 turns).
 
 **A technique** is a move that any hero can take into a duel, two at a time, each used once.
 
@@ -194,9 +197,9 @@ The abilities of the other heroes are not simulated yet.
 |---|---|---|---|---|
 | Ruade | `kick` | × 0.8 | The opponent's energy goes back to 0. A big blow being prepared stays prepared, but comes later | Sciron, the Minotaur |
 | Prise du lutteur | `hold` | × 1.3 | Goes through a guard, and removes it | |
-| Sangles | `straps` | × 0.8 | The opponent's Vitesse × 0.5 until the end of their next turn | Procuste |
+| Marteau de Procuste | `hammer` | × 0.8 | The opponent's Vitesse × 0.5 until the end of their next turn | Procuste |
 | Charge | `charge` | × 2.1 | Until the hero's next turn, damage taken × 1.5 | Taurus: × 1, and open all the same |
-| Regard de pierre | `gaze` | × 0.8 | The opponent's energy does not move until the hero's next turn | |
+| Regard de pierre | `gaze` | × 0.8 | The opponent's energy does not move until the hero's next turn | Méduse |
 | Chant d'Orphée | `song` | None | Cancels the big blow being prepared, and the hero plays again at once. Not possible at another moment | Deucalion |
 
 - It uses the turn, except the Chant. It neither uses nor gains from a trick or the Vin de Maron, and the effects of items are for the four actions only.
@@ -208,7 +211,7 @@ The abilities of the other heroes are not simulated yet.
 **What lot 2d found:**
 
 - Stopping or emptying the energy of the opponent for one turn only moves their blow: with a blow of × 0.2 or 0.5, Ruade and Regard de pierre gained nothing, as the first try at the Lyre d'Orphée (3.7). At × 0.8 they are worth about 10 points.
-- Sangles over two turns won up to 33 points against the Minotaur, and 99% of the duels: one turn is enough.
+- Marteau de Procuste over two turns won up to 33 points against the Minotaur, and 99% of the duels: one turn is enough.
 - A technique must replace an attack or a guard, not a trick, which is worth more than Prise du lutteur.
 
 ## 4. Making an episode
@@ -265,7 +268,7 @@ tests/          rules, automated duels, content, screens
 
 An episode has a `kind`: `battle` or `story`. A story episode has no duel, no `items` by difficulty and no `episodesBefore`; `episodesBefore` says how many tales are finished when a new player meets a battle: only the balance tests and lent players use it. A story episode has its strong `moment` and, sometimes, one `item`. `noticed` marks the answer that uses a clue. The schema refuses anything but five clues in five choices.
 
-Texts are referenced by key, so that a language can be added without touching the structure: the texts of the scene `labyrinth` are under `labyrinth` in `texts.fr.yaml`. An answer that changes a duel has a `labels` list there: what the duel recalls, one label for each effect. A scene in a new place or moment has an `opening` there: the `name` on the black screen, a few words of `detail`, and the `link`. A duel has an `announce`: a few words about the opponent. The schema is `content/schema.ts`.
+Texts are referenced by key, so that a language can be added without touching the structure: the texts of the scene `labyrinth` are under `labyrinth` in `texts.fr.yaml`. An answer that changes a duel has a `labels` list there: what the duel recalls, one label for each effect. A scene in a new place or moment has an `opening` there: the `name` on the black screen, a few words of `detail`, and the `link`. A duel has an `announce`: a few words about the opponent. One with another goal than beating them has `goal: reach`, a `goal` text, and the opponent a `far` place: where they stand at the start of the way. The schema is `content/schema.ts`.
 
 ```yaml
 id: theseus-minotaur
@@ -308,6 +311,10 @@ Save codes and reports share the same small function and storage. A report holds
 
 One bar is worth **250 health**, for both fighters, and both use the **same colours in the same order**: red for the last bar, then gold, green and blue, so that a colour means the same amount on both sides. More health is shown as bars laid over each other. The number is written inside the bar. Under it, one small square per full bar still waiting below, emptied when that bar is reached: nothing is told by colour alone, and there is no « ×2 ». A blow leaves a white trace of what it took, which then shrinks. The rules do not change: the bars only show health.
 
+### The way to an opponent to reach
+
+The bar of the opponent is the way left, in another colour, with a footstep icon and « 28 pas ». They are drawn far at first, on what they sit on, then closer with each step, and the place with them. A blow shows the steps made or lost. The first lesson of that duel says the goal. At 0, one flash, and nothing more is shown. With reduced motion, they change size at once.
+
 ### Transitions
 
 Nothing changes at once, and any wait ends with a tap. Times are starting points, to adjust by eye.
@@ -317,7 +324,7 @@ Nothing changes at once, and any wait ends with a tap. Times are starting points
 - **Text:** the old text fades out completely before the new one starts, while the picture changes. The new one takes its full room from the start, so that nothing moves, then appears word by word in one continuous flow, each word fading in. Buttons come last. A screen reader gets whole paragraphs at once.
 - **Answer:** the chosen one lights up at once while the others fade. The first new word comes less than 1 s after the tap.
 - **What an answer gives:** just after it, never before, a small sign over the picture shows it for about 3 s: the card with its name, or an eye with « +90 XP ». An answer that changes a duel already has its outcome scene.
-- **Duel:** never like a place. The screen is cut in two by a diagonal, the hero above on orange, the opponent below on red, each sliding in from its side, with both names, a few words about the opponent and a red « Combattre » button.
+- **Duel:** never like a place. The screen is cut in two by a diagonal, the hero above on orange, the opponent below on red, each sliding in from its side, with both names, a few words about the opponent, the goal when it is not to beat them, and a red « Combattre » button.
 - With reduced motion, everything appears at once, and the name of a new place is still shown. A scene already read behaves like a new one: a tap shows its text at once, and « Passer » skips it.
 
 ### A trick in a duel

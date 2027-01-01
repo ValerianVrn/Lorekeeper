@@ -225,7 +225,7 @@ export const isFaster = (state: DuelState) =>
 export function opponentSpeed(state: DuelState): number {
   const { opponent, setup } = state;
   if (opponent.stopped) return 0;
-  const slow = opponent.slowed > 0 ? TECHNIQUES.straps.speed : 1;
+  const slow = opponent.slowed > 0 ? TECHNIQUES.hammer.speed : 1;
   const fast = isFaster(state) ? HABITS['second-wind'].speed[setup.difficulty] : 1;
   return setup.opponent.speed * slow * fast;
 }
@@ -582,7 +582,7 @@ function useTechnique(before: DuelState, technique: TechniqueId): Step {
 function changed(technique: TechniqueId): Partial<DuelState['opponent']> {
   if (technique === 'kick') return { energy: 0 };
   if (technique === 'hold') return { protected: false };
-  if (technique === 'straps') return { slowed: TECHNIQUES.straps.turns };
+  if (technique === 'hammer') return { slowed: TECHNIQUES.hammer.turns };
   return technique === 'gaze' ? { stopped: true } : {};
 }
 

@@ -12,6 +12,7 @@ import {
   type Side,
 } from '../../rules/duel.ts';
 import type { Stage } from './stage.ts';
+import { stepsLeft } from './steps.ts';
 
 export interface DuelView {
   /** What the screen shows. During a blow, it follows the picture */
@@ -43,10 +44,11 @@ function shownAfter(shown: DuelState, event: DuelEvent): DuelState {
   return { ...after, opponent: { ...opponent, health: opponent.health + pushed } };
 }
 
-function movement(stage: Stage, event: DuelEvent) {
+/** `steps`: how far the way left changes, when the duel is won by reaching the opponent */
+function movement(stage: Stage, event: DuelEvent, steps: number) {
   switch (event.type) {
     case 'blow':
-      return stage.blow(event);
+      return stage.blow(event, steps);
     case 'trick':
       return stage.trick();
     case 'poise':
@@ -106,9 +108,11 @@ export function useDuel(setup: DuelSetup, connect: () => DuelParts, paused: bool
 
         for (const [index, event] of events.entries()) {
           setView({ state: shown, event, choosing: false, over: false });
-          const { impact, end } = movement(stage, event);
+          const after = shownAfter(shown, event);
+          const steps = Math.abs(stepsLeft(shown.opponent) - stepsLeft(after.opponent));
+          const { impact, end } = movement(stage, event, steps);
           await stage.wait(impact);
-          shown = index === events.length - 1 ? state : shownAfter(shown, event);
+          shown = index === events.length - 1 ? state : after;
           setView({ state: shown, event, choosing: false, over: false });
           await stage.wait(end - impact);
         }

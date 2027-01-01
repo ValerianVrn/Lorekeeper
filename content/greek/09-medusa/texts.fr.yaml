@@ -129,7 +129,7 @@ sleepers:
     - "Dans le bouclier, tu vois aussi ses paupières. De temps en temps, elles frémissent."
   wait-snakes:
     choice: Attendre que d’autres serpents s’endorment
-    labels: [Ils mordent déjà, "Affaiblie − {health} %"]
+    labels: [Ils mordent déjà, "Chemin − {health} %"]
   watch-eyelids:
     choice: Approcher en fixant ses paupières
     labels: [Regard annoncé]
@@ -150,6 +150,8 @@ in-the-mirror:
 
 duel-medusa:
   announce: "Elle dort. Ses serpents, non"
+  # Under her name, and for the first lesson: this duel is won by walking up to her
+  goal: Atteindre Méduse
   title: Méduse
   picture: "Persée face à Méduse endormie. Ses serpents se dressent."
   # What happens before her eyes open

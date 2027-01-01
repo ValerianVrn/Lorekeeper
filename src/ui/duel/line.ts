@@ -21,11 +21,14 @@ export function duelLine(episode: LoadedEpisode, duel: Duel, { event }: DuelView
 function eventLine(episode: LoadedEpisode, duel: Duel, event: DuelEvent): string {
   switch (event.type) {
     case 'blow':
-      if (event.from === 'opponent')
-        return episode.text(`${duel.id}.${event.kind}${event.softened ? '-softened' : ''}`);
+      if (event.from === 'opponent') {
+        const line = episode.text(`${duel.id}.${event.kind}${event.softened ? '-softened' : ''}`);
+        return event.pushed ? `${line} ${ui('duel.pushed')}` : line;
+      }
       if (event.technique) return greece.text(`techniques.${event.technique}.used`);
       if (event.kind === 'ability') return greece.text(`heroes.${episode.hero}.ability-used`);
-      return ui(event.broke ? 'duel.attack.broke' : 'duel.attack.done');
+      if (event.broke) return ui('duel.attack.broke');
+      return ui(duel.goal === 'reach' ? 'duel.advance.done' : 'duel.attack.done');
     case 'trick':
       return ui('duel.trick.done');
     case 'poise':

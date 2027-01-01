@@ -30,6 +30,7 @@ export const GUIDE: Record<GuideTab, Entry[]> = {
     { id: 'life', shape: 'health' },
     { id: 'energy', shape: 'energy' },
     { id: 'attack', icon: 'strength' },
+    { id: 'steps', icon: 'steps' },
     { id: 'trick', icon: 'cunning' },
     { id: 'protect', icon: 'defense' },
     { id: 'power', shape: 'power' },

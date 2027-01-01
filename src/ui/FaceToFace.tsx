@@ -1,6 +1,7 @@
 import type { ComponentChildren, Ref } from 'preact';
 import type { Duel } from '../../content/schema.ts';
 import { HEAD } from '../art/figure.ts';
+import { Icon } from '../art/icons.tsx';
 import { FIGURES } from '../art/registry.tsx';
 import { greece, type LoadedEpisode } from '../content.ts';
 import './face-to-face.css';
@@ -38,6 +39,12 @@ export function FaceToFace({ episode, duel, title, children }: Props) {
             {opponent}
           </p>
           <p>{episode.text(`${duel.id}.announce`)}</p>
+          {duel.goal === 'reach' && (
+            <p class="aim">
+              <Icon name="steps" />
+              {episode.text(`${duel.id}.goal`)}
+            </p>
+          )}
           {children}
         </div>
       </div>

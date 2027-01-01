@@ -14,7 +14,8 @@ In every text read, Méduse is killed in her sleep. A duel against someone who s
 - **She sleeps, and her hair fights.** In Lucan [9] some of her snakes keep watch and reach out to defend her head. They strike fast, often, from everywhere.
 - **The big blow is her gaze.** While it is being prepared, her eyelids tremble, then open. Protecting oneself means going behind the shield and looking only at the reflection. That her eyes half open is invented: no text tells it, and no card says it.
 - **The mirror.** Athéna's shield is given in this duel, as the thread is in the Labyrinth: once, it cancels the gaze being prepared.
-- **Winning** means that the last snakes lie still, as in Ovid [7]. Then the blow falls as in Apollodorus [2], with Athéna guiding his hand.
+- **She is reached, not beaten** (since lot 2d). The duel is won by walking up to her: « Avancer » instead of « Attaquer », and the way left, 60 steps, instead of her health. Each bite received without protection drives him back, and her look much more.
+- **Winning** means standing in front of her. The last snakes lie still, as in Ovid [7], and the blow falls as in Apollodorus [2], with Athéna guiding his hand: one flash in the shield.
 - **Losing** means turning to stone.
 
 ## Scenes
@@ -45,7 +46,7 @@ In every text read, Méduse is killed in her sleep. A duel against someone who s
 | | | « Essayer le casque d'Hadès » | The snakes notice him late: they start with less energy. Card: Le casque d'Hadès |
 | 5 | Every statue looks the same way | « Regarder dans la même direction » | **Against the myth**: short message, back to the choice |
 | | | « Avancer les yeux sur le bouclier » | The story goes on |
-| 6 | Some snakes watch, others already close their eyes. In the shield, her eyelids can be seen | « Attendre que d'autres serpents s'endorment » | A sister stirs and wakes the first snakes: they act first, but fewer are left (less health) |
+| 6 | Some snakes watch, others already close their eyes. In the shield, her eyelids can be seen | « Attendre que d'autres serpents s'endorment » | A sister stirs and wakes the first snakes: they act first, but fewer are left: a quarter of the way is free |
 | | | « Approcher en fixant ses paupières » | The gaze is announced plainly |
 | 7 | The horse stamps the ground, and the bag is still open | « Suivre des yeux le cheval ailé » | Card: Pégase |
 | | | « Fermer aussitôt le sac » | Extra XP |
@@ -59,7 +60,9 @@ The story never hopes to spare Méduse: her cry and Euryale's say what it costs.
 | | Méduse |
 |---|---|
 | Style | Swift, monster. Many small bites, and her gaze |
-| What it teaches | Keep the dodge, the mirror or the guard for the gaze; use the calm turns to attack |
+| Goal | To reach her |
+| Habit | Each blow received drives him back |
+| What it teaches | Keep the dodge, the mirror or the guard for the gaze; use the calm turns to walk |
 | Best use of the ability | On the gaze; or before a trick, so that no bite spoils it |
 | Hints | « Ses paupières tremblent », « Les serpents se tournent tous vers toi » |
 | How it ends | The last snakes lie still. The blow is told in one sentence |
@@ -92,13 +95,13 @@ Persée himself is kept for the card of the cycle, drawn with *Andromède*.
 
 ## Settled without the author
 
-- He acts first, starts against late snakes, or is struck first: the labels of the duel are « Tu agis en premier », « Serpents surpris », « Ils mordent déjà », « Affaiblie − 20 % », « Regard annoncé », short enough to leave her snakes visible on a small phone.
+- He acts first, starts against late snakes, or is struck first: the labels of the duel are « Tu agis en premier », « Serpents surpris », « Ils mordent déjà », « Chemin − 25 % », « Regard annoncé », short enough to leave her snakes visible on a small phone.
 - He puts on the cap of Hadès to try it, then to flee. Apollodorus has him wear it since the nymphs.
-- The numbers: *v* 2.4, 1.7, 1.7 and *f* 0.39, 0.66, 0.84; in Hard the gaze is prepared a little more often than the style says. Results in `docs/roadmap.md`.
+- The numbers are in `episode.yaml`, and the results in `docs/roadmap.md`.
 - Asleep, with her snakes awake, rather than awake as on two vases (Munich 2312, Getty 86.AE.146): all the texts agree.
 - The cap of Hadès is an item instead of the shield, which is given in the duel.
 - Dodging also gives energy back, so that Divin has something to strengthen: a dodge cannot be dodged more.
 
 ## Questions
 
-None that stops the episode. For the author to judge by playing: does a sleeping opponent feel right?
+None that stops the episode. « Does a sleeping opponent feel right? » is answered by lot 2d: she is reached instead of beaten. For the author to judge by playing: is it better?

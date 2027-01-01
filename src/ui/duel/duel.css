@@ -135,6 +135,33 @@
   border-color: #6d5140;
   background: none;
 }
+/* The way left to an opponent to reach */
+.way-bar {
+  width: 100%;
+}
+.way-bar .way {
+  transition: clip-path 0.45s ease-out;
+  background: repeating-linear-gradient(
+    90deg,
+    #8c7a3c 0 calc(100% / 15 - 2px),
+    #5f5226 0 calc(100% / 15)
+  );
+}
+.way-bar .health {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+}
+.way-bar .icon {
+  width: 1.1rem;
+  height: 1.1rem;
+  color: inherit;
+  filter: drop-shadow(0 0 1.5px #000) drop-shadow(0 0 1.5px #000);
+}
+.arena-place {
+  transform-origin: 72% 62%;
+}
 .energy {
   height: 6px;
   margin-top: 4px;
@@ -456,6 +483,10 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .near,
+  .arena-place {
+    transition: transform 0.6s ease-out;
+  }
   .shield {
     translate: -26px 0;
     transition:

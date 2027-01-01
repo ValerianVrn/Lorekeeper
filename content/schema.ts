@@ -4,6 +4,7 @@ import {
   ABILITIES,
   type AbilityId,
   CLUES,
+  GOALS,
   HABITS,
   type HabitId,
   ITEM_EFFECTS,
@@ -104,6 +105,8 @@ const duel = z.strictObject({
   /** Another drawing of the hero in the duel, when he holds something he had not at the start */
   figure: id.optional(),
   place: id,
+  /** What wins it: beating the opponent when left out, or reaching them, step by step */
+  goal: z.enum(GOALS).optional(),
   /** Objects given for this duel only */
   aids: z.array(id),
   tuning: z.strictObject({ easy: tuning, medium: tuning, hard: tuning }),
@@ -198,6 +201,10 @@ export const opponentsSchema = z.record(
       fails: technique.optional(),
       /** Where and how large the opponent stands in a duel, in a place drawn in 690 by 600 */
       stand: z.strictObject({ x: z.number(), y: z.number(), scale: z.number().positive() }),
+      /** Where they are at the start of the way, when the duel is won by reaching them, and what they sit on */
+      far: z
+        .strictObject({ x: z.number(), y: z.number(), scale: z.number().positive(), seat: id })
+        .optional(),
       /** Strikes from afar: a look for the big blow, and no body that rushes forward */
       gaze: z.literal(true).optional(),
       /** Shown greyed after a defeat, instead of the opponent in the place of the duel */

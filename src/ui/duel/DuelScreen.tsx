@@ -29,7 +29,9 @@ import {
 } from './lessons.ts';
 import { duelHint, duelLine } from './line.ts';
 import { type Anchor, Stage } from './stage.ts';
+import { nearness, stepsLeft } from './steps.ts';
 import { useDuel } from './useDuel.ts';
+import { WayBar } from './WayBar.tsx';
 
 interface Stand {
   x: number;
@@ -40,6 +42,15 @@ interface Stand {
 const HERO: Stand = { x: 10, y: 172, scale: 1 };
 const HERO_WIDE: Stand = { x: -110, y: 128, scale: 1 };
 const further = ({ x, y, scale }: Stand): Stand => ({ x: x + 65, y: y + 10, scale: scale * 0.9 });
+
+/** Part of the way from one place to another */
+const between = (from: Stand, to: Stand, share: number): Stand => ({
+  x: from.x + (to.x - from.x) * share,
+  y: from.y + (to.y - from.y) * share,
+  scale: from.scale + (to.scale - from.scale) * share,
+});
+/** Before the first picture */
+const NOWHERE = { hero: { x: 0, y: 0, top: 0 }, opponent: { x: 0, y: 0, top: 0 } };
 
 interface Props {
   episode: LoadedEpisode;
@@ -85,18 +96,9 @@ export function DuelScreen(props: Props) {
   const flash = useRef<SVGRectElement>(null);
   const energy = { hero: useRef<HTMLElement>(null), opponent: useRef<HTMLElement>(null) };
   const opponentKind = greece.opponents[duel.opponent];
-  const near = opponentKind?.stand ?? { x: 330, y: 118, scale: 1 };
-  const stands = wide
-    ? { hero: HERO_WIDE, opponent: further(near) }
-    : { hero: HERO, opponent: near };
-  const chest = ({ x, y, scale }: Stand): Anchor => ({
-    x: x + 160 * scale,
-    y: y + 187 * scale,
-    top: wide ? 190 : y + 15,
-  });
-  const anchors = { hero: chest(stands.hero), opponent: chest(stands.opponent) };
-  const chests = useRef(anchors);
-  chests.current = anchors;
+  const reach = duel.goal === 'reach';
+
+  const chests = useRef<Record<Side, Anchor>>(NOWHERE);
 
   const connect = () => {
     const elements = {
@@ -107,7 +109,11 @@ export function DuelScreen(props: Props) {
       flash: there(flash.current),
     };
     return {
-      stage: new Stage(elements, () => chests.current, isCalm(), opponentKind?.gaze),
+      stage: new Stage(elements, () => chests.current, {
+        calm: isCalm(),
+        gaze: opponentKind?.gaze,
+        steps: reach ? (steps) => ui('duel.steps', { steps }) : undefined,
+      }),
       energy: { hero: there(energy.hero.current), opponent: there(energy.opponent.current) },
     };
   };
@@ -116,10 +122,25 @@ export function DuelScreen(props: Props) {
   const { view, act } = useDuel(setup, connect, paused || covered || reading !== undefined);
   const { state, choosing, over } = view;
 
+  const near = opponentKind?.stand ?? { x: 330, y: 118, scale: 1 };
+  const closer = reach ? nearness(state.opponent) : 1;
+  const stand = between(opponentKind?.far ?? near, near, closer);
+  const stands = wide
+    ? { hero: HERO_WIDE, opponent: further(stand) }
+    : { hero: HERO, opponent: stand };
+  const chest = ({ x, y, scale }: Stand): Anchor => ({
+    x: x + 160 * scale,
+    y: y + 187 * scale,
+    top: wide && !reach ? 190 : y + 15,
+  });
+  const anchors = { hero: chest(stands.hero), opponent: chest(stands.opponent) };
+  chests.current = anchors;
+
   const Place = PLACES[duel.place];
   const Hero = FIGURES[duel.figure ?? episode.hero];
   const Opponent = FIGURES[duel.opponent];
-  const lesson = choosing ? nextLesson(state, known) : undefined;
+  const Seat = reach && opponentKind?.far ? FIGURES[opponentKind.far.seat] : undefined;
+  const lesson = choosing ? nextLesson(state, known, duel.goal) : undefined;
   const presents = choosing && powerIsNew(state, known);
   /** At rest while time runs, it only says whether it is recharged */
   const usable = canAct(state, 'ability') ? 'ready' : 'rest';
@@ -152,6 +173,8 @@ export function DuelScreen(props: Props) {
         <div class="shake" ref={shake}>
           <svg
             class="arena-place"
+            // The place comes closer with her
+            style={reach ? { transform: `scale(${1 + 0.3 * closer})` } : undefined}
             viewBox={wide ? '-190 0 1066 600' : '6 0 690 600'}
             preserveAspectRatio="xMidYMax slice"
             aria-hidden="true"
@@ -167,8 +190,9 @@ export function DuelScreen(props: Props) {
             aria-label={episode.text(`${duel.id}.picture`)}
           >
             <g ref={opponent} class={`fighter${state.opponent.preparing ? ' preparing' : ''}`}>
-              <g transform={standing(stands.opponent)}>
+              <g class="near" style={{ transform: placed(stands.opponent) }}>
                 {Opponent && <Opponent expression="determined" />}
+                {Seat && <Seat expression="neutral" />}
               </g>
             </g>
             <g ref={hero} class="fighter">
@@ -197,7 +221,11 @@ export function DuelScreen(props: Props) {
         {(['hero', 'opponent'] as const).map((side) => (
           <div key={side} class={`life ${side}`}>
             <p class="life-name">{names[side]}</p>
-            <LifeBar health={state[side].health} most={state[side].most} />
+            {reach && side === 'opponent' ? (
+              <WayBar {...state.opponent} />
+            ) : (
+              <LifeBar health={state[side].health} most={state[side].most} />
+            )}
             <div class={`energy${side === 'hero' && choosing ? ' full' : ''}`}>
               <i ref={energy[side]} style="transform: scaleX(0)" />
             </div>
@@ -226,7 +254,13 @@ export function DuelScreen(props: Props) {
             </b>
           )}
         </p>
-        {lesson && <p class="lesson">{lessonText(lesson)}</p>}
+        {lesson && (
+          <p class="lesson">
+            {lesson === 'reach'
+              ? ui('duel.first.reach', { goal: episode.text(`${duel.id}.goal`) })
+              : lessonText(lesson)}
+          </p>
+        )}
       </div>
       <p class="hidden" aria-live="polite">
         {duelLine(episode, duel, view)}
@@ -235,7 +269,7 @@ export function DuelScreen(props: Props) {
         {choosing && (
           <>
             <p>{ui('duel.turn', { hero: names.hero })}</p>
-            <p>{lives(state, names)}</p>
+            <p>{lives(state, names, reach)}</p>
             {state.hero.trick > 0 && <p>{trickText(state.hero.trick)}</p>}
             {state.hero.dodging && <p>{ui('duel.dodge-ready')}</p>}
           </>
@@ -254,6 +288,7 @@ export function DuelScreen(props: Props) {
           <div class="actions">
             {ACTIONS.map((action) => {
               const isAbility = action === 'ability';
+              const advances = reach && action === 'attack';
               const { ability } = setup;
               const ready = action === 'attack' && state.hero.trick > 0;
               const waited = 1 - state.hero.recharge / ABILITIES[ability].recharge;
@@ -266,7 +301,7 @@ export function DuelScreen(props: Props) {
                   data-off={!canAct(state, action) || undefined}
                   onClick={() => choose(action)}
                 >
-                  <Icon name={isAbility ? ability : ICONS[action]} />
+                  <Icon name={isAbility ? ability : advances ? 'steps' : ICONS[action]} />
                   {isAbility ? (
                     <span>
                       <small>{ui('power.name')}</small>{' '}
@@ -274,7 +309,7 @@ export function DuelScreen(props: Props) {
                       {moment === 'best' && <span class="hidden">, {ui('power.best')}</span>}
                     </span>
                   ) : (
-                    ui(`duel.${action}.name`)
+                    ui(`duel.${advances ? 'advance' : action}.name`)
                   )}
                   {isAbility && state.hero.recharge > 0 && (
                     <span class="recharge">
@@ -330,6 +365,8 @@ const ICONS: Record<Exclude<Action, 'ability'>, IconName> = {
   protect: 'defense',
 };
 
+/** The same, for a figure that comes closer */
+const placed = ({ x, y, scale }: Stand) => `translate(${x}px, ${y}px) scale(${scale})`;
 const standing = ({ x, y, scale }: Stand) => `translate(${x} ${y}) scale(${scale})`;
 
 function there<Part>(part: Part | null): Part {
@@ -388,8 +425,9 @@ function Wings({ at, up }: { at: Anchor; up: boolean }) {
 const taught = (lesson: Lesson | undefined, action: HeroAction) =>
   lesson && sameLesson(actionOf(lesson), action) ? ' taught' : '';
 
-const lives = ({ hero, opponent }: DuelState, names: Record<Side, string>) =>
-  ui('duel.lives', {
+const lives = ({ hero, opponent }: DuelState, names: Record<Side, string>, reach: boolean) =>
+  ui(reach ? 'duel.way' : 'duel.lives', {
+    steps: stepsLeft(opponent),
     hero: names.hero,
     health: hero.health,
     most: hero.most,

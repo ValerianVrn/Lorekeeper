@@ -4,14 +4,22 @@ import type { Duel } from '../../content/schema.ts';
 import { duelSetup, type Preparation } from '../../src/battle.ts';
 import { greece, type LoadedBattle } from '../../src/content.ts';
 import { suits } from '../../src/game.ts';
-import { DIFFICULTIES, type Difficulty, STATS, STYLES } from '../../src/rules/constants.ts';
-import type { DuelEffect } from '../../src/rules/duel.ts';
+import {
+  DIFFICULTIES,
+  type Difficulty,
+  STATS,
+  STYLES,
+  type TechniqueId,
+} from '../../src/rules/constants.ts';
+import { canAct, type DuelEffect } from '../../src/rules/duel.ts';
 import { pointsAt, recommendedLevel, taleLevel } from '../../src/rules/stats.ts';
 import {
   expectedItems,
   LATE,
   LIMITS,
   oneStat,
+  PAIR_LIMITS,
+  PAIRS,
   PLAYERS,
   pathsTo,
   spreadPoints,
@@ -105,6 +113,42 @@ function checkDuel({ episode, duel }: (typeof duels)[number]) {
     });
   });
 
+  // spec.md, section 3.8
+  describe.each(paths)('with techniques, after $name', ({ effects }) => {
+    test.each([met, LATE])('at tale level %i, the choice of a pair matters in Hard', (tale) => {
+      const wins = (techniques: readonly TechniqueId[]) =>
+        playDuel(tale, 'hard', careful, { effects, techniques }).wins;
+      const none = wins([]);
+      const each = PAIRS.map(wins);
+      const [best, worst] = [Math.max(...each), Math.min(...each)];
+      expect(best).toBeLessThanOrEqual(PAIR_LIMITS.most);
+      expect(best - none).toBeGreaterThanOrEqual(PAIR_LIMITS.gain);
+      expect(best - worst).toBeGreaterThanOrEqual(PAIR_LIMITS.spread);
+      expect(none - worst).toBeLessThanOrEqual(PAIR_LIMITS.loss);
+    });
+  });
+
+  test('a technique called « Efficace » helps, and the one that fails does not', () => {
+    const { answers = [], fails } = greece.opponents[duel.opponent] ?? {};
+    const mean = (techniques: readonly TechniqueId[]) => {
+      const wins = [met, LATE].flatMap((tale) =>
+        paths.map(({ effects }) => playDuel(tale, 'hard', careful, { effects, techniques }).wins),
+      );
+      return wins.reduce((sum, each) => sum + each, 0) / wins.length;
+    };
+    const none = mean([]);
+    for (const answer of answers) expect(mean([answer])).toBeGreaterThan(none + 2);
+    if (fails) expect(mean([fails])).toBeLessThan(none + 1);
+  });
+
+  test('only protecting never wins, and ends', () => {
+    for (const difficulty of DIFFICULTIES) {
+      const { wins, turns } = playDuel(met, difficulty, onlyProtects, { effects: [] });
+      expect(wins).toBe(0);
+      expect(turns).toBeLessThan(LONGEST_GUARD);
+    }
+  });
+
   test('stays within 10 points of the style', () => {
     const style = STYLES[greece.opponents[duel.opponent]?.style ?? 'heavy'];
     for (const difficulty of DIFFICULTIES) {
@@ -114,15 +158,20 @@ function checkDuel({ episode, duel }: (typeof duels)[number]) {
   });
 }
 
+/** Hero turns before someone who only protects themselves falls: no duel can be stretched further */
+const LONGEST_GUARD = 44;
+const onlyProtects: Player = (state) => (canAct(state, 'protect') ? 'protect' : 'attack');
+
 interface Variant extends Partial<Omit<Preparation, 'difficulty'>> {
   effects: DuelEffect[];
   defeats?: number;
+  techniques?: readonly TechniqueId[];
 }
 
 function duelPlayer(episode: LoadedBattle, duel: Duel) {
   return (tale: number, difficulty: Difficulty, player: Player, variant: Variant) => {
     const recommended = recommendedLevel(tale, difficulty);
-    const { effects, defeats = 0, level = recommended, ...rest } = variant;
+    const { effects, defeats = 0, level = recommended, techniques = [], ...rest } = variant;
     const preparation: Preparation = {
       level,
       difficulty,
@@ -131,7 +180,7 @@ function duelPlayer(episode: LoadedBattle, duel: Duel) {
       consumables: [],
       ...rest,
     };
-    const extra = { seed: 1, recommended, effects, defeats };
+    const extra = { seed: 1, recommended, effects, defeats, techniques };
     return playMany(duelSetup(greece, episode, duel, preparation, extra), player);
   };
 }

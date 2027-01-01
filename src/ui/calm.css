@@ -6,6 +6,8 @@
   /* biome-ignore lint/complexity/noImportantStyles: no other rule may bring a movement back */
   animation: none !important;
 }
+.calm .near,
+.calm .arena-place,
 .calm .shield,
 .calm .trick-sign {
   transition: none;

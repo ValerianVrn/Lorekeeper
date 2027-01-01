@@ -140,3 +140,26 @@ export function GorgonRocks() {
     </g>
   );
 }
+
+/** The rock that Méduse lies against, in front of her: seen whole from afar, and under the picture up close */
+export const GorgonSeat = () => (
+  <g>
+    <path
+      d="M-96 470 C-92 402 -24 372 52 384 C96 358 214 360 262 388 C326 378 404 416 416 470 Z"
+      fill="#2a1f31"
+    />
+    <path
+      d="M-96 470 C-92 402 -24 372 52 384 C96 358 214 360 262 388 C326 378 404 416 416 470"
+      fill="none"
+      stroke="#8d6f7c"
+      stroke-width="5"
+    />
+    <path
+      d="M52 384 C40 410 44 436 28 462 M262 388 C276 412 268 440 286 464 M150 372 C154 398 146 420 152 446"
+      fill="none"
+      stroke="#140d18"
+      stroke-width="6"
+      stroke-linecap="round"
+    />
+  </g>
+);

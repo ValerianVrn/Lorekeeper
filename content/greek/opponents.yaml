@@ -13,7 +13,7 @@ taurus:
   style: swift
   nature: human
   habit: second-wind
-  answers: [gaze, straps]
+  answers: [gaze, hammer]
   fails: charge
   stand: { x: 322, y: 136, scale: 1.08 }
 deucalion:
@@ -31,7 +31,7 @@ sciron:
   style: swift
   nature: human
   habit: strikes-twice
-  answers: [straps, gaze]
+  answers: [hammer, gaze]
   fails: kick
   stand: { x: 344, y: 152, scale: 1.04 }
 procrustes:
@@ -39,12 +39,16 @@ procrustes:
   nature: human
   habit: thorny-guard
   answers: [hold]
-  fails: straps
+  fails: hammer
   stand: { x: 356, y: 156, scale: 1.02 }
-# Asleep: her snakes strike, and her big blow is a look
+# Asleep: her snakes strike, and her big blow is a look. She is reached, not beaten
 medusa:
   style: swift
   nature: monster
+  habit: pushes-back
+  answers: [hammer, charge]
+  fails: gaze
   stand: { x: 326, y: 150, scale: 1.12 }
+  far: { x: 410, y: 280, scale: 0.4, seat: gorgon-seat }
   gaze: true
   poster: perseus
