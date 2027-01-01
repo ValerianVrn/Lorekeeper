@@ -48,7 +48,8 @@ export function wholeView(map: Constellations, size: Size): View {
   const { left, top, right, bottom } = edgesOf(map.flatMap(({ stars }) => stars));
   return around(
     {
-      left: left - 60,
+      // A long name under the first figure is wider than it
+      left: left - 85,
       top: top - (size.width > size.height ? 110 : 170),
       right: right + 60,
       bottom: bottom + 80,

@@ -194,6 +194,7 @@ export function MapScreen({ mythology, onBack }: Props) {
           <Round icon="left" name={ui('stars.before')} onPress={() => go(-1)} />
           <div aria-live="polite" class={isOpen ? '' : 'closed'}>
             <h2>{name('name')}</h2>
+            {text.has(`constellations.${shown.id}.today`) && <p class="today">{name('today')}</p>}
             {isOpen && <p>{tale}</p>}
           </div>
           <Round icon="right" name={ui('stars.after')} onPress={() => go(1)} />
