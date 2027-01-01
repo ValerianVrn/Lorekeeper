@@ -36,7 +36,7 @@ Then, in order:
 
 `spec.md`, section 2, says what each lot adds and what the author judges.
 
-- **1a** one duel · **1b** the whole Minotaur episode · **2** three more episodes, made with the recipe · **2b** the power of a hero and the club · **2c** the level of tales · **2d** techniques · **2e** constellations · **2f** weapons · **3** a first taste of Norse, Egyptian and Celtic, two tales each · **audio** music and sounds · **4** the rest of the tales, cycle by cycle, in every mythology
+- **1a** one duel · **1b** the whole Minotaur episode · **2** three more episodes, made with the recipe · **2b** the power of a hero and the club · **2c** the level of tales · **2d** techniques · **2e** constellations · **2f** the place of a mythology, then weapons, a forge and a market · **3** a first taste of Norse, Egyptian and Celtic, two tales each · **audio** music and sounds · **4** the rest of the tales, cycle by cycle, in every mythology
 
 The author changed this order on 2027-01-01 (questions 241 to 243): the rest of Greece came first before. A new mythology must be content work only, and that was never tried. It is better to learn what does not fit after 4 tales than after 49, and the look, the map, the techniques and the weapons of a mythology need the author more than more Greek tales do. Until lot 4, Greece keeps its four tales.
 
@@ -76,13 +76,13 @@ The author played lot 2e on 2027-01-01: "very nice", "otherwise all good". The t
 - « Dans le Labyrinthe » was already 14 pixels too long for a screen of 360 × 640. The pictures of scenes are a little lower on phones of that size, and with the sign each picture takes the room that its text leaves.
 - A run begun before this version, whose « Demi-tour » was already used, shows no sign.
 
-### Lot 2f, weapons: being designed
+### Lot 2f, part 1, the place: defined, to build
 
-Approved by the author on 2027-01-01 (questions 238 to 240). Nothing is built before the whole definition is approved.
+Defined in `docs/lot-2f.md`, drawn in `docs/art/mockups/lot-2f/place-forge-market.html`. After a mythology is chosen, the player arrives in a place where each destination is a part of the picture: constellations, collection, tales, then a forge and a market. Each choice has its own movement.
 
-- **A weapon has its own place** in the hero setup, apart from the items: one is carried. « Massue de Périphétès », « Épée d'Égée » and « Harpè d'adamant » become weapons, and each hero starts with a simple one. This frees places for items, so Hard has to be balanced again.
-- **It changes how the normal attack plays**, not only its strength: one strength and one weakness each, in a few words. None is simply the best.
-- **Each hero has the weapons of their own myth.** Today any hero can carry the Harpè.
+### Lot 2f, part 2, weapons, forge and market: being designed
+
+The decisions are in `docs/lot-2f.md`. Nothing of it is built before its definition is finished. The author changed one decision on 2027-01-01: weapons are shared by all the heroes of a mythology, since most heroes have only one or two tales with duels.
 
 ### Lot 2e: played by the author
 
