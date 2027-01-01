@@ -77,6 +77,7 @@ This replaces the author's global rule "never merge a PR unless I approve it", f
 
 - The free plan's traffic is shared with the author's other sites, and it has no more than three preview environments: use only `develop`.
 - A pull request that is behind `develop` does not merge by itself: update its branch (`git merge origin/develop`, then push).
+- On Windows, run the tests from a path that begins with `C:`, upper case: from `c:`, every test file fails at once.
 - Open unfinished work as a draft: a ready pull request merges as soon as `build` passes.
 - Auto-merge only applies to pull requests opened from the owner's account. The author merges Dependabot's.
 - In cloud sessions, `gh pr` does not work: use `gh api` (REST). Playwright stays at the version whose browser is already installed there, and `ci.yml` names the image of the same version; Safari's engine only runs in the `build` check. Node may be 22 there while `.nvmrc` says 24: the `build` check decides.
