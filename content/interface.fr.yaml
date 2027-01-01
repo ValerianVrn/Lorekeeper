@@ -90,7 +90,6 @@ guide:
     add: { name: Place libre, text: Un objet ou un consommable à choisir }
     pause: { name: Pause, text: "Tout s’arrête. Le conte reprendra au même endroit" }
     settings: { name: Réglages, text: "Animations, taille du texte, progression" }
-    swap: { name: Échanger, text: "Une autre technique peut prendre la place" }
     up: { name: Efficace, text: Cette technique répond à la façon de combattre de l’adversaire }
     cross: { name: Sans effet, text: Cette technique ne fait rien de plus que son coup }
     help: { name: Aide, text: Ouvre cette page }

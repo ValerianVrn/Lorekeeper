@@ -44,7 +44,9 @@ test.describe('before a duel', () => {
     await button(page, 'Remplacer Ruade').click();
     const list = page.getByRole('dialog', { name: 'Remplacer Ruade' });
     await expect(list).toContainText('Façon de combattre encore inconnue');
-    await expect(list.locator('.technique-line')).toHaveText([
+    // What it does, before it is replaced
+    await expect(list.locator('.taken')).toHaveText(/Ruade.*Vide sa barre/);
+    await expect(list.getByRole('button').and(list.locator('.technique-line'))).toHaveText([
       /Marteau de Procuste.*moins vite/,
       /Charge/,
     ]);
@@ -80,14 +82,18 @@ test.describe('before a duel', () => {
     await expectGoodScreen(page);
   });
 
-  test('with nothing to choose from, the tiles cannot be tapped, and a new player has none', async ({
+  test('with nothing to choose from, a tile only says what it does, and a new player has none', async ({
     page,
   }) => {
     await begin(page, 6, 'duel-minotaur');
     await patch(page, 6, { learned: ['kick'], taken: ['kick'] });
     await jump(page, 'duel-minotaur');
     await expect(page.locator('.kit-tile')).toHaveText(['Ruade']);
-    await expect(page.locator('.kit button, .swap-sign')).toHaveCount(0);
+    await page.locator('.kit-tile').click();
+    const sheet = page.getByRole('dialog', { name: 'Techniques' });
+    await expect(sheet.locator('.technique-line')).toHaveText([/Ruade.*Vide sa barre/]);
+    await expect(sheet.getByRole('button')).toHaveText(['Fermer']);
+    await expectGoodScreen(page);
     await patch(page, 6, { learned: [], taken: [] });
     await jump(page, 'duel-minotaur');
     await expect(button(page, 'Combattre')).toBeVisible();

@@ -37,16 +37,6 @@
   height: 1.9rem;
   color: #ffc65c;
 }
-.kit-tile .swap-sign {
-  position: absolute;
-  top: 0.15rem;
-  right: 0.3rem;
-}
-.kit-tile .swap-sign .icon {
-  width: 1rem;
-  height: 1rem;
-  color: #ffd9b0;
-}
 /* The head moves aside. The room under the line stays the same */
 .hero-half:has(.kit) .fighter-side {
   width: calc(100% - min(5.4rem, 26vw));
@@ -106,9 +96,15 @@
 .technique-line .no {
   color: #c0ab98;
 }
+/* The one in place: read, not touched. Same gold border as its tile */
+.technique-line.taken {
+  margin-top: 0;
+  border: 2px solid #ffc65c;
+  background: #2f1d0a;
+}
 @media (hover: hover) {
-  button.kit-tile:hover,
-  .technique-line:hover {
+  .kit-tile:hover,
+  button.technique-line:hover {
     background: #3a240d;
   }
 }
