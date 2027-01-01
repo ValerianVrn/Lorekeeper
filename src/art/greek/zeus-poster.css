@@ -1,0 +1,94 @@
+/* The storm is on the page of the mythologies only: `stage`, and `live` for the poster that is looked at */
+.zeus-dark,
+.zeus-strikes > g {
+  opacity: 0;
+}
+.stage .zeus-dark {
+  opacity: 0.55;
+}
+.stage .zeus-bolts {
+  animation: none;
+}
+.zeus-eye {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* A phone shows less on his sides: the lightning falls closer */
+@media (max-width: 899px) {
+  .zeus-strikes > g {
+    transform: translateX(72px);
+  }
+  .zeus-strikes > .second {
+    transform: translateX(-72px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .live .zeus-dark {
+    animation: zeus-dusk 7s ease-in-out infinite;
+  }
+  .live .zeus-bolts > g {
+    opacity: 0;
+    animation: zeus-bolt 7s linear infinite;
+  }
+  .live .zeus-bolts > .late {
+    animation-delay: -3.9s;
+  }
+  .live .zeus-cloud {
+    animation: zeus-drift 22s ease-in-out infinite;
+  }
+  .live .zeus-cloud.other {
+    animation-duration: 30s;
+    animation-delay: -9s;
+  }
+  .live .zeus-eye {
+    animation: zeus-stare 7s ease-in-out infinite;
+  }
+}
+
+@keyframes zeus-dusk {
+  50% {
+    opacity: 0.68;
+  }
+}
+/* Two soft flashes, then the night again */
+@keyframes zeus-bolt {
+  0%,
+  3% {
+    opacity: 0;
+  }
+  4% {
+    opacity: 1;
+  }
+  7% {
+    opacity: 0.4;
+  }
+  9% {
+    opacity: 1;
+  }
+  20%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes zeus-drift {
+  50% {
+    transform: translateX(34px);
+  }
+}
+/* With each lightning */
+@keyframes zeus-stare {
+  0%,
+  3%,
+  30%,
+  57%,
+  85%,
+  100% {
+    opacity: 0.75;
+  }
+  9%,
+  65% {
+    opacity: 1;
+  }
+}

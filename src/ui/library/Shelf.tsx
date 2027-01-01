@@ -7,7 +7,7 @@ import './library.css';
 
 interface Props {
   /** One screen each: its id and what it shows */
-  pages: { id: string; page: (near: boolean) => ComponentChildren }[];
+  pages: { id: string; page: (near: boolean, here: boolean) => ComponentChildren }[];
   /** Where to open it */
   at: string | undefined;
   onMove: (id: string) => void;
@@ -61,23 +61,23 @@ export function Shelf({ pages, at, onMove, label }: Props) {
       <section class="shelf" ref={row} onScroll={settle} tabIndex={0} aria-label={label}>
         {pages.map(({ id, page }, index) => (
           <div key={id} inert={index !== current}>
-            {page(Math.abs(index - current) < 2)}
+            {page(Math.abs(index - current) < 2, index === current)}
           </div>
         ))}
       </section>
       {current > 0 && (
-        <button type="button" class="turn before" onClick={() => go(current - 1)}>
+        <button type="button" class="turn before" data-fades onClick={() => go(current - 1)}>
           <Icon name="left" />
           <span class="hidden">{ui('library.before')}</span>
         </button>
       )}
       {current < pages.length - 1 && (
-        <button type="button" class="turn after" onClick={() => go(current + 1)}>
+        <button type="button" class="turn after" data-fades onClick={() => go(current + 1)}>
           <Icon name="right" />
           <span class="hidden">{ui('library.after')}</span>
         </button>
       )}
-      <p class="dots">
+      <p class="dots" data-fades>
         {pages.map(({ id }, index) => (
           <i key={id} class={index === current ? 'here' : ''} />
         ))}

@@ -11,27 +11,36 @@ interface PageProps {
   label?: string;
   /** Far from the screen, a drawing is left out */
   near?: boolean;
+  /** On the page of the mythologies, a poster has its own life while it is the one on the screen */
+  stage?: 'here' | 'beside';
   children: ComponentChildren;
 }
 
 /** A drawing that fills its page, with calm space at the bottom for a title and buttons */
-export function PosterPage({ art, kind, label, near = true, children }: PageProps) {
+export function PosterPage({ art, kind, label, near = true, stage, children }: PageProps) {
   const wide = useWide();
   const poster = typeof art === 'string' ? POSTERS[art] : art;
   if (!poster) throw new Error(`Unknown poster: ${String(art)}`);
   const { Drawing, phone } = poster;
+  const { Grain } = poster;
+  const frame = {
+    viewBox: wide ? poster.wide : phone,
+    preserveAspectRatio: wide || !kind || kind === 'shut' ? 'xMidYMid slice' : 'xMidYMin slice',
+  };
+  const look = [kind, stage && 'stage', stage === 'here' && 'live'].filter(Boolean).join(' ');
   return (
-    <div class={kind ? `poster ${kind}` : 'poster'}>
-      <svg
-        viewBox={wide ? poster.wide : phone}
-        preserveAspectRatio={wide || !kind || kind === 'shut' ? 'xMidYMid slice' : 'xMidYMin slice'}
-        role={label ? 'img' : 'presentation'}
-        aria-label={label}
-        aria-hidden={!label}
-      >
+    <div class={look ? `poster ${look}` : 'poster'}>
+      <svg {...frame} role={label ? 'img' : 'presentation'} aria-label={label} aria-hidden={!label}>
         {near && <Drawing />}
       </svg>
-      <div class="poster-low">{children}</div>
+      {near && Grain && (
+        <svg {...frame} aria-hidden="true">
+          <Grain />
+        </svg>
+      )}
+      <div class="poster-low" data-fades>
+        {children}
+      </div>
     </div>
   );
 }
