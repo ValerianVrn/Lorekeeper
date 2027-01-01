@@ -2,7 +2,7 @@
 
 A free web RPG to learn the world's mythologies by playing them: illustrated scenes, choices, duels, items and a card collection.
 
-**Current stage: lots 2b, 2c and 2d are built and wait for the author to play them** (`docs/roadmap.md`). Lots 2e (constellations) and 2f (weapons) are still being designed: build nothing of them. Lot 3 comes after them.
+**Current stage: lot 2e, constellations, is to build** from `docs/lot-2e.md`, approved by the author. Lots 2b, 2c and 2d are built (`docs/roadmap.md`). Lot 2f (weapons) is still being designed: build nothing of it. Lot 3 comes after them.
 
 ## Key documents
 

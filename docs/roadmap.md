@@ -148,21 +148,9 @@ Around it, where a new player meets the duel, then at tale level 20:
 
 No technique is in the best pair of all seven duels, and each is in a pair that helps.
 
-### Lot 2e: decided so far, not to build
+### Lot 2e: defined, not built yet
 
-Drawn in `docs/art/mockups/lot-2e/constellations.html`: the constellations and the lighter hero setup are approved. The reasons for one world per mythology are in ADR 0013.
-
-- **Each mythology has its own map, with its own shape and name.** « Constellations » is the Greek one. Yggdrasil for the North and the twelve hours of the Douat for Egypt are directions, to research with each mythology
-- **Each mythology has its own level, XP and points**, from level 1. The level of a tale counts only the other tales of its mythology. An existing level becomes the Greek one
-- **Abilities, techniques, items and consumables work only in their own mythology**
-- The home page also shows a rank of the Lorekeeper, the sum of all levels. It changes nothing in duels; a reward for it may come later
-- All the heroes of a mythology share its map, opened from the hero setup or the home page, between tales. A finished tale opens a part of it; levels give the stars to light
-- Each constellation has a dominant stat, taken from its myth, on about half of its stars, mixed with two others: L'Agenouillé (Thésée) Force, then Vitesse and Vie; La Couronne Ruse, then Divin and Défense; Persée Vitesse, then Défense and Ruse; La Lyre Divin, then Ruse and Vie
-- A lit star stays lit, with an undo until the page is left. A rare item, « Eau du Léthé », puts out one constellation and gives its stars back
-- A complete constellation gives an ability. About half help outside duels: L'œil des Grées tells how an opponent fights before the first duel, Fil d'Ariane allows one choice of a tale to be made again
-- Each hero has their own starting stats, instead of the same ones for Thésée and Persée
-- The hero setup only shows the result, with what items add in blue. No slider
-- To define: every constellation, star and ability, with the names checked in the sources, the numbers, and what happens to points already placed
+`docs/lot-2e.md` says what to build: constellations instead of points, a lighter hero setup, four abilities. ADR 0013 and ADR 0014 give the reasons. Yggdrasil for the North and the twelve hours of the Douat for Egypt are directions for the maps to come, to research with each mythology. A reward for the rank of the Lorekeeper may come later.
 
 ### Lots 2b and 2c: ready, to be played by the author
 
@@ -173,7 +161,7 @@ Defined in `docs/lots-2b-2c.md`, whose rules are now in `spec.md`, `docs/screens
 3. **2c, the balance:** the seven duels hold at tale levels 1, 5, 10, 20 and 30
 4. **2c, the level of tales**, the new format of save, and « Jouer », which shows the difficulty and the level it proposes
 
-Lots 2e and 2f are being designed with the author: nothing of them is built before their own definition is approved.
+Lot 2f is being designed with the author: nothing of it is built before its own definition is approved.
 
 **What to play**
 
