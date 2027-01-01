@@ -94,34 +94,34 @@ heroes:
   # Heroes of story episodes never fight: only a name
   orpheus:
     name: Orphée
-# `habit` is their way of fighting, `fails` what the narrator says when a technique does nothing to them
+# `habit` is their way of fighting, in two or three words, `fails` what the narrator says when a technique does nothing to them
 opponents:
   minotaur:
     name: Le Minotaure
-    habit: Prépare souvent un second grand coup après le premier
+    habit: Grand coup double
     fails: "Autant frapper un mur : il ne recule pas."
   taurus:
     name: Taurus
-    habit: Accélère quand il a perdu la moitié de sa vie
+    habit: Rapide si blessé
     fails: "Ce lutteur encaisse ta charge, bien campé sur ses jambes."
   deucalion:
     name: Deucalion
-    habit: Se met souvent en garde quand une ruse est prête
+    habit: Pare les ruses
     fails: "Sous son casque, il n’entend pas ton chant."
   periphetes:
     name: Périphétès
-    habit: "Des coups simples, et un grand coup bien visible"
+    habit: Coups simples
   sciron:
     name: Sciron
-    habit: Frappe souvent deux fois de suite
+    habit: Double frappe
     fails: "Ce coup de pied, il le connaît mieux que toi."
   procrustes:
     name: Procuste
-    habit: "Rend les coups portés sur sa garde, sauf après une ruse"
+    habit: Riposte en garde
     fails: "Son propre marteau ne l’étourdit pas."
   medusa:
     name: Méduse
-    habit: Chaque coup reçu sans protection fait reculer
+    habit: Fait reculer
     fails: "Elle dort : aucun regard ne peut la figer."
 items:
   aegeus-sandals: { name: Sandales d’Égée, short: Sandales }

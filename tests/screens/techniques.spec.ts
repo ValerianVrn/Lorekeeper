@@ -75,7 +75,7 @@ test.describe('before a duel', () => {
     await button(page, 'Remplacer Charge').click();
     const list = page.getByRole('dialog', { name: 'Remplacer Charge' });
     await expect(list).not.toContainText('Style inconnu');
-    await expect(list).toContainText('Prépare souvent un second grand coup après le premier');
+    await expect(list).toContainText('Le MinotaureGrand coup double');
     // Tried without being an answer: nothing. Never tried: nothing either
     await expect(list.locator('.technique-line', { hasText: 'Ruade' })).toContainText('Sans effet');
     await expect(list.locator('.technique-line', { hasText: 'Chant' })).toContainText('Efficace');
