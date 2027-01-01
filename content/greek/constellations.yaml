@@ -3,7 +3,7 @@
 # and the last three are large. Places are in the units of the whole map, about 1240 wide; the shapes are
 # simplified from the real ones. An id, and the place of a star in its list, never change: saves refer to them.
 # An ability is left out until its tale is made
-# L'Agenouillé: Thésée lifts the stone (Hyginus, Astronomica 2.6)
+# L'Agenouillé: some say that he is Thésée, who lifts the stone (Hyginus, Astronomica 2.6)
 - id: kneeler
   tale: road-to-athens
   ability: extra-item
@@ -42,7 +42,7 @@
     - { stat: cunning, x: 660, y: 420 }
     - { stat: divine, x: 512, y: 262 }
   lines: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 1], [3, 6]]
-# Persée: the eye of the Grées (2.12)
+# Persée: the eye of the Grées (Apollodorus, Library 2.4.2)
 - id: perseus
   tale: medusa
   ability: known-styles
@@ -79,7 +79,7 @@
     - { stat: defense, x: 850, y: 835 }
     - { stat: strength, x: 920, y: 850 }
   lines: [[0, 1], [1, 2], [2, 3], [2, 4], [4, 5], [5, 6], [6, 3]]
-# Le Dragon (2.3)
+# Le Dragon (2.3 and 2.6)
 - id: dragon
   tale: giants
   stars:
