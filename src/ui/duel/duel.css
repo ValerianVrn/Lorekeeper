@@ -399,6 +399,15 @@
   font-size: min(0.875rem, 3.75vw);
   line-height: 1.1;
 }
+/* Three techniques, two consumables and the object of the tale */
+@media (max-width: 899px) {
+  .belt:has(> :nth-child(6)) {
+    gap: 0.25rem;
+  }
+  .belt:has(> :nth-child(6)) > .belt-tile {
+    font-size: min(0.875rem, 3.4vw);
+  }
+}
 .belt-tile.technique {
   border: 2px solid #ffc65c;
   background: #2f1d0a;
@@ -688,5 +697,24 @@
   .belt-tile {
     min-height: 4rem;
     font-size: 1.05rem;
+  }
+  /* With six tiles, everything follows the width of the screen */
+  .duel-panel:has(.belt > :nth-child(6)) .action {
+    gap: min(0.65rem, 0.7vw);
+    padding-inline: min(1.1rem, 0.9vw);
+    font-size: min(1.35rem, 1.5vw);
+  }
+  .duel .duel-panel:has(.belt > :nth-child(6)) .action.power.best {
+    padding-inline: calc(min(1.1rem, 0.9vw) - 3px);
+  }
+  .duel-panel:has(.belt > :nth-child(6)) .action .icon {
+    width: min(1.8rem, 2.1vw);
+    height: min(1.8rem, 2.1vw);
+  }
+  .belt:has(> :nth-child(6)) {
+    grid-auto-columns: min(5.4rem, 6vw);
+  }
+  .belt:has(> :nth-child(6)) > .belt-tile {
+    font-size: min(1.05rem, 1.35vw);
   }
 }

@@ -301,6 +301,11 @@ h1:focus {
 .choose-again .icon {
   color: inherit;
 }
+@media (max-width: 899px) {
+  .outcome:has(.choose-again) .picture {
+    height: clamp(9.5rem, 100dvh - 23.6rem, 84vw);
+  }
+}
 /* The words of the story. Before they appear, and before the buttons do, their room is kept */
 .words {
   display: contents;

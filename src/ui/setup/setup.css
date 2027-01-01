@@ -227,6 +227,24 @@
 .slots > :not(.aid-slot) + .aid-slot {
   margin-left: 0.6rem;
 }
+/* Four items and two consumables */
+@media (max-width: 899px) {
+  .slots:has(> :nth-child(6)) {
+    gap: min(0.45rem, 1.5vw);
+  }
+  .slots:has(> :nth-child(6)) > li {
+    min-width: 44px;
+  }
+  .slots:has(> :nth-child(6)) .rarity small {
+    gap: 0.1rem;
+    padding: 0 0.1rem;
+    font-size: min(0.9rem, 3.9vw);
+  }
+  .slots:has(> :nth-child(6)) .rarity small .icon {
+    width: 0.8rem;
+    height: 0.8rem;
+  }
+}
 .slot {
   position: relative;
   display: grid;

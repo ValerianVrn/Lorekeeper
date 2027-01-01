@@ -41,6 +41,27 @@
 .hero-half:has(.kit) .fighter-side {
   width: calc(100% - min(5.4rem, 26vw));
 }
+/* A third one on a phone: the icon goes beside the name, above the line */
+@media (max-width: 899px) {
+  .kit:has(.kit-tile:nth-of-type(3)) {
+    width: min(7.4rem, 34vw);
+    gap: 0.35rem;
+  }
+  .kit:has(.kit-tile:nth-of-type(3)) > .kit-tile {
+    grid-template-columns: 1.5rem 1fr;
+    align-items: center;
+    min-height: 2.9rem;
+    padding: 0.2rem 0.35rem;
+    font-size: min(0.95rem, 4.4vw);
+  }
+  .kit:has(.kit-tile:nth-of-type(3)) .icon {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+  .hero-half:has(.kit-tile:nth-of-type(3)) .fighter-side {
+    width: calc(100% - min(6.4rem, 30vw));
+  }
+}
 
 /* The list that replaces one */
 .habit {
