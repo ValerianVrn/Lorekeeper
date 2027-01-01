@@ -9,7 +9,7 @@ import {
   type Shown,
   ui,
 } from '../../content.ts';
-import { dropRun, levelOf, storyOf, suggestedDifficulty, winsOf } from '../../game.ts';
+import { dropRun, lastLeft, levelOf, storyOf, suggestedDifficulty, winsOf } from '../../game.ts';
 import { CLUES } from '../../rules/constants.ts';
 import { bestWin } from '../../rules/progress.ts';
 import {
@@ -117,12 +117,12 @@ function OpenCycle(props: OpenProps) {
   const { cycle, tales, finished } = state;
   const { save, update } = useGame();
   const cards = cardsOf(cycle, content);
-  // A tale left in the middle, or the first one still to finish
+  // The tale left last, or the first one still to finish
   const open = tales.filter((tale) => tale.state === 'open');
   const picked =
     chosen ??
     (
-      open.find(({ id }) => save.runs[id]) ??
+      lastLeft(save, { ...content, cycles: [cycle] })?.episode ??
       open.find(({ id }) => !isFinished(save, id)) ??
       open[0] ??
       tales[0]
