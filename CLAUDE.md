@@ -30,6 +30,20 @@ To make an episode, use the `make-episode` skill; for a new mythology, `new-myth
 - No AI calls or API keys in the game.
 - Creating, changing or deleting an Azure resource always needs the author's confirmation.
 
+## Before showing or merging anything the player sees
+
+This holds for the game, drawings and proposals, in every session. Check each text and screen against this list:
+
+1. No « tu » and no order outside the story
+2. Gameplay texts are a few words with an icon, no sentence
+3. What is locked or unknown is grey with a padlock
+4. A screen says whom or what it is about: a face, a name or an icon
+5. A new drawing starts from the real screen of the game, and loses nothing of it
+6. The same thing has the same name, icon and colour everywhere (`GLOSSARY.md`, « Comment jouer »)
+7. What the lot changes elsewhere: search the abilities, items and techniques already decided (`docs/greek-cycles.md`, `docs/lot-*.md`) that touch the same rule
+
+When the author corrects something that could happen again, add it here in the same pull request.
+
 ## Git flow for this project
 
 This replaces the author's global rule "never merge a PR unless I approve it", for `develop` only (ADR 0007):

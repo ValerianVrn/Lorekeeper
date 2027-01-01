@@ -70,6 +70,8 @@ Mythology → **cycle** → **episode**.
 
 Menus, settings, rewards, « Comment jouer » and the hints of the first duel are neutral (« Réduit les dégâts reçus »), with « vous » where a person is needed. Only the story says « tu »: there, the narrator speaks to the hero, in the scenes, the links, the duel's own lines and the defeat.
 
+Gameplay is told in a few words with an icon, as in most games, never in a sentence: « Double frappe », « Style inconnu ». What is locked or unknown is grey with a padlock.
+
 ## Explaining the game
 
 In the hero setup, each stat shows how much stronger the hero becomes as points are placed, and a visible « i » describes the stats without numbers. A guide, « Comment jouer », lists every stat, action and icon; it opens from the hero setup, a duel and the settings. The first duel introduces the actions one at a time.
