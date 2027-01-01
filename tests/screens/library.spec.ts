@@ -202,3 +202,85 @@ test('the level of a tale follows the tales finished, and stays the same once it
   await expect(button(page, 'Facile')).toContainText('1 125');
   await expect(page.locator('.difficulty.medium')).toContainText('1 625');
 });
+
+test.describe('the storm of the first poster', () => {
+  test.use({ pace: 'real' });
+  /** What moves on the posters, whichever is on the screen */
+  const moving = (page: Page) =>
+    page.evaluate(
+      () =>
+        document
+          .getAnimations()
+          .filter(
+            ({ effect, playState }) =>
+              playState === 'running' &&
+              effect?.getComputedTiming().iterations === Infinity &&
+              (effect as KeyframeEffect).target?.closest('.poster'),
+          ).length,
+    );
+
+  test('only moves while it is on the screen, and not under a sheet', async ({ page }) => {
+    await page.goto('/?niveau=6');
+    await expect.poll(() => moving(page)).toBeGreaterThan(5);
+    await button(page, 'Réglages').click();
+    await expect.poll(() => moving(page)).toBe(0);
+    await button(page, 'Fermer').click();
+    await expect.poll(() => moving(page)).toBeGreaterThan(5);
+    await button(page, 'Suivant').click();
+    await expect(page.getByText('2 sur 4')).toBeAttached();
+    await expect(page.locator('.poster.live .zeus-dark')).toHaveCount(0);
+    expect(
+      await page.evaluate(() =>
+        document
+          .getAnimations()
+          .some(({ effect }) => (effect as KeyframeEffect).target?.closest('[class^="zeus"]')),
+      ),
+    ).toBe(false);
+  });
+
+  test('« Entrer » comes closer, then the place opens; a tap goes straight there', async ({
+    page,
+  }) => {
+    await page.goto('/?niveau=6');
+    const veil = page.locator('.veil');
+    await button(page, 'Entrer').click();
+    await expect(veil).toHaveCount(1);
+    await expect
+      .poll(() =>
+        page
+          .locator('.poster.live > svg')
+          .first()
+          .evaluate((picture) => new DOMMatrix(getComputedStyle(picture).transform).a),
+      )
+      .toBeGreaterThan(1.02);
+    await expect(page.getByRole('heading', { name: 'Grèce' })).toBeFocused();
+    await expect(page.locator('.land')).toBeVisible();
+    await expect(veil).toHaveCount(0);
+
+    await button(page, 'Mythologies').click();
+    await page.evaluate(() => {
+      const { animate } = Element.prototype;
+      Element.prototype.animate = function (...values) {
+        const animation = animate.apply(this, values);
+        animation.playbackRate = 0.02;
+        return animation;
+      };
+    });
+    await button(page, 'Entrer').click();
+    await expect(veil).toHaveCount(1);
+    await page.mouse.click(150, 150);
+    await expect(page.locator('.land')).toBeVisible();
+  });
+
+  test('with reduced motion, everything is drawn, still, and « Entrer » opens at once', async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/?niveau=6');
+    await expect(page.locator('.poster.live .zeus-bolts')).toHaveCSS('opacity', '1');
+    expect(await moving(page)).toBe(0);
+    await button(page, 'Entrer').click();
+    await expect(page.locator('.land')).toBeVisible({ timeout: 500 });
+    await expect(page.locator('.veil')).toHaveCount(0);
+  });
+});

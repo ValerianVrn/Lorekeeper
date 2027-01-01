@@ -5,3 +5,8 @@
   inset: 0;
   opacity: 0;
 }
+
+/* Under a sheet, everything waits */
+body:has(dialog[open]) :is(.land-picture, .poster.stage) * {
+  animation-play-state: paused;
+}

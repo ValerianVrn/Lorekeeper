@@ -18,6 +18,7 @@ Open them as images before drawing anything: they set the quality to reach.
 | For | File in `docs/art/mockups/` |
 |---|---|
 | Every screen, posters, cards, items, duel and its animations | `full-path.html` |
+| The place of a mythology, its movements, and the storm of the first poster | `lot-2f/place-forge-market.html` |
 | The Theseus poster, in detail | `approved/poster-theseus.html` |
 | Characters | `Theseus`, `Ariadne`, `Thor`, `Isis`, `Setanta` (`.dc.html`) |
 | Scenes per mythology | `Greek-cartoon`, `Norse-cartoon`, `Egyptian-cartoon`, `Celtic-cartoon` (`.dc.html`) |

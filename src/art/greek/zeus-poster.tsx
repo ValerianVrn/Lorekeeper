@@ -1,18 +1,22 @@
 import type { ComponentChildren } from 'preact';
+import type { Move } from '../land.ts';
+import './zeus-poster.css';
 
 function Cloud({ x, y, scale, opacity }: Record<'x' | 'y' | 'scale' | 'opacity', number>) {
   return (
-    <g transform={`translate(${x} ${y}) scale(${scale})`} opacity={opacity}>
-      <path
-        d="M-150 40 C-176 38 -178 4 -148 0 C-146 -34 -98 -44 -78 -20 C-62 -58 2 -60 14 -20 C36 -44 84 -34 86 -4 C124 -14 150 14 138 40 Z"
-        fill="url(#z-cl)"
-      />
-      <path
-        d="M-148 0 C-146 -34 -98 -44 -78 -20 C-62 -58 2 -60 14 -20 C36 -44 84 -34 86 -4"
-        fill="none"
-        stroke="#fff3cf"
-        stroke-width="3"
-      />
+    <g class={x < 0 ? 'zeus-cloud' : 'zeus-cloud other'} opacity={opacity}>
+      <g transform={`translate(${x} ${y}) scale(${scale})`}>
+        <path
+          d="M-150 40 C-176 38 -178 4 -148 0 C-146 -34 -98 -44 -78 -20 C-62 -58 2 -60 14 -20 C36 -44 84 -34 86 -4 C124 -14 150 14 138 40 Z"
+          fill="url(#z-cl)"
+        />
+        <path
+          d="M-148 0 C-146 -34 -98 -44 -78 -20 C-62 -58 2 -60 14 -20 C36 -44 84 -34 86 -4"
+          fill="none"
+          stroke="#fff3cf"
+          stroke-width="3"
+        />
+      </g>
     </g>
   );
 }
@@ -25,15 +29,26 @@ const Both = ({ children }: { children: ComponentChildren }) => (
   </>
 );
 
+/** Lightning behind him, two at a time */
+const BOLTS = [
+  { d: 'M-140 -100 L-168 40 L-132 60 L-190 210 L-150 226 L-214 400', width: 5, halo: 20 },
+  { d: 'M168 -100 L150 20 L186 44 L146 170 L178 186 L156 300', width: 4, halo: 16 },
+  { d: 'M420 -100 L380 90 L430 120 L370 330', width: 5, halo: 20, late: true },
+  { d: 'M-430 -100 L-400 120 L-450 150 L-410 340', width: 4, halo: 16, late: true },
+];
+/** Much bigger, on both sides of him, when « Entrer » is chosen */
+const STRIKES = [
+  { d: 'M-250 -110L-196 60L-262 96L-176 262L-236 286L-150 470', width: 13 },
+  { d: 'M-262 96L-330 190L-312 214L-372 330', width: 6 },
+  { d: 'M236 -110L190 80L258 110L176 290L236 312L160 480', width: 13, second: true },
+  { d: 'M258 110L330 220L306 236L380 360', width: 6, second: true },
+];
+
 /** Zeus above his temple: the poster of Greece. Drawn in 1200 by 850, from y = -62 */
 export function ZeusPoster() {
   return (
     <g>
       <defs>
-        <filter id="z-gr" x="0" y="0" width="100%" height="100%">
-          <feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="7" />
-          <feColorMatrix values="0 0 0 0 .1 0 0 0 0 .04 0 0 0 0 .04 0 0 0 .6 -.14" />
-        </filter>
         <radialGradient id="z-sky" gradientUnits="userSpaceOnUse" cx="0" cy="215" r="620">
           <stop offset="0" stop-color="#fff0c0" />
           <stop offset="0.2" stop-color="#ffc566" />
@@ -63,67 +78,23 @@ export function ZeusPoster() {
       </defs>
       <g transform="translate(600 0)">
         <rect x="-600" y="-100" width="1200" height="1000" fill="url(#z-sky)" />
-        <g class="glow">
-          <path
-            d="M-140 -100 L-168 40 L-132 60 L-190 210 L-150 226 L-214 400"
-            fill="none"
-            stroke="#9cc4ff"
-            stroke-width="20"
-            opacity=".3"
-            stroke-linejoin="round"
-          />
-          <path
-            d="M-140 -100 L-168 40 L-132 60 L-190 210 L-150 226 L-214 400"
-            fill="none"
-            stroke="#fff"
-            stroke-width="5"
-            stroke-linejoin="round"
-          />
-          <path
-            d="M168 -100 L150 20 L186 44 L146 170 L178 186 L156 300"
-            fill="none"
-            stroke="#9cc4ff"
-            stroke-width="16"
-            opacity=".3"
-            stroke-linejoin="round"
-          />
-          <path
-            d="M168 -100 L150 20 L186 44 L146 170 L178 186 L156 300"
-            fill="none"
-            stroke="#fff"
-            stroke-width="4"
-            stroke-linejoin="round"
-          />
-          <path
-            d="M420 -100 L380 90 L430 120 L370 330"
-            fill="none"
-            stroke="#9cc4ff"
-            stroke-width="20"
-            opacity=".3"
-            stroke-linejoin="round"
-          />
-          <path
-            d="M420 -100 L380 90 L430 120 L370 330"
-            fill="none"
-            stroke="#fff"
-            stroke-width="5"
-            stroke-linejoin="round"
-          />
-          <path
-            d="M-430 -100 L-400 120 L-450 150 L-410 340"
-            fill="none"
-            stroke="#9cc4ff"
-            stroke-width="16"
-            opacity=".3"
-            stroke-linejoin="round"
-          />
-          <path
-            d="M-430 -100 L-400 120 L-450 150 L-410 340"
-            fill="none"
-            stroke="#fff"
-            stroke-width="4"
-            stroke-linejoin="round"
-          />
+        {/* The storm: out of sight on the posters of the cycles */}
+        <rect class="zeus-dark" x="-600" y="-100" width="1200" height="1000" fill="#120a24" />
+        <g class="zeus-strikes" fill="none" stroke-linejoin="round">
+          {STRIKES.map(({ d, width, second }) => (
+            <g key={d} class={second ? 'second' : undefined}>
+              <path d={d} stroke="#9cc4ff" stroke-width={4.2 * width} opacity=".35" />
+              <path d={d} stroke="#fff" stroke-width={width} />
+            </g>
+          ))}
+        </g>
+        <g class="glow zeus-bolts" fill="none" stroke-linejoin="round">
+          {BOLTS.map(({ d, width, halo, late }) => (
+            <g key={d} class={late ? 'late' : undefined}>
+              <path d={d} stroke="#9cc4ff" stroke-width={halo} opacity=".3" />
+              <path d={d} stroke="#fff" stroke-width={width} />
+            </g>
+          ))}
         </g>
         <Cloud x={-420} y={150} scale={1.3} opacity={0.55} />
         <Cloud x={430} y={200} scale={1.4} opacity={0.55} />
@@ -172,7 +143,7 @@ export function ZeusPoster() {
           <path d="M0 288 C8 284 16 286 22 290 C14 296 6 296 0 296 Z" fill="#2a0c12" />
         </Both>
         <Both>
-          <circle cx="33" cy="208" r="24" fill="url(#z-eye)" />
+          <circle class="zeus-eye" cx="33" cy="208" r="24" fill="url(#z-eye)" />
           <path d="M18 210 C26 200 40 200 48 206 C40 216 26 216 18 210 Z" fill="#fff" />
         </Both>
         <Both>
@@ -270,8 +241,59 @@ export function ZeusPoster() {
         <Cloud x={-215} y={640} scale={0.95} opacity={0.9} />
         <Cloud x={225} y={652} scale={1} opacity={0.9} />
         <Cloud x={-20} y={730} scale={1.2} opacity={0.5} />
-        <rect x="-600" y="-100" width="1200" height="1000" filter="url(#z-gr)" opacity=".4" />
       </g>
     </g>
   );
 }
+
+/** The grain of the paint, over the whole poster. It stays apart from what moves, or it is made again each time */
+export const ZeusGrain = () => (
+  <>
+    <filter id="z-gr" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="7" />
+      <feColorMatrix values="0 0 0 0 .1 0 0 0 0 .04 0 0 0 0 .04 0 0 0 .6 -.14" />
+    </filter>
+    <rect x="0" y="-100" width="1200" height="1000" filter="url(#z-gr)" opacity=".4" />
+  </>
+);
+
+/** « Entrer »: the sky goes darker, lightning falls on both sides, his eyes flare and he comes closer */
+export const ZEUS_ENTER: Move = {
+  duration: 1100,
+  // Dark: a light one would be a flash over the whole screen
+  veil: '#120a24',
+  play: (root, duration) => {
+    const move = (part: string, steps: Keyframe[], delay = 0) =>
+      [...root.querySelectorAll(`.poster.live ${part}`)].map((element) =>
+        element.animate(steps, {
+          duration: duration - delay,
+          delay,
+          fill: 'both',
+          easing: 'ease-in-out',
+        }),
+      );
+    /** Two flashes in all: the small lightning goes first */
+    const strike = [
+      { opacity: 0 },
+      { opacity: 1, offset: 0.05 },
+      { opacity: 0.75, offset: 0.35 },
+      { opacity: 1 },
+    ];
+    return [
+      ...move('.zeus-bolts', [{ opacity: 1 }, { opacity: 0, offset: 0.12 }, { opacity: 0 }]),
+      ...move('.zeus-dark', [{ opacity: 0.55 }, { opacity: 0.92, offset: 0.2 }, { opacity: 0.92 }]),
+      ...move('.zeus-strikes > :not(.second)', strike, 0.2 * duration),
+      ...move('.zeus-strikes > .second', strike, 0.5 * duration),
+      ...move('.zeus-eye', [
+        { opacity: 0.8, transform: 'none' },
+        { opacity: 1, transform: 'scale(1.25)', offset: 0.5 },
+        { opacity: 1, transform: 'scale(2.7)' },
+      ]),
+      ...move('> svg', [
+        { transform: 'none' },
+        { transform: 'scale(1.04)', offset: 0.5 },
+        { transform: 'scale(1.18)' },
+      ]),
+    ];
+  },
+};

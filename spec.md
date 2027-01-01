@@ -418,6 +418,7 @@ Playable drawing: `docs/art/mockups/orpheus.html`, approved.
 | Marché | Lanterns low | The lanterns light up one after the other, then the windows |
 | Contes, Reprendre | The ship rocks | The ship leaves to the right |
 
+- **« Entrer » has its movement too**, 1.1 s, given by the poster (`enter` in `POSTERS`). In Greece a storm is there from the start: a dark sky, lightning behind Zeus, slow clouds, eyes that brighten with it. Then the sky goes darker, much bigger lightning falls on both sides, his eyes flare, and the picture comes closer: the only one that does. Only the poster on the screen moves.
 - A movement fades and moves parts of the drawing: it never filters the picture, for phones. Under a sheet, everything waits. With reduced motion, nothing moves, everything is drawn, and a choice opens its screen at once.
 - Flashes: never more than three in one second, never over the whole screen.
 - The movements of « Forge » and « Marché » exist behind their closed signs.

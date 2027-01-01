@@ -8,10 +8,6 @@
   background: #11143a;
   color: #fff0d6;
 }
-/* Under a sheet, everything waits */
-body:has(dialog[open]) .land-picture * {
-  animation-play-state: paused;
-}
 .land-picture {
   position: absolute;
   bottom: 0;

@@ -60,8 +60,8 @@ import { Troezen } from './greek/troezen.tsx';
 import { WAY_UP } from './greek/way-up.tsx';
 import { GrassSnake, Hymenaeus, Naiad } from './greek/wedding-guests.tsx';
 import { WoodRoad } from './greek/wood-road.tsx';
-import { ZeusPoster } from './greek/zeus-poster.tsx';
-import type { LandArt } from './land.ts';
+import { ZEUS_ENTER, ZeusGrain, ZeusPoster } from './greek/zeus-poster.tsx';
+import type { LandArt, Move } from './land.ts';
 import type { MomentArt } from './moment.ts';
 
 export const FIGURES: Record<string, Figure> = {
@@ -139,6 +139,10 @@ export interface PosterArt {
   Drawing: FunctionComponent;
   phone: string;
   wide: string;
+  /** Drawn over it, and never moving by itself */
+  Grain?: FunctionComponent;
+  /** What a poster of a mythology does when « Entrer » is chosen */
+  enter?: Move;
 }
 export const POSTERS: Record<string, PosterArt> = {
   'black-sail': { Drawing: BlackSail, phone: '-24 104 440 800', wide: '-640 -10 1100 619' },
@@ -148,7 +152,13 @@ export const POSTERS: Record<string, PosterArt> = {
   perseus: { Drawing: PerseusPoster, phone: '0 -62 1200 850', wide: '0 -14 1200 675' },
   'perseus-dawn': { Drawing: PerseusDawn, phone: '-24 104 440 800', wide: '-640 -10 1100 619' },
   theseus: { Drawing: TheseusPoster, phone: '0 -62 1200 850', wide: '0 -14 1200 675' },
-  zeus: { Drawing: ZeusPoster, phone: '0 -62 1200 850', wide: '0 -14 1200 675' },
+  zeus: {
+    Drawing: ZeusPoster,
+    phone: '0 -62 1200 850',
+    wide: '0 -14 1200 675',
+    Grain: ZeusGrain,
+    enter: ZEUS_ENTER,
+  },
 };
 
 /** The places of the mythologies, where each destination is a part of the picture */

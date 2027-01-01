@@ -4,10 +4,10 @@ Approved by the author on 2027-01-01 (questions 238 to 263), from a drawing that
 
 Two parts, played by the author one after the other:
 
-1. **The place**: defined below, to build now
+1. **The place**: built. Its rules are now in `spec.md`, section 5, and `docs/screens.md`; what was settled while building it is in `docs/roadmap.md`
 2. **Weapons, forge and market**: `docs/lot-2f-weapons.md`, built after part 1
 
-# Part 1: the place
+# Part 1: the place (built)
 
 After choosing a mythology, the player arrives somewhere: Greece is a coast at sunset, and each destination is a part of it. Screens 2 and 3 of `docs/screens.md` change, and a new one, **2b**, comes between them.
 
