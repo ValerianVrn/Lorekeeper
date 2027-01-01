@@ -2,7 +2,7 @@
 
 A free web RPG to learn the world's mythologies by playing them: illustrated scenes, choices, duels, items and a card collection.
 
-**Current stage: lots 2b to 2e are built**, and wait for the author to play them (`docs/roadmap.md`). So do the real figures of the constellations, `docs/real-constellations.md`, which are part of lot 2e. Lot 2f (weapons) is still being designed: build nothing of it. Lot 3 comes after them.
+**Current stage: lots 2b to 2e are built**, and wait for the author to play them (`docs/roadmap.md`). So do the real figures of the constellations, `docs/real-constellations.md`, which are part of lot 2e. What the author corrected in it, `docs/lot-2e-corrections.md`, is to build next. Lot 2f (weapons) is still being designed: build nothing of it. Lot 3 comes after them.
 
 ## Key documents
 
@@ -40,8 +40,9 @@ This holds for the game, drawings and proposals, in every session. Check each te
 3. What is locked or unknown is grey with a padlock
 4. A screen says whom or what it is about: a face, a name or an icon
 5. A new drawing starts from the real screen of the game, and loses nothing of it
-6. The same thing has the same name, icon and colour everywhere (`GLOSSARY.md`, « Comment jouer »)
+6. The same thing has the same name, icon and colour everywhere, and two things never share one (`GLOSSARY.md`, « Comment jouer »)
 7. What the lot changes elsewhere: search the abilities, items and techniques already decided (`docs/greek-cycles.md`, `docs/lot-*.md`) that touch the same rule
+8. On a computer too, the screen is composed: it uses the width, nothing is squeezed beside an empty space, and a button is as wide as what it says
 
 When the author corrects something that could happen again, add it here in the same pull request.
 

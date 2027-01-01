@@ -50,6 +50,10 @@ The whole Minotaur episode, in three rounds: the tale and its screens; then rule
 
 **Answers still open** are with the questions of lot 2, below.
 
+### Lot 2e, corrections: defined, to build
+
+Approved by the author on 2027-01-01, after playing on a computer: `docs/lot-2e-corrections.md`. A new hero setup, « Demi-tour » instead of « Fil d'Ariane » for the ability of La Couronne boréale, and real figures for Le Dragon and Le Navire Argo. The author's other remarks on lot 2e are still to come.
+
 ### Lot 2e: ready, to be played by the author
 
 Defined in `docs/lot-2e.md`, whose rules are now in `spec.md` (3.1 to 3.9 and « Saves »), `docs/screens.md` and `docs/greek-cycles.md`. Everything is on `develop`: the map of the twelve constellations with their real figures (`docs/real-constellations.md`), the lighter hero setup, the four abilities, Eau du Léthé, the starting stats of Thésée and Persée, and the new format of save. Every limit of balance holds, and none was changed.
@@ -97,7 +101,7 @@ Defined in `docs/lot-2e.md`, whose rules are now in `spec.md` (3.1 to 3.9 and «
 **Open**
 
 - The margins are thin: 8 of the 21 duels are within half a point of a limit. A new tale or a new item will ask to tune again.
-- **Le Dragon and Le Navire Argo** were kept as they are, as defined, and are the two least like the real ones (`content/greek/constellations.factcheck.md`). Should they have the same care as the others?
+- **Le Dragon and Le Navire Argo** were kept as they are, as defined, and are the two least like the real ones (`content/greek/constellations.factcheck.md`). The author said yes: `docs/lot-2e-corrections.md`.
 - The eight other abilities come with their tales.
 
 **Results of the balance, without any ability or technique.** Share of 1,000 automated duels won, from the worst to the best, over every path of answers and the five tale levels together, with stars lit evenly:
