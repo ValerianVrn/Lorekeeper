@@ -1,0 +1,66 @@
+import { readFileSync } from 'node:fs';
+import { describe, expect, test } from 'vitest';
+import { parse } from 'yaml';
+import { constellationsSchema } from '../../content/schema.ts';
+import { greece } from '../../src/content.ts';
+import { STATS } from '../../src/rules/constants.ts';
+import { light } from '../../src/rules/stars.ts';
+
+const { constellations, cycles, episodes } = greece;
+const tales = cycles.flatMap((cycle) => cycle.episodes.map(({ id }) => id));
+
+test('the map follows the format: twelve constellations of seven stars, one for each tale', () => {
+  constellationsSchema.parse(parse(readFileSync('content/greek/constellations.yaml', 'utf8')));
+  expect(constellations).toHaveLength(12);
+  expect(new Set(constellations.map(({ id }) => id)).size).toBe(12);
+  expect(new Set(constellations.map(({ tale }) => tale)).size).toBe(12);
+  for (const { tale } of constellations) expect(tales).toContain(tale);
+});
+
+test('each stat is the main one of two constellations', () => {
+  const main = constellations.map(({ stars }) => {
+    const counts = STATS.map((stat) => stars.filter((star) => star.stat === stat).length);
+    // Four of the main stat, two of the second, one of the third
+    expect([...counts].sort()).toEqual([0, 0, 0, 1, 2, 4]);
+    return STATS[counts.indexOf(4)];
+  });
+  for (const stat of STATS) expect(main.filter((each) => each === stat)).toHaveLength(2);
+});
+
+test('an ability comes with its tale, neither before nor after', () => {
+  for (const { tale, ability } of constellations)
+    expect(Boolean(ability), tale).toBe(episodes.some(({ id }) => id === tale));
+  const abilities = constellations.flatMap(({ ability }) => ability ?? []);
+  expect(new Set(abilities).size).toBe(abilities.length);
+});
+
+describe.each(constellations)('$id', (constellation) => {
+  const { stars, lines } = constellation;
+
+  test('begins at one end, and every star can be reached', () => {
+    expect(lines.filter((line) => line.includes(0))).toHaveLength(1);
+    let lit = {};
+    for (let turn = 0; turn < stars.length; turn++)
+      for (const place of stars.keys()) lit = light(constellation, lit, place);
+    expect(Object.values(lit).flat()).toHaveLength(stars.length);
+  });
+
+  test('has lines between its own stars, each once', () => {
+    const named = lines.map(([a, b]) => [Math.min(a, b), Math.max(a, b)].join());
+    expect(new Set(named).size).toBe(lines.length);
+    for (const [a, b] of lines) {
+      expect(a).not.toBe(b);
+      expect(stars[a] && stars[b]).toBeTruthy();
+    }
+  });
+
+  test('leaves room for a thumb around each star, and keeps away from the others', () => {
+    const others = constellations.filter((each) => each !== constellation);
+    for (const [index, { x, y }] of stars.entries()) {
+      for (const near of stars.slice(index + 1))
+        expect(Math.hypot(near.x - x, near.y - y)).toBeGreaterThanOrEqual(55);
+      for (const near of others.flatMap((each) => each.stars))
+        expect(Math.hypot(near.x - x, near.y - y)).toBeGreaterThanOrEqual(45);
+    }
+  });
+});

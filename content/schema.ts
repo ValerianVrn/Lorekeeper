@@ -4,6 +4,7 @@ import {
   ABILITIES,
   type AbilityId,
   CLUES,
+  CONSTELLATION_ABILITIES,
   GOALS,
   HABITS,
   type HabitId,
@@ -13,6 +14,7 @@ import {
   type Profile,
   RARITIES,
   RESISTANCES,
+  STARS_PER_CONSTELLATION,
   STATS,
   STYLES,
   type Style,
@@ -271,6 +273,23 @@ export const cyclesSchema = z.array(
   }),
 );
 
+/** The map of a mythology, in the order the player turns its pages */
+export const constellationsSchema = z.array(
+  z.strictObject({
+    id,
+    /** The tale that opens it */
+    tale: id,
+    /** Given once every star is lit. Left out until the tale is made */
+    ability: z.enum(CONSTELLATION_ABILITIES).optional(),
+    /** In their order: the first can be lit at once */
+    stars: z
+      .array(z.strictObject({ stat: z.enum(STATS), x: z.number(), y: z.number() }))
+      .length(STARS_PER_CONSTELLATION),
+    /** Pairs of places in `stars` */
+    lines: z.array(z.tuple([z.number().int(), z.number().int()])).min(1),
+  }),
+);
+
 /** A tree of texts: a leaf is one text, or a list of paragraphs or variants */
 export interface Texts {
   [key: string]: string | string[] | Texts;
@@ -293,4 +312,5 @@ export type Items = z.infer<typeof itemsSchema>;
 export type MythologyFile = z.infer<typeof mythologySchema>;
 export type Cycles = z.infer<typeof cyclesSchema>;
 export type Cycle = Cycles[number];
+export type Constellations = z.infer<typeof constellationsSchema>;
 export type Aids = z.infer<typeof aidsSchema>;
