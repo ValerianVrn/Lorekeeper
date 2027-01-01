@@ -331,7 +331,7 @@ techniques:
   title: Techniques
   new: Nouvelle technique
   replace: "Remplacer {name}"
-  unknown: Façon de combattre encore inconnue
+  unknown: Style inconnu
   works: Efficace
   fails: Sans effet
   # Read by a screen reader, on a tile of a duel

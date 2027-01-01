@@ -1,5 +1,7 @@
 import { useState } from 'preact/hooks';
+import { HEAD } from '../../art/figure.ts';
 import { Icon, type IconName } from '../../art/icons.tsx';
+import { FIGURES } from '../../art/registry.tsx';
 import { greece, ui } from '../../content.ts';
 import { otherTechniques, swap } from '../../game.ts';
 import type { HabitId, TechniqueId } from '../../rules/constants.ts';
@@ -99,16 +101,29 @@ function What({ technique }: { technique: TechniqueId }) {
   );
 }
 
-/** How the opponent fights, once they have been met */
+/** The opponent, and how they fight: grey and locked until they have been met */
 function Habit({ opponent }: { opponent: string }) {
   const { save } = useGame();
   const known = save.techniques.met.includes(opponent);
   const habit = greece.opponents[opponent]?.habit;
+  const Figure = FIGURES[opponent];
   return (
-    <p class="habit">
-      <Icon name={known && habit ? HABIT_ICONS[habit] : known ? 'eye' : 'help'} />
-      {known ? greece.text(`opponents.${opponent}.habit`) : ui('techniques.unknown')}
-    </p>
+    <div class={`habit ${known ? '' : 'locked'}`}>
+      <svg
+        viewBox={`${HEAD.x} ${HEAD.y} ${HEAD.width} ${HEAD.height}`}
+        preserveAspectRatio="xMidYMid slice"
+        aria-hidden="true"
+      >
+        {Figure && <Figure expression="determined" />}
+      </svg>
+      <p>
+        <b>{greece.text(`opponents.${opponent}.name`)}</b>
+        <span>
+          <Icon name={!known ? 'lock' : habit ? HABIT_ICONS[habit] : 'eye'} />
+          {known ? greece.text(`opponents.${opponent}.habit`) : ui('techniques.unknown')}
+        </span>
+      </p>
+    </div>
   );
 }
 

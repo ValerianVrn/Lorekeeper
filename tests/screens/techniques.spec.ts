@@ -43,7 +43,7 @@ test.describe('before a duel', () => {
     await expectGoodScreen(page);
     await button(page, 'Remplacer Ruade').click();
     const list = page.getByRole('dialog', { name: 'Remplacer Ruade' });
-    await expect(list).toContainText('Façon de combattre encore inconnue');
+    await expect(list).toContainText('Le MinotaureStyle inconnu');
     // What it does, before it is replaced
     await expect(list.locator('.taken')).toHaveText(/Ruade.*Vide sa barre/);
     await expect(list.getByRole('button').and(list.locator('.technique-line'))).toHaveText([
@@ -74,6 +74,7 @@ test.describe('before a duel', () => {
     await jump(page, 'duel-minotaur');
     await button(page, 'Remplacer Charge').click();
     const list = page.getByRole('dialog', { name: 'Remplacer Charge' });
+    await expect(list).not.toContainText('Style inconnu');
     await expect(list).toContainText('Prépare souvent un second grand coup après le premier');
     // Tried without being an answer: nothing. Never tried: nothing either
     await expect(list.locator('.technique-line', { hasText: 'Ruade' })).toContainText('Sans effet');
