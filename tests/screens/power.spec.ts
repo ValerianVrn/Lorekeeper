@@ -38,7 +38,7 @@ test('the power opens its page before the first turn it can be used, once', asyn
   await button(page, 'Compris').click();
   await expect(power).toHaveCount(0);
   // Then the first lesson on the other actions
-  await expect(page.getByText('Attaquer enlève de la vie')).toBeVisible();
+  await expect(page.getByText('But : Atteindre Méduse')).toBeVisible();
   await page.reload();
   await button(page, 'Entrer').click();
   await button(page, 'Reprendre').click();

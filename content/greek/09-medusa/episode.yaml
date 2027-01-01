@@ -216,11 +216,12 @@ duels:
     part: 6
     opponent: medusa
     place: gorgon-rocks
+    goal: reach
     aids: [bronze-mirror]
     tuning:
-      easy: { health: 2.7, strength: 0.44, prepare: 0.43 }
-      medium: { health: 2.2, strength: 0.728, prepare: 0.45 }
-      hard: { health: 2.35, strength: 1, prepare: 0.43 }
+      easy: { health: 2.3, strength: 0.4, prepare: 0.46 }
+      medium: { health: 1.88, strength: 0.689, prepare: 0.36 }
+      hard: { health: 1.99, strength: 1.036, prepare: 0.38 }
     next: winged-horse
 
 ending: perseus-dawn

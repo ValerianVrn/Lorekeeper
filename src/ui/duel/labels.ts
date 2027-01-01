@@ -1,6 +1,6 @@
 import type { IconName } from '../../art/icons.tsx';
 import type { LoadedEpisode } from '../../content.ts';
-import { LESS_HEALTH, MORE_HEALTH } from '../../rules/constants.ts';
+import { type Goal, LESS_HEALTH, MORE_HEALTH } from '../../rules/constants.ts';
 import type { DuelEffect, Side } from '../../rules/duel.ts';
 import { answeredSinceDuel, type Run } from '../../run.ts';
 
@@ -23,7 +23,7 @@ const ICONS: Record<DuelEffect['kind'], IconName> = {
   enraged: 'strength',
 };
 
-export function duelLabels(episode: LoadedEpisode, run: Run): Label[] {
+export function duelLabels(episode: LoadedEpisode, run: Run, goal: Goal = 'beat'): Label[] {
   return answeredSinceDuel(episode, run).flatMap(({ scene, choice }) =>
     (choice.effects ?? []).map((effect, index) => {
       const who = 'who' in effect ? effect.who : 'opponent';
@@ -31,7 +31,8 @@ export function duelLabels(episode: LoadedEpisode, run: Run): Label[] {
       const good = effect.kind === 'plain-hints' || gain === (who === 'hero');
       return {
         who,
-        icon: ICONS[effect.kind],
+        // Less health is less way to walk
+        icon: goal === 'reach' && effect.kind === 'less-health' ? 'steps' : ICONS[effect.kind],
         text: episode.text(`${scene}.${choice.id}.labels.${index}`, {
           health: Math.round(100 * (gain ? MORE_HEALTH : LESS_HEALTH)),
         }),

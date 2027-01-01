@@ -130,7 +130,7 @@ export const TECHNIQUES = {
   /** Goes through a guard, and removes it */
   hold: { blow: 1.3 },
   /** Slows the opponent for some of their turns */
-  straps: { blow: 0.8, speed: 0.5, turns: 1 },
+  hammer: { blow: 0.8, speed: 0.5, turns: 1 },
   /** The hero is open until their next turn. An opponent who stands firm takes it as an attack */
   charge: { blow: 2.1, failed: 1, damageTaken: 1.5 },
   /** Stops the energy of the opponent until the hero's next turn */

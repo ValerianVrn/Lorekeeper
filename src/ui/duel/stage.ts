@@ -27,6 +27,16 @@ interface Timing {
   end: number;
 }
 
+/** How this duel is played on the screen */
+interface Ways {
+  /** Reduced motion: only numbers and bars */
+  calm: boolean;
+  /** The opponent strikes from afar, with a look */
+  gaze?: boolean | undefined;
+  /** The hero walks up to the opponent: what a number of steps reads like */
+  steps?: ((steps: number) => string) | undefined;
+}
+
 const SVG = 'http://www.w3.org/2000/svg';
 const GOLD = '#ffd35c';
 const PALE = '#fff0d6';
@@ -41,16 +51,20 @@ const move = (x: number, y = 0, scale = 1, turn = 0): Keyframe => ({
 export class Stage {
   private readonly running = new Set<Animation>();
   private paused = false;
+  private readonly calm: boolean;
+  private readonly gaze: boolean;
+  private readonly steps: Ways['steps'];
 
   constructor(
     private readonly on: StageElements,
     /** Follows the shape of the window */
     private readonly place: () => Record<Side, Anchor>,
-    /** Reduced motion: only numbers and bars */
-    private readonly calm: boolean,
-    /** The opponent strikes from afar, with a look */
-    private readonly gaze = false,
-  ) {}
+    { calm, gaze = false, steps }: Ways,
+  ) {
+    this.calm = calm;
+    this.gaze = gaze;
+    this.steps = steps;
+  }
 
   private get anchors() {
     return this.place();
@@ -89,7 +103,13 @@ export class Stage {
     this.track(bar.animate([width(from), ...late, width(to)], { duration: milliseconds }));
   }
 
-  blow({ from, kind, damage, softened, broke }: Extract<DuelEvent, { type: 'blow' }>): Timing {
+  /** `steps`: how many are made, or lost */
+  blow(
+    { from, kind, damage, softened, broke, pushed }: Extract<DuelEvent, { type: 'blow' }>,
+    steps = 0,
+  ): Timing {
+    if (from === 'hero' && this.steps) return this.walk(kind, this.steps(steps), broke);
+    if (pushed && this.steps) this.number('opponent', `+${this.steps(steps)}`, RED, 50, 600);
     if (this.calm) return this.still(from === 'hero' ? 'opponent' : 'hero', damage);
     if (from === 'hero')
       return kind === 'ability' ? this.giveBack(damage) : this.strike(kind, damage, broke);
@@ -211,6 +231,7 @@ export class Stage {
 
   /** The loser falls, and stays down */
   end(winner: Side): Timing {
+    if (winner === 'hero' && this.steps) return this.arrive();
     const loser = winner === 'hero' ? this.on.opponent : this.on.hero;
     if (this.calm) {
       this.go(loser, [{ opacity: 1 }, { opacity: 0.25 }], 0, 1, { fill: 'forwards' });
@@ -241,6 +262,68 @@ export class Stage {
           1700,
         );
     return { impact: 0, end: winner === 'hero' ? 3200 : 2100 };
+  }
+
+  /** A few steps towards the opponent, who comes closer. Longer after a trick */
+  private walk(kind: BlowKind, made: string, broke = false): Timing {
+    const strong = kind === 'tricked';
+    const say = (at: number) =>
+      this.number('opponent', `−${made}`, strong ? GOLD : PALE, strong ? 62 : 50, at);
+    if (this.calm) {
+      say(0);
+      return { impact: 100, end: 800 };
+    }
+    const far = strong ? 120 : 80;
+    this.go(
+      this.on.hero,
+      [
+        move(0),
+        move(far * 0.3, -14),
+        move(far * 0.55),
+        move(far * 0.85, -14),
+        { ...move(far), offset: 0.7 },
+        move(0),
+      ],
+      0,
+      900,
+      { easing: 'ease-in-out' },
+    );
+    const { x } = this.anchors.hero;
+    for (let index = 0; index < (strong ? 9 : 6); index++)
+      this.draw(
+        `<circle cx="${x - 60 + index * 26}" cy="${560 - (index % 2) * 10}" r="${10 + (index % 3) * 5}" fill="#b98a96"/>`,
+        index * 70,
+        [
+          { transform: 'translate(0, 0)', opacity: 0.5 },
+          { transform: 'translate(-26px, -34px)', opacity: 0 },
+        ],
+        600,
+      );
+    const there = this.anchors.opponent;
+    if (broke) this.ring(there.x, there.y, 460, '#f0f4ff', 14);
+    say(420);
+    return { impact: 400, end: 1100 };
+  }
+
+  /** In front of them at last: one flash in the shield, and nothing more is shown */
+  private arrive(): Timing {
+    const { opponent, hero, flash } = this.on;
+    if (this.calm) {
+      this.go(opponent, [{ opacity: 1 }, { opacity: 0 }], 0, 1, { fill: 'forwards' });
+      return { impact: 0, end: 1400 };
+    }
+    const { x, y } = this.anchors.hero;
+    this.ring(x + 40, y, 250, '#fff6dc', 12);
+    this.go(flash, [{ opacity: 0 }, { opacity: 0.7, offset: 0.25 }, { opacity: 0 }], 300, 1100);
+    this.go(
+      hero,
+      [{ filter: 'none' }, { filter: 'brightness(1.7)', offset: 0.25 }, { filter: 'none' }],
+      300,
+      1100,
+    );
+    const dark = { filter: 'brightness(0)', opacity: 0 };
+    this.go(opponent, [{ filter: 'none', opacity: 1 }, dark], 500, 900, { fill: 'forwards' });
+    return { impact: 0, end: 2200 };
   }
 
   /** The hero's blow: larger after a trick */

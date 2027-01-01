@@ -11,6 +11,7 @@ export async function fight(page: Page): Promise<'won' | 'lost'> {
   // Theseus strikes back as soon as he can; Perseus keeps his dodge for the big blow
   const ability = await page.locator('.actions button').last().innerText();
   const dodges = ability.includes('sandales');
+  const reaches = (await page.locator('.way-bar').count()) > 0;
   // What the choices changed is said in full
   const cut = await page
     .locator('.label')
@@ -27,7 +28,7 @@ export async function fight(page: Page): Promise<'won' | 'lost'> {
     else if (warned && !(await off('Se protéger'))) await press('Se protéger');
     else if (!dodges && !(await off(ability))) await press(ability);
     else if (turn % 2 === 0 && !(await off('Ruser'))) await press('Ruser');
-    else await press('Attaquer');
+    else await press(reaches ? 'Avancer' : 'Attaquer');
     await acted(page, won.or(lost));
   }
   throw new Error('The duel never ends');

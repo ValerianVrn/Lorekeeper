@@ -76,12 +76,48 @@ test('against Medusa, the winged sandals are kept for the blow that comes', asyn
   await expectGoodScreen(page);
   const over = page.locator('.duel-panel.won').or(page.getByRole('heading', { name: 'Tu tombes' }));
   for (let turn = 0; turn < 60 && (await sandals.getAttribute('data-off')); turn++) {
-    await button(page, 'Attaquer').click();
+    await button(page, 'Avancer').click();
     await acted(page, over);
     await over.or(page.locator('.duel.choosing')).waitFor();
   }
   await sandals.click();
   await expect(sandals).toContainText('se recharge');
+});
+
+test('Medusa is reached step by step: the goal is explained, and she comes closer', async ({
+  page,
+}) => {
+  await speedUp(page);
+  await begin(page, 4, 'duel-medusa', 'Méduse');
+  await heroTurn(page);
+  await expect(page.getByText('But : Atteindre Méduse')).toBeVisible();
+  await expect(button(page, 'Attaquer')).toHaveCount(0);
+  await expectGoodScreen(page);
+  const way = page.locator('.life.opponent .health');
+  const steps = async () => Number((await way.innerText()).replace(/\D/g, ''));
+  const size = async () => (await page.locator('.fighter .near').boundingBox())?.height ?? 0;
+  const left = await steps();
+  const far = await size();
+  expect(left).toBeGreaterThan(40);
+  expect(left).toBeLessThanOrEqual(60);
+  await button(page, 'Avancer').click();
+  await expect.poll(steps).toBeLessThan(left);
+  // The goal was said once
+  await expect(page.getByText('But : Atteindre Méduse')).toHaveCount(0);
+  await expect.poll(size).toBeGreaterThan(far);
+  // To the end: nothing is said of a health that she would lose
+  const over = page.locator('.duel-panel.won').or(page.getByRole('heading', { name: 'Tu tombes' }));
+  for (let turn = 0; turn < 60; turn++) {
+    await over.or(page.locator('.duel.choosing')).first().waitFor();
+    if (await over.count()) break;
+    await expect(page.getByRole('status')).toContainText(/encore \d+ pas/);
+    await button(
+      page,
+      (await page.locator('.hint span').count()) ? 'Se protéger' : 'Avancer',
+    ).click();
+    await acted(page, over);
+  }
+  await expect(over).toBeVisible();
 });
 
 test('an object says its name, then what it does, before it is used', async ({ page }) => {

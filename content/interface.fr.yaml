@@ -64,6 +64,9 @@ guide:
       }
     energy: { name: Barre d’énergie, text: "Pleine, c’est au héros d’agir. Le temps s’arrête" }
     attack: { name: Attaquer, text: Frappe tout de suite }
+    steps:
+      name: Pas
+      text: "Le chemin qui reste, quand le but est d’atteindre l’adversaire. Un coup reçu fait reculer"
     trick:
       name: Ruser
       text: "Renforce la prochaine attaque. Un coup reçu avant l’affaiblit, une garde l’annule"
@@ -288,6 +291,12 @@ duel:
   turn: À toi, {hero}
   lives: "{hero} : {health} sur {most}. {opponent} : {opponent-health} sur {opponent-most}."
   attack: { name: Attaquer, done: Tu frappes., broke: Ton coup brise son élan. }
+  # Instead of « Attaquer », when the duel is won by reaching the opponent
+  advance: { name: Avancer, done: Tu avances. }
+  steps: "{steps} pas"
+  # Added to the line of a blow that gives back a part of the way
+  pushed: Tu recules.
+  way: "{hero} : {health} sur {most}. {opponent} : encore {steps} pas."
   trick:
     name: Ruser
     done: Tu feintes. Il perd ta trace.
@@ -309,6 +318,7 @@ duel:
   fallen: Tu tombes.
   # The first duel introduces each action once, when it becomes useful
   first:
+    reach: "But : {goal}. Un coup reçu sans protection fait reculer."
     attack: "Attaquer enlève de la vie tout de suite."
     trick: "Ruser rend l’attaque suivante bien plus forte. Un coup reçu avant l’affaiblit."
     protect: "Un grand coup se prépare. Se protéger en arrête presque tout."

@@ -35,11 +35,13 @@ test('only the narrator says « tu », in the menus as in the shared texts', () 
   /** The duel's own lines, and the defeat (intent.md, « Speaking to the player ») */
   const narrator = [
     'defeat.title',
+    'duel.advance.done',
     'duel.attack.broke',
     'duel.attack.done',
     'duel.dodged',
     'duel.fallen',
     'duel.protect.done',
+    'duel.pushed',
     'duel.trick.done',
     'duel.turn',
     'greek.aids.ambrosia.used',

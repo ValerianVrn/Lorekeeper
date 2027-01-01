@@ -117,9 +117,9 @@ describe('techniques', () => {
     expect(techniqueDamage(guarded, 'kick')).toBeCloseTo(techniqueDamage(start(), 'kick') * 0.35);
   });
 
-  test('the straps halve the speed of the opponent until the end of their next turn', () => {
+  test('the hammer halves the speed of the opponent until the end of their next turn', () => {
     const duel = start();
-    let [state] = use(duel, 'straps');
+    let [state] = use(duel, 'hammer');
     for (const share of [0.5, 1, 1]) {
       expect(opponentSpeed(state) / opponentSpeed(duel)).toBe(share);
       [state] = opponentAct(state);

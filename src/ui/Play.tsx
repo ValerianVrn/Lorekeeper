@@ -349,7 +349,7 @@ export function Play({ episode, cycle, onLeave }: Props) {
           episode={episode}
           duel={duel}
           setup={duelSetup(greece, battle, duel, ready.preparation, extra)}
-          labels={duelLabels(episode, run)}
+          labels={duelLabels(episode, run, duel.goal)}
           paused={over === 'pause' || covered}
           tools={tools}
           known={save.lessons}

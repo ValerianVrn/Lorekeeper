@@ -22,7 +22,7 @@ import { Eurydice, EurydiceShade } from './greek/eurydice.tsx';
 import { Games } from './greek/games.tsx';
 import { Gate } from './greek/gate.tsx';
 import { Athena, Hermes } from './greek/gods.tsx';
-import { GorgonRocks } from './greek/gorgon-rocks.tsx';
+import { GorgonRocks, GorgonSeat } from './greek/gorgon-rocks.tsx';
 import { GorgonSister, Medusa } from './greek/gorgons.tsx';
 import { GreyLand } from './greek/grey-land.tsx';
 import { GuestRoom } from './greek/guest-room.tsx';
@@ -76,6 +76,7 @@ export const FIGURES: Record<string, Figure> = {
   dionysus: Dionysus,
   eurydice: Eurydice,
   'eurydice-shade': EurydiceShade,
+  'gorgon-seat': GorgonSeat,
   'gorgon-sister': GorgonSister,
   graea: Graea,
   'grass-snake': GrassSnake,

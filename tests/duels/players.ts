@@ -46,14 +46,14 @@ function technique(state: DuelState, usual: HeroAction): HeroAction | undefined 
   if (last) return { technique: last };
   if (usual === 'protect' && threat) {
     // The time that a guard would have cost, when the hero acts again before the opponent
-    const saves = (['kick', 'straps', 'gaze'] as const).find(
+    const saves = (['kick', 'hammer', 'gaze'] as const).find(
       (id) => ready(id) && nextTurn(heroAct(state, { technique: id })[0]).who === 'hero',
     );
     return saves && { technique: saves };
   }
   // Slowed early in their bar, they lose the most
-  if (ready('straps') && !threat && usual !== 'trick' && opponent.energy < 0.5)
-    return { technique: 'straps' };
+  if (ready('hammer') && !threat && usual !== 'trick' && opponent.energy < 0.5)
+    return { technique: 'hammer' };
   // Better than an ordinary attack, but not than a trick
   const plain = usual === 'attack' && hero.trick === 0;
   if (ready('hold') && (opponent.protected || plain)) return { technique: 'hold' };
