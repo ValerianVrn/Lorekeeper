@@ -1,6 +1,6 @@
 # Stars that stay lit, instead of points that move
 
-Accepted on 2027-01-01, to build in lot 2e. It replaces the movable points of ADR 0005; the level and the stats of heroes stay as decided there.
+Accepted on 2027-01-01, built in lot 2e. It replaces the movable points of ADR 0005; the level and the stats of heroes stay as decided there.
 
 **Context.** Five points for each level could be moved before every tale. The setup took long, points had no link with the myths, and since everything could be moved, no choice lasted. Tales also open constellations more slowly than levels come: in a simulated game, a player who wins the first tale at every difficulty is level 7 with one constellation open.
 
