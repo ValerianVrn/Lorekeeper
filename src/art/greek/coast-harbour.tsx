@@ -19,8 +19,8 @@ export function House({ x, y, width, height }: Record<'x' | 'y' | 'width' | 'hei
       <path d={`M${door} 0V${-step}H${door + 0.23 * width}V0Z`} fill="#4a1c20" />
       <path
         d={`M${door} ${-pane + 3}H${door + 0.2 * width}V${-pane - 5}H${door}Z`}
+        class="coast-window"
         fill="#ffc868"
-        opacity=".35"
       />
     </g>
   );
@@ -92,7 +92,7 @@ export const Stall = () => (
   <>
     <ellipse cx="10" cy="4" rx="140" ry="13" fill="#260c18" opacity=".7" />
     <path d="M-84 -116V2M84 -116V2" stroke="#4a2218" stroke-width="8" />
-    <path d="M-82 -112H82V-44H-82Z" fill="#ffcf78" opacity=".25" />
+    <path d="M-82 -112H82V-44H-82Z" class="coast-stall" fill="#ffcf78" />
     <path d="M-90 -46H90V-34H-90Z" fill="#c97a48" />
     <path d="M-84 -34H84V2H-84Z" fill="#5a2a20" />
     <path d="M-84 -34H-30V2H-84Z" fill="#7a3c28" />
@@ -108,7 +108,7 @@ export const Stall = () => (
     {LANTERNS.map((x) => (
       <g key={x} transform={`translate(${x} -84)`}>
         <path d="M0 -12V0" stroke="#2a0f14" stroke-width="2.5" />
-        <g opacity=".25">
+        <g class="coast-wick">
           <circle cy="9" r="30" fill="url(#coast-glow)" />
           <path d="M-7 1H7L9 17H-9Z" fill="#ffe08a" />
         </g>

@@ -17,12 +17,12 @@ const cycles = parse(readFileSync('content/greek/cycles.yaml', 'utf8')) as {
   episodes: { id: string }[];
 }[];
 
-/** The black screens, fades and words of the story, forty times faster */
+/** The black screens, fades and words of the story, and the movements of the places, forty times faster */
 const hurryStory = () => {
   const { animate } = Element.prototype;
   Element.prototype.animate = function (...values) {
     const animation = animate.apply(this, values);
-    if (this === document.body || this.closest('.scene, .curtain, .ending, .rewards'))
+    if (this === document.body || this.closest('.scene, .curtain, .ending, .rewards, .land, .veil'))
       animation.playbackRate = 40;
     return animation;
   };

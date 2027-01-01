@@ -1,0 +1,130 @@
+/* The coast of Greece while it is looked at. At rest, without these movements, everything is drawn: the
+   lights that only a choice brings are out */
+.coast-night,
+.coast-dusk,
+.coast-flare,
+.coast-other,
+.coast-lamp,
+.coast-hall,
+.coast-steps,
+.coast-pours,
+.coast-mouth,
+.coast-glare {
+  opacity: 0;
+}
+.coast-halos,
+.coast-window {
+  opacity: 0.35;
+}
+.coast-stall,
+.coast-wick {
+  opacity: 0.25;
+}
+.coast-creep {
+  visibility: hidden;
+}
+.coast-pour {
+  stroke-dasharray: 100 200;
+}
+.coast-other path {
+  stroke-dasharray: 1;
+}
+.coast-flame {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+.coast-ship {
+  transform-box: fill-box;
+  transform-origin: 50% 80%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .coast-twinkle {
+    animation: coast-twinkle 4.6s ease-in-out calc(-0.9s * var(--turn)) infinite;
+  }
+  .coast-puff {
+    animation: coast-puff 18s linear calc(-3s * var(--turn)) infinite;
+  }
+  .coast-spark {
+    animation: coast-spark 7s linear calc(-0.7s * var(--turn)) infinite;
+  }
+  .coast-creep {
+    visibility: visible;
+    stroke-dasharray: 22 200;
+    animation: coast-creep 11s linear calc(-2.3s * var(--turn)) infinite;
+  }
+  .coast-blaze {
+    animation: coast-blaze 8s ease-in-out infinite;
+  }
+  .coast-waves {
+    animation: coast-waves 9s ease-in-out infinite;
+  }
+  .coast-ship {
+    animation: coast-ship 5s ease-in-out infinite;
+  }
+}
+
+@keyframes coast-twinkle {
+  50% {
+    opacity: 0.35;
+  }
+}
+@keyframes coast-puff {
+  0% {
+    opacity: 0;
+    transform: translate(0, 24px) scale(0.5);
+  }
+  18% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--drift), -230px) scale(2);
+  }
+}
+@keyframes coast-spark {
+  0% {
+    opacity: 0;
+    transform: none;
+  }
+  15% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--drift), -150px);
+  }
+}
+@keyframes coast-creep {
+  0% {
+    opacity: 0;
+    stroke-dashoffset: 22;
+  }
+  12%,
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    stroke-dashoffset: -100;
+  }
+}
+@keyframes coast-blaze {
+  0%,
+  100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+@keyframes coast-waves {
+  50% {
+    transform: translateX(26px);
+  }
+}
+@keyframes coast-ship {
+  50% {
+    transform: translateY(5px) rotate(0.6deg);
+  }
+}

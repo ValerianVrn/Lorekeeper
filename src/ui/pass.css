@@ -1,0 +1,7 @@
+/* Between a picture that moves and the next screen. It takes every tap */
+.veil {
+  position: fixed;
+  z-index: 10;
+  inset: 0;
+  opacity: 0;
+}

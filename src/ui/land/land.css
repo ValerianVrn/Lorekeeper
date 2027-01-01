@@ -8,6 +8,10 @@
   background: #11143a;
   color: #fff0d6;
 }
+/* Under a sheet, everything waits */
+body:has(dialog[open]) .land-picture * {
+  animation-play-state: paused;
+}
 .land-picture {
   position: absolute;
   bottom: 0;
@@ -158,6 +162,11 @@
   translate: -50% 0;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .land {
+    animation: appear 0.35s ease-out;
+  }
+}
 @media (hover: hover) {
   .land-sign:not(:disabled):hover {
     background: #3a1a0ef2;

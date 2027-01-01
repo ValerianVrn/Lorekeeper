@@ -3,8 +3,10 @@ import type { Constellations } from '../../../content/schema.ts';
 import { draw } from '../../rules/random.ts';
 import type { LandArt, LandFrame, LandShape } from '../land.ts';
 import { House, Stall, Tree } from './coast-harbour.tsx';
+import './coast.css';
+import { COAST_MOVES } from './coast-moves.ts';
 import { CoastTemple } from './coast-temple.tsx';
-import { Volcano } from './coast-volcano.tsx';
+import { VOLCANO, Volcano } from './coast-volcano.tsx';
 
 /** Where a part of the coast stands, and how large it is */
 interface At {
@@ -82,15 +84,19 @@ const STAR_COUNT = 150;
 const STARS = scatter(3 * STAR_COUNT, 11);
 const WAVES = scatter(3 * 17 * 2, 29);
 
-/** The figure that is always there, over its sign */
+/** The figure that is always there, over its sign, then those that appear when the sky is chosen */
 const FIRST = 'kneeler';
+const OTHERS = ['crown', 'lyre', 'perseus', 'cassiopeia', 'pegasus'];
+/** What a choice darkens, to leave the light to one place */
+const DUSK = '#150a20';
 
 /** The coast of Greece at sunset: one light, from the sun that sets behind the ship */
 function Coast({ shape, constellations }: { shape: LandShape; constellations: Constellations }) {
   const layout = FRAMES[shape];
   const { width, height, horizon, sun, volcano, temple, ship, sky } = layout;
   const wide = shape === 'wide';
-  const first = constellations.find(({ id }) => id === FIRST);
+  const figure = (id: string) => constellations.find((each) => each.id === id);
+  const first = figure(FIRST);
   return (
     <>
       <defs>
@@ -115,40 +121,71 @@ function Coast({ shape, constellations }: { shape: LandShape; constellations: Co
           <stop offset=".25" stop-color="#cdd6ff" stop-opacity=".35" />
           <stop offset="1" stop-color="#aab6ff" stop-opacity="0" />
         </radialGradient>
+        {/* The stars are drawn last, and still pass behind the volcano */}
+        <clipPath id="coast-behind">
+          <path
+            transform={`translate(${volcano.x} ${volcano.y}) scale(${volcano.scale})`}
+            clip-rule="evenodd"
+            d={`M-3000 -3000H3000V3000H-3000Z${VOLCANO}`}
+          />
+        </clipPath>
       </defs>
       <rect x={-width} y={-height} width={3 * width} height={height + 1} fill="#11143a" />
       <rect x={-width} width={3 * width} height={height} fill="url(#coast-sky)" />
-      <g fill="#fff" opacity=".8">
-        {Array.from({ length: STAR_COUNT }, (_, star) => {
-          const [across = 0, down = 0, size = 0] = STARS.slice(3 * star);
-          // As many in the frame as around it, where only other windows look
-          const y = (1.6 * down - 1) * 0.72 * horizon;
-          // Fewer on a phone, where they are as large
-          if (!wide && star % 2) return null;
-          return (
-            <circle
-              key={star}
-              cx={(1.4 * across - 0.2) * width}
-              cy={y}
-              r={size < 0.45 ? 1 : size < 0.75 ? 1.3 : 1.8}
-            />
-          );
-        })}
-      </g>
-      {first && <SkyFigure of={first} at={sky} />}
+      <FieldStars layout={layout} few={!wide} />
       <circle cx={width / 2} cy={horizon - 20} r={sun} fill="#ffd98a" />
       <path d={mountains(layout)} fill="#8c3330" opacity=".75" />
+      <rect
+        class="coast-dusk"
+        x={-width}
+        y={-height}
+        width={3 * width}
+        height={height + horizon}
+        fill={DUSK}
+      />
       <Part at={volcano}>
         <Volcano />
       </Part>
       <Part at={temple}>
-        <CoastTemple />
+        <CoastTemple dusk={DUSK} />
       </Part>
       <Sea layout={layout} />
+      <ellipse
+        class="coast-glare"
+        cx={volcano.x}
+        cy={horizon + 40 * volcano.scale}
+        rx={230 * volcano.scale}
+        ry={95 * volcano.scale}
+        fill="url(#coast-glow)"
+      />
       <g transform={`translate(0 ${layout.harbour})`}>{wide ? <WideShore /> : <PhoneShore />}</g>
       <Part at={ship}>
-        <CoastShip />
+        {/* Far enough to leave the frame */}
+        <g class="coast-ship" data-away={Math.round((width - ship.x) / ship.scale + 180)}>
+          <CoastShip />
+        </g>
       </Part>
+      <rect
+        class="coast-night"
+        x={-width}
+        y={-height}
+        width={3 * width}
+        height={3 * height}
+        fill="#0b0d2c"
+      />
+      <g clip-path="url(#coast-behind)">
+        {first && <SkyFigure of={first} at={sky} />}
+        {OTHERS.map((id) => {
+          const other = figure(id);
+          return (
+            other && (
+              <g key={id} class="coast-other">
+                <SkyFigure of={other} at={sky} />
+              </g>
+            )
+          );
+        })}
+      </g>
     </>
   );
 }
@@ -156,6 +193,33 @@ function Coast({ shape, constellations }: { shape: LandShape; constellations: Co
 const Part = ({ at, children }: { at: At; children: ComponentChildren }) => (
   <g transform={`translate(${at.x} ${at.y}) scale(${at.scale})`}>{children}</g>
 );
+
+/** The stars that belong to no figure. They twinkle in a few groups, not one by one */
+function FieldStars({ layout: { width, horizon }, few }: { layout: Layout; few: boolean }) {
+  const stars = Array.from({ length: STAR_COUNT }, (_, star) =>
+    STARS.slice(3 * star, 3 * star + 3),
+  );
+  return (
+    <g fill="#fff" opacity=".8">
+      {[0, 1, 2, 3].map((turn) => (
+        <g key={turn} class="coast-twinkle" style={{ '--turn': turn }}>
+          {stars
+            // Fewer on a phone, where they are as large
+            .filter((_, star) => star % 4 === turn && (!few || star % 8 < 4))
+            .map(([across = 0, down = 0, size = 0]) => (
+              <circle
+                key={across}
+                cx={(1.4 * across - 0.2) * width}
+                // As many in the frame as around it, where only other windows look
+                cy={(1.6 * down - 1) * 0.72 * horizon}
+                r={size < 0.45 ? 1 : size < 0.75 ? 1.3 : 1.8}
+              />
+            ))}
+        </g>
+      ))}
+    </g>
+  );
+}
 
 /** A constellation at the real places of its stars */
 function SkyFigure({ of, at }: { of: Constellations[number]; at: Layout['sky'] }) {
@@ -165,19 +229,26 @@ function SkyFigure({ of, at }: { of: Constellations[number]; at: Layout['sky'] }
       <g stroke="#dfe4ff" stroke-width={at.star / 2.3} stroke-linecap="round">
         {of.lines.map(([from, to]) => {
           const [a, b] = [stars[from], stars[to]];
-          return a && b && <path key={`${from}-${to}`} d={`M${a.x} ${a.y}L${b.x} ${b.y}`} />;
+          return (
+            a &&
+            b && <path key={`${from}-${to}`} pathLength={1} d={`M${a.x} ${a.y}L${b.x} ${b.y}`} />
+          );
         })}
       </g>
-      <g fill="url(#coast-star)" opacity=".35">
+      <g class="coast-halos" fill="url(#coast-star)">
         {stars.map(({ x, y }, place) => (
           <circle key={place} cx={x} cy={y} r={6 * at.star} />
         ))}
       </g>
-      <g fill="#fffaf0">
-        {stars.map(({ x, y }, place) => (
-          <circle key={place} cx={x} cy={y} r={at.star} />
-        ))}
-      </g>
+      {[0, 1, 2].map((turn) => (
+        <g key={turn} class="coast-twinkle" style={{ '--turn': 1.7 * turn }} fill="#fffaf0">
+          {stars
+            .filter((_, place) => place % 3 === turn)
+            .map(({ x, y }) => (
+              <circle key={x} cx={x} cy={y} r={at.star} />
+            ))}
+        </g>
+      ))}
     </g>
   );
 }
@@ -214,7 +285,7 @@ function Sea({ layout: { width, height, horizon } }: { layout: Layout }) {
         fill="#ffd98a"
         opacity=".22"
       />
-      <g stroke="#ffc98a" stroke-width="2" opacity=".35" stroke-linecap="round">
+      <g class="coast-waves" stroke="#ffc98a" stroke-width="2" opacity=".35" stroke-linecap="round">
         {Array.from({ length: 3 * rows }, (_, wave) => {
           const [across = 0, long = 0] = WAVES.slice(2 * wave);
           const x = Math.round((1.5 * across - 0.25) * width);
@@ -222,6 +293,14 @@ function Sea({ layout: { width, height, horizon } }: { layout: Layout }) {
           return <path key={wave} d={`M${x} ${y}h${Math.round(40 + 110 * long)}`} />;
         })}
       </g>
+      <rect
+        class="coast-dusk"
+        x={-width}
+        y={horizon}
+        width={3 * width}
+        height={2 * height}
+        fill={DUSK}
+      />
     </>
   );
 }
@@ -315,7 +394,12 @@ const CoastShip = () => (
       stroke-width="5"
       stroke-linecap="round"
     />
+    <path
+      class="coast-dusk"
+      d="M-96 -186H96V-178H86C104 -120 98 -80 80 -42Q42 -52 5 -54V-9Q64 -8 124 -24L160 -72C162 -30 136 34 104 42H-100C-134 34 -148 0 -150 -34C-160 -60 -140 -78 -124 -66C-136 -58 -132 -40 -118 -24Q-60 -10 -5 -9V-54Q-42 -52 -80 -42C-98 -80 -104 -120 -86 -178H-96Z"
+      fill={DUSK}
+    />
   </>
 );
 
-export const COAST: LandArt = { Drawing: Coast, frames: FRAMES };
+export const COAST: LandArt = { Drawing: Coast, frames: FRAMES, moves: COAST_MOVES };
