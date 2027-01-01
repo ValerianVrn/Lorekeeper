@@ -17,12 +17,12 @@ const HABIT_ICONS: Record<HabitId, IconName> = {
 };
 
 /**
- * The techniques of the next duel, beside the hero. Nothing is asked: a tap is only there to change
- * one. `onSwap` comes after the change
+ * The techniques of the next duel, beside the hero. Nothing is asked: a tap is only there to read
+ * what one does, or to change it. `onSwap` comes after the change
  */
 export function Kit({ opponent, onSwap }: { opponent: string; onSwap: () => void }) {
   const { save, update } = useGame();
-  /** The one to replace */
+  /** The one touched */
   const [leaving, replace] = useState<TechniqueId>();
   const { taken } = save.techniques;
   const others = otherTechniques(save);
@@ -32,39 +32,37 @@ export function Kit({ opponent, onSwap }: { opponent: string; onSwap: () => void
       <p>{ui('techniques.title')}</p>
       {taken.map((id, place) => {
         const name = greece.text(`techniques.${id}.name`);
-        if (others.length === 0)
-          return (
-            <span key={place} class="kit-tile">
-              <Icon name={id} />
-              {name}
-            </span>
-          );
         return (
           <button
             key={place}
             type="button"
             class="kit-tile"
-            aria-label={ui('techniques.replace', { name })}
+            aria-label={others.length > 0 ? ui('techniques.replace', { name }) : name}
             aria-haspopup="dialog"
             onClick={() => replace(id)}
           >
             <Icon name={id} />
             {name}
-            <span class="swap-sign">
-              <Icon name="swap" />
-            </span>
           </button>
         );
       })}
       {leaving && (
         <Sheet
-          title={ui('techniques.replace', { name: greece.text(`techniques.${leaving}.name`) })}
+          title={
+            others.length > 0
+              ? ui('techniques.replace', { name: greece.text(`techniques.${leaving}.name`) })
+              : ui('techniques.title')
+          }
           class="techniques"
           closable
           onClose={() => replace(undefined)}
         >
           {(close) => (
             <>
+              <div class="technique-line taken">
+                <What technique={leaving} />
+                <Mark opponent={opponent} technique={leaving} />
+              </div>
               <Habit opponent={opponent} />
               {others.map((id) => (
                 <button
@@ -77,11 +75,7 @@ export function Kit({ opponent, onSwap }: { opponent: string; onSwap: () => void
                     close();
                   }}
                 >
-                  <Icon name={id} />
-                  <span>
-                    <b>{greece.text(`techniques.${id}.name`)}</b>
-                    {greece.text(`techniques.${id}.effect`)}
-                  </span>
+                  <What technique={id} />
                   <Mark opponent={opponent} technique={id} />
                 </button>
               ))}
@@ -90,6 +84,18 @@ export function Kit({ opponent, onSwap }: { opponent: string; onSwap: () => void
         </Sheet>
       )}
     </div>
+  );
+}
+
+function What({ technique }: { technique: TechniqueId }) {
+  return (
+    <>
+      <Icon name={technique} />
+      <span>
+        <b>{greece.text(`techniques.${technique}.name`)}</b>
+        {greece.text(`techniques.${technique}.effect`)}
+      </span>
+    </>
   );
 }
 

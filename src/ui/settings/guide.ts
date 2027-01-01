@@ -72,7 +72,6 @@ export const GUIDE: Record<GuideTab, Entry[]> = {
     { id: 'add', icon: 'add' },
     { id: 'pause', shape: 'pause' },
     { id: 'settings', icon: 'settings' },
-    { id: 'swap', icon: 'swap' },
     { id: 'up', icon: 'up' },
     { id: 'cross', icon: 'cross' },
     { id: 'help', icon: 'help' },
