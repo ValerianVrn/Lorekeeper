@@ -79,7 +79,7 @@ describe('« Troisième technique »', () => {
   });
 });
 
-describe('« Fil d’Ariane »', () => {
+describe('« Demi-tour »', () => {
   const at = (step: string, abilities: Parameters<typeof startRun>[1] = ['choose-again']) => ({
     ...startRun(minotaur, abilities),
     step,

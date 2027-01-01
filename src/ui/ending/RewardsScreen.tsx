@@ -12,6 +12,7 @@ import { FADE_IN, useFlow, useTap } from '../flow.ts';
 import { useGame } from '../game.tsx';
 import { Laurels } from '../Laurels.tsx';
 import { KIND_ICONS, MythCard } from '../MythCard.tsx';
+import { ABILITY_ICONS, abilityText } from '../stars/abilities.ts';
 import { LittleConstellation } from '../stars/Little.tsx';
 import '../stars/stars.css';
 import { NewTechnique } from '../techniques/NewTechnique.tsx';
@@ -334,6 +335,12 @@ function NewConstellation({ id, seen }: { id: string; seen: string }) {
       <p>
         <small>{ui('rewards.constellation')}</small>
         <b>{greece.text(`constellations.${id}.name`)}</b>
+        {found?.ability && (
+          <span>
+            <Icon name={ABILITY_ICONS[found.ability]} />
+            {abilityText(found.ability, 'ability')}
+          </span>
+        )}
       </p>
     </div>
   );

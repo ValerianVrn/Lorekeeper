@@ -145,7 +145,7 @@ test.describe('before a duel', () => {
     });
 });
 
-test('« Fil d’Ariane »: a choice is made again, once, and its effect is gone', async ({ page }) => {
+test('« Demi-tour »: a choice is made again, once, and its effect is gone', async ({ page }) => {
   await begin(page, 6, 'labyrinth');
   await patch(page, 6, {}, { abilities: ['choose-again'] }, { thread: true });
   await page.reload();
@@ -154,6 +154,7 @@ test('« Fil d’Ariane »: a choice is made again, once, and its effect is gone
   const again = button(page, 'Refaire ce choix');
   await expect(again).toBeVisible();
   await expect(again).toBeInViewport({ ratio: 1 });
+  await expect(again).toContainText('Demi-tour');
   await expectGoodScreen(page);
   await again.click();
   await expect(page.getByRole('heading', { name: 'Dans le Labyrinthe' })).toBeFocused();

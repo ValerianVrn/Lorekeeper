@@ -7,6 +7,7 @@ import type { TechniqueId } from '../rules/constants.ts';
 import { contradicts, type Skip } from '../run.ts';
 import { FADE_IN, FADE_OUT, LEAVING, LIT, useFlow, useTap } from './flow.ts';
 import { ScenePicture } from './ScenePicture.tsx';
+import { ABILITY_ICONS, abilityText } from './stars/abilities.ts';
 import { NewTechnique } from './techniques/NewTechnique.tsx';
 import { isCalm, useTitleFocus } from './use.ts';
 import { Words } from './Words.tsx';
@@ -37,7 +38,7 @@ interface Props {
   /** Keeps the answer at once, and gives what moves the screen on */
   onAnswer: (choice: Exclude<Choice, { against: true }>) => () => void;
   onContinue: () => void;
-  /** Back to the choice that led here, once in a run, with « Fil d'Ariane » */
+  /** Back to the choice that led here, once in a run, with « Demi-tour » */
   onChooseAgain?: (() => void) | undefined;
   /** Where a scene already read can jump to */
   skip: Skip | undefined;
@@ -165,8 +166,11 @@ export function SceneScreen(props: Props) {
             )}
             {onChooseAgain && (
               <button type="button" class="choice choose-again" onClick={onChooseAgain}>
-                <Icon name="undo" />
-                {ui('scene.choose-again')}
+                <Icon name={ABILITY_ICONS['choose-again']} />
+                <span>
+                  {ui('scene.choose-again')}
+                  <small>{abilityText('choose-again', 'ability')}</small>
+                </span>
               </button>
             )}
             {skip && (

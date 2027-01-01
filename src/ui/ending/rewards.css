@@ -427,3 +427,14 @@
   font: 600 1.2rem var(--display);
   color: #f4e6c0;
 }
+/* What it will give once whole */
+.new-constellation p > span {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.2rem;
+  color: #d5dcff;
+}
+.new-constellation p .icon {
+  color: inherit;
+}

@@ -12,23 +12,17 @@ import {
   takeBackStar,
   worldOf,
 } from '../../game.ts';
-import { type ConstellationAbility, STATS } from '../../rules/constants.ts';
+import { STATS } from '../../rules/constants.ts';
 import { isWhole, type Lit, litCount, litIn, starStats } from '../../rules/stars.ts';
 import { useGame } from '../game.tsx';
 import { Sheet } from '../Sheet.tsx';
 import { isCalm, useTitleFocus } from '../use.ts';
+import { ABILITY_ICONS } from './abilities.ts';
 import { LittleConstellation as Little } from './Little.tsx';
 import { current, waitingText } from './MapButton.tsx';
 import { showDark, showLight, showWhole } from './movements.ts';
 import { StarMap, type Touched } from './StarMap.tsx';
 import './stars.css';
-
-const ABILITY_ICONS: Record<ConstellationAbility, IconName> = {
-  'extra-item': 'add',
-  'choose-again': 'undo',
-  'third-technique': 'techniques',
-  'known-styles': 'eye',
-};
 
 interface Props {
   mythology: Mythology;

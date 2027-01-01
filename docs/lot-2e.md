@@ -1,6 +1,6 @@
 # Lot 2e: constellations
 
-Approved by the author on 2027-01-01, and **built**. Its rules are now in `spec.md`, `docs/screens.md` and `docs/greek-cycles.md`: where a word differs, they are right. What was settled while building is in `docs/roadmap.md`. The author then corrected the hero setup, the name of « Fil d'Ariane » and two figures: `docs/lot-2e-corrections.md`.
+Approved by the author on 2027-01-01, and **built**. Its rules are now in `spec.md`, `docs/screens.md` and `docs/greek-cycles.md`: where a word differs, they are right. What was settled while building is in `docs/roadmap.md`. The author then corrected the hero setup, the name of « Demi-tour », first called « Fil d'Ariane » like the thread of the duel, and two figures: `docs/lot-2e-corrections.md`.
 
 Drawing: `docs/art/mockups/lot-2e/constellations.html`, the hero setup and the map, where stars can be lit. The numbers in it are not those of the game, and where a word differs, this file is right. The reasons are in ADR 0013 and ADR 0014.
 
@@ -26,7 +26,7 @@ Seven stars each, 84 in all. Four have the main stat, two the second, one the th
 | Constellation | Opens with | Main, second, third stat | Ability | Shown as | From the myth |
 |---|---|---|---|---|---|
 | L'Agenouillé | La route d'Athènes | Force, Vitesse, Vie | Rocher de Trézène | +1 objet | Some say that he is Thésée, who lifts the stone that hid his father's sword (Hyginus, *Astronomica* 2.6) |
-| La Couronne | Le Minotaure | Ruse, Divin, Défense | Fil d'Ariane | 1 choix refait par conte | Ariane's crown (2.5) |
+| La Couronne | Le Minotaure | Ruse, Divin, Défense | Demi-tour | 1 choix refait par conte | Ariane's crown (2.5) |
 | La Lyre | Orphée aux Enfers | Divin, Ruse, Vie | Troisième technique | +1 technique | The lyre of Orphée (2.7) |
 | Persée | Méduse | Vitesse, Défense, Ruse | Œil des Grées | Styles révélés | He takes the one eye of the Grées (Apollodorus, *Library* 2.4.2) |
 | Cassiopée | Andromède | Défense, Divin, Vie | Vantardise | +20 % XP en Difficile | She boasted of a beauty above the Néréides (2.10) |
@@ -46,7 +46,7 @@ Seven stars each, 84 in all. Four have the main stat, two the second, one the th
 ### The first four abilities
 
 - **Rocher de Trézène:** one more item slot than the level gives
-- **Fil d'Ariane:** once in each run, on the scene that shows what a choice caused, a button « Refaire ce choix » goes back to that choice. What the first answer changed is undone, and nothing is paid twice. The button is not there when the scene has no choice before it
+- **Demi-tour:** once in each run, on the scene that shows what a choice caused, a button « Refaire ce choix » goes back to that choice. What the first answer changed is undone, and nothing is paid twice. The button is not there when the scene has no choice before it
 - **Troisième technique:** three techniques in a duel, each still used once. Three tiles beside the hero, and up to six in the row of a duel, at 360 by 640
 - **Œil des Grées:** the style of every opponent is shown before the first duel, with its colours and a small eye. Without it, a style is still learned by fighting once
 
