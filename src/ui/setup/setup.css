@@ -274,7 +274,7 @@
   padding: 0;
   border: 0;
   background: none;
-  font-size: min(1rem, 4.1vw);
+  font-size: min(1rem, 3.9vw);
   line-height: 1.1;
   text-align: center;
 }
