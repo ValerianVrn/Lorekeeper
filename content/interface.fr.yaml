@@ -88,8 +88,12 @@ guide:
   symbols:
     tab: Symboles
     laurels: { name: Lauriers, text: "Un : Facile. Deux : Moyen. Trois : Difficile" }
-    book: { name: Livre ouvert, text: "Contes terminés, et cartes d’histoire" }
-    cards: { name: Cartes, text: Cartes gagnées }
+    book:
+      { name: Livre ouvert, text: "Les contes, ceux qui sont terminés, et les cartes d’histoire" }
+    cards: { name: Cartes, text: "Cartes gagnées, et la collection" }
+    play: { name: Reprendre, text: "Le dernier conte joué, là où il s’est arrêté" }
+    anvil: { name: Forge, text: Bientôt }
+    stall: { name: Marché, text: Bientôt }
     path: { name: Chemin, text: Cartes gagnées par un choix }
     cup: { name: Coupe, text: Cartes gagnées en Moyen ou en Difficile }
     crown: { name: Couronne, text: Carte d’un cycle entier }
@@ -128,6 +132,11 @@ library:
   cards: Cartes
   tales: Contes terminés
   clues: Détails remarqués
+# The place of a mythology. « Reprendre » is the one of the cycles
+land:
+  tales: Contes
+  # Under « Constellations », before the first finished tale
+  after: Après un conte
 cycles:
   play: Jouer
   resume: Reprendre

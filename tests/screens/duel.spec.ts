@@ -1,5 +1,14 @@
 import type { Page } from '@playwright/test';
-import { acted, begin, expect, expectGoodScreen, heroTurn, speedUp, test } from './helpers.ts';
+import {
+  acted,
+  begin,
+  expect,
+  expectGoodScreen,
+  heroTurn,
+  speedUp,
+  test,
+  toTales,
+} from './helpers.ts';
 
 async function openDuel(page: Page) {
   await begin(page);
@@ -296,7 +305,7 @@ test('a trick that is ready shows until an attack uses it, half empty once a blo
     await over.or(page.locator('.duel.choosing')).first().waitFor();
     if (!(await over.count())) return true;
     await page.reload();
-    await button(page, 'Entrer').click();
+    await toTales(page);
     await button(page, 'Reprendre').click();
     await heroTurn(page);
     return false;

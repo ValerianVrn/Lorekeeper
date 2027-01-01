@@ -14,7 +14,7 @@ content/
       factcheck.md               step 6
       episode.yaml               scenes, choices, duels, numbers
       texts.fr.yaml              French texts, called by key
-    mythology.yaml               place in the list, symbol, colour, poster
+    mythology.yaml               place in the list, symbol, colour, poster, drawing of its place
     cycles.yaml                  every approved cycle and episode, made or not
     heroes.yaml, opponents.yaml, items.yaml
     constellations.yaml          the map of stars: shapes, stats, and the tale that opens each part

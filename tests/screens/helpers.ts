@@ -121,13 +121,25 @@ export async function jump(page: Page, step: string) {
 export const poster = (page: Page, tale = 'Le Minotaure') =>
   page.locator('.shelf > div').filter({ hasText: tale });
 
+/** From the first page to the posters of the cycles, through the place of the mythology */
+export async function toTales(page: Page) {
+  await page.getByRole('button', { name: 'Entrer' }).click();
+  await page.getByRole('button', { name: 'Contes', exact: true }).click();
+}
+
+/** From the first page to the map of stars */
+export async function toMap(page: Page) {
+  await page.getByRole('button', { name: 'Entrer' }).click();
+  await page.locator('.land-sign.night').click();
+}
+
 /** From the poster of the cycle */
 export async function play(
   page: Page,
   name: 'Jouer' | 'Reprendre' = 'Jouer',
   tale = 'Le Minotaure',
 ) {
-  await page.getByRole('button', { name: 'Entrer' }).click();
+  await toTales(page);
   // The cycle that holds the tale is so many posters away. The tale left in the middle is already chosen
   const id = TALES.find(({ title }) => title === tale)?.id;
   const away = cycles.findIndex(({ episodes }) => episodes.some((episode) => episode.id === id));

@@ -67,6 +67,9 @@ tales:
   typhon: Typhon
 # The map of stars, and its constellations. `ability` is what a whole one gives, `effect` the same in a few words
 map: Constellations
+# Other signs of the place of Greece
+forge: Forge
+market: Marché
 constellations:
   # `today` is the name of the real constellation, when the game keeps the ancient one
   kneeler:

@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import type { Page } from '@playwright/test';
-import { begin, expect, expectGoodScreen, openSetup, test } from './helpers.ts';
+import { begin, expect, expectGoodScreen, openSetup, test, toTales } from './helpers.ts';
 
 const button = (page: Page, name: string | RegExp) => page.getByRole('button', { name });
 const toggle = (page: Page, name: string) => page.getByRole('switch', { name });
@@ -31,7 +31,7 @@ test('a save with the old sound setting keeps its progress', async ({ page }) =>
   await page.evaluate((save) => localStorage.setItem('lorekeeper-trial-6', save), old);
   await page.reload();
   await expect(page.getByRole('dialog')).toHaveCount(0);
-  await button(page, 'Entrer').click();
+  await toTales(page);
   await expect(button(page, /^Cartes 2\//)).toBeVisible();
   await button(page, /^Reprendre/).click();
   await expect(page.getByRole('heading', { name: 'Dans le Labyrinthe' })).toBeFocused();
@@ -39,7 +39,7 @@ test('a save with the old sound setting keeps its progress', async ({ page }) =>
 
 test('erasing asks first, and the safe answer changes nothing', async ({ page }) => {
   await page.goto('/?niveau=6');
-  await button(page, 'Entrer').click();
+  await toTales(page);
   await button(page, 'Réglages').click();
   await button(page, 'Effacer ma progression').click();
   await expect(page.getByText('C’est définitif')).toBeVisible();
@@ -108,7 +108,7 @@ test('scenes already read can be skipped, up to the next choice', async ({ page 
     localStorage.setItem(key, JSON.stringify(save));
   });
   await page.reload();
-  await button(page, 'Entrer').click();
+  await toTales(page);
   await button(page, 'Reprendre').click();
   await expect(skip).toBeVisible();
   await expectGoodScreen(page);
@@ -134,10 +134,12 @@ test('the largest text fits every screen', async ({ page }) => {
   });
   await page.reload();
   await expectGoodScreen(page);
-  await button(page, /^Cartes 3\//).click();
+  await button(page, 'Entrer').click();
+  await expectGoodScreen(page);
+  await button(page, 'Collection').click();
   await expectGoodScreen(page);
   await button(page, 'Grèce').click();
-  await button(page, 'Entrer').click();
+  await page.getByRole('button', { name: 'Contes', exact: true }).click();
   await expectGoodScreen(page);
   await button(page, 'Reprendre').click();
   await page.getByText('À toi, Thésée').waitFor();

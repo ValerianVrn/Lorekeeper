@@ -22,7 +22,7 @@ export function Counters({ cards, tales, onCards }: Props) {
   );
 }
 
-function Counter(props: { icon: 'cards' | 'book'; of: [number, number]; name: string }) {
+export function Counter(props: { icon: 'cards' | 'book'; of: [number, number]; name: string }) {
   const [count, total] = props.of;
   return (
     <span class="counter">

@@ -10,6 +10,7 @@ import {
   poster,
   remember,
   test,
+  toMap,
 } from './helpers.ts';
 
 test('the first win: the end of the story, then everything it gives', async ({ page }) => {
@@ -163,7 +164,7 @@ test('the first victory in Hard gives one Eau du Léthé, which the map shows', 
   await expectGoodScreen(page);
   await page.getByRole('button', { name: 'Continuer' }).click();
   await page.goto('/?niveau=9');
-  await page.locator('.map-button').click();
+  await toMap(page);
   await expect(page.getByRole('button', { name: 'Eau du Léthé : 1' })).toBeVisible();
 });
 

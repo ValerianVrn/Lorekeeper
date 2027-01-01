@@ -399,6 +399,17 @@ Playable drawing: `docs/art/mockups/orpheus.html`, approved.
 - **Rewards:** a row of five eyes, lit one by one, with what they earn above the second, the fourth and the fifth. Clues noticed in an earlier run are there from the start, darker. The consumables won are then chosen freely among the three kinds, the same one several times if wanted: a tap takes one, a tap on its circle gives it back. The limit of five and the choice kept for later work as after a battle.
 - **Strong moment:** one button fills while it is held, and the picture and the words move with it, for about 20 s. Let go, and everything waits. A tap shorter than 0.25 s goes on alone until the next tap; Space and Enter do the same. With reduced motion, the picture changes without swaying. The engine offers it to every story episode; only the drawing and the words belong to one.
 
+### The place of a mythology
+
+« Entrer » leads to one picture, where each destination is a part of it (`docs/screens.md`, 2b).
+
+- **The screen knows no mythology.** `land` in `mythology.yaml` names a drawing of `LANDS` (`src/art/registry.tsx`), which brings its picture and the place of each sign. The names of the map, the forge and the market are in the texts of the mythology, under `map`, `forge` and `market`: another one has other names.
+- A drawing has three frames: `wide`, `tall` and `short`, for a window wider than 7 to 10, a phone, and a phone with little height. The signs are placed in the units of the picture, so each stays beside what it names in every window. The picture goes on around its frame, for the windows of another shape.
+- **Only what can be spent has a number.** Cards and tales are counted in « Contes » and « Collection ».
+- « Reprendre » opens the tale played last, whether it went on or was only opened again. A tale that the player hides is never offered.
+- The save keeps the runs in the order they were played, and the mythology played last (`played`), where the game opens.
+- No sign covers another, the title, or what it names, in normal and large text (`tests/screens/land.spec.ts`).
+
 ### Explaining the game
 
 - In the hero setup, each stat shows in blue what the items add. Its gauge has three parts, in this order: orange for the hero at their level, gold for the lit stars, blue for the items. A dark line separates them, a part that adds nothing is not drawn, and the smallest is still wide enough to be seen. The gauge has no number: a full one is worth 2 × (130 + 17 × level), for the six stats and every hero, so that none is full before level 29, with the best items and the stars of one stat lit first (`tests/rules/stats.test.ts`).

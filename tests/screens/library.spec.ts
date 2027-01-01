@@ -1,5 +1,13 @@
 import type { Page } from '@playwright/test';
-import { expect, expectGoodScreen, leaveSetup, openSetup, poster, test } from './helpers.ts';
+import {
+  expect,
+  expectGoodScreen,
+  leaveSetup,
+  openSetup,
+  poster,
+  test,
+  toTales,
+} from './helpers.ts';
 
 const button = (page: Page, name: string) => page.getByRole('button', { name });
 
@@ -12,7 +20,7 @@ test('the first launch asks once about sensitive tales', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Grèce' })).toBeVisible();
 
   await page.reload();
-  await button(page, 'Entrer').click();
+  await toTales(page);
   await expect(page.getByText('Le Minotaure')).toBeVisible();
   await expect(page.getByText('Phèdre et Hippolyte')).toHaveCount(0);
 });
@@ -21,8 +29,9 @@ test('mythologies are turned with arrows and keys, and the last place is kept', 
   page,
 }) => {
   await page.goto('/?niveau=1');
-  await expect(page.getByText(/^Cartes 0\//)).toBeVisible();
-  await expect(page.getByText('Contes terminés 1/49')).toBeVisible();
+  await expect(page.getByText('Niveau 1')).toBeVisible();
+  // The cards and the tales are counted in the place of the mythology
+  await expect(page.locator('.counter, .map-button, .collection-button')).toHaveCount(0);
   await expectGoodScreen(page);
   await button(page, 'Suivant').click();
   await expect(page.getByText('2 sur 4')).toBeAttached();
@@ -32,18 +41,19 @@ test('mythologies are turned with arrows and keys, and the last place is kept', 
   await page.keyboard.press('ArrowLeft');
   await expect(page.getByText('1 sur 4')).toBeAttached();
 
-  await button(page, 'Entrer').click();
+  await toTales(page);
   await button(page, 'Suivant').click();
   await expect(page.getByText('2 sur 13')).toBeAttached();
   await button(page, 'Grèce').click();
+  await button(page, 'Mythologies').click();
   await expect(page.getByText('1 sur 4')).toBeAttached();
-  await button(page, 'Entrer').click();
+  await toTales(page);
   await expect(page.getByText('2 sur 13')).toBeAttached();
 });
 
 test('a cycle shows its tales, and a locked one what it needs', async ({ page }) => {
   await page.goto('/?niveau=6');
-  await button(page, 'Entrer').click();
+  await toTales(page);
   const tale = page.locator('.tale').filter({ hasText: 'Le Minotaure' });
   await tale.click();
   await expect(tale).toHaveAttribute('aria-pressed', 'true');
@@ -72,7 +82,7 @@ test('a cycle shows its tales, and a locked one what it needs', async ({ page })
 test('a new player finds the road to Athens open, and the Minotaur behind it', async ({ page }) => {
   await page.goto('/');
   await button(page, 'Oui, tout afficher').click();
-  await button(page, 'Entrer').click();
+  await toTales(page);
   const tale = (name: string) => page.locator('.tale').filter({ hasText: name });
   await expect(tale('La route d’Athènes')).toHaveAttribute('aria-pressed', 'true');
   await expect(tale('Le Minotaure')).toContainText('Le conte précédent est à finir d’abord');
@@ -108,7 +118,7 @@ test('a card of the tale opens: a won one to be read, a missing one with how to 
   page,
 }) => {
   await page.goto('/?niveau=6');
-  await button(page, 'Entrer').click();
+  await toTales(page);
   await page.locator('.tale').filter({ hasText: 'Le Minotaure' }).click();
   const cards = poster(page).locator('.tale-cards button');
   // Large enough for a thumb
@@ -140,16 +150,11 @@ test('the collection opens from every menu page, and leads back to it', async ({
   await page.goto('/?niveau=6');
   const collection = page.getByRole('button', { name: 'Collection', exact: true });
   const title = page.getByRole('heading', { name: 'Collection' });
-  await collection.click();
-  await expect(title).toBeFocused();
-  await button(page, 'Grèce').click();
-  // From a mythology that is not made yet too
-  await button(page, 'Suivant').click();
-  await expect(page.getByText('2 sur 4')).toBeAttached();
-  await collection.click();
-  await expect(title).toBeFocused();
-  await button(page, 'Grèce').click();
   await button(page, 'Entrer').click();
+  await collection.click();
+  await expect(title).toBeFocused();
+  await button(page, 'Grèce').click();
+  await page.getByRole('button', { name: 'Contes', exact: true }).click();
   await collection.click();
   await expect(title).toBeFocused();
   await button(page, 'Grèce').click();
@@ -158,13 +163,13 @@ test('the collection opens from every menu page, and leads back to it', async ({
 
 test('a poster fills the width: nothing of the next one shows', async ({ page }) => {
   await page.goto('/?niveau=6');
-  for (const next of ['Entrer', undefined]) {
+  for (const next of [() => toTales(page), undefined]) {
     const pages = await page
       .locator('.shelf > div')
       .evaluateAll((all) => all.map((one) => one.getBoundingClientRect().left));
     expect(pages[0]).toBe(0);
     expect(pages[1]).toBeGreaterThanOrEqual(page.viewportSize()?.width ?? 0);
-    if (next) await button(page, next).click();
+    await next?.();
   }
 });
 
@@ -189,7 +194,7 @@ test('the level of a tale follows the tales finished, and stays the same once it
     localStorage.setItem('lorekeeper-trial-4', JSON.stringify(save));
   });
   await page.reload();
-  await button(page, 'Entrer').click();
+  await toTales(page);
   await expect(go).toHaveText(/^Reprendre.*niveau 3$/);
   // Easy is won: its level is fixed. Medium goes on
   await button(page, 'Recommencer').click();

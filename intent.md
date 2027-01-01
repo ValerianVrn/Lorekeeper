@@ -143,7 +143,7 @@ Just before the public release, players will be able to report wrong or missing 
 ## Look
 
 - Each mythology keeps its own style (`docs/art-direction.md`), including its difficulty symbols: laurel wreaths, shields, scarabs, triskeles.
-- Choosing a mythology, a cycle and an episode should feel **epic**: large illustrated scenes to swipe through, not lists with icons. Each mythology shows two counters out of the total: cards, and finished episodes. The open book always means finished episodes, so a locked cycle shows a lock inside that book.
+- Choosing a mythology, a cycle and an episode should feel **epic**: large illustrated scenes to swipe through, not lists with icons. Entering a mythology leads to a **place**, one picture where each destination is a part of it. The collection shows two counters out of the total: cards, and finished episodes. The open book always means tales, and the finished ones with a number, so a locked cycle shows a lock inside that book.
 - Everything is drawn in code.
 
 ## Out of scope

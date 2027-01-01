@@ -1,5 +1,6 @@
-# Place in the list, symbol and colour of its emblem, and poster
+# Place in the list, symbol and colour of its emblem, poster, and the drawing of its place
 order: 1
 emblem: greek
 colour: "#f0a35f"
 poster: zeus
+land: coast

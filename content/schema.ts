@@ -258,6 +258,8 @@ export const mythologySchema = z.strictObject({
   colour: z.string().regex(/^#[0-9a-f]{6}$/),
   /** Left out until the mythology is made: only its symbol is shown */
   poster: id.optional(),
+  /** The drawing of its place, where « Entrer » leads. It comes with the poster */
+  land: id.optional(),
 });
 
 export const cyclesSchema = z.array(
