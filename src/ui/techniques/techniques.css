@@ -46,13 +46,44 @@
 .habit {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
-  margin: 0.2rem 0 0.6rem;
+  gap: 0.9rem;
+  margin: 0.8rem 0 0.7rem;
   line-height: 1.2;
   color: #ffb39c;
 }
+.habit > svg {
+  flex: none;
+  width: 3.6rem;
+  height: 3.6rem;
+  border: 2px solid #c0503a;
+  border-radius: 50%;
+  background: #4a160c;
+}
+.habit b {
+  display: block;
+  font-size: 1.12rem;
+  font-weight: 600;
+  color: var(--text);
+}
+.habit span {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
 .habit .icon {
   flex: none;
+  width: 1.15rem;
+  height: 1.15rem;
+}
+/* Not met yet: without colours, like what is still to be won */
+.habit.locked {
+  color: #aaa29b;
+}
+.habit.locked > svg {
+  filter: grayscale(1) brightness(0.7);
+}
+.habit.locked b {
+  color: #c9c2bc;
 }
 .technique-line {
   display: grid;
