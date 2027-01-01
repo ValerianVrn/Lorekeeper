@@ -5,7 +5,7 @@ Approved by the author on 2027-01-01 (questions 238 to 263), from a drawing that
 Two parts, played by the author one after the other:
 
 1. **The place**: defined below, to build now
-2. **Weapons, forge and market**: the decisions are below, the definition is not finished. **Build nothing of it yet**
+2. **Weapons, forge and market**: `docs/lot-2f-weapons.md`, built after part 1
 
 # Part 1: the place
 
@@ -74,18 +74,6 @@ Done when `npm run check` passes on `develop`, and `docs/roadmap.md` says what t
 
 **The author judges:** is arriving in Greece a pleasure? Is it clear where everything is? Are the movements elegant, and still pleasant the tenth time?
 
-# Part 2: weapons, forge and market (being finished)
+# Part 2: weapons, forge and market
 
-Decided:
-
-- **A weapon has its own place** in the hero setup, apart from the items, and can be changed before each duel; the last one is kept
-- **Every hero of a mythology can use every weapon of it.** In scenes, each hero holds the one of their myth
-- The story gives them, at any difficulty: Épée d'Égée, Massue de Périphétès, Harpè d'adamant. Three items, to find in the myths, replace them as rewards
-- Each has a trait or two: the Massue goes through a guard but is slow, the Harpè finishes a weak opponent but its blows are light, the Épée has none
-- **Three improvements for each weapon**, one after the other. Each opens two effects that change how a duel is played, never only a number. One is chosen, and changing is free
-- **Bronze** pays for improvements and consumables. Every duel won gives some, more in Difficile, less again. It is never sold for real money
-- **The forge of Héphaïstos**: one improvement at a time, two cards with a name, when it works and what it does (« Riposte », « Après une garde », « Coup +50 % »), the price under each step, and « Forger » alone
-- **The market of Hermès** sells the consumables. Each mythology has its own smith and its own merchant
-- Vin de Maron gets its own icon, a drinking cup: today it has the jar of Ambroisie
-
-Still to do: the three items, the sources for the weapons and for Hermès, the list of effects checked against the techniques and abilities, the numbers and prices with automated duels, and the balance of Hard.
+Defined in `docs/lot-2f-weapons.md`, to build once part 1 is on `develop`.
