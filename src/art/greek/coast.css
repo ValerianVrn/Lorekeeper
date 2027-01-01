@@ -9,7 +9,8 @@
 .coast-steps,
 .coast-pours,
 .coast-mouth,
-.coast-glare {
+.coast-glare,
+.coast-creep {
   opacity: 0;
 }
 .coast-halos,
@@ -19,9 +20,6 @@
 .coast-stall,
 .coast-wick {
   opacity: 0.25;
-}
-.coast-creep {
-  visibility: hidden;
 }
 .coast-pour {
   stroke-dasharray: 100 200;
@@ -48,10 +46,9 @@
   .coast-spark {
     animation: coast-spark 7s linear calc(-0.7s * var(--turn)) infinite;
   }
+  /* Each piece a little after the one above it */
   .coast-creep {
-    visibility: visible;
-    stroke-dasharray: 22 200;
-    animation: coast-creep 11s linear calc(-2.3s * var(--turn)) infinite;
+    animation: coast-creep 9s ease-in-out calc(0.75s * var(--turn) - 9s) infinite;
   }
   .coast-blaze {
     animation: coast-blaze 8s ease-in-out infinite;
@@ -96,17 +93,13 @@
   }
 }
 @keyframes coast-creep {
-  0% {
-    opacity: 0;
-    stroke-dashoffset: 22;
-  }
-  12%,
-  80% {
-    opacity: 1;
-  }
+  0%,
+  34%,
   100% {
     opacity: 0;
-    stroke-dashoffset: -100;
+  }
+  17% {
+    opacity: 1;
   }
 }
 @keyframes coast-blaze {

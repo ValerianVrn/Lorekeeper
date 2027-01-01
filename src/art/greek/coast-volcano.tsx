@@ -35,6 +35,17 @@ const LAVA = [
   { d: 'M70 -142C66 -104 84 -84 76 -48', width: 3.5 },
 ];
 
+/**
+ * The glow that goes down the lava: pieces that light up one after the other, on two sets of streams. A
+ * piece that really moved would draw the volcano again at each frame
+ */
+const GLOWS = [
+  LAVA.filter((_, place) => place % 3 === 0),
+  LAVA.filter((_, place) => place % 3),
+].flatMap((lava, set) =>
+  Array.from({ length: 6 }, (_, step) => ({ lava, step, turn: 6 * set + step })),
+);
+
 /** The volcano and the cave of the forge at its foot, with the anvil in front of the fire */
 export const Volcano = () => (
   <>
@@ -86,15 +97,19 @@ export const Volcano = () => (
         ))}
       </g>
       <g stroke="#ff9a3c">
-        {LAVA.map(({ d, width }, turn) => (
-          <path
-            key={d}
-            class="coast-creep"
-            style={{ '--turn': turn }}
-            pathLength={100}
-            d={d}
-            stroke-width={0.6 * width}
-          />
+        {GLOWS.map(({ lava, step, turn }) => (
+          <g key={turn} class="coast-creep" style={{ '--turn': turn }}>
+            {lava.map(({ d, width }) => (
+              <path
+                key={d}
+                pathLength={100}
+                stroke-dasharray="26 200"
+                stroke-dashoffset={-15 * step}
+                d={d}
+                stroke-width={0.6 * width}
+              />
+            ))}
+          </g>
         ))}
       </g>
       <g class="coast-pours">
