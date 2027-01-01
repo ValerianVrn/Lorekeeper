@@ -37,6 +37,7 @@ import {
   type Run,
   skipFrom,
   startRun,
+  uTurnAt,
   winDuel,
 } from '../run.ts';
 import type { PreparedRun, SavedRun } from '../save/save.ts';
@@ -330,6 +331,7 @@ export function Play({ episode, cycle, onLeave }: Props) {
             paused={over === 'pause' || covered}
             tools={tools}
             learns={toLearn(scene.technique)}
+            uTurn={uTurnAt(episode, run)}
             onAnswer={(choice) => {
               const card =
                 choice.card && !save.cards.includes(choice.card) ? choice.card : undefined;

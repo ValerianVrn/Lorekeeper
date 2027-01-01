@@ -1,6 +1,6 @@
 # Lot 2e, last two corrections
 
-Approved by the author on 2027-01-01 (questions 236 and 237), after playing the lot with its first corrections (`docs/lot-2e-corrections.md`). To build. When it is built, its rules move to `spec.md` and `docs/screens.md`.
+Approved by the author on 2027-01-01 (questions 236 and 237), after playing the lot with its first corrections (`docs/lot-2e-corrections.md`), and **built**. Its rules are now in `spec.md` (3.9 and « Explaining the game ») and `docs/screens.md`: where a word differs, they are right. What was settled while building is in `docs/roadmap.md`.
 
 No number of a duel changes, and no limit of balance.
 

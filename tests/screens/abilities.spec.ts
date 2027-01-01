@@ -9,6 +9,7 @@ import {
   openSetup,
   play,
   speedUp,
+  TALES,
   test,
 } from './helpers.ts';
 
@@ -161,6 +162,11 @@ test('« Demi-tour »: a choice is made again, once, and its effect is gone', as
   await patch(page, 6, {}, { abilities: ['choose-again'] }, { thread: true });
   await page.reload();
   await play(page, 'Reprendre');
+  const sign = page.locator('.u-turn');
+  await expect(sign).toContainText('Demi-tour, disponible');
+  // Read after the answers, and not one of them
+  await expect(page.locator('.choices > :last-child')).toHaveClass(/u-turn/);
+  await expect(sign.getByRole('button')).toHaveCount(0);
   await button(page, 'Marcher vers le bruit').click();
   const again = button(page, 'Refaire ce choix');
   await expect(again).toBeVisible();
@@ -169,6 +175,12 @@ test('« Demi-tour »: a choice is made again, once, and its effect is gone', as
   await expectGoodScreen(page);
   await again.click();
   await expect(page.getByRole('heading', { name: 'Dans le Labyrinthe' })).toBeFocused();
+  await expect(sign).toContainText('Demi-tour, utilisé');
+  await expect(sign.locator('[aria-hidden="true"]').last()).toHaveCSS(
+    'text-decoration-line',
+    'line-through',
+  );
+  await expectGoodScreen(page);
   await button(page, 'Éteindre la torche').click();
   await expect(button(page, 'Combattre')).toBeVisible();
   await expect(again).toHaveCount(0);
@@ -179,7 +191,30 @@ test('« Demi-tour »: a choice is made again, once, and its effect is gone', as
 test('without the ability, no choice is made again', async ({ page }) => {
   await openSetup(page, 6);
   await begin(page, 6, 'labyrinth');
+  await expect(button(page, 'Marcher vers le bruit')).toBeVisible();
+  await expect(page.locator('.u-turn')).toHaveCount(0);
   await button(page, 'Marcher vers le bruit').click();
   await expect(button(page, 'Combattre')).toBeVisible();
   await expect(button(page, 'Refaire ce choix')).toHaveCount(0);
 });
+
+for (const { title, scenes } of TALES)
+  test(`${title}: « Demi-tour » is under its answers, in one screen`, async ({ page }) => {
+    const shows = (step: string) => scenes.some(({ id, outcome }) => id === step && outcome);
+    const signed = scenes.filter(({ choices = [] }) =>
+      choices.some((choice) => 'next' in choice && shows(choice.next)),
+    );
+    expect(signed.length).toBeGreaterThan(0);
+    await begin(page, 6, signed[0]?.id, title);
+    await patch(page, 6, {}, {}, { thread: true });
+    for (const { id } of signed) {
+      await jump(page, id);
+      await expectGoodScreen(page);
+      for (const part of ['.scene h1', '.picture', '.choice >> nth=-1', '.u-turn'])
+        await expect(page.locator(part).first()).toBeInViewport({ ratio: 1 });
+      const fits = await page.evaluate(
+        () => document.documentElement.scrollHeight <= document.documentElement.clientHeight,
+      );
+      expect(fits, id).toBe(true);
+    }
+  });

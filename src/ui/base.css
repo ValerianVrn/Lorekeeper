@@ -235,7 +235,7 @@ h1:focus {
   display: block;
   width: 100%;
   /* What the text and two choices leave on the smallest phone */
-  height: clamp(9.5rem, 100dvh - 27.6rem, 22rem);
+  height: clamp(9.5rem, 100dvh - 28.5rem, 22rem);
   flex: none;
   background: #120b08;
 }
@@ -286,8 +286,28 @@ h1:focus {
   background: var(--accent);
   color: #170e0a;
 }
-.choice.unlit {
+:is(.choice, .u-turn).unlit {
   opacity: 0.12;
+}
+/* Under the answers « Demi-tour » works for: a sign, not one more answer */
+.u-turn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  font-size: 0.95rem;
+  color: #ffdf9e;
+}
+.u-turn .icon {
+  width: 1.15rem;
+  height: 1.15rem;
+  color: inherit;
+}
+.u-turn.used {
+  color: #aaa29b;
+}
+.u-turn.used > [aria-hidden] {
+  text-decoration: line-through;
 }
 /* « Demi-tour », once in a tale */
 .choose-again {
@@ -309,8 +329,27 @@ h1:focus {
   opacity: 0.85;
 }
 @media (max-width: 899px) {
+  /* The picture gives the sign its line, and no more than the text asks for */
+  .scene:has(.u-turn) .picture {
+    flex: 1000 1 9.5rem;
+    height: auto;
+    min-height: 9.5rem;
+    max-height: 22rem;
+  }
+  .u-turn {
+    margin-block: -0.15rem -0.5rem;
+  }
   .outcome:has(.choose-again) .picture {
     height: clamp(9.5rem, 100dvh - 24.8rem, 84vw);
+  }
+}
+/* On the smallest phones, what it gives is taken from under the figures, not from their heads */
+@media (max-width: 899px) and (max-height: 700px) {
+  .scene:has(.u-turn) .picture {
+    flex-basis: 10.5rem;
+    min-height: 10.5rem;
+    margin-bottom: -1rem;
+    clip-path: inset(0 0 1rem);
   }
 }
 /* The words of the story. Before they appear, and before the buttons do, their room is kept */

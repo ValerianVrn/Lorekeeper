@@ -2,7 +2,7 @@
 
 A free web RPG to learn the world's mythologies by playing them: illustrated scenes, choices, duels, items and a card collection.
 
-**Current stage: lots 2b to 2e are built and played by the author.** The last two corrections of lot 2e, `docs/lot-2e-last-corrections.md`, are to build next. Lot 2f (weapons) is still being designed (`docs/roadmap.md`): build nothing of it.
+**Current stage: lots 2b to 2e are built and played by the author.** The last two corrections of lot 2e (`docs/lot-2e-last-corrections.md`) are built, and wait for the author to play them. Lot 2f (weapons) is still being designed (`docs/roadmap.md`): build nothing of it.
 
 ## Key documents
 

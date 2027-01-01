@@ -12,8 +12,8 @@ export interface Run {
   settled: number;
   /** Defeats in the current duel, which give a little health in Easy */
   defeats: number;
-  /** « Demi-tour »: one answer of this run can still be taken back. Gone once it is used */
-  thread?: true;
+  /** « Demi-tour »: whether one answer can still be taken back, false once used. Left out without the ability */
+  thread?: boolean;
 }
 
 export type Step =
@@ -72,9 +72,21 @@ export function canChooseAgain(episode: Episode, run: Run): boolean {
 }
 
 /** What the answer changed goes with it: effects, cards, clues and XP are all counted from the answers */
-export function chooseAgain(run: Run): Run {
-  const { thread: _, ...back } = backToLastChoice(run);
-  return back;
+export const chooseAgain = (run: Run): Run => ({ ...backToLastChoice(run), thread: false });
+
+/**
+ * What « Demi-tour » can do for the choice being read. Nothing without the ability, nor where no
+ * answer shows its result. An answer against the myth comes back for free, and does not count
+ */
+export function uTurnAt(episode: Episode, run: Run): 'ready' | 'used' | undefined {
+  if (run.thread === undefined) return undefined;
+  const choices = episode.scenes.find(({ id }) => id === run.step)?.choices ?? [];
+  const ways = choices.filter((choice): choice is Way => !contradicts(choice));
+  const shown = ways.some(({ next }) =>
+    episode.scenes.some(({ id, outcome }) => id === next && outcome),
+  );
+  if (ways.length < 2 || !shown) return undefined;
+  return run.thread ? 'ready' : 'used';
 }
 
 export interface Answered {
