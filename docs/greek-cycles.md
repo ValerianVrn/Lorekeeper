@@ -93,6 +93,18 @@ Moves learned from a tale, which belong to the player: any Greek hero can take t
 | Regard de pierre | Méduse, once reached | The Gorgons "turned to stone such as beheld them" (Apollodorus 2.4.2) |
 | Chant d'Orphée | Orphée aux Enfers, once finished | At his song, "Ixion's twisting wheel stood wonder-bound" (Ovid, *Metamorphoses* 10) |
 
+## Weapons
+
+Built in lot 2f. Every hero of Greece can carry them, and each is won by finishing its tale for the first time. What they do is in `spec.md`, 3.10, and their improvements in 3.12.
+
+| Weapon | Won with | From the myth |
+|---|---|---|
+| Épée d'Égée | From the start | Égée hid it under the rock for his son (Plutarch, *Theseus* 3 and 12) |
+| Massue de Périphétès | La route d'Athènes | Thésée took it, and "in his own hands it was invincible" (Plutarch 8) |
+| Harpè d'adamant | Méduse | The sickle of adamant that Hermès gave to Persée (Apollodorus 2.4.2) |
+
+Héphaïstos improves them in his cave, at the foot of a volcano, and Hermès holds the market at the harbour. Both are invented places for the game: no text or card says that the myths tell them.
+
 ## Constellations
 
 The map of Greece, opened by the tales. Real stars, as many as each figure needs, 93 in all: about half are of the main stat, then the second, then the third (`spec.md`, 3.9). The abilities of the first four, whose tales exist, are in the game, and described in `spec.md`, 3.9; the eight others come each with their tale. « L'Agenouillé » keeps its ancient name, with « Hercule aujourd'hui » under it, since its tale is the one of Thésée. Names, myths and real stars were checked in `content/greek/constellations.factcheck.md`.

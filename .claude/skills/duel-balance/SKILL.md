@@ -34,6 +34,7 @@ Formulas, starting values and limits: `spec.md` section 3. An episode only sets 
 - No single item or consumable makes the careful player win more than 95% in Hard.
 - A careful player who lights the stars of one stat first wins at least 30% in Medium, for each stat.
 - In the Hard of a first tale, a careful player at level 6 wins under 10%.
+- In Hard, the weapons and their improvements stay within 3.10 and 3.12 (`tests/duels/weapons.test.ts` and `forge-*.test.ts`). Change the numbers of an effect first, those of a duel last. A new weapon needs its own `forge-` file.
 - In Hard, the pairs of techniques stay within 3.8, and those called « Efficace » in `opponents.yaml` do help.
 - With a third technique, or one more common or rare item, the careful player wins at most 95% in Hard (`spec.md` 3.9).
 - A new tale counts as made for the automated players: the duels of the older tales still pass.

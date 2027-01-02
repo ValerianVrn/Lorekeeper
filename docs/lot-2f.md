@@ -5,7 +5,7 @@ Approved by the author on 2027-01-01 (questions 238 to 263), from a drawing that
 Two parts, played by the author one after the other:
 
 1. **The place**: built. Its rules are now in `spec.md`, section 5, and `docs/screens.md`; what was settled while building it is in `docs/roadmap.md`
-2. **Weapons, forge and market**: `docs/lot-2f-weapons.md`, built after part 1
+2. **Weapons, forge and market**: built too. Defined in `docs/lot-2f-weapons.md`, and its rules are in `spec.md`, 3.10 to 3.12
 
 # Part 1: the place (built)
 
@@ -76,4 +76,4 @@ Done when `npm run check` passes on `develop`, and `docs/roadmap.md` says what t
 
 # Part 2: weapons, forge and market
 
-Defined in `docs/lot-2f-weapons.md`, to build once part 1 is on `develop`.
+Built. Defined in `docs/lot-2f-weapons.md`.

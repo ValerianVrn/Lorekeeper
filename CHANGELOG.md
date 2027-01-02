@@ -6,13 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- The forge of Héphaïstos, in the cave of the volcano: each weapon has three improvements, paid with bronze, and each one opens two effects, one at a time, changed for free. Eleven effects in all, told on « Attaquer » and over the opponent when they strike. A save starts again from nothing
 - Bronze, won in duels and tales: a new tale pays well, the same one again pays little. It is spent at the market of Hermès, in the harbour, where a win in Medium or Hard now puts its item on sale, beside the three consumables. The market opens with the first tale finished. A save starts again from nothing
 - « Vin de Maron » has its own icon, a drinking cup
 - Weapons, with their own place in the hero setup and before each duel: the Épée d'Égée, which goes with every hero of Greece from the start, the Massue de Périphétès, won with La route d'Athènes, and the Harpè d'adamant, won with Méduse. Each changes « Attaquer » in its own way, told on its button. A save starts again from nothing
 - Three objects take their place in the rewards: the Bassine de Sciron, the Pin de Sinis and the Bouclier-miroir, for every hero of Greece
 - A storm behind Zeus on the first page: lightning, slow clouds, eyes that brighten with it. « Entrer » brings him closer under much bigger lightning, then the place opens
 - The place of Greece moves: smoke, stars and the ship while it is looked at, then one movement for each choice. The ship leaves, lamps light up in the temple, the other constellations draw themselves. A tap goes straight on, and nothing moves with reduced motion
-- The place of Greece, after « Entrer »: a coast at sunset, where each destination is a part of the picture. The constellations are in the sky, the collection in the temple, the tales at the ship, and « Reprendre » goes straight back to the tale played last. The forge and the market have their signs, closed for now
+- The place of Greece, after « Entrer »: a coast at sunset, where each destination is a part of the picture. The constellations are in the sky, the collection in the temple, the tales at the ship, and « Reprendre » goes straight back to the tale played last
 - The first page keeps the poster, the name, the level and « Entrer ». It opens on the last mythology played. The number of tales finished is at the top of the collection
 - « Demi-tour » is announced before a choice: a small sign under the answers it works for, grey once used in the tale. On the smallest phones, the picture of a choice is a little lower, so that the longest scene stays in one screen
 - In the hero setup, the lit stars have their own part in the gauges, in gold, between the hero and the items. The « i » says what each of the three brings. Numbers no longer show half points
@@ -101,6 +102,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- The habit of Procuste is called « Garde piquante »: « Riposte » is now an effect of the forge
+- Sciron in Hard has more health and less strength, and « Coups légers » takes 8% from a blow instead of 10
+- In large text, the signs of the place no longer touch on a tablet or a phone on its side
 - Duels stay as hard at every level: one reference measures them, opponents become faster as the hero does, and the seven duels are tuned again at tale levels 1 to 30. Training on the deck before Taurus now gives health instead of the first move, a tired opponent has 25% less health instead of 20%, and an enraged one is a little weaker
 - On a tall phone, no face touches the edge of the picture any more
 - Menus, settings, « Comment jouer » and the hints of the first duel no longer say « tu »: only the story does

@@ -95,11 +95,11 @@ export function checkForge(weapon: string) {
           const lost = (bare[index]?.[place] ?? 0) - won;
           within(loss, lost, () => long([]) - long(effects), ', loses');
           // No number keeps Procuste safe from who strikes through his guard without stopping
-          const through =
-            id === 'duel-procrustes' &&
-            (effects.includes('hook') || greece.weapons[weapon]?.traits.includes('through-guard'));
+          const club = greece.weapons[weapon]?.traits.includes('through-guard');
+          const through = club ? throughGuard.weapon : throughGuard.hook;
+          const safe = id !== 'duel-procrustes' || !(club || effects.includes('hook'));
           within(
-            through ? throughGuard : mostAttacking,
+            safe ? mostAttacking : through,
             attacks[index]?.[place] ?? 0,
             () => long(effects, attackOnly),
             ', only attacks',

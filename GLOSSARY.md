@@ -76,6 +76,10 @@ _Avoid_: Item (it adds to a stat), equipment
 What a weapon does in every attack, or what it costs, as long as it is carried.
 _Avoid_: Effect (an item has one, used once in a duel), bonus
 
+**Improvement**:
+One of the three steps of a weapon, paid at the forge in order. It opens two effects, and one of them works, changed for free.
+_Avoid_: Upgrade, level (of a weapon), perk
+
 **Habit**:
 The way of fighting particular to one opponent, which some techniques answer and one cannot.
 _Avoid_: Style (shared by several opponents), pattern
@@ -135,8 +139,12 @@ _Avoid_: Relic, equipment
 Common, rare or unique: how demanding an item was to win.
 
 **Bronze**:
-What duels and tales give beside XP, spent at the market. Each mythology has its own. `bronze` in the code everywhere.
+What duels and tales give beside XP, spent at the forge and at the market. Each mythology has its own. `bronze` in the code everywhere.
 _Avoid_: Gold, coins, money
+
+**Forge**:
+The place of a mythology where bronze improves the weapons. Its smith comes from the myths: Héphaïstos in Greece.
+_Avoid_: Workshop, smithy
 
 **Market**:
 The place of a mythology where items put on sale by a win, and consumables, are bought with bronze. Its keeper comes from the myths: Hermès in Greece.

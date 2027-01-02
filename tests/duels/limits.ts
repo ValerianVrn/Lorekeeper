@@ -43,7 +43,7 @@ export const WEAPON_SPREAD = 10;
  * and what one effect adds alone, on average over the duels
  */
 export const FORGE_LIMITS = {
-  ...{ most: 95, loss: 3, attackOnly: 15, throughGuard: 55 },
+  ...{ most: 95, loss: 3, attackOnly: 15, throughGuard: { weapon: 55, hook: 25 } },
   effect: [2, 12],
 } as const;
 /** The first tale level where a duel is met with an ability: another tale has opened its constellation */
