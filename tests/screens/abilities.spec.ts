@@ -62,8 +62,8 @@ test('« Rocher de Trézène »: four items and two consumables in one screen', 
     const tops = await slots.evaluateAll(
       (all) => new Set(all.map((slot) => Math.round(slot.getBoundingClientRect().top))).size,
     );
-    // One row on a phone. On a computer, four tiles one under the other, then the consumables
-    expect(tops).toBe(wide ? 5 : 1);
+    // One row on a phone. On a computer, the weapon and four tiles one under the other, then the consumables
+    expect(tops).toBe(wide ? 6 : 1);
     // What each item adds is always there
     for (const added of await page.locator('.slots .rarity small').all())
       await expect(added).toBeVisible();
