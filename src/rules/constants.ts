@@ -189,9 +189,9 @@ export const WEAPON_EFFECTS = {
   /** The first attack after the hero's guard took a blow */
   riposte: { blow: 1.15 },
   /** The first attack of the duel. With a trick or the wine, never more than `most` */
-  opening: { blow: 1.2, most: 3 },
+  opening: { blow: 1.17, most: 3 },
   /** Each attack makes the next use of the power stronger by that share, so many times at most */
-  surge: { power: 0.15, times: 3 },
+  surge: { power: 0.2, times: 2 },
   /** A trick stopped by a guard stays ready */
   finesse: {},
   /** The opponent has that share of their health or less */
@@ -203,9 +203,9 @@ export const WEAPON_EFFECTS = {
   /** That share of « Lente » is left */
   balance: { slow: 0.5 },
   /** One attack out of so many */
-  pounding: { every: 3, blow: 1.15 },
+  pounding: { every: 3, blow: 1.1 },
   /** Each attack takes that share of their defense, until the end of the duel, so many times at most */
-  breach: { defense: 0.02, times: 3 },
+  breach: { defense: 0.035, times: 2 },
   /** The first attack on a guard goes through it, removes it, and leaves that share of the bar of the opponent */
   hook: { left: 0.5 },
 } satisfies Record<string, object>;

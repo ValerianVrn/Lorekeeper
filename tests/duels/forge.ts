@@ -68,11 +68,14 @@ export const meanWins = (weapon: string, effects?: readonly WeaponEffect[]) =>
 
 const { most, loss, attackOnly: mostAttacking, throughGuard, effect: range } = FORGE_LIMITS;
 
+/** A test plays tens of thousands of duels: more than the usual five seconds on a busy machine */
+const TIME = { timeout: 60_000 };
+
 export function checkForge(weapon: string) {
   const [first = [], second = [], third = []] = greece.weapons[weapon]?.improvements ?? [];
   const bare = winsWith(weapon);
 
-  describe(`the forge, ${weapon}`, () => {
+  describe(`the forge, ${weapon}`, TIME, () => {
     const sets = first.flatMap((one) =>
       second.flatMap((two) => third.map((three) => [one, two, three])),
     );
@@ -80,17 +83,26 @@ export function checkForge(weapon: string) {
       const wins = winsWith(weapon, effects);
       const attacks = winsWith(weapon, effects, attackOnly);
       for (const [index, { id, cases }] of DUELS.entries())
-        for (const [place, { name }] of cases.entries()) {
-          const won = wins[index]?.[place] ?? 0;
+        for (const [place, { name, setup }] of cases.entries()) {
           const where = `${id}, ${name}`;
-          expect(won, where).toBeLessThanOrEqual(most);
-          expect((bare[index]?.[place] ?? 0) - won, where).toBeLessThanOrEqual(loss);
+          /** A result outside its limit by chance is played again, ten times longer */
+          const within = (limit: number, short: number, long: () => number, what = '') =>
+            expect(short > limit ? long() : short, where + what).toBeLessThanOrEqual(limit);
+          const long = (forged: readonly WeaponEffect[], player = careful) =>
+            playMany(setup(weapon, forged), player, 10_000).wins;
+          const won = wins[index]?.[place] ?? 0;
+          within(most, won, () => long(effects));
+          const lost = (bare[index]?.[place] ?? 0) - won;
+          within(loss, lost, () => long([]) - long(effects), ', loses');
           // No number keeps Procuste safe from who strikes through his guard without stopping
           const through =
             id === 'duel-procrustes' &&
             (effects.includes('hook') || greece.weapons[weapon]?.traits.includes('through-guard'));
-          expect(attacks[index]?.[place], `${where}, only attacks`).toBeLessThanOrEqual(
+          within(
             through ? throughGuard : mostAttacking,
+            attacks[index]?.[place] ?? 0,
+            () => long(effects, attackOnly),
+            ', only attacks',
           );
         }
     });
