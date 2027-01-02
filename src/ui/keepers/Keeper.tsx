@@ -9,10 +9,14 @@ import './keepers.css';
 interface Props {
   content: Mythology;
   /** Who works there, from the registry */
-  Drawing: FunctionComponent;
+  Drawing: FunctionComponent<{ children?: ComponentChildren }>;
+  /** What lies in the drawing */
+  inside?: ComponentChildren;
   /** The drawing, for its movements */
   picture?: Ref<SVGSVGElement>;
   onBack: () => void;
+  /** Something is being made: nobody leaves */
+  busy?: boolean;
   children: ComponentChildren;
 }
 
@@ -20,7 +24,7 @@ interface Props {
  * The market and the forge: their keeper, large, and what is done there beside them, or under them on a
  * phone. Each mythology has its own keepers: these screens know none
  */
-export function Keeper({ content, Drawing, picture, onBack, children }: Props) {
+export function Keeper({ content, Drawing, inside, picture, onBack, busy, children }: Props) {
   const { bronze } = worldOf(useGame().save, content);
   return (
     <main class="keeper">
@@ -31,10 +35,10 @@ export function Keeper({ content, Drawing, picture, onBack, children }: Props) {
         preserveAspectRatio="xMidYMid slice"
         aria-hidden="true"
       >
-        <Drawing />
+        <Drawing>{inside}</Drawing>
       </svg>
       <header class="keeper-top">
-        <button type="button" class="pill back" onClick={onBack}>
+        <button type="button" class="pill back" disabled={busy} onClick={onBack}>
           <Icon name="left" />
           {ui('setup.back')}
         </button>

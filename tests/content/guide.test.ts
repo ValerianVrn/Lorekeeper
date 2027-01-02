@@ -21,8 +21,8 @@ describe('« Comment jouer »', () => {
 
   it('has a name and one line for each', () => {
     for (const [tab, list] of Object.entries(GUIDE))
-      for (const { id, object, hero, technique, ability, trait } of list)
-        if (!object && !hero && !technique && !ability && !trait)
+      for (const { id, object, hero, technique, ability, trait, effect } of list)
+        if (!object && !hero && !technique && !ability && !trait && !effect)
           expect(ui(`guide.${tab}.${id}.name`) + ui(`guide.${tab}.${id}.text`)).toBeTruthy();
   });
 });

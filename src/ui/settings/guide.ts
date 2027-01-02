@@ -3,7 +3,9 @@ import type { IconName, ObjectId } from '../../art/icons.tsx';
 import {
   type ConstellationAbility,
   TECHNIQUE_IDS,
+  WEAPON_EFFECTS,
   WEAPON_TRAITS,
+  type WeaponEffect,
   type WeaponTrait,
 } from '../../rules/constants.ts';
 
@@ -24,6 +26,8 @@ export interface Entry {
   technique?: true;
   /** Hidden until a weapon that has it is owned */
   trait?: WeaponTrait;
+  /** Hidden until it is opened at the forge */
+  effect?: WeaponEffect;
   shape?:
     | 'star'
     | 'constellation'
@@ -56,6 +60,11 @@ export const GUIDE: Record<GuideTab, Entry[]> = {
     { id: 'energy', shape: 'energy' },
     { id: 'attack', shape: 'weapon' },
     ...(Object.keys(WEAPON_TRAITS) as WeaponTrait[]).map((id) => ({ id, icon: id, trait: id })),
+    ...(Object.keys(WEAPON_EFFECTS) as WeaponEffect[]).map((id) => ({
+      id,
+      icon: id,
+      effect: id,
+    })),
     { id: 'steps', icon: 'steps' },
     { id: 'trick', icon: 'cunning' },
     { id: 'protect', icon: 'defense' },
@@ -76,6 +85,7 @@ export const GUIDE: Record<GuideTab, Entry[]> = {
     { id: 'play', icon: 'play' },
     { id: 'bronze', icon: 'bronze' },
     { id: 'anvil', icon: 'anvil' },
+    { id: 'check', icon: 'check' },
     { id: 'stall', icon: 'stall' },
     { id: 'path', icon: 'path' },
     { id: 'cup', icon: 'cup' },

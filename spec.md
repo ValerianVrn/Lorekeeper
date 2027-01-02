@@ -282,7 +282,7 @@ An automated player counts the tales that are made before the others, since a re
 | Traverse la garde | `through-guard` | A guard does not soften the attack, and a thorny one gives nothing back. The bonus of a trick is lost all the same |
 | Lente | `slow` | Vitesse − 3% |
 | Achève | `finish` | An attack ends the duel when the opponent has 20% of their health or less |
-| Coups légers | `light` | A blow × 0.9 |
+| Coups légers | `light` | A blow × 0.92 |
 
 **Limits.** Those of 3.7 to 3.9 hold with the first weapon. Without improvement, for the careful player in Hard, on average over the paths of each duel, where it is met and at tale level 20, two weapons are at most 10 points apart, and each is the best against at least one opponent (`tests/duels/weapons.test.ts`).
 
@@ -300,7 +300,7 @@ An automated player counts the tales that are made before the others, since a re
 | Each duel, first win of the tale at this difficulty | 15 | 20 | 30 |
 | Each duel, later wins | 4 | 5 | 8 |
 
-A story tale gives 30 the first time, and nothing after. At the market, a rare item costs 30, a unique one 50, a consumable 20.
+A story tale gives 30 the first time, and nothing after. At the forge, the three improvements of a weapon cost 120, 300 and 600 (3.12). At the market, a rare item costs 30, a unique one 50, a consumable 20.
 
 | The player has | Bronze won |
 |---|---|
@@ -312,6 +312,45 @@ A story tale gives 30 the first time, and nothing after. At the market, a rare i
 `tests/game/market.test.ts` plays these tales and checks the amounts.
 
 **The market** opens with the first tale finished. It sells the items of Medium and Hard of every battle tale, once their win has put them on sale, and the consumables, five of each at most. An item that was bought leaves the stall. Nothing is sold back, and nothing costs real money.
+
+### 3.12 The forge
+
+**An improvement** is paid once, in order, three for each weapon, and opens two effects. One works at a time: a tap chooses it, and changing is free. Nothing is chosen for the player. A run keeps the effects it began with, like its stars. The pairs are content (`weapons.yaml`), the rules are shared (`WEAPON_EFFECTS`), and the same effect on two weapons is the same everywhere. Improvements do not count in the power.
+
+| Weapon | I, 120 | II, 300 | III, 600 |
+|---|---|---|---|
+| Épée d'Égée | Riposte or Ouverture | Élan or Finesse | Estocade or Sang-froid |
+| Massue de Périphétès | Secousse or Équilibre | Martèlement or Riposte | Ébranlement or Ouverture |
+| Harpè d'adamant | Crochet or Ouverture | Élan or Sang-froid | Riposte or Finesse |
+
+| Effect | id | Rule |
+|---|---|---|
+| Riposte | `riposte` | The first attack after the hero's guard took a blow: × 1.15 |
+| Ouverture | `opening` | The first attack of the duel: × 1.17, and never more than × 3 with a trick and the wine |
+| Élan | `surge` | Each attack makes the next use of the power 20% stronger, twice at most |
+| Finesse | `finesse` | A trick stopped by a guard stays ready; the attack is a normal blow |
+| Estocade | `thrust` | The opponent has 30% of their health or less: × 1.2 |
+| Sang-froid | `composure` | The hero has 30% of his health or less: Vitesse × 1.1 |
+| Secousse | `jolt` | Each attack takes 5 points from the energy of the opponent |
+| Équilibre | `balance` | Half of « Lente » |
+| Martèlement | `pounding` | Each third attack: × 1.1 |
+| Ébranlement | `breach` | Each attack takes 3.5% of their defense until the end of the duel, twice at most |
+| Crochet | `hook` | The first attack on a guard goes through it, with the bonus of a trick, removes it, and leaves half of their energy |
+
+The forge opens with the first tale finished.
+
+**Limits**, for the careful player in Hard, after every path, where each duel is met and at tale level 20, without technique (`tests/duels/forge.ts`, one file for each weapon):
+
+- Each of the 24 finished weapons wins at most 95%, and at most 3 points less than the same weapon without improvement.
+- Each effect alone adds 2 to 12 points on average over the duels, and each one of a pair is the better one against at least one opponent.
+- Who only attacks wins at most 15%. **One exception:** against Procuste, with what goes through his guard: up to 55% with the club, and 25% with « Crochet ». His guard, which gives blows back, is what stops that player there, and no numbers of his duel bring the club under 25%.
+- A result outside its limit over 1,000 duels is played again over 10,000: at 1,000, chance alone moves it by 2 points.
+
+**What was found:**
+
+- The numbers of the definition were too strong: a duel lasts nine to twelve turns, so an effect serves often. With them, on average over the paths, the finished club won 92 to 99% of six duels out of seven, and the sword and the harpè up to 96%.
+- A faster recharge was worth nothing: the power already waits for its moment. « Élan » makes it stronger instead.
+- Sciron in Hard has a little more health and a little less strength, so that the three weapons stay within 10 points.
 
 ## 4. Making an episode
 
@@ -400,7 +439,7 @@ item: orpheus-lyre
 
 ### Saves
 
-One versioned document. By mythology: level, XP, lit stars, Eau du Léthé, the weapon carried and those just won, bronze, the items just put on sale, items, consumables, techniques learned, taken, and tried against each opponent, opponents met. For all of them: cards, finished episodes by difficulty, the level of each difficulty won, story episodes with their clues, scenes read, settings, unfinished runs with their level and the stats the hero began with. A newer game must read every older version; each change of format comes with a test on a saved example. When the stars of a map change, those already lit there wait to be lit again, and nothing else is lost. The game asks the browser to keep the data and suggests installing after the first finished episode. An unreadable save is never erased silently: it is kept aside and the player is told. This holds from the first release on: until then only the author plays, and a new format may start a new save (`CLAUDE.md`, « Rules »).
+One versioned document. By mythology: level, XP, lit stars, Eau du Léthé, the weapon carried and those just won, the improvements paid and their effects, bronze, the items just put on sale, items, consumables, techniques learned, taken, and tried against each opponent, opponents met. For all of them: cards, finished episodes by difficulty, the level of each difficulty won, story episodes with their clues, scenes read, settings, unfinished runs with their level and the stats the hero began with. A newer game must read every older version; each change of format comes with a test on a saved example. When the stars of a map change, those already lit there wait to be lit again, and nothing else is lost. The game asks the browser to keep the data and suggests installing after the first finished episode. An unreadable save is never erased silently: it is kept aside and the player is told. This holds from the first release on: until then only the author plays, and a new format may start a new save (`CLAUDE.md`, « Rules »).
 
 ### Online part, just before the public release
 
@@ -471,7 +510,7 @@ Playable drawing: `docs/art/mockups/orpheus.html`, approved.
 - **« Entrer » has its movement too**, 1.1 s, given by the poster (`enter` in `POSTERS`). In Greece a storm is there from the start: a dark sky, lightning behind Zeus, slow clouds, eyes that brighten with it. Then the sky goes darker, much bigger lightning falls on both sides, his eyes flare, and the picture comes closer: the only one that does. Only the poster on the screen moves.
 - A movement fades and moves parts of the drawing: it never filters the picture, for phones. Under a sheet, everything waits. With reduced motion, nothing moves, everything is drawn, and a choice opens its screen at once.
 - Flashes: never more than three in one second, never over the whole screen.
-- The movement of « Forge » exists behind its closed sign.
+- **The forge** has its smith (`forge` in `mythology.yaml`, `FORGES` in `src/art/registry.tsx`), who also says how he strikes, and one large drawing for each weapon (`WEAPONS`). The screen knows no mythology.
 - **The market** has its keeper, drawn (`market` in `mythology.yaml`, `STALLS` in `src/art/registry.tsx`), and a title of its own (`market-of`). What can be lifted from the counter has the id of its consumable in `data-ware`. The screen knows no mythology.
 - No sign covers another, the title, or what it names, in normal and large text (`tests/screens/land.spec.ts`).
 

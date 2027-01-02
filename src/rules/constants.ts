@@ -180,9 +180,38 @@ export const WEAPON_TRAITS = {
   slow: { speed: 0.97 },
   /** An attack ends the duel when the opponent has no more than that share of their health */
   finish: { under: 0.2 },
-  light: { blow: 0.9 },
+  light: { blow: 0.92 },
 } satisfies Record<string, object>;
 export type WeaponTrait = keyof typeof WEAPON_TRAITS;
+
+/** 3.12: what an improvement of a weapon does, whatever the weapon */
+export const WEAPON_EFFECTS = {
+  /** The first attack after the hero's guard took a blow */
+  riposte: { blow: 1.15 },
+  /** The first attack of the duel. With a trick or the wine, never more than `most` */
+  opening: { blow: 1.17, most: 3 },
+  /** Each attack makes the next use of the power stronger by that share, so many times at most */
+  surge: { power: 0.2, times: 2 },
+  /** A trick stopped by a guard stays ready */
+  finesse: {},
+  /** The opponent has that share of their health or less */
+  thrust: { blow: 1.2, under: 0.3 },
+  /** More Vitesse, when the hero has that share of his health or less */
+  composure: { speed: 1.1, under: 0.3 },
+  /** Each attack takes that share of a full bar from the opponent */
+  jolt: { energy: 0.05 },
+  /** That share of « Lente » is left */
+  balance: { slow: 0.5 },
+  /** One attack out of so many */
+  pounding: { every: 3, blow: 1.1 },
+  /** Each attack takes that share of their defense, until the end of the duel, so many times at most */
+  breach: { defense: 0.035, times: 2 },
+  /** The first attack on a guard goes through it, removes it, and leaves that share of the bar of the opponent */
+  hook: { left: 0.5 },
+} satisfies Record<string, object>;
+export type WeaponEffect = keyof typeof WEAPON_EFFECTS;
+/** Steps of a weapon at the forge, paid one after the other */
+export const IMPROVEMENTS = 3;
 
 /** What wins a duel: beating the opponent, or reaching them, step by step. The rules are the same */
 export const GOALS = ['beat', 'reach'] as const;

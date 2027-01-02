@@ -442,7 +442,12 @@
   }
   /* Under its tile, the icons are enough: the list says their names */
   .gear .traits {
-    gap: 0.35rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0 0.3rem;
+  }
+  .gear .forged {
+    gap: 0.15rem;
   }
   .gear .traits span {
     display: none;
@@ -453,6 +458,10 @@
   }
   .slots.many b {
     display: none;
+  }
+  .slots.many .traits .icon {
+    width: 0.9rem;
+    height: 0.9rem;
   }
   .slots.many .gear-words small {
     gap: 0.1rem;
@@ -852,6 +861,9 @@
   .gear-words .traits {
     display: grid;
     gap: 0;
+  }
+  .slots.many {
+    row-gap: calc(0.85 * var(--u));
   }
   /* Larger words take the room between the tiles */
   [data-text="large"] .slots {

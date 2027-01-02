@@ -8,6 +8,7 @@ import {
   GOALS,
   HABITS,
   type HabitId,
+  IMPROVEMENTS,
   ITEM_EFFECTS,
   LEAST_STARS,
   type Nature,
@@ -20,7 +21,9 @@ import {
   type Style,
   TECHNIQUES,
   type TechniqueId,
+  WEAPON_EFFECTS,
   WEAPON_TRAITS,
+  type WeaponEffect,
   type WeaponTrait,
 } from '../src/rules/constants.ts';
 
@@ -244,6 +247,7 @@ export const itemsSchema = z.record(
       message: 'Rare and unique items have an effect, common ones do not',
     }),
 );
+const weaponEffect = keysOf<WeaponEffect>(WEAPON_EFFECTS);
 /** In the order the game shows them: the first one is there from the start */
 export const weaponsSchema = z
   .record(
@@ -252,6 +256,8 @@ export const weaponsSchema = z
       /** Finishing it for the first time wins the weapon */
       tale: id.optional(),
       traits: z.array(keysOf<WeaponTrait>(WEAPON_TRAITS)).max(2),
+      /** One step of the forge after the other: one effect or the other */
+      improvements: z.array(z.tuple([weaponEffect, weaponEffect])).length(IMPROVEMENTS),
     }),
   )
   .refine((weapons) => Object.values(weapons).every(({ tale }, index) => !tale === (index === 0)), {
@@ -265,6 +271,8 @@ export const tradeSchema = z.strictObject({
   duels: z.strictObject({ easy: wins, medium: wins, hard: wins }),
   /** A story tale, the first time */
   story: z.number().int().nonnegative(),
+  /** Each step of a weapon at the forge */
+  improvements: z.array(price).length(IMPROVEMENTS),
   items: z.strictObject({ rare: price, unique: price }),
   consumable: price,
 });
@@ -288,6 +296,8 @@ export const mythologySchema = z.strictObject({
   land: id.optional(),
   /** Who keeps its market, drawn. It comes with the poster */
   market: id.optional(),
+  /** And its forge */
+  forge: id.optional(),
 });
 
 export const cyclesSchema = z.array(

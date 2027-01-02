@@ -1,13 +1,13 @@
 // The player's progress: one versioned document. A change of format raises VERSION. From the first release
 // on, it will also have to read the older ones (spec.md, section 5).
 import type { Preparation } from '../battle.ts';
-import type { Difficulty, TechniqueId } from '../rules/constants.ts';
+import type { Difficulty, TechniqueId, WeaponEffect } from '../rules/constants.ts';
 import type { Progress, StoryProgress, Wins } from '../rules/progress.ts';
 import type { Lit } from '../rules/stars.ts';
 import type { Run } from '../run.ts';
 import type { Lesson } from '../ui/duel/lessons.ts';
 
-export const VERSION = 9;
+export const VERSION = 10;
 
 export const TEXT_SIZES = ['small', 'normal', 'large'] as const;
 export type TextSize = (typeof TEXT_SIZES)[number];
@@ -59,6 +59,8 @@ export interface World extends Progress {
   techniques: Techniques;
   /** The weapon carried last, by any of its heroes. Missing before the first choice */
   weapon?: string;
+  /** By weapon, each step paid at the forge, and its effect. None before one is chosen */
+  forged: Record<string, (WeaponEffect | null)[]>;
   /** Weapons won since the list was last opened */
   newWeapons: string[];
   items: string[];
@@ -102,6 +104,7 @@ export const newWorld = (): World => ({
   lethe: 0,
   mapSeen: false,
   techniques: { learned: [], taken: [], tried: {}, met: [] },
+  forged: {},
   newWeapons: [],
   items: [],
   consumables: {},

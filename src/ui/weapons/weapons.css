@@ -32,13 +32,21 @@
   line-height: 1.2;
   color: #ffcf9c;
 }
-.traits small + small {
+.traits small + small:not(.forged) {
   color: #c3a58d;
 }
 .traits .icon {
   width: 1.15rem;
   height: 1.15rem;
   color: inherit;
+}
+
+/* What the forge added: the icons, and the names at the forge */
+.traits .forged {
+  color: #ffd98a;
+}
+.forged i {
+  display: flex;
 }
 
 .weapon-line {

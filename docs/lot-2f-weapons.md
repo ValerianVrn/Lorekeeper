@@ -1,5 +1,7 @@
 # Lot 2f, part 2: weapons, a forge and a market
 
+**Built.** The rules as they are now are in `spec.md` (3.10 to 3.12), `docs/screens.md` (5b, 16b, 16c), `docs/greek-cycles.md` and `GLOSSARY.md`. The numbers of the traits and effects changed with the automated duels: `spec.md` is right. `docs/roadmap.md` says what to play and what was settled.
+
 Approved by the author on 2027-01-01 (questions 250 to 267), from `docs/art/mockups/lot-2f/place-forge-market.html` (`#forge`, `#setup`, `#duel`, and « Marché » in `#land`). It is built after part 1 (`docs/lot-2f.md`), whose place opens the two screens.
 
 The drawing is right for looks and movements, this file for rules, names and amounts.

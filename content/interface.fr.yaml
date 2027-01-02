@@ -94,7 +94,12 @@ guide:
     play: { name: Reprendre, text: "Le dernier conte joué, là où il s’est arrêté" }
     bronze:
       { name: Bronze, text: "Gagné en duel et dans les contes. Un nouveau conte en rapporte plus" }
-    anvil: { name: Forge, text: Bientôt }
+    anvil:
+      {
+        name: Forge,
+        text: "Le bronze y améliore les armes. Chaque amélioration offre deux effets, un seul à la fois",
+      }
+    check: { name: Coche, text: L’effet choisi }
     stall:
       {
         name: Marché,
@@ -391,6 +396,25 @@ techniques:
   slowed: Adversaire ralenti
   stopped: Adversaire immobile
   faster: Adversaire plus rapide
+  # The same, from the improvements of a weapon
+  breached: Défense de l’adversaire affaiblie
+  surged: Pouvoir renforcé
+  composed: Héros plus rapide
+# The forge of a mythology. Weapons, effects and who works there are with the mythology
+forge:
+  before: Arme précédente
+  after: Arme suivante
+  improvement: "Amélioration {step}"
+  # Read by a screen reader, after the step
+  state: { paid: faite, next: à forger, later: après la précédente }
+  or: ou
+  forge: Forger
+  # The two cards wait
+  choose: 1 effet au choix
+  onward: Amélioration suivante
+  finished: Arme achevée
+  # A weapon not won yet
+  tale: "Conte : {tale}"
 # The market of a mythology. Its title is with the mythology
 market:
   buy: Acheter

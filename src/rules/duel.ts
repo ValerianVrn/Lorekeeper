@@ -21,7 +21,9 @@ import {
   type Stats,
   TECHNIQUES,
   type TechniqueId,
+  WEAPON_EFFECTS,
   WEAPON_TRAITS,
+  type WeaponEffect,
   type WeaponTrait,
   WINE,
 } from './constants.ts';
@@ -70,7 +72,7 @@ export interface DuelSetup {
   /** What the items worn do, once in the duel each */
   itemEffects?: readonly ItemEffect[];
   /** What the hero strikes with. Left out, an attack is an ordinary blow */
-  weapon?: { traits: readonly WeaponTrait[] };
+  weapon?: { traits: readonly WeaponTrait[]; effects?: readonly WeaponEffect[] };
   /** Extra health after defeats, in Easy: 0.1 for +10% */
   bonusHealth?: number;
 }
@@ -108,6 +110,14 @@ export interface DuelState {
     doubled: boolean;
     /** The guard that took no time covers the action that follows it too */
     swiftGuard: boolean;
+    /** Attacks made since the start of the duel */
+    attacks: number;
+    /** His guard has taken a blow since his last attack */
+    warded: boolean;
+    /** Attacks that make the next use of the power stronger */
+    surges: number;
+    /** The weapon has already gone through its one guard */
+    hooked: boolean;
   };
   opponent: {
     health: number;
@@ -126,6 +136,8 @@ export interface DuelState {
     slowed: number;
     /** Their energy does not move until the hero's next turn */
     stopped: boolean;
+    /** How many times a weapon has lowered their defense */
+    breached: number;
   };
   winner?: Side;
 }
@@ -161,7 +173,7 @@ export type DuelEvent =
   | { type: 'end'; winner: Side };
 
 /** What a weapon does in a blow, told by its icon and its name */
-export type WeaponSign = WeaponTrait;
+export type WeaponSign = WeaponTrait | WeaponEffect;
 
 type Step = [state: DuelState, events: DuelEvent[]];
 
@@ -204,6 +216,10 @@ export function createDuel(setup: DuelSetup): DuelState {
       dodging: false,
       doubled: false,
       swiftGuard: false,
+      attacks: 0,
+      warded: false,
+      surges: 0,
+      hooked: false,
     },
     opponent: {
       ...side('opponent', setup.opponent.health),
@@ -217,6 +233,7 @@ export function createDuel(setup: DuelSetup): DuelState {
       plain: effects.some((effect) => effect.kind === 'plain-hints'),
       slowed: 0,
       stopped: false,
+      breached: 0,
     },
   };
 }
@@ -224,22 +241,69 @@ export function createDuel(setup: DuelSetup): DuelState {
 const hasTrait = ({ setup }: DuelState, trait: WeaponTrait) =>
   Boolean(setup.weapon?.traits.includes(trait));
 
+const hasEffect = ({ setup }: DuelState, effect: WeaponEffect) =>
+  Boolean(setup.weapon?.effects?.includes(effect));
+
+/** The one guard that the weapon can pull away */
+const hooks = (state: DuelState) =>
+  state.opponent.protected && !state.hero.hooked && hasEffect(state, 'hook');
 /** The weapon goes through the guard of the opponent, who does not soften the attack */
-export const goesThrough = (state: DuelState) => hasTrait(state, 'through-guard');
+export const goesThrough = (state: DuelState) => hasTrait(state, 'through-guard') || hooks(state);
+
+const under = ({ health, most }: { health: number; most: number }, share: number) =>
+  health <= most * share;
 
 const isFinishing = (state: DuelState) =>
-  hasTrait(state, 'finish') &&
-  state.opponent.health <= state.opponent.most * WEAPON_TRAITS.finish.under;
+  hasTrait(state, 'finish') && under(state.opponent, WEAPON_TRAITS.finish.under);
+
+/** When each effect of the next attack is there, the one that changes the blow the most first */
+const WHEN: [WeaponEffect, (state: DuelState) => boolean][] = [
+  ['opening', ({ hero }) => hero.attacks === 0],
+  ['pounding', ({ hero }) => (hero.attacks + 1) % WEAPON_EFFECTS.pounding.every === 0],
+  ['riposte', ({ hero }) => hero.warded],
+  ['thrust', ({ opponent }) => under(opponent, WEAPON_EFFECTS.thrust.under)],
+  ['hook', hooks],
+  ['finesse', (state) => state.hero.trick > 0 && state.opponent.protected && !hooks(state)],
+  ['breach', ({ opponent }) => opponent.breached < WEAPON_EFFECTS.breach.times],
+  ['jolt', () => true],
+  ['surge', ({ hero }) => hero.surges < WEAPON_EFFECTS.surge.times],
+];
+const isThere = (state: DuelState, effect: WeaponEffect) =>
+  hasEffect(state, effect) && Boolean(WHEN.find(([id]) => id === effect)?.[1](state));
 
 /** What the weapon will do in the hero's next attack, the most useful first */
 export const attackSigns = (state: DuelState): WeaponSign[] => [
   ...(isFinishing(state) ? (['finish'] as const) : []),
-  ...(state.opponent.protected && goesThrough(state) ? (['through-guard'] as const) : []),
+  ...WHEN.map(([effect]) => effect).filter((effect) => isThere(state, effect)),
+  ...(state.opponent.protected && hasTrait(state, 'through-guard')
+    ? (['through-guard'] as const)
+    : []),
 ];
 
+/** What a weapon adds to the blow of an attack: a trick or the wine is already in `blow` */
+function strengthened(state: DuelState, blow: number): number {
+  const { riposte, thrust, pounding, opening } = WEAPON_EFFECTS;
+  const times = (effect: WeaponEffect, by: number) => (isThere(state, effect) ? by : 1);
+  const usual =
+    blow *
+    times('riposte', riposte.blow) *
+    times('thrust', thrust.blow) *
+    times('pounding', pounding.blow);
+  if (!isThere(state, 'opening')) return usual;
+  return Math.max(usual, Math.min(opening.most, usual * opening.blow));
+}
+
+/** With little health left, and the right weapon */
+export const isComposed = (state: DuelState) =>
+  hasEffect(state, 'composure') && under(state.hero, WEAPON_EFFECTS.composure.under);
+
 /** What fills the hero's bar: his Vitesse, and the weight of his weapon */
-export const heroSpeed = (state: DuelState) =>
-  state.setup.stats.speed * (hasTrait(state, 'slow') ? WEAPON_TRAITS.slow.speed : 1);
+export function heroSpeed(state: DuelState): number {
+  const left = hasEffect(state, 'balance') ? WEAPON_EFFECTS.balance.slow : 1;
+  const weight = hasTrait(state, 'slow') ? 1 - (1 - WEAPON_TRAITS.slow.speed) * left : 1;
+  const calm = isComposed(state) ? WEAPON_EFFECTS.composure.speed : 1;
+  return state.setup.stats.speed * weight * calm;
+}
 
 const hasHabit = ({ setup }: DuelState, habit: HabitId) => setup.opponent.habit === habit;
 
@@ -310,8 +374,11 @@ export function attackDamage(state: DuelState): number {
   const guarded = hero.trick > 0 || goesThrough(state) ? 1 : GUARDED_DAMAGE;
   const wine = hero.wine ? WINE.attack : 1;
   const light = hasTrait(state, 'light') ? WEAPON_TRAITS.light.blow : 1;
-  const trick = opponent.protected ? guarded : trickMultiplier(state, hero.trick);
-  const usual = blow(state, setup.stats.strength, opponent.defense, trick * wine * light);
+  // Unless the weapon pulls the guard away first
+  const stopped = opponent.protected && !hooks(state);
+  const trick = stopped ? guarded : trickMultiplier(state, hero.trick);
+  const multiplier = strengthened(state, trick * wine) * light;
+  const usual = blow(state, setup.stats.strength, opponent.defense, multiplier);
   // Enough whatever the luck
   return isFinishing(state) ? Math.max(usual, (opponent.health + 1) / (1 - LUCK)) : usual;
 }
@@ -319,7 +386,8 @@ export function attackDamage(state: DuelState): number {
 /** What the ability does, by its Divin: the share of the last blow sent back, or of the energy given back by a dodge */
 export function abilityShare(state: DuelState): number {
   const { share, most } = ABILITIES[state.setup.ability];
-  return Math.min(most, (share * state.setup.stats.divine) / scale(state));
+  const surged = 1 + WEAPON_EFFECTS.surge.power * state.hero.surges;
+  return Math.min(most, (share * state.setup.stats.divine) / scale(state)) * surged;
 }
 
 /** What the ability would take from the opponent now, 0 when it takes nothing */
@@ -421,7 +489,7 @@ function hitHero(before: DuelState, kind: BlowKind, multiplier: number): Step {
   if (before.hero.dodging) {
     const energy = Math.min(1, before.hero.energy + abilityShare(before));
     return [
-      { ...before, hero: { ...before.hero, dodging: false, energy } },
+      { ...before, hero: { ...before.hero, dodging: false, energy, surges: 0 } },
       [{ type: 'dodge', kind }],
     ];
   }
@@ -449,6 +517,7 @@ function hitHero(before: DuelState, kind: BlowKind, multiplier: number): Step {
       trick: hero.trick === 1 && !hero.protected && !hero.steady ? HURT_TRICK_SHARE : hero.trick,
       lastBlow: damage,
       lastLoss: hero.health - health,
+      warded: hero.warded || hero.protected,
       // The first big blow under a guard, with the right item: the hero answers at once
       ...(answers && {
         energy: 1,
@@ -503,6 +572,8 @@ export function heroAct(before: DuelState, action: HeroAction): Step {
     open: false,
     protected: before.hero.swiftGuard,
     dodging: false,
+    // A dodge that no blow came to has used them
+    surges: before.hero.dodging ? 0 : before.hero.surges,
     swiftGuard: false,
     recharge: Math.max(0, before.hero.recharge - 1),
   };
@@ -525,17 +596,25 @@ export function heroAct(before: DuelState, action: HeroAction): Step {
       // A trick seen by no one is still there for a second attack
       hero: {
         ...hero,
-        trick: hero.doubled ? trick : 0,
-        doubled: false,
-        steady: false,
+        // Nor one that a guard has stopped, with the right weapon
+        ...(isThere(before, 'finesse')
+          ? {}
+          : { trick: hero.doubled ? trick : 0, doubled: false, steady: false }),
         wine: false,
         itemEffects,
+        attacks: hero.attacks + 1,
+        warded: false,
+        hooked: hero.hooked || isThere(before, 'hook'),
+        surges: hero.surges + (isThere(before, 'surge') ? 1 : 0),
       },
-      opponent: breaks
-        ? { ...drawn.opponent, preparing: false, secondCharge: false }
-        : drawn.opponent,
+      opponent: {
+        ...drawn.opponent,
+        ...(breaks && { preparing: false, secondCharge: false }),
+        ...shaken(before),
+      },
     };
-    const kind = trick > 0 && !state.opponent.protected ? 'tricked' : 'attack';
+    const stopped = state.opponent.protected && !hooks(before);
+    const kind = trick > 0 && !stopped ? 'tricked' : 'attack';
     const hit = hitOpponent(
       after,
       kind,
@@ -570,11 +649,32 @@ export function heroAct(before: DuelState, action: HeroAction): Step {
         { ...state, hero: { ...hero, dodging: true, recharge, itemEffects } },
         [{ type: 'poise' }],
       ];
-    const after: DuelState = { ...state, hero: { ...hero, lastBlow: 0, recharge, itemEffects } };
+    const after: DuelState = {
+      ...state,
+      hero: { ...hero, lastBlow: 0, recharge, itemEffects, surges: 0 },
+    };
     return hitOpponent(after, 'ability', abilityDamage(before));
   }
 
   return isAid(action) ? useAid(state, action.use) : useTechnique(state, action.technique);
+}
+
+/** What the weapon leaves on the opponent after an attack */
+function shaken(state: DuelState): Partial<DuelState['opponent']> {
+  const { energy, defense, breached } = state.opponent;
+  const { jolt, breach } = WEAPON_EFFECTS;
+  return {
+    ...(isThere(state, 'hook') && { protected: false, energy: energy * WEAPON_EFFECTS.hook.left }),
+    // A bar that starts late keeps its delay
+    ...(hasEffect(state, 'jolt') && {
+      energy: Math.min(energy, Math.max(0, energy - jolt.energy)),
+    }),
+    ...(isThere(state, 'breach') && {
+      // Each time the same share of what it was
+      defense: (defense * (1 - breach.defense * (breached + 1))) / (1 - breach.defense * breached),
+      breached: breached + 1,
+    }),
+  };
 }
 
 const without = (techniques: readonly TechniqueId[], used: TechniqueId) =>

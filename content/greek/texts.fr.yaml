@@ -142,7 +142,7 @@ opponents:
     fails: "Ce coup de pied, il le connaît mieux que toi."
   procrustes:
     name: Procuste
-    habit: Riposte en garde
+    habit: Garde piquante
     fails: "Son propre marteau ne l’étourdit pas."
   medusa:
     name: Méduse
@@ -169,6 +169,19 @@ traits:
   slow: { name: Lente, guide: Le tour du héros revient un peu moins vite }
   finish: { name: Achève, guide: Une attaque suffit contre un adversaire presque vaincu }
   light: { name: Coups légers, guide: Les attaques font un peu moins de dégâts }
+# What the forge adds to a weapon: its name, when, and the result. Numbers are those of the rules
+effects:
+  riposte: { name: Riposte, when: Après une garde, what: Coup +15 % }
+  opening: { name: Ouverture, when: Premier coup, what: Coup +17 % }
+  surge: { name: Élan, when: Coup porté, what: Pouvoir +20 % }
+  finesse: { name: Finesse, when: Garde adverse, what: Ruse conservée }
+  thrust: { name: Estocade, when: Adversaire affaibli, what: Coup +20 % }
+  composure: { name: Sang-froid, when: Héros affaibli, what: Vitesse +10 % }
+  jolt: { name: Secousse, when: Coup porté, what: Adversaire retardé }
+  balance: { name: Équilibre, when: En permanence, what: Lenteur −50 % }
+  pounding: { name: Martèlement, when: Troisième coup, what: Coup +10 % }
+  breach: { name: Ébranlement, when: Coup porté, what: "Défense adverse −3,5 %" }
+  hook: { name: Crochet, when: Première garde, what: "Garde traversée, barre −50 %" }
 # Moves learned from the tales. `short` is the tile of a duel, `used` is said to the hero
 techniques:
   kick: { name: Ruade, short: Ruade, effect: Vide sa barre, used: Ton pied frappe en plein élan. }

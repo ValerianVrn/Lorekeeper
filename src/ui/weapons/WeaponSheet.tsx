@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'preact/hooks';
 import { Icon, OBJECTS, type ObjectId } from '../../art/icons.tsx';
+import type { Preparation } from '../../battle.ts';
 import { greece, ui } from '../../content.ts';
 import { carriedWeapon, carry, ownedWeapons, seeWeapons, worldOf } from '../../game.ts';
 import { useGame } from '../game.tsx';
@@ -8,13 +9,15 @@ import { Traits } from './Traits.tsx';
 import './weapons.css';
 
 interface Props {
+  /** By weapon, what the forge added: a run keeps what it began with */
+  forged: Preparation['forged'];
   /** After another one was taken */
   onChange?: () => void;
   onClose: () => void;
 }
 
 /** One is always carried: a tap on another takes it, and closes the sheet */
-export function WeaponSheet({ onChange, onClose }: Props) {
+export function WeaponSheet({ forged = {}, onChange, onClose }: Props) {
   const { save, update } = useGame();
   const owned = ownedWeapons(save, greece);
   const carried = carriedWeapon(save, greece);
@@ -57,7 +60,7 @@ export function WeaponSheet({ onChange, onClose }: Props) {
               <Shape />
               <span>
                 {name}
-                <Traits weapon={id} />
+                <Traits weapon={id} forged={forged[id]} />
               </span>
               {fresh.includes(id) && <em class="new">{ui('cycles.new')}</em>}
             </button>

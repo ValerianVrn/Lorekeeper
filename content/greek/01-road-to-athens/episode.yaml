@@ -281,7 +281,7 @@ duels:
     tuning:
       easy: { health: 1.597, strength: 0.65, prepare: 0.48 }
       medium: { health: 1.663, strength: 0.8, prepare: 0.464 }
-      hard: { health: 1.925, strength: 0.791, prepare: 0.436 }
+      hard: { health: 2.12, strength: 0.71, prepare: 0.48 }
     next: eleusis
   - id: duel-procrustes
     part: 6

@@ -5,6 +5,7 @@ import type { LandChoice, LandSign } from '../../art/land.ts';
 import { LANDS } from '../../art/registry.tsx';
 import { type LoadedEpisode, type Mythology, type Shown, ui } from '../../content.ts';
 import { hasMap, lastLeft, starsWaiting, worldOf } from '../../game.ts';
+import { thousands } from '../../texts.ts';
 import { useGame } from '../game.tsx';
 import { passBy } from '../pass.ts';
 import { LittleConstellation } from '../stars/Little.tsx';
@@ -20,6 +21,7 @@ interface Props {
   onMap: () => void;
   onCards: () => void;
   onMarket: () => void;
+  onForge: () => void;
   onTales: () => void;
   /** Goes on with the tale left last, where it was left */
   onResume: (episode: LoadedEpisode, cycle: string) => void;
@@ -33,6 +35,7 @@ export function LandScreen({
   onMap,
   onCards,
   onMarket,
+  onForge,
   onTales,
   onResume,
 }: Props) {
@@ -96,9 +99,17 @@ export function LandScreen({
           style={at('forge')}
           icon="anvil"
           name={content.text('forge')}
-          locked={ui('soon')}
-          onChoose={choose('forge')}
-        />
+          locked={open ? undefined : ui('land.after')}
+          onChoose={choose('forge', open ? onForge : undefined)}
+        >
+          {world.bronze > 0 && (
+            <>
+              <span class="hidden">{content.text('bronze')}</span>
+              {thousands(world.bronze)}
+              <Icon name="bronze" />
+            </>
+          )}
+        </Sign>
         <Sign
           style={at('market')}
           icon="stall"
@@ -139,7 +150,6 @@ interface SignProps {
   name: string;
   /** Why it cannot be opened yet */
   locked?: string | undefined;
-  /** Its movement can be seen in the tests before the sign opens */
   onChoose: () => void;
   /** What can be spent there, or the tale it leads to */
   children?: ComponentChildren;

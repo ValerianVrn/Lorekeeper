@@ -7,6 +7,7 @@ import {
   RETRY_HEALTH,
   type Stats,
   type TechniqueId,
+  type WeaponEffect,
 } from './rules/constants.ts';
 import type { DuelEffect, DuelSetup } from './rules/duel.ts';
 import { opponentLevel, opponentStats, wear } from './rules/stats.ts';
@@ -19,6 +20,8 @@ export interface Preparation {
   stats: Stats;
   /** Of the constellations that were whole then */
   abilities: readonly ConstellationAbility[];
+  /** By weapon, the effects chosen at the forge when the run began */
+  forged?: Readonly<Record<string, readonly WeaponEffect[]>>;
   /** Ids of the items worn, then of the consumables carried */
   items: readonly string[];
   consumables: readonly string[];
@@ -51,7 +54,8 @@ export function duelSetup(
   const opponent = pick(mythology.opponents, duel.opponent);
   const worn = items.map((id) => pick(mythology.items, id));
   const [first = ''] = Object.keys(mythology.weapons);
-  const { traits } = pick(mythology.weapons, extra.weapon ?? first);
+  const weapon = extra.weapon ?? first;
+  const { traits } = pick(mythology.weapons, weapon);
   const retry = Math.min(RETRY_HEALTH.most, RETRY_HEALTH.perDefeat * (extra.defeats ?? 0));
   return {
     stats: wear(stats, level, worn),
@@ -66,7 +70,7 @@ export function duelSetup(
     effects: extra.effects ?? [],
     techniques: extra.techniques ?? [],
     itemEffects: worn.flatMap(({ effect }) => (effect ? [effect] : [])),
-    weapon: { traits },
+    weapon: { traits, effects: preparation.forged?.[weapon] ?? [] },
     aids: [...consumables, ...duel.aids].map((id) => ({
       id,
       effect: pick(mythology.aids, id).effect,

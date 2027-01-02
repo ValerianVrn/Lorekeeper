@@ -18,15 +18,17 @@ import { ICON_NAMES, OBJECTS } from '../../src/art/icons.tsx';
 import {
   CARDS,
   FIGURES,
+  FORGES,
   LANDS,
   MOMENTS,
   PLACES,
   POSTERS,
   STALLS,
+  WEAPONS,
 } from '../../src/art/registry.tsx';
 import { EMBLEMS } from '../../src/art/shared/emblems.tsx';
 import { greece, type Mythology, mythologies } from '../../src/content.ts';
-import { TECHNIQUE_IDS } from '../../src/rules/constants.ts';
+import { IMPROVEMENTS, TECHNIQUE_IDS, WEAPON_EFFECTS } from '../../src/rules/constants.ts';
 
 const file = (path: string) => parse(readFileSync(`content/${path}`, 'utf8'));
 const MYTHOLOGIES: [string, Mythology][] = [['greek', greece]];
@@ -34,7 +36,7 @@ const words = (text: string) => text.split(/\s+/).filter((word) => /\p{L}/u.test
 
 test('every mythology has a name, a symbol, and a poster and a place once it is made', () => {
   expect(mythologies.length).toBeGreaterThan(1);
-  for (const { id, emblem, poster, land, market, content } of mythologies) {
+  for (const { id, emblem, poster, land, market, forge, content } of mythologies) {
     mythologySchema.parse(file(`${id}/mythology.yaml`));
     expect(EMBLEMS).toHaveProperty(emblem);
     expect(Boolean(poster)).toBe(Boolean(content));
@@ -43,11 +45,31 @@ test('every mythology has a name, a symbol, and a poster and a place once it is 
     if (land) expect(LANDS).toHaveProperty(land);
     expect(Boolean(market)).toBe(Boolean(content));
     if (market) expect(STALLS).toHaveProperty(market);
+    expect(Boolean(forge)).toBe(Boolean(content));
+    if (forge) expect(FORGES).toHaveProperty(forge);
     for (const sign of ['map', 'forge', 'market', 'market-of', 'bronze']) content?.text(sign);
   }
 });
 
 describe.each(MYTHOLOGIES)('%s', (name, mythology) => {
+  test('the numbers of the forge are those of the rules', () => {
+    const E = WEAPON_EFFECTS;
+    const percent = (share: number) => (Math.round(share * 1000) / 10).toLocaleString('fr');
+    const said: [string, string][] = [
+      ['riposte', `+${percent(E.riposte.blow - 1)}`],
+      ['opening', `+${percent(E.opening.blow - 1)}`],
+      ['surge', `+${percent(E.surge.power)}`],
+      ['thrust', `+${percent(E.thrust.blow - 1)}`],
+      ['composure', `+${percent(E.composure.speed - 1)}`],
+      ['balance', `−${percent(1 - E.balance.slow)}`],
+      ['pounding', `+${percent(E.pounding.blow - 1)}`],
+      ['breach', `−${percent(E.breach.defense)}`],
+      ['hook', `−${percent(1 - E.hook.left)}`],
+    ];
+    for (const [effect, number] of said)
+      expect(mythology.text(`effects.${effect}.what`).replace(/\s/g, ' ')).toContain(`${number} %`);
+  });
+
   test('shared files follow the format, and everything has a name', () => {
     heroesSchema.parse(file(`${name}/heroes.yaml`));
     opponentsSchema.parse(file(`${name}/opponents.yaml`));
@@ -79,10 +101,15 @@ describe.each(MYTHOLOGIES)('%s', (name, mythology) => {
       for (const key of ['name', 'short']) text(`items.${id}.${key}`);
     tradeSchema.parse(file(`${name}/trade.yaml`));
     weaponsSchema.parse(file(`${name}/weapons.yaml`));
-    for (const [id, { tale, traits }] of Object.entries(mythology.weapons)) {
+    for (const [id, { tale, traits, improvements }] of Object.entries(mythology.weapons)) {
       for (const key of ['name', 'short']) text(`weapons.${id}.${key}`);
       for (const trait of traits)
         for (const key of ['name', 'guide']) text(`traits.${trait}.${key}`);
+      expect(WEAPONS).toHaveProperty(id);
+      // Three steps, each with two effects, and never the same one twice in a weapon
+      expect(new Set(improvements.flat()).size).toBe(2 * IMPROVEMENTS);
+      for (const effect of improvements.flat())
+        for (const key of ['name', 'when', 'what']) text(`effects.${effect}.${key}`);
       if (tale) expect(mythology.episodes.map((episode) => episode.id)).toContain(tale);
     }
     // One shape each, and never the same thing under two names

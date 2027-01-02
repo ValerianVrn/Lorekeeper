@@ -87,7 +87,7 @@ The end of the story has its own full-screen picture and text. Rewards come on t
 - Each level gives two **stars**, lit for good on a map whose **constellations** open with the episodes. Each gives a little of one stat, to every protagonist of the mythology; a whole constellation gives an ability, often for something else than duels. The map comes from the myths: twelve constellations for Greece. Values are in `spec.md`.
 - Each mythology has its own level, map, techniques, weapons, items and consumables, which work only there.
 - **Weapons** belong to a mythology: any of its heroes can carry each one, and it changes how they attack. They are won by finishing tales, one tale each.
-- **Bronze** is won in duels and tales, and spent at the market. A new tale pays well, the same one again pays little. It is never bought with real money.
+- **Bronze** is won in duels and tales, and spent at the forge, to improve weapons, and at the market. A new tale pays well, the same one again pays little. It is never bought with real money.
 - Items are carried in slots; more slots unlock with the level. An item works in one episode, or for a whole mythology.
 - Items are chosen in the protagonist setup: tapping a slot lists the items that work in this episode, with picture, name and effect. All owned items are shown in the collection.
 - Rarity is shown by a coloured frame and by its name, never by colour alone.

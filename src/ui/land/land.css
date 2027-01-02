@@ -2,7 +2,7 @@
    signs belong to it, so each one stays beside what it names in every window */
 .land {
   position: relative;
-  height: max(100dvh, 22rem);
+  height: max(100dvh, 340px);
   overflow: hidden;
   container-type: size;
   background: #11143a;
@@ -205,6 +205,25 @@
   .fits h1 {
     position: static;
     translate: none;
+  }
+}
+
+/* Large text stops where two signs would touch, or leave the window */
+@media (max-width: 899px) {
+  .land-sign {
+    font-size: min(1.05rem, 4.5cqw);
+  }
+  .land-sign small {
+    font-size: min(1rem, 4.2cqw);
+  }
+  .land.wide .land-sign {
+    min-height: 2.6em;
+    padding-block: 0.1em;
+    font-size: clamp(13px, min(2cqw, 4.2cqh), 1.05rem);
+  }
+  .land.wide .land-sign small {
+    font-size: 0.92em;
+    line-height: 1.1;
   }
 }
 

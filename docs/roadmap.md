@@ -107,18 +107,51 @@ Defined in `docs/lot-2f.md`, whose rules are now in `spec.md` (section 5, « The
 - « Contes » alone is as wide as what it says.
 - The number of tales finished was told only on the first page: it is at the top of « Collection ».
 - « Reprendre » follows the tale played last, even one only opened again, and the list of tales chooses the same one.
-- « Comment jouer » explains the three new icons. « Forge » and « Marché » say « Bientôt ».
-- The movements of « Forge » and « Marché » exist, and only the tests can start them.
+- « Comment jouer » explains the three new icons. « Forge » and « Marché » said « Bientôt » until part 2.
 
-**Open**
+### Lot 2f, part 2, weapons, forge and market: built, to play
 
-- In large text, on a phone held on its side or a tablet held upright, the closed signs « Forge » and « Marché » touch a little. They will have to be looked at again when they open, in part 2.
+Defined in `docs/lot-2f-weapons.md`, whose rules are now in `spec.md` (3.10 to 3.12), `docs/screens.md` (5b, 16b, 16c), `docs/greek-cycles.md` and `GLOSSARY.md`. Weapons are won by finishing tales and shared by all the heroes of a mythology; bronze improves them at the forge, and buys at the market the items that wins in Medium and Hard put on sale. New tales pay well and replays little: every amount of the definition is kept. **Your save starts again from nothing.**
 
-### Lot 2f, part 2, weapons, forge and market: defined, to build
+**What to play**
 
-Defined in `docs/lot-2f-weapons.md`, and built once part 1 is on `develop`. Weapons are won by finishing tales and shared by all the heroes of a mythology; bronze improves them at the forge, and buys at the market the items that wins in Medium and Hard put on sale. New tales pay well and replays little: the author wants weapons to be earned.
+- `?niveau=12`: every weapon, every item on sale and 2,500 bronze. « Forge » first: improve a weapon to the end, change its effects, then look at the two others
+- With that weapon, a duel in Difficile: « Attaquer » says what the next blow does. Change the weapon before the next duel
+- « Marché »: buy an item and a consumable, then look at the hero setup
+- `?niveau=9`: two weapons and 200 bronze. One improvement can be paid. Win Méduse, and look at the rewards and the next hero setup
+- As a new player, in a private window, La route d'Athènes: the Massue, the first 45 bronze, and a forge that is still too dear
+- The forge and the market on a phone, then on a computer, then with « Réduire les animations »
 
-On `develop` so far: the weapons and the three new items (`spec.md`, 3.10), then bronze and the market (3.11).
+**What to judge**
+
+- Does a weapon change how a duel is played?
+- Is each pair a real choice?
+- Is winning bronze a pleasure, and does it make you want to finish other tales?
+- Is the forge clear at first sight?
+- Must Hard be harder for a finished weapon (below)?
+
+**Measured**, careful player in Hard, on average over the paths, where the duel is met / at tale level 20, in %
+
+Each finished weapon with its best pair of techniques, and the same pair without improvement:
+
+| | Périphétès | Sciron | Procuste | Taurus | Minotaure | Deucalion | Méduse |
+|---|---|---|---|---|---|---|---|
+| Épée: Ouverture, Élan, Estocade, with Ruade and Regard | 92 / 93 | 92 / 95 | 77 / 81 | 87 / 90 | 87 / 90 | 82 / 86 | 84 / 81 |
+| The same, not improved | 85 / 86 | 86 / 90 | 68 / 75 | 70 / 76 | 74 / 77 | 71 / 75 | 75 / 71 |
+| Massue: Secousse, Riposte, Ébranlement, with Marteau and Regard | 89 / 89 | 91 / 94 | 78 / 78 | 87 / 91 | 87 / 91 | 75 / 79 | 85 / 77 |
+| Harpè: Ouverture, Élan, Riposte, with Marteau and Regard | 89 / 93 | 92 / 93 | 78 / 83 | 90 / 91 | 94 / 95 | 80 / 85 | 86 / 81 |
+
+So 85 to 88% on average over the duels, against 75 to 79% without improvement. On one path alone, the highest is 100%, against Périphétès at tale level 20 with the harpè; elsewhere 97% at most. There is no limit here: **the author decides if Hard must be harder.**
+
+Items at tale level 20 (section 7.6), without technique, sets of items that win more than 95%, over the seven duels:
+
+| Items worn | Épée, not improved | Épée finished |
+|---|---|---|
+| Two | 6 of 252 | 27 of 252 |
+| Three | 64 of 588 | 147 of 588 |
+| Four, with « Rocher de Trézène » | 198 of 882 | 419 of 882 |
+
+Four items are still a little too much late in the game, as before lot 2f, and a finished weapon doubles it. The Casque d'Hadès is in nearly every best set: a trick that serves two attacks. Nothing was changed: the author said that it stays, and the duels are played there by who has everything.
 
 **Settled alone** (easy to change)
 
@@ -132,6 +165,21 @@ On `develop` so far: the weapons and the three new items (`spec.md`, 3.10), then
 - In the collection, an item on sale says « Au marché » instead of its tale.
 - With `?niveau=12`, every difficulty is won and nothing is bought: 2,500 of bronze buy the six items.
 - `?niveau=9` leaves Méduse to play, with the weapon she gives. A lent player has finished her from level 12.
+
+- **The effects are smaller than in the definition**, with the same names, moments and ideas: a blow × 1.1 to × 1.2 instead of × 1.5 or × 2, 5 points of energy instead of 10. With the first numbers, the finished club won 92 to 99% of six duels out of seven. All are in `spec.md`, 3.12.
+- **« Élan » makes the power stronger**, 20% for each blow and twice at most, instead of recharging it faster: a faster recharge added nothing, since the power waits for its moment.
+- « Crochet » also leaves half of their energy, and the trick works: without that, it was worth almost nothing.
+- « Coups légers » takes 8% from a blow instead of 10, and Sciron in Hard has more health and less strength, so that the three weapons stay within 10 points.
+- The habit of Procuste is « Garde piquante »: « Riposte » is now an effect, and two things never share a name.
+- The first tale shows « Après un conte » on « Forge », as on « Marché ».
+- The improvement is paid before the first blow of the hammer: who leaves in the middle loses nothing.
+- At the announcement of a duel, a weapon shows its name only; its effects are in the hero setup, in the list of weapons, and on « Attaquer ».
+- In large text, the signs of the place stop growing where two of them would touch, which part 1 left open.
+
+**Open**
+
+- **Procuste and who only attacks** (section 7.4). With the club, which goes through his guard, or « Crochet », this player wins more than 15% there: on his hardest path for each set, 39 to 53% with a finished club, 34% without improvement already, and 14 to 20% with « Crochet ». His guard gives blows back: that is what stopped them. No numbers of his duel go under 25% without breaking another limit, so the closest result is kept, and the test names this exception. Everywhere else, 15% holds. To close it, his habit or the trait of the club must change.
+- Only Chrome could be measured here, as in part 1: look at the forge and the market on an iPhone.
 
 ### Lot 2e: played by the author
 

@@ -29,6 +29,8 @@ import { GreyLand } from './greek/grey-land.tsx';
 import { GuestRoom } from './greek/guest-room.tsx';
 import { HadesHall } from './greek/hades-hall.tsx';
 import { Harbour } from './greek/harbour.tsx';
+import { GREEK_WEAPONS } from './greek/held.tsx';
+import { HEPHAESTUS_FORGE } from './greek/hephaestus-forge.tsx';
 import { HermesStall } from './greek/hermes-stall.tsx';
 import { Isthmus } from './greek/isthmus.tsx';
 import { KingAndSon } from './greek/king-and-son.tsx';
@@ -62,6 +64,7 @@ import { WAY_UP } from './greek/way-up.tsx';
 import { GrassSnake, Hymenaeus, Naiad } from './greek/wedding-guests.tsx';
 import { WoodRoad } from './greek/wood-road.tsx';
 import { ZEUS_ENTER, ZeusGrain, ZeusPoster } from './greek/zeus-poster.tsx';
+import type { ForgeArt } from './keeper.ts';
 import type { LandArt, Move } from './land.ts';
 import type { MomentArt } from './moment.ts';
 
@@ -167,6 +170,10 @@ export const LANDS: Record<string, LandArt> = { coast: COAST };
 
 /** Who keeps the market of a mythology, in 800 by 700. What is sold there has its id in `data-ware` */
 export const STALLS: Record<string, FunctionComponent> = { 'hermes-stall': HermesStall };
+
+/** Who keeps the forge of a mythology, and the weapons as they lie on its anvil */
+export const FORGES: Record<string, ForgeArt> = { 'hephaestus-forge': HEPHAESTUS_FORGE };
+export const WEAPONS: Record<string, FunctionComponent> = { ...GREEK_WEAPONS };
 
 /** Drawings of the strong moments of story episodes */
 export const MOMENTS: Record<string, MomentArt> = { 'way-up': WAY_UP };
