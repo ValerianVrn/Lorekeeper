@@ -92,8 +92,14 @@ guide:
       { name: Livre ouvert, text: "Les contes, ceux qui sont terminés, et les cartes d’histoire" }
     cards: { name: Cartes, text: "Cartes gagnées, et la collection" }
     play: { name: Reprendre, text: "Le dernier conte joué, là où il s’est arrêté" }
+    bronze:
+      { name: Bronze, text: "Gagné en duel et dans les contes. Un nouveau conte en rapporte plus" }
     anvil: { name: Forge, text: Bientôt }
-    stall: { name: Marché, text: Bientôt }
+    stall:
+      {
+        name: Marché,
+        text: "Les objets des victoires en Moyen et en Difficile, et les consommables",
+      }
     path: { name: Chemin, text: Cartes gagnées par un choix }
     cup: { name: Coupe, text: Cartes gagnées en Moyen ou en Difficile }
     crown: { name: Couronne, text: Carte d’un cycle entier }
@@ -385,6 +391,27 @@ techniques:
   slowed: Adversaire ralenti
   stopped: Adversaire immobile
   faster: Adversaire plus rapide
+# The market of a mythology. Its title is with the mythology
+market:
+  buy: Acheter
+  # Read by a screen reader
+  buy-this: "Acheter : {name}"
+  bought: "Acheté : {name}"
+  owned: "Possédés :"
+  short: pas assez de bronze
+  full: Complet
+  # With an item that a win has just put on sale, then where a missing one waits
+  new: Nouveau au marché
+  there: Au marché
+  # What rare and unique items do, as short as a technique
+  effect:
+    steady-trick: Première ruse protégée
+    swift-guard: Première garde gratuite
+    ready-ability: Premier pouvoir sans recharge
+    charge-breaker: Annule un grand coup
+    double-trick: Première ruse doublée
+    mirror-guard: Grand coup gardé, tour gratuit
+    swift-aid: Premier consommable gratuit
 # The page of a hero's power. Its words are with the hero
 power:
   name: Pouvoir

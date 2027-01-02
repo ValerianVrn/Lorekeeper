@@ -257,6 +257,17 @@ export const weaponsSchema = z
   .refine((weapons) => Object.values(weapons).every(({ tale }, index) => !tale === (index === 0)), {
     message: 'Only the first weapon is there from the start',
   });
+const wins = z.strictObject({ first: z.number().int(), later: z.number().int() });
+const price = z.number().int().positive();
+/** What bronze is won for, and what it pays for */
+export const tradeSchema = z.strictObject({
+  /** Each duel of a tale, when it is won */
+  duels: z.strictObject({ easy: wins, medium: wins, hard: wins }),
+  /** A story tale, the first time */
+  story: z.number().int().nonnegative(),
+  items: z.strictObject({ rare: price, unique: price }),
+  consumable: price,
+});
 export const aidsSchema = z.record(
   id,
   z.strictObject({
@@ -275,6 +286,8 @@ export const mythologySchema = z.strictObject({
   poster: id.optional(),
   /** The drawing of its place, where « Entrer » leads. It comes with the poster */
   land: id.optional(),
+  /** Who keeps its market, drawn. It comes with the poster */
+  market: id.optional(),
 });
 
 export const cyclesSchema = z.array(
@@ -336,4 +349,5 @@ export type Cycle = Cycles[number];
 export type Constellations = z.infer<typeof constellationsSchema>;
 export type Constellation = Constellations[number];
 export type Weapons = z.infer<typeof weaponsSchema>;
+export type Trade = z.infer<typeof tradeSchema>;
 export type Aids = z.infer<typeof aidsSchema>;

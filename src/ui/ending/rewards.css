@@ -85,7 +85,8 @@
   gap: 0.35rem;
   width: 100%;
 }
-.reasons li {
+.reasons li,
+.reason {
   display: flex;
   align-items: center;
   gap: 0.6rem;
@@ -96,10 +97,12 @@
   text-align: left;
 }
 .reasons b,
+.reason b,
 .reason-laurels {
   flex: none;
 }
-.reasons b {
+.reasons b,
+.reason b {
   margin-left: auto;
   color: #ffc65c;
   white-space: nowrap;
@@ -110,6 +113,14 @@
 }
 .reasons .wreaths {
   gap: 0.1rem;
+}
+/* Won with the XP, for the whole tale */
+.reason.bronze {
+  width: 100%;
+  margin-top: -0.65rem;
+}
+.reason.bronze :is(b, .icon) {
+  color: #ffc98a;
 }
 /* Its room is kept until its turn */
 .unsaid {
@@ -184,6 +195,21 @@
 .won-tile .object {
   width: 2.6rem;
   height: 2.6rem;
+}
+/* To buy, not to wear yet */
+.won-tile.sold {
+  border-style: dashed;
+}
+.sold-at {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: #ffc98a;
+}
+.sold-at .icon {
+  width: 1.1rem;
+  height: 1.1rem;
+  color: inherit;
 }
 .won-tile.lethe {
   --rarity: #8fb4ff;

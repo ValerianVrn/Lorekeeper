@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import { Icon, OBJECTS, type ObjectId, StarGem } from '../../art/icons.tsx';
 import { allCards, cardText, howWon } from '../../cards.ts';
 import { greece, type LoadedEpisode, ui } from '../../content.ts';
-import { type Rewards, takeGift, worldOf, type XpReason } from '../../game.ts';
+import { priceOf, type Rewards, takeGift, worldOf, type XpReason } from '../../game.ts';
 import { STARS_PER_LEVEL } from '../../rules/constants.ts';
 import { addXp, levelCost, type Progress } from '../../rules/progress.ts';
 import { itemBonus } from '../../rules/stats.ts';
@@ -10,6 +10,7 @@ import { thousands } from '../../texts.ts';
 import { CardScreen } from '../collection/CardScreen.tsx';
 import { FADE_IN, useFlow, useTap } from '../flow.ts';
 import { useGame } from '../game.tsx';
+import { Price } from '../keepers/Keeper.tsx';
 import { Laurels } from '../Laurels.tsx';
 import { KIND_ICONS, MythCard } from '../MythCard.tsx';
 import { ABILITY_ICONS, abilityText } from '../stars/abilities.ts';
@@ -78,6 +79,8 @@ export function RewardsScreen({ episode, rewards, onContinue }: Props) {
     constellation,
     weapon,
     item,
+    sale,
+    bronze,
     lethe,
     opened,
     clues,
@@ -230,6 +233,14 @@ export function RewardsScreen({ episode, rewards, onContinue }: Props) {
         </ul>
       )}
 
+      {bronze > 0 && (
+        <p class={told < reasons.length ? 'reason bronze unsaid' : 'reason bronze'}>
+          <Icon name="bronze" />
+          <span>{greece.text('bronze')}</span>
+          <b>+{thousands(bronze)}</b>
+        </p>
+      )}
+
       {clues && episode.kind === 'story' && (
         <Clues before={clues.before} lit={lit} item={episode.item} />
       )}
@@ -283,9 +294,10 @@ export function RewardsScreen({ episode, rewards, onContinue }: Props) {
         </ul>
       )}
 
-      {!clues && (item || lethe || opened) && (
+      {!clues && (item || sale || lethe || opened) && (
         <ul class={`won${seen('item')}`} ref={wonList}>
           {item && <WonItem id={item} />}
+          {sale && <WonItem id={sale} sold />}
           {lethe && (
             <li class="won-tile lethe">
               <Icon name="lethe" />
@@ -383,14 +395,21 @@ function Reason(props: { reason: XpReason; episode: LoadedEpisode; rewards: Rewa
   );
 }
 
-function WonItem({ id }: { id: string }) {
+/** `sold`: it waits at the market, for its price */
+function WonItem({ id, sold }: { id: string; sold?: boolean }) {
   const { save } = useGame();
   const item = greece.items[id];
   if (!item) return null;
   const Shape = OBJECTS[id as ObjectId];
   const value = itemBonus(worldOf(save, greece).level, item.stat, [item]);
   return (
-    <li class={`won-tile rarity ${item.rarity}`}>
+    <li class={`won-tile rarity ${item.rarity}${sold ? ' sold' : ''}`}>
+      {sold && (
+        <small class="sold-at">
+          <Icon name="stall" />
+          {ui('market.new')}
+        </small>
+      )}
       <Shape />
       <b>{greece.text(`items.${id}.name`)}</b>
       <span>
@@ -398,6 +417,7 @@ function WonItem({ id }: { id: string }) {
         {ui(`rarity.${item.rarity}`)}
       </span>
       {item.effect && <small>{ui(`setup.item-effect.${item.effect}`)}</small>}
+      {sold && <Price of={priceOf(greece, id)} />}
     </li>
   );
 }

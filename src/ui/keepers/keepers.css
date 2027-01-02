@@ -1,0 +1,314 @@
+/* The market and the forge. Phone: the keeper above, then what is done there, in one page. Computer: the
+   keeper fills the left, and the panel has its own scroll */
+.keeper {
+  position: relative;
+  min-height: 100dvh;
+  background: #160605;
+  color: #f6e3cd;
+  --art: clamp(13rem, 46dvh, 26rem);
+}
+.keeper-art {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  height: var(--art);
+}
+.keeper-top {
+  position: sticky;
+  z-index: 2;
+  top: 0;
+  display: flex;
+  justify-content: space-between;
+  /* It takes no room: the picture goes under it */
+  height: 0;
+}
+.keeper-top > * {
+  display: flex;
+  align-items: center;
+  height: 2.75rem;
+  margin: 0.7rem 0.9rem 0;
+  background: #1a0906e0;
+}
+.keeper-top .back {
+  gap: 0.2rem;
+  padding: 0 1rem 0 0.5rem;
+}
+.purse {
+  gap: 0.4rem;
+  padding: 0 0.9rem;
+  border-radius: 1.4rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  font-variant-numeric: lining-nums;
+  color: #ffc98a;
+}
+.keeper .purse .icon,
+.price .icon {
+  width: 1.2em;
+  height: 1.2em;
+  color: inherit;
+}
+.price {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-weight: 600;
+  font-variant-numeric: lining-nums;
+  white-space: nowrap;
+  color: #ffd98a;
+}
+.price.short {
+  color: #ff8a70;
+}
+.keeper-panel {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 0.6rem;
+  padding: var(--art) 0.9rem max(1rem, env(safe-area-inset-bottom));
+}
+.keeper-panel h1 {
+  font-size: 1.4rem;
+  text-align: center;
+  color: #fff0d6;
+}
+.keeper-panel h2 {
+  margin-top: 0.4rem;
+  font-size: 1.1rem;
+  color: #ffc98a;
+}
+
+.stall {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.stall li {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0 0.75rem;
+  padding: 0.55rem 0.7rem;
+  border: 1.5px solid #a8623a;
+  border-radius: 14px;
+  background: #241009;
+  line-height: 1.15;
+}
+.goods {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 3.2rem;
+  height: 3.2rem;
+  border: 2px solid #c9813f;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 25%, #5a2412, #1b0b07);
+}
+.goods .object {
+  width: 62%;
+  height: 62%;
+}
+/* How many are owned */
+.goods > b {
+  position: absolute;
+  right: -0.35rem;
+  bottom: -0.35rem;
+  min-width: 1.5rem;
+  border-radius: 1rem;
+  background: #ffd35c;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5rem;
+  text-align: center;
+  font-variant-numeric: lining-nums;
+  color: #2a0f07;
+}
+/* As everywhere, an item is square and has the colour of its rarity */
+.stall .rarity .goods {
+  border-color: var(--rarity);
+  border-radius: 22%;
+  background: radial-gradient(
+    circle at 50% 25%,
+    color-mix(in srgb, var(--rarity) 30%, #10151c),
+    #10100f
+  );
+}
+.goods-words {
+  display: grid;
+  gap: 0.05rem;
+}
+.goods-words b {
+  font-size: 1.12rem;
+  font-weight: 600;
+  color: #fff0d6;
+}
+.goods-words small {
+  font-size: 1rem;
+  color: #d9bda4;
+}
+.goods-stat {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 0.3rem;
+}
+.goods-words .goods-stat {
+  font-weight: 600;
+  color: var(--rarity);
+}
+.goods-stat .icon {
+  width: 1rem;
+  height: 1rem;
+  color: inherit;
+}
+.goods-stat span {
+  margin-left: 0.4rem;
+  font-weight: 400;
+}
+.buy {
+  display: grid;
+  justify-items: center;
+  gap: 0.15rem;
+}
+.buy button {
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 0;
+  border-radius: 11px;
+  background: #f0a35f;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #170e0a;
+}
+.buy button:disabled {
+  background: #35302d;
+  color: #b5ada6;
+  cursor: default;
+}
+.full {
+  padding: 0 0.6rem;
+  font-style: normal;
+  color: #aaa29b;
+}
+.stall .new {
+  position: absolute;
+  top: -0.6rem;
+  left: 0.6rem;
+}
+/* What a harder win will put on sale */
+.stall .closed {
+  grid-template-columns: auto 1fr;
+  padding-block: 0.25rem;
+  border-color: #55504c;
+  background: #17110f;
+}
+.closed .goods {
+  width: 2.4rem;
+  height: 2.4rem;
+  border: 0;
+  background: none;
+  color: #8f8781;
+}
+.closed .goods-words {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 0.4rem;
+  font-size: 1rem;
+  color: #aaa29b;
+}
+.closed .icon {
+  width: 1rem;
+  height: 1rem;
+  color: inherit;
+}
+.closed .laurels {
+  gap: 0.35rem;
+  font-size: 1rem;
+  color: inherit;
+}
+@media (hover: hover) {
+  .buy button:not(:disabled):hover {
+    background: #ffbd80;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .keeper {
+    animation: appear 0.35s ease-out;
+  }
+  .keeper-waves {
+    animation: keeper-waves 9s ease-in-out infinite;
+  }
+  .keeper-glow {
+    animation: keeper-glow 3.5s ease-in-out infinite;
+  }
+}
+@keyframes keeper-waves {
+  50% {
+    translate: 26px 0;
+  }
+}
+@keyframes keeper-glow {
+  50% {
+    opacity: 0.55;
+  }
+}
+
+@media (min-width: 900px) {
+  .keeper {
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+    --panel: clamp(25rem, 40vw, 42rem);
+  }
+  .keeper-art {
+    inset: 0 auto 0 0;
+    width: 60%;
+    height: 100%;
+    mask: linear-gradient(90deg, #000 80%, #0000);
+  }
+  .keeper-top {
+    position: absolute;
+    inset: 1rem 1.6rem auto;
+    pointer-events: none;
+  }
+  .keeper-top > * {
+    margin: 0;
+    pointer-events: auto;
+  }
+  .keeper-panel {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: var(--panel);
+    overflow-y: auto;
+    align-content: safe center;
+    gap: 0.7rem;
+    padding: 4.6rem max(1.6rem, 3vw) 1.6rem 1rem;
+    font-size: 1.2rem;
+  }
+  .keeper-panel h1 {
+    font-size: 2rem;
+  }
+  .keeper-panel h2 {
+    font-size: 1.25rem;
+  }
+  .stall li {
+    padding: 0.6rem 1rem;
+  }
+  .stall .closed {
+    padding-block: 0.15rem;
+  }
+  .goods-words b {
+    font-size: 1.25rem;
+  }
+  .goods-words small {
+    font-size: 1.08rem;
+  }
+  .buy button {
+    padding-inline: 1.4rem;
+  }
+}

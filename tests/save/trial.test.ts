@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 import { greece } from '../../src/content.ts';
-import { ownedWeapons } from '../../src/game.ts';
+import { goodsOf, ownedWeapons } from '../../src/game.ts';
 import type { Save } from '../../src/save/save.ts';
 import { trialFrom } from '../../src/save/trial.ts';
 
@@ -20,17 +20,23 @@ test('a lent player owns what the tales give up to that level', () => {
   const met = lent(9) as Save;
   expect(Object.keys(met.wins)).toEqual(['road-to-athens', 'theseus-minotaur']);
   expect(ownedWeapons(met, greece)).toEqual(['aegeus-sword', 'periphetes-club']);
+  // The hero wears as many items as the level allows, and 200 of bronze wait
+  expect(met.outfits.theseus?.items).toEqual(['aegeus-sandals', 'ariadne-crown']);
+  expect(met.worlds.greek).toMatchObject({ bronze: 200, lethe: 0 });
   const strong = lent(12) as Save;
   expect(ownedWeapons(strong, greece)).toEqual(Object.keys(greece.weapons));
-  // Hard is open in every tale, and the hero wears as many items as the level allows
-  expect(strong.wins).toMatchObject({
-    'road-to-athens': { easy: 1, medium: 1 },
-    'theseus-minotaur': { easy: 1, medium: 1 },
-    medusa: { easy: 1, medium: 1 },
+  // Every difficulty of every battle tale is won, and what Medium and Hard give is on sale
+  const each = { easy: 1, medium: 1, hard: 1 };
+  expect(strong.wins).toEqual({
+    'road-to-athens': each,
+    'theseus-minotaur': each,
+    medusa: each,
   });
-  expect(strong.outfits.theseus?.items).toEqual(['aegeus-sandals', 'ariadne-crown', 'hades-cap']);
+  expect(goodsOf(strong, greece).map(({ onSale }) => onSale)).toEqual(Array(6).fill(true));
+  expect(strong.worlds.greek).toMatchObject({ bronze: 2500, lethe: 3 });
   // The levels they were won at, when a new player meets each tale
-  expect(strong.levels.medusa).toEqual({ easy: 4, medium: 7 });
+  expect(strong.levels.medusa).toEqual({ easy: 4, medium: 7, hard: 12 });
   // Each hero only wears what works for them
-  expect(strong.outfits.perseus?.items).toEqual(['ariadne-crown', 'kibisis', 'hades-cap']);
+  expect(strong.outfits.theseus?.items).toEqual(['turtle-shell', 'aegeus-sandals']);
+  expect(strong.outfits.perseus?.items).toEqual(['turtle-shell', 'kibisis']);
 });

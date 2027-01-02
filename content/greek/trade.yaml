@@ -1,0 +1,11 @@
+# What bronze is won for, and what it pays for, in Greece (spec.md, section 3.11). Never for real money
+duels:
+  # Each duel of the tale: when it is won for the first time at this difficulty, then later
+  easy: { first: 15, later: 4 }
+  medium: { first: 20, later: 5 }
+  hard: { first: 30, later: 8 }
+# A story tale, finished for the first time
+story: 30
+# At the market
+items: { rare: 30, unique: 50 }
+consumable: 20
