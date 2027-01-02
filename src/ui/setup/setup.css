@@ -853,6 +853,14 @@
     display: grid;
     gap: 0;
   }
+  /* Larger words take the room between the tiles */
+  [data-text="large"] .slots {
+    row-gap: calc(0.7 * var(--u));
+    line-height: 1.1;
+  }
+  [data-text="large"] .slots .gear {
+    line-height: 1.1;
+  }
   .gear-words .icon {
     width: 0.9em;
     height: 0.9em;
