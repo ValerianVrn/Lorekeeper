@@ -74,6 +74,7 @@ export const GUIDE: Record<GuideTab, Entry[]> = {
     { id: 'book', icon: 'book' },
     { id: 'cards', icon: 'cards' },
     { id: 'play', icon: 'play' },
+    { id: 'bronze', icon: 'bronze' },
     { id: 'anvil', icon: 'anvil' },
     { id: 'stall', icon: 'stall' },
     { id: 'path', icon: 'path' },

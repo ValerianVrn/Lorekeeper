@@ -19,6 +19,7 @@ interface Props {
   onBack: () => void;
   onMap: () => void;
   onCards: () => void;
+  onMarket: () => void;
   onTales: () => void;
   /** Goes on with the tale left last, where it was left */
   onResume: (episode: LoadedEpisode, cycle: string) => void;
@@ -31,6 +32,7 @@ export function LandScreen({
   onBack,
   onMap,
   onCards,
+  onMarket,
   onTales,
   onResume,
 }: Props) {
@@ -101,9 +103,11 @@ export function LandScreen({
           style={at('market')}
           icon="stall"
           name={content.text('market')}
-          locked={ui('soon')}
-          onChoose={choose('market')}
-        />
+          locked={open ? undefined : ui('land.after')}
+          onChoose={choose('market', open ? onMarket : undefined)}
+        >
+          {world.newGoods.length > 0 && <em class="land-new">{ui('cycles.new')}</em>}
+        </Sign>
         <div class="land-below" style={{ left: `${(100 * below) / width}%` }}>
           <Sign
             class={left ? '' : 'main'}

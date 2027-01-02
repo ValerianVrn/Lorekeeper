@@ -118,7 +118,7 @@ An opponent has Défense = Ref × *r*, Vie = Ref × *v* / *r* and Force = Ref ×
 
   The shield was measured in lot 2f, added to the items expected in Hard. It brings the most against Sciron and Périphétès (+ 21 and + 11 points), and nothing to Persée, who dodges the looks of Méduse. The others were measured before lot 2c, at level 9, wearing that item only: the first two on the Minotaur of lot 1a, after either answer (51 · 25% with nothing), the next two on Périphétès, without an answer that helps, then acting first (42 · 80% with nothing), the cap on Méduse at level 12, in the same way (31 · 48%), and the Lyre on the Minotaur at level 11, on the worst and the best path (35 · 63%; with Ambroisie alone, 48 · 80%). With the full 30%, the horn wins 95 · 77%: too much for one item.
 - Item slots: one at level 1, two at level 3, three at level 10, and one more with « Rocher de Trézène » (3.9). Two consumables per run, at most five of each owned.
-- The first win at a difficulty gives its item; later wins give one consumable, chosen among three.
+- The first win in Easy gives its item. The one of Medium and of Hard is put on sale at the market by the first win there (3.11). Later wins give one consumable, chosen among three. A story episode still gives its item at once.
 - In Easy, each retry has +10% health, up to +50%.
 - **Effects of choices**, always told by an outcome scene (section 4): *full bar*, energy at 100% at the start; *less energy*, the opponent's bar starts 50% late; *more health*, 5%; *less health*, 25%, because it always comes with an opponent who strikes first; *enraged*, Force × 1.09 and Défense × 0.9; *less defense*, Défense × 0.84; *plain hints*, each big blow is announced plainly with its icon, instead of being hinted at.
 
@@ -291,6 +291,28 @@ An automated player counts the tales that are made before the others, since a re
 - A careful player already goes round a guard with a trick, so « Traverse la garde » is worth little to them, and a little less Vitesse costs a lot: at − 10%, the club won 21 to 33 points less than the sword against the fastest opponents. At − 3%, 6 at most.
 - With the club, the automated careful player strikes Procuste at once instead of preparing a trick that his guard would waste.
 
+### 3.11 Bronze and the market
+
+**Bronze** is won by finishing tales, and belongs to one mythology. It is paid with the XP, for the whole tale; a run given up pays nothing. A new tale pays well, the same one again little: weapons and items are a reason to finish another tale. Every amount is content (`trade.yaml`).
+
+| | Easy | Medium | Hard |
+|---|---|---|---|
+| Each duel, first win of the tale at this difficulty | 15 | 20 | 30 |
+| Each duel, later wins | 4 | 5 | 8 |
+
+A story tale gives 30 the first time, and nothing after. At the market, a rare item costs 30, a unique one 50, a consumable 20.
+
+| The player has | Bronze won |
+|---|---|
+| La route d'Athènes in Easy | 45 |
+| The two first battle tales in Easy, and Orphée | 120 |
+| The four tales made, every difficulty won | 485, of which the six items cost 240 |
+| About 40 duels and 29 story tales, all of Greece | About 3,470 |
+
+`tests/game/market.test.ts` plays these tales and checks the amounts.
+
+**The market** opens with the first tale finished. It sells the items of Medium and Hard of every battle tale, once their win has put them on sale, and the consumables, five of each at most. An item that was bought leaves the stall. Nothing is sold back, and nothing costs real money.
+
 ## 4. Making an episode
 
 The same steps for every episode, done by agents without the author. The list of episodes, heroes and opponents comes from the mythology's list (`docs/greek-cycles.md`), already approved. Each step has a skill in `.claude/skills/`, and leaves a file in the episode's folder.
@@ -378,7 +400,7 @@ item: orpheus-lyre
 
 ### Saves
 
-One versioned document. By mythology: level, XP, lit stars, Eau du Léthé, the weapon carried and those just won, items, consumables, techniques learned, taken, and tried against each opponent, opponents met. For all of them: cards, finished episodes by difficulty, the level of each difficulty won, story episodes with their clues, scenes read, settings, unfinished runs with their level and the stats the hero began with. A newer game must read every older version; each change of format comes with a test on a saved example. When the stars of a map change, those already lit there wait to be lit again, and nothing else is lost. The game asks the browser to keep the data and suggests installing after the first finished episode. An unreadable save is never erased silently: it is kept aside and the player is told. This holds from the first release on: until then only the author plays, and a new format may start a new save (`CLAUDE.md`, « Rules »).
+One versioned document. By mythology: level, XP, lit stars, Eau du Léthé, the weapon carried and those just won, bronze, the items just put on sale, items, consumables, techniques learned, taken, and tried against each opponent, opponents met. For all of them: cards, finished episodes by difficulty, the level of each difficulty won, story episodes with their clues, scenes read, settings, unfinished runs with their level and the stats the hero began with. A newer game must read every older version; each change of format comes with a test on a saved example. When the stars of a map change, those already lit there wait to be lit again, and nothing else is lost. The game asks the browser to keep the data and suggests installing after the first finished episode. An unreadable save is never erased silently: it is kept aside and the player is told. This holds from the first release on: until then only the author plays, and a new format may start a new save (`CLAUDE.md`, « Rules »).
 
 ### Online part, just before the public release
 
@@ -413,6 +435,7 @@ While a trick is ready, a gold sign « Ruse », with its icon, stays under the h
 They come one after the other, and a tap shows them all: the XP, line by line; then the stats gained, the cards one by one, the item, and the button. Everything is saved before the first movement.
 
 - **Each XP line has its reason**, and the bar fills at each one, stopping at each level, which rings: laurels and « Conte fini en Moyen +900 XP », an eye and the answer that looked closer, « Regarder la danse +90 XP ». A replay says « Rejoué en Moyen », never how many times. The lines add up to the XP won.
+- **Bronze** has its line under the XP. An item put on sale says « Nouveau au marché », with its price and a dashed border: it is still to buy.
 - **Each card says how it was won**, beside it: the icon of its kind, then « Conte terminé », « Fini en Moyen », or the answer that gave it, in its own words. Cards give no XP, so the two lists stay apart.
 - **Choosing a consumable:** all of them stay visible with their number. The chosen one lights up, ticked, its number goes up by one and the others step back. It can be changed until « Continuer », which saves it; closing the game before keeps the choice for later. A kind that is full shows « 5/5 » and cannot be taken. When every kind is full, « Continuer » is open, and a sentence says that the consumable is kept for later, in the collection, with the number of those that wait.
 
@@ -448,7 +471,8 @@ Playable drawing: `docs/art/mockups/orpheus.html`, approved.
 - **« Entrer » has its movement too**, 1.1 s, given by the poster (`enter` in `POSTERS`). In Greece a storm is there from the start: a dark sky, lightning behind Zeus, slow clouds, eyes that brighten with it. Then the sky goes darker, much bigger lightning falls on both sides, his eyes flare, and the picture comes closer: the only one that does. Only the poster on the screen moves.
 - A movement fades and moves parts of the drawing: it never filters the picture, for phones. Under a sheet, everything waits. With reduced motion, nothing moves, everything is drawn, and a choice opens its screen at once.
 - Flashes: never more than three in one second, never over the whole screen.
-- The movements of « Forge » and « Marché » exist behind their closed signs.
+- The movement of « Forge » exists behind its closed sign.
+- **The market** has its keeper, drawn (`market` in `mythology.yaml`, `STALLS` in `src/art/registry.tsx`), and a title of its own (`market-of`). What can be lifted from the counter has the id of its consumable in `data-ware`. The screen knows no mythology.
 - No sign covers another, the title, or what it names, in normal and large text (`tests/screens/land.spec.ts`).
 
 ### Explaining the game

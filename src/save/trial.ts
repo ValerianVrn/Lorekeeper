@@ -17,6 +17,12 @@ export interface Trial {
 const EVERYTHING = 12;
 const LAST_TALE = greece.episodes.filter(({ kind }) => kind === 'battle').at(-1)?.id;
 
+/** What a lent player can spend: a first improvement, or everything */
+const bronzeAt = (level: number) => {
+  if (level >= EVERYTHING) return 2500;
+  return level >= 9 ? 200 : 0;
+};
+
 /** What each tale gives to win once in Easy, then in Medium, when a player of this level would have */
 function wonAt(level: number) {
   const wins: Record<string, Wins> = {};
@@ -34,11 +40,17 @@ function wonAt(level: number) {
     if (level < from('medium')) continue;
     // Medium leads two levels higher
     const medium = level >= from('medium') + 2;
-    wins[episode.id] = { easy: 1, ...(medium && { medium: 1 }) };
-    levels[episode.id] = { easy: from('easy'), ...(medium && { medium: from('medium') }) };
+    const hard = level >= EVERYTHING;
+    wins[episode.id] = { easy: 1, ...(medium && { medium: 1 }), ...(hard && { hard: 1 }) };
+    levels[episode.id] = {
+      easy: from('easy'),
+      ...(medium && { medium: from('medium') }),
+      ...(hard && { hard: from('hard') }),
+    };
     learned.push(...techniquesOf(episode));
-    items.push(episode.items.easy, ...(medium ? [episode.items.medium] : []));
-    const kinds = ['story', ...(medium ? ['medium'] : [])];
+    // Then everything that was won is on sale, and nothing bought yet
+    items.push(episode.items.easy, ...(medium && !hard ? [episode.items.medium] : []));
+    const kinds = ['story', ...(medium ? ['medium'] : []), ...(hard ? ['hard'] : [])];
     cards.push(...episode.cards.filter(({ kind }) => kinds.includes(kind)).map(({ id }) => id));
   }
   const techniques = {
@@ -67,7 +79,8 @@ export function trialFrom(address: string): Trial | undefined {
       worlds: {
         [greece.id]: {
           ...newWorld(),
-          ...{ level, items, techniques },
+          ...{ level, items, techniques, bronze: bronzeAt(level) },
+          lethe: Object.values(wins).filter(({ hard }) => hard).length,
           consumables: started ? { ambrosia: 2, 'maron-wine': 2, moly: 2 } : {},
         },
       },

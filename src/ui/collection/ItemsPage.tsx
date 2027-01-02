@@ -1,6 +1,6 @@
 import { Icon, OBJECTS, type ObjectId } from '../../art/icons.tsx';
 import { type Mythology, ui } from '../../content.ts';
-import { ownedWeapons, worldOf } from '../../game.ts';
+import { goodsOf, ownedWeapons, worldOf } from '../../game.ts';
 import { CLUES, DIFFICULTIES } from '../../rules/constants.ts';
 import { itemBonus } from '../../rules/stats.ts';
 import { LeftGifts, ownedText } from '../ending/Gifts.tsx';
@@ -117,8 +117,18 @@ function Items({ title, ids, content }: { title: string; ids: string[]; content:
   );
 }
 
-/** Where a missing item is won: the tale, with its difficulty or its clues */
+/** Where a missing item is: at the market, or the tale that gives it, with its difficulty or its clues */
 function Where({ id, content }: { id: string; content: Mythology }) {
+  const { save } = useGame();
+  if (goodsOf(save, content).some((goods) => goods.id === id && goods.onSale))
+    return (
+      <span>
+        {content.text(`items.${id}.name`)}
+        <small class="all-clues">
+          <Icon name="stall" /> {ui('market.there')}
+        </small>
+      </span>
+    );
   for (const episode of content.episodes) {
     const title = episode.text('title');
     if (episode.kind === 'story') {

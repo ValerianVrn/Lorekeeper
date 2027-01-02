@@ -73,13 +73,13 @@ test('Easy then Medium leads to level 6, with the cards of Medium and no card tw
   expect(worldOf(medium, greece).level).toBe(6);
   expect(rewards).toMatchObject({
     cards: ['taurus', 'dionysus'],
-    item: 'ariadne-crown',
+    sale: 'ariadne-crown',
     opened: 'hard',
   });
   // The tale had already opened its constellation
   expect(rewards.constellation).toBeUndefined();
   const [hard, last] = finish('hard', medium);
-  expect(last).toMatchObject({ cards: ['asterion'], item: 'keraton-horn' });
+  expect(last).toMatchObject({ cards: ['asterion'], sale: 'keraton-horn' });
   expect(last.opened).toBeUndefined();
   // One Eau du Léthé for the first victory in Hard, and no more
   expect(worldOf(hard, greece).lethe).toBe(1);

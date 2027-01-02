@@ -214,6 +214,63 @@ export const seeWeapons = (save: Save, mythology: Pick<Mythology, 'id'>): Save =
     ? inWorld(save, mythology, { newWeapons: [] })
     : save;
 
+/** What a tale can put on sale: its items of Medium and of Hard */
+export interface Goods {
+  id: string;
+  tale: string;
+  difficulty: Difficulty;
+  /** Won, and not bought yet */
+  onSale: boolean;
+}
+
+/** Everything of the market that is not owned, on sale first */
+export function goodsOf(save: Save, mythology: Pick<Mythology, 'id' | 'episodes'>): Goods[] {
+  const { items } = worldOf(save, mythology);
+  return mythology.episodes
+    .flatMap((episode) =>
+      episode.kind === 'battle'
+        ? (['medium', 'hard'] as const).map((difficulty) => ({
+            id: episode.items[difficulty],
+            tale: episode.id,
+            difficulty,
+            onSale: Boolean(winsOf(save, episode.id)[difficulty]),
+          }))
+        : [],
+    )
+    .filter(({ id }) => !items.includes(id))
+    .sort((a, b) => Number(b.onSale) - Number(a.onSale));
+}
+
+/** An item by its rarity, a consumable always the same */
+export function priceOf({ items, trade }: Pick<Mythology, 'items' | 'trade'>, id: string): number {
+  const { rarity } = items[id] ?? {};
+  return rarity === 'rare' || rarity === 'unique' ? trade.items[rarity] : trade.consumable;
+}
+
+export function buyItem(save: Save, mythology: Mythology, id: string): Save {
+  const { bronze, items } = worldOf(save, mythology);
+  const left = bronze - priceOf(mythology, id);
+  const onSale = goodsOf(save, mythology).some((goods) => goods.id === id && goods.onSale);
+  return onSale && left >= 0
+    ? inWorld(save, mythology, { bronze: left, items: [...items, id] })
+    : save;
+}
+
+export function buyConsumable(save: Save, mythology: Mythology, id: string): Save {
+  const { bronze, consumables } = worldOf(save, mythology);
+  const left = bronze - priceOf(mythology, id);
+  const owned = consumables[id] ?? 0;
+  if (!mythology.aids[id]?.consumable || owned >= MOST_OWNED || left < 0) return save;
+  return inWorld(save, mythology, {
+    bronze: left,
+    consumables: { ...consumables, [id]: owned + 1 },
+  });
+}
+
+/** The market has been opened: nothing in it is new any more */
+export const seeGoods = (save: Save, mythology: Pick<Mythology, 'id'>): Save =>
+  worldOf(save, mythology).newGoods.length > 0 ? inWorld(save, mythology, { newGoods: [] }) : save;
+
 /** What this hero wore last, as far as the player still can */
 export function preparationFor(
   save: Save,
@@ -331,6 +388,10 @@ export interface Rewards {
   /** Won by finishing this tale for the first time */
   weapon?: string;
   item?: string;
+  /** An item that this win puts on sale at the market */
+  sale?: string;
+  /** For the whole tale */
+  bronze: number;
   /** One Eau du Léthé: the first victory in Hard of a tale */
   lethe?: true;
   /** Learned by finishing a story episode */
@@ -484,7 +545,12 @@ export function finishRun(
   const cards = earned.filter((id) => !save.cards.includes(id));
   const first = earlierWins === 0;
   const item = episode.items[difficulty];
+  // The one of Easy is given, the others are sold
   const isNew = first && !world.items.includes(item);
+  const gives = isNew && difficulty === 'easy';
+  const sells = isNew && !gives;
+  const pay = mythology.trade.duels[difficulty];
+  const bronze = episode.duels.length * (first ? pay.first : pay.later);
   const weapon = weaponOf(save, mythology, episode);
   const lethe = first && difficulty === 'hard';
   const next = nextDifficulty(difficulty);
@@ -493,7 +559,9 @@ export function finishRun(
     inWorld({ ...played, cards: [...save.cards, ...cards] }, mythology, {
       ...after,
       newWeapons: [...world.newWeapons, ...(weapon ? [weapon] : [])],
-      items: isNew ? [...world.items, item] : world.items,
+      items: gives ? [...world.items, item] : world.items,
+      newGoods: sells ? [...world.newGoods, item] : world.newGoods,
+      bronze: world.bronze + bronze,
       gifts: world.gifts + (first ? 0 : 1),
       lethe: world.lethe + (lethe ? 1 : 0),
     }),
@@ -512,7 +580,9 @@ export function finishRun(
       ...opens(save, mythology, episode),
       cards,
       ...(weapon && { weapon }),
-      ...(isNew && { item }),
+      ...(gives && { item }),
+      ...(sells && { sale: item }),
+      bronze,
       ...(lethe && { lethe: true as const }),
       ...(first && next && { opened: next }),
       gifts: first ? 0 : 1,
@@ -555,6 +625,7 @@ export function finishStory(
   const { technique } = episode;
   const learns = technique && !world.techniques.learned.includes(technique);
   const weapon = weaponOf(save, mythology, episode);
+  const bronze = known.finished > 0 ? 0 : mythology.trade.story;
   const wins = item && reached.clues.length === CLUES && !world.items.includes(item);
   return [
     inWorld(
@@ -565,6 +636,7 @@ export function finishStory(
         newWeapons: [...world.newWeapons, ...(weapon ? [weapon] : [])],
         items: wins ? [...world.items, item] : world.items,
         gifts: world.gifts + gains.gifts,
+        bronze: world.bronze + bronze,
       },
     ),
     {
@@ -580,6 +652,7 @@ export function finishStory(
       cards,
       ...(weapon && { weapon }),
       ...(wins && { item }),
+      bronze,
       ...(learns && { technique }),
       gifts: gains.gifts,
     },

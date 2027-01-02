@@ -7,7 +7,7 @@ import type { Lit } from '../rules/stars.ts';
 import type { Run } from '../run.ts';
 import type { Lesson } from '../ui/duel/lessons.ts';
 
-export const VERSION = 8;
+export const VERSION = 9;
 
 export const TEXT_SIZES = ['small', 'normal', 'large'] as const;
 export type TextSize = (typeof TEXT_SIZES)[number];
@@ -65,6 +65,10 @@ export interface World extends Progress {
   consumables: Record<string, number>;
   /** Consumables won and not chosen yet */
   gifts: number;
+  /** Won in duels and tales, spent at the market and the forge */
+  bronze: number;
+  /** Items put on sale since the market was last opened */
+  newGoods: string[];
 }
 
 export interface Save {
@@ -102,6 +106,8 @@ export const newWorld = (): World => ({
   items: [],
   consumables: {},
   gifts: 0,
+  bronze: 0,
+  newGoods: [],
 });
 
 export const newSave = (): Save => ({

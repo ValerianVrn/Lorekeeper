@@ -11,10 +11,19 @@ import {
   mythologySchema,
   opponentsSchema,
   textsSchema,
+  tradeSchema,
   weaponsSchema,
 } from '../../content/schema.ts';
 import { ICON_NAMES, OBJECTS } from '../../src/art/icons.tsx';
-import { CARDS, FIGURES, LANDS, MOMENTS, PLACES, POSTERS } from '../../src/art/registry.tsx';
+import {
+  CARDS,
+  FIGURES,
+  LANDS,
+  MOMENTS,
+  PLACES,
+  POSTERS,
+  STALLS,
+} from '../../src/art/registry.tsx';
 import { EMBLEMS } from '../../src/art/shared/emblems.tsx';
 import { greece, type Mythology, mythologies } from '../../src/content.ts';
 import { TECHNIQUE_IDS } from '../../src/rules/constants.ts';
@@ -25,14 +34,16 @@ const words = (text: string) => text.split(/\s+/).filter((word) => /\p{L}/u.test
 
 test('every mythology has a name, a symbol, and a poster and a place once it is made', () => {
   expect(mythologies.length).toBeGreaterThan(1);
-  for (const { id, emblem, poster, land, content } of mythologies) {
+  for (const { id, emblem, poster, land, market, content } of mythologies) {
     mythologySchema.parse(file(`${id}/mythology.yaml`));
     expect(EMBLEMS).toHaveProperty(emblem);
     expect(Boolean(poster)).toBe(Boolean(content));
     if (poster) expect(POSTERS).toHaveProperty(poster);
     expect(Boolean(land)).toBe(Boolean(content));
     if (land) expect(LANDS).toHaveProperty(land);
-    for (const sign of ['map', 'forge', 'market']) content?.text(sign);
+    expect(Boolean(market)).toBe(Boolean(content));
+    if (market) expect(STALLS).toHaveProperty(market);
+    for (const sign of ['map', 'forge', 'market', 'market-of', 'bronze']) content?.text(sign);
   }
 });
 
@@ -66,6 +77,7 @@ describe.each(MYTHOLOGIES)('%s', (name, mythology) => {
       for (const key of ['name', 'short', 'effect', 'used']) text(`techniques.${id}.${key}`);
     for (const id in mythology.items)
       for (const key of ['name', 'short']) text(`items.${id}.${key}`);
+    tradeSchema.parse(file(`${name}/trade.yaml`));
     weaponsSchema.parse(file(`${name}/weapons.yaml`));
     for (const [id, { tale, traits }] of Object.entries(mythology.weapons)) {
       for (const key of ['name', 'short']) text(`weapons.${id}.${key}`);

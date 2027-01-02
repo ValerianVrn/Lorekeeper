@@ -10,6 +10,7 @@ import type {
   Opponents,
   Story,
   Texts,
+  Trade,
   Weapons,
 } from '../content/schema.ts';
 import { reader } from './texts.ts';
@@ -44,6 +45,7 @@ function loadMythology(name: string) {
     heroes: read<Heroes>(`${name}/heroes.yaml`),
     opponents: read<Opponents>(`${name}/opponents.yaml`),
     items: read<Items>(`${name}/items.yaml`),
+    trade: read<Trade>(`${name}/trade.yaml`),
     weapons: read<Weapons>(`${name}/weapons.yaml`),
     aids: read<Aids>(`${name}/aids.yaml`),
     constellations: read<Constellations>(`${name}/constellations.yaml`),

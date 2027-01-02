@@ -70,6 +70,9 @@ map: Constellations
 # Other signs of the place of Greece
 forge: Forge
 market: Marché
+# The title of the market, with the name of its keeper, and what is paid with
+market-of: Marché d’Hermès
+bronze: Bronze
 constellations:
   # `today` is the name of the real constellation, when the game keeps the ancient one
   kneeler:

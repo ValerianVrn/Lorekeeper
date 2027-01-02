@@ -50,6 +50,8 @@ const LINES = {
     'M9 3H15M10 3V9L5.5 17C4.5 19.5 5.5 21 8 21H16C18.5 21 19.5 19.5 18.5 17L14 9V3M7.5 15H16.5',
   crown: 'M4 18L3 8L8 12L12 5L16 12L21 8L20 18ZM4 21H20',
   lock: 'M6 11H18V20H6ZM8.5 11V8C8.5 3 15.5 3 15.5 8V11',
+  /** An ingot */
+  bronze: 'M4 8L8 4H20L16 8ZM4 8V16H16V8M16 16L20 12V4',
   // The forge and the market of a mythology, in its place
   anvil: 'M3 7H8V5H21C21 9 18 11 15 11V15H18V19H7V15H10V11C6 11 4 10 3 7Z',
   stall:
@@ -123,16 +125,20 @@ export const OBJECTS = {
     '#ffd35c',
     <path d="M10 44H90C90 66 76 80 60 82V88H72V95H28V88H40V82C24 80 10 66 10 44ZM22 38C24 24 36 20 42 26C46 14 62 16 62 27C72 22 80 30 78 38Z" />,
   ),
+  // A shallow drinking cup on its stem, and the last drop
   'maron-wine': object(
     '#e06a86',
     <>
-      <path d="M36 8H64V16H60C60 28 76 34 76 54C76 72 62 80 58 86H64V94H36V86H42C38 80 24 72 24 54C24 34 40 28 40 16H36Z" />
+      <path d="M18 42H82C80 62 68 70 54 72V84H70V92H30V84H46V72C32 70 20 62 18 42Z" />
       <path
-        d="M38 20C18 20 18 42 27 44M62 20C82 20 82 42 73 44"
+        d="M20 56C0 58 -4 38 12 36M80 56C100 58 104 38 88 36"
         fill="none"
         stroke="currentColor"
-        stroke-width="5"
+        stroke-width="6"
+        stroke-linecap="round"
       />
+      <path d="M50 4C56 14 60 19 60 25A10 10 0 0 1 40 25C40 19 44 14 50 4Z" />
+      <path d="M30 52C36 60 44 62 50 62" fill="none" stroke="#170e0a" stroke-width="4" />
     </>,
   ),
   moly: object(

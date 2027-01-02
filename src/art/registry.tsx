@@ -29,6 +29,7 @@ import { GreyLand } from './greek/grey-land.tsx';
 import { GuestRoom } from './greek/guest-room.tsx';
 import { HadesHall } from './greek/hades-hall.tsx';
 import { Harbour } from './greek/harbour.tsx';
+import { HermesStall } from './greek/hermes-stall.tsx';
 import { Isthmus } from './greek/isthmus.tsx';
 import { KingAndSon } from './greek/king-and-son.tsx';
 import { Labyrinth } from './greek/labyrinth.tsx';
@@ -163,6 +164,9 @@ export const POSTERS: Record<string, PosterArt> = {
 
 /** The places of the mythologies, where each destination is a part of the picture */
 export const LANDS: Record<string, LandArt> = { coast: COAST };
+
+/** Who keeps the market of a mythology, in 800 by 700. What is sold there has its id in `data-ware` */
+export const STALLS: Record<string, FunctionComponent> = { 'hermes-stall': HermesStall };
 
 /** Drawings of the strong moments of story episodes */
 export const MOMENTS: Record<string, MomentArt> = { 'way-up': WAY_UP };

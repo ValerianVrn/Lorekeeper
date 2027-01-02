@@ -134,6 +134,14 @@ _Avoid_: Relic, equipment
 **Rarity**:
 Common, rare or unique: how demanding an item was to win.
 
+**Bronze**:
+What duels and tales give beside XP, spent at the market. Each mythology has its own. `bronze` in the code everywhere.
+_Avoid_: Gold, coins, money
+
+**Market**:
+The place of a mythology where items put on sale by a win, and consumables, are bought with bronze. Its keeper comes from the myths: Hermès in Greece.
+_Avoid_: Shop, store
+
 **Consumable**:
 An object used up in a duel, such as Ambroisie. Won in story episodes and by replaying battles.
 _Avoid_: Potion
