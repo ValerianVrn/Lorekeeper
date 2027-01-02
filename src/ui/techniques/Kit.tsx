@@ -2,6 +2,7 @@ import { useState } from 'preact/hooks';
 import { HEAD } from '../../art/figure.ts';
 import { Icon, type IconName, OBJECTS, type ObjectId } from '../../art/icons.tsx';
 import { FIGURES } from '../../art/registry.tsx';
+import type { Preparation } from '../../battle.ts';
 import { greece, ui } from '../../content.ts';
 import { carriedWeapon, otherTechniques, swap, takenTechniques, worldOf } from '../../game.ts';
 import type { ConstellationAbility, HabitId, TechniqueId } from '../../rules/constants.ts';
@@ -31,6 +32,8 @@ interface KitProps {
   opponent: string;
   /** Of the constellations that were whole when the run began */
   abilities: readonly ConstellationAbility[];
+  /** What the forge had added to the weapons then */
+  forged: Preparation['forged'];
   onSwap: () => void;
 }
 
@@ -38,7 +41,7 @@ interface KitProps {
  * The weapon and the techniques of the next duel, beside the hero. Nothing is asked: a tap is only
  * there to read what one does, or to change it. `onSwap` comes after the change
  */
-export function Kit({ opponent, abilities, onSwap }: KitProps) {
+export function Kit({ opponent, abilities, forged, onSwap }: KitProps) {
   const { save, update } = useGame();
   /** The one touched */
   const [leaving, replace] = useState<TechniqueId>();
@@ -79,7 +82,7 @@ export function Kit({ opponent, abilities, onSwap }: KitProps) {
           </button>
         );
       })}
-      {arming && <WeaponSheet onChange={onSwap} onClose={() => arm(false)} />}
+      {arming && <WeaponSheet forged={forged} onChange={onSwap} onClose={() => arm(false)} />}
       {leaving && (
         <Sheet
           title={

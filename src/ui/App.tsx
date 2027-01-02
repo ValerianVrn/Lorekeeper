@@ -5,6 +5,7 @@ import { keepProgress } from '../install.ts';
 import { CollectionScreen } from './collection/CollectionScreen.tsx';
 import { GameProvider, useGame } from './game.tsx';
 import { InstallSheet } from './InstallSheet.tsx';
+import { ForgeScreen } from './keepers/ForgeScreen.tsx';
 import { MarketScreen } from './keepers/MarketScreen.tsx';
 import { LandScreen } from './land/LandScreen.tsx';
 import { CyclesScreen } from './library/CyclesScreen.tsx';
@@ -21,7 +22,7 @@ export const App = () => (
 
 /** Where the player is, from docs/screens.md. Only the way back is remembered */
 interface Place {
-  screen: 'mythologies' | 'land' | 'cycles' | 'play' | 'collection' | 'map' | 'market';
+  screen: 'mythologies' | 'land' | 'cycles' | 'play' | 'collection' | 'map' | 'market' | 'forge';
   /** Where the collection was opened */
   from?: 'land' | 'cycles';
   mythology?: string;
@@ -70,6 +71,10 @@ function Screens() {
     );
   if (screen === 'map' && content)
     return <MapScreen mythology={content} onBack={() => go({ screen: 'land' })} />;
+  if (screen === 'forge' && mythology && content)
+    return (
+      <ForgeScreen mythology={mythology} content={content} onBack={() => go({ screen: 'land' })} />
+    );
   if (screen === 'market' && mythology && content)
     return (
       <MarketScreen mythology={mythology} content={content} onBack={() => go({ screen: 'land' })} />
@@ -82,6 +87,7 @@ function Screens() {
         onBack={() => go({ screen: 'mythologies' })}
         onMap={() => go({ screen: 'map' })}
         onCards={() => go({ screen: 'collection', from: 'land' })}
+        onForge={() => go({ screen: 'forge' })}
         onMarket={() => go({ screen: 'market' })}
         onTales={() => go({ screen: 'cycles' })}
         onResume={play}

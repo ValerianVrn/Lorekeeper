@@ -1,7 +1,9 @@
-# Place in the list, symbol and colour of its emblem, poster, the drawing of its place and of its market
+# Place in the list, symbol and colour of its emblem, poster, the drawing of its place, of its market
+# and of its forge
 order: 1
 emblem: greek
 colour: "#f0a35f"
 poster: zeus
 land: coast
 market: hermes-stall
+forge: hephaestus-forge

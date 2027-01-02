@@ -13,6 +13,7 @@ import {
   type Stat,
   TECHNIQUES_PER_DUEL,
   type TechniqueId,
+  type WeaponEffect,
 } from './rules/constants.ts';
 import {
   addXp,
@@ -181,6 +182,7 @@ export function readied(
     level,
     stats: heroStats(heroes[hero]?.profile ?? 'balanced', level, starStats(constellations, stars)),
     abilities,
+    forged: forgedNow(save, mythology),
     items: preparation.items.slice(0, itemSlots(level, abilities)),
   };
 }
@@ -207,6 +209,58 @@ export function carriedWeapon(save: Save, mythology: Armed): string {
 /** For this duel, and the next ones */
 export const carry = (save: Save, mythology: Armed, weapon: string): Save =>
   ownedWeapons(save, mythology).includes(weapon) ? inWorld(save, mythology, { weapon }) : save;
+
+/** The steps of a weapon already paid, each with its effect, or none yet */
+export const stepsOf = (save: Save, mythology: Pick<Mythology, 'id'>, weapon: string) =>
+  worldOf(save, mythology).forged[weapon] ?? [];
+
+/** By weapon, the effects that work. A run keeps those it began with */
+export const forgedNow = (
+  save: Save,
+  mythology: Pick<Mythology, 'id'>,
+): Record<string, WeaponEffect[]> =>
+  Object.fromEntries(
+    Object.entries(worldOf(save, mythology).forged).map(([weapon, steps]) => [
+      weapon,
+      steps.filter((effect) => effect !== null),
+    ]),
+  );
+
+/** What the next step of a weapon costs. Nothing once it is finished */
+export const improvementPrice = (
+  save: Save,
+  mythology: Pick<Mythology, 'id' | 'trade'>,
+  weapon: string,
+): number | undefined => mythology.trade.improvements[stepsOf(save, mythology, weapon).length];
+
+/** The next step is paid. Its effect is still to choose */
+export function improve(save: Save, mythology: Mythology, weapon: string): Save {
+  const { bronze, forged } = worldOf(save, mythology);
+  const price = improvementPrice(save, mythology, weapon);
+  const owned = ownedWeapons(save, mythology).includes(weapon);
+  if (!owned || price === undefined || bronze < price) return save;
+  const steps = [...stepsOf(save, mythology, weapon), null];
+  return inWorld(save, mythology, {
+    bronze: bronze - price,
+    forged: { ...forged, [weapon]: steps },
+  });
+}
+
+/** One effect of a step that is paid. Changing it is free */
+export function chooseEffect(
+  save: Save,
+  mythology: Pick<Mythology, 'id' | 'weapons'>,
+  weapon: string,
+  step: number,
+  effect: WeaponEffect,
+): Save {
+  const steps = stepsOf(save, mythology, weapon);
+  const offered: readonly WeaponEffect[] = mythology.weapons[weapon]?.improvements[step] ?? [];
+  if (step >= steps.length || !offered.includes(effect)) return save;
+  const { forged } = worldOf(save, mythology);
+  const next = steps.map((each, at) => (at === step ? effect : each));
+  return inWorld(save, mythology, { forged: { ...forged, [weapon]: next } });
+}
 
 /** The list has been opened: nothing in it is new any more */
 export const seeWeapons = (save: Save, mythology: Pick<Mythology, 'id'>): Save =>

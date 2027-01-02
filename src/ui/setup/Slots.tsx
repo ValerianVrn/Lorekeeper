@@ -26,7 +26,7 @@ export function Slots({ episode, preparation, onChange }: Props) {
   const world = worldOf(save, greece);
   const weapon = carriedWeapon(save, greece);
   const Weapon = OBJECTS[weapon as ObjectId];
-  const { level, abilities, items, consumables } = preparation;
+  const { level, abilities, forged, items, consumables } = preparation;
   const slots = itemSlots(level, abilities);
   const all = SLOT_LEVELS.length + itemSlots(level, abilities) - itemSlots(level);
   const [open, setOpen] = useState<Open>();
@@ -45,7 +45,7 @@ export function Slots({ episode, preparation, onChange }: Props) {
             onOpen={() => setOpen({ kind: 'weapon' })}
           >
             <Name of={`weapons.${weapon}`} />
-            <Traits weapon={weapon} />
+            <Traits weapon={weapon} forged={forged?.[weapon]} />
           </Gear>
         </li>
         {Array.from({ length: all }, (_, index) => {
@@ -119,7 +119,7 @@ export function Slots({ episode, preparation, onChange }: Props) {
           );
         })}
       </ul>
-      {open?.kind === 'weapon' && <WeaponSheet onClose={close} />}
+      {open?.kind === 'weapon' && <WeaponSheet forged={forged} onClose={close} />}
       {open?.kind === 'item' && (
         <ItemSheet
           episode={episode}

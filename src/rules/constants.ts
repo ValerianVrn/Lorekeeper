@@ -210,6 +210,8 @@ export const WEAPON_EFFECTS = {
   hook: { left: 0.5 },
 } satisfies Record<string, object>;
 export type WeaponEffect = keyof typeof WEAPON_EFFECTS;
+/** Steps of a weapon at the forge, paid one after the other */
+export const IMPROVEMENTS = 3;
 
 /** What wins a duel: beating the opponent, or reaching them, step by step. The rules are the same */
 export const GOALS = ['beat', 'reach'] as const;

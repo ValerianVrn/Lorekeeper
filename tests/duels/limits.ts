@@ -37,6 +37,15 @@ export const TRIPLES: readonly (readonly TechniqueId[])[] = PAIRS.flatMap((pair)
 export const MOST_WITH_ABILITIES = 95;
 /** The most between two weapons without improvement, in points, on average over the paths of a duel in Hard */
 export const WEAPON_SPREAD = 10;
+/**
+ * With a finished weapon: the most a careful player may win, and lose against the same weapon without
+ * improvement, the most of who only attacks, the same against Procuste with what goes through his guard,
+ * and what one effect adds alone, on average over the duels
+ */
+export const FORGE_LIMITS = {
+  ...{ most: 95, loss: 3, attackOnly: 15, throughGuard: 55 },
+  effect: [2, 12],
+} as const;
 /** The first tale level where a duel is met with an ability: another tale has opened its constellation */
 export const abilityLevel = ({ episodesBefore }: Battle, finished: number) =>
   taleLevel(Math.max(episodesBefore, finished));

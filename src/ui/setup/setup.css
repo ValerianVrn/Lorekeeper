@@ -442,7 +442,12 @@
   }
   /* Under its tile, the icons are enough: the list says their names */
   .gear .traits {
-    gap: 0.35rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0 0.3rem;
+  }
+  .gear .forged {
+    gap: 0.15rem;
   }
   .gear .traits span {
     display: none;

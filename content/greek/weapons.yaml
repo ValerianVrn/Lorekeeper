@@ -1,12 +1,16 @@
 # Weapons of Greece, for all its heroes, in the order the game shows them (spec.md, section 3.10). The first
-# one is there from the start, the others are won by finishing their `tale` for the first time
+# one is there from the start, the others are won by finishing their `tale` for the first time.
+# `improvements`: what each step of the forge offers, one effect or the other (section 3.12)
 aegeus-sword:
   traits: []
+  improvements: [[riposte, opening], [surge, finesse], [thrust, composure]]
 periphetes-club:
   tale: road-to-athens
   # « In his own hands it was invincible » (Plutarch 8)
   traits: [through-guard, slow]
+  improvements: [[jolt, balance], [pounding, riposte], [breach, opening]]
 adamant-harpe:
   tale: medusa
   # A single stroke of the sickle that Hermès gave him (Apollodorus 2.4.2)
   traits: [finish, light]
+  improvements: [[hook, opening], [surge, composure], [riposte, finesse]]

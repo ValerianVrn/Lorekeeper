@@ -65,7 +65,7 @@
   z-index: 1;
   display: grid;
   gap: 0.6rem;
-  padding: var(--art) 0.9rem max(1rem, env(safe-area-inset-bottom));
+  padding: calc(var(--art) + 0.3rem) 0.9rem max(1rem, env(safe-area-inset-bottom));
 }
 .keeper-panel h1 {
   font-size: 1.4rem;
@@ -310,5 +310,377 @@
   }
   .buy button {
     padding-inline: 1.4rem;
+  }
+}
+
+/* The forge: a weapon, its three steps, and the two effects of one of them. Everything in one screen, and
+   the smith takes the room that is left */
+.keeper:has(.forge-weapon-name) {
+  --art: max(11rem, 100dvh - 24.6rem);
+}
+.forge-weapon-name.unknown :is(h1, small) {
+  color: #aaa29b;
+}
+.forge-weapon-name {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.forge-weapon-name h1 {
+  white-space: nowrap;
+  font-size: min(1.4rem, 5.6vw);
+}
+.forge-weapon-name .traits {
+  justify-content: center;
+}
+.forge-weapon-name .tool:disabled {
+  opacity: 0.4;
+}
+.weapon-unknown {
+  opacity: 0.55;
+  filter: grayscale(1) brightness(0.45);
+}
+.forge-steps {
+  display: flex;
+  justify-content: center;
+  gap: 2.9rem;
+  margin: 0.2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.forge-steps li {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 0.35rem;
+  min-width: 3rem;
+  min-height: 4.7rem;
+}
+/* From one step to the next */
+.forge-steps li + li::before {
+  content: "";
+  position: absolute;
+  top: 1.45rem;
+  right: calc(50% + 1.5rem);
+  width: calc(2.9rem + 100% - 3rem);
+  height: 3px;
+  background: #8a4a2a;
+}
+.forge-steps .later::before {
+  background: #55504c;
+}
+.forge-steps button {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  border: 2px solid #c9813f;
+  border-radius: 50%;
+  background: #2a100a;
+  font: 600 1.15rem var(--display);
+  color: #ffd98a;
+}
+.forge-steps .icon {
+  color: inherit;
+}
+.forge-steps button .icon {
+  width: 1.6rem;
+  height: 1.6rem;
+}
+.forge-steps .paid button {
+  border-color: #ffc65c;
+  background: #b5501c;
+  color: #fff4d0;
+}
+.forge-steps .later button {
+  border-color: #55504c;
+  background: #1b1614;
+  color: #aaa29b;
+}
+.forge-steps .later .price {
+  color: #aaa29b;
+}
+.forge-steps [aria-current] {
+  outline: 3px solid #fff0d6;
+  outline-offset: 3px;
+}
+.forge-steps :focus-visible {
+  outline-color: #fff;
+  outline-offset: 5px;
+}
+.keeper-panel .forge-steps ~ h2 {
+  margin: 0;
+  text-align: center;
+}
+.forge-pair {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 0.35rem;
+}
+.forge-pair em {
+  color: #d9bda4;
+}
+.effect-card {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 0.12rem;
+  height: 100%;
+  padding: 0.55rem 0.3rem 0.6rem;
+  border: 1.5px solid #c9813f;
+  border-radius: 14px;
+  background: #241009;
+  line-height: 1.15;
+  text-align: center;
+  color: #f6e3cd;
+}
+.effect-card:disabled {
+  cursor: default;
+}
+.effect-round {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border: 2px solid #c9813f;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 25%, #5a2412, #1b0b07);
+  color: #ffc98a;
+}
+.effect-round .icon {
+  width: 1.8rem;
+  height: 1.8rem;
+  color: inherit;
+}
+.effect-card b {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #fff0d6;
+}
+.effect-card small {
+  font-size: 1rem;
+  color: #d9bda4;
+}
+.effect-card strong {
+  font-size: 1.05rem;
+  font-weight: 600;
+  font-variant-numeric: lining-nums;
+  color: #ffd35c;
+}
+/* Paid, and nothing chosen yet: both wait, lit */
+.forge-pair.paid:not(.chosen) .effect-card {
+  border-color: #ffd35c;
+  box-shadow: 0 0 16px #ff9a2a66;
+}
+.effect-card[aria-pressed="true"] {
+  border: 2.5px solid #ffd35c;
+  padding: calc(0.55rem - 1px) calc(0.3rem - 1px) calc(0.6rem - 1px);
+  background: radial-gradient(ellipse at 50% 0, #8a3510, #2a0f07 85%);
+}
+.effect-card[aria-pressed="true"] .effect-round {
+  border-color: #ffd35c;
+  background: radial-gradient(circle at 50% 30%, #ff9a35, #8a2f0c 75%);
+  color: #fff4d0;
+}
+.forge-pair.chosen .effect-card[aria-pressed="false"] {
+  border-color: #7d4a2c;
+  background: #1b0b07;
+}
+.effect-chosen {
+  position: absolute;
+  top: 0.4rem;
+  right: 0.4rem;
+  display: grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  background: #ffd35c;
+}
+.effect-chosen .icon {
+  width: 1.1rem;
+  height: 1.1rem;
+  stroke-width: 3;
+  color: #2a0f07;
+}
+.forge-pair.later .effect-card {
+  border-color: #55504c;
+  background: #17110f;
+}
+.forge-pair.later .effect-round {
+  border-color: #55504c;
+  background: #1b1614;
+}
+.forge-pair.later :is(b, small, strong, .effect-round) {
+  color: #aaa29b;
+}
+.forge-pay {
+  display: grid;
+  place-items: center;
+  min-height: 3.1rem;
+}
+.forge-pay .button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: auto;
+  min-height: 3.1rem;
+  padding: 0 2.4rem;
+  border-radius: 12px;
+  font-weight: 600;
+}
+.forge-pay .button:not(.main) {
+  padding: 0 1.2rem;
+  border-color: #ffc98a;
+  color: #ffe0b8;
+}
+.forge-pay .button:disabled {
+  border-color: #35302d;
+  background: #35302d;
+  color: #b5ada6;
+}
+.forge-pay .icon {
+  width: 1.1rem;
+  height: 1.1rem;
+  color: inherit;
+}
+.forge-pay p {
+  color: #ffe0b8;
+}
+.forge-pay .finished {
+  font-weight: 600;
+  color: #ffd35c;
+}
+/* A weapon still to win */
+.forge-closed {
+  display: grid;
+  justify-items: center;
+  gap: 0.8rem;
+  padding: 1.4rem;
+  border: 1.5px solid #55504c;
+  border-radius: 14px;
+  background: #17110f;
+  color: #aaa29b;
+}
+.forge-closed .object {
+  width: 5.5rem;
+  height: 5.5rem;
+  opacity: 0.6;
+}
+.forge-closed p {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.forge-closed .icon {
+  color: inherit;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .keeper-breath {
+    transform-box: view-box;
+    transform-origin: 400px 600px;
+    animation: keeper-breath 4s ease-in-out infinite;
+  }
+  .forge-flame {
+    animation: forge-flame 1.3s ease-in-out infinite;
+  }
+  .forge-ember {
+    opacity: 0;
+    animation: forge-ember 6s linear infinite;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .forge-ember {
+    display: none;
+  }
+}
+.calm .forge-ember {
+  display: none;
+}
+@keyframes keeper-breath {
+  50% {
+    transform: scaleY(1.008);
+  }
+}
+@keyframes forge-flame {
+  50% {
+    transform: scaleY(1.16) skewX(4deg);
+  }
+}
+@keyframes forge-ember {
+  0% {
+    opacity: 0;
+    translate: 0 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    translate: var(--x) -360px;
+  }
+}
+@media (min-width: 900px) {
+  .forge-weapon-name h1 {
+    font-size: min(2rem, 2.6vw);
+  }
+  .forge-steps {
+    gap: 4rem;
+  }
+  .forge-steps li {
+    min-width: 4rem;
+    min-height: 6rem;
+  }
+  .forge-steps li + li::before {
+    top: 1.95rem;
+    right: calc(50% + 2rem);
+    width: calc(4rem + 100% - 4rem);
+  }
+  .forge-steps button {
+    width: 4rem;
+    height: 4rem;
+    font-size: 1.5rem;
+  }
+  .forge-steps button .icon {
+    width: 2.1rem;
+    height: 2.1rem;
+  }
+  .forge-pair {
+    gap: 0.9rem;
+  }
+  .effect-card {
+    gap: 0.25rem;
+    padding: 1rem 0.6rem;
+  }
+  .effect-round {
+    width: 4.4rem;
+    height: 4.4rem;
+  }
+  .effect-round .icon {
+    width: 2.6rem;
+    height: 2.6rem;
+  }
+  .effect-card b {
+    font-size: 1.4rem;
+  }
+  .effect-card small {
+    font-size: 1.15rem;
+  }
+  .effect-card strong {
+    font-size: 1.25rem;
+  }
+}
+/* On a large window, the panel grows with the keeper */
+@media (min-width: 1700px) and (min-height: 900px) {
+  .keeper {
+    --panel: clamp(25rem, 32vw, 34rem);
+  }
+  .keeper-panel {
+    zoom: 1.25;
   }
 }

@@ -4,7 +4,7 @@ import type { Duel } from '../../../content/schema.ts';
 import { Icon, type IconName, OBJECTS, type ObjectId } from '../../art/icons.tsx';
 import { FIGURES, PLACES } from '../../art/registry.tsx';
 import { greece, type LoadedEpisode, ui } from '../../content.ts';
-import { ABILITIES, type TechniqueId } from '../../rules/constants.ts';
+import { ABILITIES, type TechniqueId, WEAPON_TRAITS } from '../../rules/constants.ts';
 import {
   abilityMoment,
   attackSigns,
@@ -13,6 +13,7 @@ import {
   type DuelState,
   fails,
   type HeroAction,
+  isComposed,
   isFaster,
   type Side,
   type WeaponSign,
@@ -445,7 +446,8 @@ const ICONS: Record<Exclude<Action, 'ability' | 'attack'>, IconName> = {
   protect: 'defense',
 };
 
-const signName = (sign: WeaponSign) => greece.text(`traits.${sign}.name`);
+const signName = (sign: WeaponSign) =>
+  greece.text(`${sign in WEAPON_TRAITS ? 'traits' : 'effects'}.${sign}.name`);
 
 /** The same, for a figure that comes closer */
 const placed = ({ x, y, scale }: Stand) => `translate(${x}px, ${y}px) scale(${scale})`;
@@ -461,8 +463,14 @@ const trickText = (left: number) => ui(left < 1 ? 'duel.trick.weakened' : 'duel.
 /** What a technique or a habit changes for a while, shown under the bars of the fighter */
 function lasting(state: DuelState, side: Side): [IconName, string][] {
   const { hero, opponent } = state;
-  if (side === 'hero') return hero.open ? [['charge', 'open']] : [];
+  if (side === 'hero')
+    return [
+      ...(hero.open ? [['charge', 'open'] as [IconName, string]] : []),
+      ...(hero.surges > 0 ? [['surge', 'surged'] as [IconName, string]] : []),
+      ...(isComposed(state) ? [['composure', 'composed'] as [IconName, string]] : []),
+    ];
   return [
+    ...(opponent.breached > 0 ? [['breach', 'breached'] as [IconName, string]] : []),
     ...(isFaster(state) ? [['speed', 'faster'] as [IconName, string]] : []),
     ...(opponent.slowed > 0 ? [['hammer', 'slowed'] as [IconName, string]] : []),
     ...(opponent.stopped ? [['gaze', 'stopped'] as [IconName, string]] : []),

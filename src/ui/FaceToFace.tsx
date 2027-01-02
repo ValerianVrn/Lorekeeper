@@ -23,7 +23,7 @@ interface Props {
 /** A duel, never announced like a place: the screen is cut in two, the hero above, the opponent below */
 export function FaceToFace({ episode, duel, title, onSwap, children }: Props) {
   const { save } = useGame();
-  const abilities = save.runs[episode.id]?.preparation?.abilities ?? [];
+  const { abilities = [], forged } = save.runs[episode.id]?.preparation ?? {};
   const habit = greece.opponents[duel.opponent]?.habit;
   const habitName = greece.text(`opponents.${duel.opponent}.habit`);
   const [hero, opponent] = [
@@ -40,7 +40,7 @@ export function FaceToFace({ episode, duel, title, onSwap, children }: Props) {
           {hero}
         </p>
         <Fighter id={episode.hero} />
-        <Kit opponent={duel.opponent} abilities={abilities} onSwap={onSwap} />
+        <Kit opponent={duel.opponent} abilities={abilities} forged={forged} onSwap={onSwap} />
       </div>
       <div class="half opponent-half">
         <Fighter id={duel.opponent} />

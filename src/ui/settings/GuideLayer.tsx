@@ -2,7 +2,7 @@ import type { ComponentChildren } from 'preact';
 import { useState } from 'preact/hooks';
 import { Icon, OBJECTS, type ObjectId, PauseIcon, StarGem } from '../../art/icons.tsx';
 import { greece, ui } from '../../content.ts';
-import { openConstellations, ownedWeapons, worldOf } from '../../game.ts';
+import { openConstellations, ownedWeapons, stepsOf, worldOf } from '../../game.ts';
 import { RARITIES } from '../../rules/constants.ts';
 import { useGame } from '../game.tsx';
 import { Laurels } from '../Laurels.tsx';
@@ -20,6 +20,10 @@ export function GuideLayer({ tab: first, onClose }: { tab: GuideTab; onClose: ()
   const { items, techniques } = worldOf(save, greece);
   const open = openConstellations(save, greece);
   const weapons = ownedWeapons(save, greece);
+  /** Offered by the steps already paid at the forge */
+  const opened = weapons.flatMap((id) =>
+    (greece.weapons[id]?.improvements ?? []).slice(0, stepsOf(save, greece, id).length).flat(),
+  );
   return (
     <Layer title={ui('guide.title')} onClose={onClose}>
       <nav class="tabs">
@@ -37,7 +41,8 @@ export function GuideLayer({ tab: first, onClose }: { tab: GuideTab; onClose: ()
       <dl class="talk guide">
         {GUIDE[tab].map((entry) => {
           const item = entry.object && greece.items[entry.object];
-          const { trait } = entry;
+          const { trait, effect } = entry;
+          if (effect && !opened.includes(effect)) return null;
           if (trait && !weapons.some((id) => greece.weapons[id]?.traits.includes(trait)))
             return null;
           // Nor a weapon not won yet
@@ -66,9 +71,13 @@ export function GuideLayer({ tab: first, onClose }: { tab: GuideTab; onClose: ()
 
 function words(
   tab: GuideTab,
-  { id, object, hero, technique, ability, trait }: Entry,
+  { id, object, hero, technique, ability, trait, effect }: Entry,
 ): [string, string] {
   if (ability) return [abilityText(ability, 'ability'), abilityText(ability, 'effect')];
+  if (effect) {
+    const say = (key: string) => greece.text(`effects.${effect}.${key}`);
+    return [say('name'), `${say('when')} : ${say('what')}`];
+  }
   if (trait) return [greece.text(`traits.${id}.name`), greece.text(`traits.${id}.guide`)];
   if (technique)
     return [greece.text(`techniques.${id}.name`), greece.text(`techniques.${id}.effect`)];
