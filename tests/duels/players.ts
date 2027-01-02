@@ -4,6 +4,7 @@ import {
   abilityDamage,
   advance,
   attackDamage,
+  attackSigns,
   breaksCharge,
   canAct,
   createDuel,
@@ -96,8 +97,10 @@ function withoutTechniques(state: DuelState): HeroAction {
     const heal = aid(state, 'heal');
     if (heal) return heal;
   }
+  const signs = attackSigns(state);
   // A guard would waste the trick: he keeps it, under his own guard, until the other is lowered
-  const waits = opponent.protected && hero.trick > 0;
+  const keeps = signs.includes('finesse') || signs.includes('hook');
+  const waits = opponent.protected && hero.trick > 0 && !keeps;
   if (hero.trick === 1 && !waits) return (!comesFirst && aid(state, 'strengthen')) || 'attack';
   if (ability > attack) return 'ability';
   if (waits) return canAct(state, 'protect') ? 'protect' : 'attack';
