@@ -227,7 +227,7 @@ duels:
 
 ending: perseus-dawn
 
-items: { easy: kibisis, medium: hades-cap, hard: adamant-harpe }
+items: { easy: kibisis, medium: hades-cap, hard: mirror-shield }
 
 cards:
   - { id: medusa, kind: story }

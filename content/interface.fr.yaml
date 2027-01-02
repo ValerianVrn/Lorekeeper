@@ -267,7 +267,7 @@ setup:
     ready-ability: "Premier usage du pouvoir : il est prêt à resservir"
     charge-breaker: "Première attaque contre un grand coup préparé : elle l’annule"
     double-trick: "Première ruse : elle sert pour deux attaques"
-    last-stroke: "Adversaire presque vaincu : une attaque suffit"
+    mirror-guard: "Premier grand coup reçu en garde : le héros répond aussitôt"
     swift-aid: "Premier objet utilisé en duel : il ne prend pas de tour"
   # Behind the « i », without numbers
   help:
@@ -359,7 +359,14 @@ duel:
     trick: "Ruser rend l’attaque suivante bien plus forte. Un coup reçu avant l’affaiblit."
     protect: "Un grand coup se prépare. Se protéger en arrête presque tout."
     aid: "{name} : sert une seule fois et prend un tour. {effect}."
-# The page of a hero's power. Its words are with the hero
+# What the hero strikes with
+weapons:
+  title: Arme
+  all: Armes
+  choose: Choisir une arme
+  new: Nouvelle arme
+  # Read by a screen reader: the tile that opens the list
+  change: "Arme : {name}"
 # Moves learned in the tales, chosen before a duel
 techniques:
   title: Techniques
@@ -378,6 +385,7 @@ techniques:
   slowed: Adversaire ralenti
   stopped: Adversaire immobile
   faster: Adversaire plus rapide
+# The page of a hero's power. Its words are with the hero
 power:
   name: Pouvoir
   understood: Compris

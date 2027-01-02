@@ -1,13 +1,15 @@
 import { Icon, OBJECTS, type ObjectId } from '../../art/icons.tsx';
 import { type Mythology, ui } from '../../content.ts';
-import { worldOf } from '../../game.ts';
+import { ownedWeapons, worldOf } from '../../game.ts';
 import { CLUES, DIFFICULTIES } from '../../rules/constants.ts';
 import { itemBonus } from '../../rules/stats.ts';
 import { LeftGifts, ownedText } from '../ending/Gifts.tsx';
 import { useGame } from '../game.tsx';
 import { Laurels } from '../Laurels.tsx';
+import { Traits } from '../weapons/Traits.tsx';
+import '../weapons/weapons.css';
 
-/** Consumables first, then items: for the whole mythology, then for one hero */
+/** Weapons first, then consumables, then items: for the whole mythology, then for one hero */
 export function ItemsPage({ content }: { content: Mythology }) {
   const { save } = useGame();
   const world = worldOf(save, content);
@@ -16,6 +18,7 @@ export function ItemsPage({ content }: { content: Mythology }) {
   return (
     <div class="talk">
       <LeftGifts />
+      <Weapons content={content} />
       <h2>{ui('collection.consumables')}</h2>
       <ul class="things">
         {Object.entries(content.aids)
@@ -49,6 +52,31 @@ export function ItemsPage({ content }: { content: Mythology }) {
         />
       ))}
     </div>
+  );
+}
+
+/** A missing one says which tale gives it */
+function Weapons({ content }: { content: Mythology }) {
+  const owned = ownedWeapons(useGame().save, content);
+  return (
+    <>
+      <h2>{ui('weapons.all')}</h2>
+      <ul class="things">
+        {Object.entries(content.weapons).map(([id, { tale }]) => {
+          const Shape = OBJECTS[id as ObjectId];
+          const has = owned.includes(id);
+          return (
+            <li key={id} class={has ? 'thing arm' : 'thing none'}>
+              <Shape />
+              <span>
+                {content.text(has ? `weapons.${id}.name` : `tales.${tale}`)}
+                {has && <Traits weapon={id} of={content} />}
+              </span>
+            </li>
+          );
+        })}
+      </ul>
+    </>
   );
 }
 

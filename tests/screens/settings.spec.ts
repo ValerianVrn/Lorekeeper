@@ -25,16 +25,25 @@ test('settings are kept, and change the game at once', async ({ page }) => {
   await expect(button(page, 'Entrer')).toBeVisible();
 });
 
-test('a save with the old sound setting keeps its progress', async ({ page }) => {
+test('a save of another version is set aside, and the game starts again', async ({ page }) => {
+  await page.goto('/');
+  const old = readFileSync('tests/save/version-7.json', 'utf8');
+  await page.evaluate((save) => localStorage.setItem('lorekeeper', save), old);
+  await page.reload();
+  await expect(page.getByRole('dialog', { name: 'Sauvegarde illisible' })).toBeVisible();
+  await button(page, 'Continuer').click();
+  await expect(button(page, 'Oui, tout afficher')).toBeVisible();
+  expect(await page.evaluate(() => Object.values({ ...localStorage }))).toContain(old);
+});
+
+test('a lent player of another version is lent again', async ({ page }) => {
   await page.goto('/?niveau=6');
   const old = readFileSync('tests/save/version-1.json', 'utf8');
   await page.evaluate((save) => localStorage.setItem('lorekeeper-trial-6', save), old);
   await page.reload();
   await expect(page.getByRole('dialog')).toHaveCount(0);
   await toTales(page);
-  await expect(button(page, /^Cartes 2\//)).toBeVisible();
-  await button(page, /^Reprendre/).click();
-  await expect(page.getByRole('heading', { name: 'Dans le Labyrinthe' })).toBeFocused();
+  await expect(button(page, /^Jouer/).first()).toBeVisible();
 });
 
 test('erasing asks first, and the safe answer changes nothing', async ({ page }) => {

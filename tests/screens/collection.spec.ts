@@ -38,7 +38,13 @@ test('items: what is owned, and where the others are won', async ({ page }) => {
   await page.goto('/?niveau=6');
   await toTales(page);
   await button(page, /^Cartes 3\//).click();
-  await button(page, /^Objets 2\//).click();
+  // Two items, and two weapons
+  await button(page, /^Objets 4\//).click();
+  await expect(page.locator('.thing.arm')).toHaveText([
+    'Épée d’Égée',
+    /^Massue de Périphétès.*Traverse la garde.*Lente$/,
+  ]);
+  await expect(page.locator('.thing.none').filter({ hasText: 'Méduse' })).toHaveCount(4);
   await expect(page.locator('.thing').filter({ hasText: 'Moly' })).toContainText('×2');
   await expect(page.locator('.thing').filter({ hasText: 'Couronne d’Ariane' })).toContainText(
     'Rare',

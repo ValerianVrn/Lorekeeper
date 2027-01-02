@@ -298,7 +298,7 @@ duels:
 
 ending: king-and-son
 
-items: { easy: turtle-shell, medium: aegeus-sword, hard: periphetes-club }
+items: { easy: turtle-shell, medium: sciron-basin, hard: sinis-pine }
 
 cards:
   - { id: procrustes, kind: story }

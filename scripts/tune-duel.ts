@@ -33,11 +33,13 @@ const difficulty = level as Difficulty;
 const read = (path: string) => parse(readFileSync(`content/${path}.yaml`, 'utf8'));
 const mythology = folder.split('/')[0];
 const tables = Object.fromEntries(
-  [...['heroes', 'opponents', 'items', 'aids'], ...['cycles', 'constellations']].map((name) => [
-    name,
-    read(`${mythology}/${name}`),
-  ]),
-) as Pick<Mythology, 'heroes' | 'opponents' | 'items' | 'aids' | 'cycles' | 'constellations'>;
+  [...['heroes', 'opponents', 'items'], ...['weapons', 'aids', 'cycles', 'constellations']].map(
+    (name) => [name, read(`${mythology}/${name}`)],
+  ),
+) as Pick<
+  Mythology,
+  'heroes' | 'opponents' | 'items' | 'weapons' | 'aids' | 'cycles' | 'constellations'
+>;
 const episode = read(`${folder}/episode`) as Battle;
 /** Every tale that is made, for the constellations a player can have opened */
 const sky = {

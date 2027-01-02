@@ -3,6 +3,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { test as base, expect, type Locator, type Page } from '@playwright/test';
 import { parse } from 'yaml';
 import type { Episode } from '../../content/schema.ts';
+import { newSave, newWorld } from '../../src/save/save.ts';
 
 /** Every tale that is made, with its title */
 export const TALES = globSync('content/*/*/episode.yaml')
@@ -35,30 +36,35 @@ const hurryStory = () => {
  * A player who has finished the road to Athens, and owns what the Minotaur tale gives up to that
  * level: most tests play that tale. The players lent by the game itself are in src/save/trial.ts
  */
-const lendPlayer = () => {
+const lendPlayer = ([blank, world]: [object, object]) => {
   const level = Number(new URLSearchParams(location.search).get('niveau'));
   const key = `lorekeeper-trial-${level}`;
   if (!level || localStorage.getItem(key)) return;
   const [medium, hard] = [level >= 4, level >= 6];
   const items = [...(medium ? ['aegeus-sandals'] : []), ...(hard ? ['ariadne-crown'] : [])];
+  const learned = ['kick', 'hold', 'hammer', ...(medium ? ['charge'] : [])];
   const save = {
-    version: 2,
-    level,
-    xp: 0,
-    outfits: { theseus: { points: {}, items, consumables: [] } },
-    items,
-    consumables: medium ? { ambrosia: 2, 'maron-wine': 2, moly: 2 } : {},
-    gifts: 0,
+    ...blank,
+    worlds: {
+      greek: {
+        ...{ ...world, level, items },
+        techniques: { learned, taken: learned.slice(0, 2), tried: {}, met: [] },
+        consumables: medium ? { ambrosia: 2, 'maron-wine': 2, moly: 2 } : {},
+      },
+    },
+    outfits: { theseus: { items, consumables: [] } },
     cards: [...(medium ? ['minotaur'] : []), ...(hard ? ['taurus', 'dionysus'] : [])],
     wins: {
       'road-to-athens': { easy: 1 },
       ...(medium && { 'theseus-minotaur': { easy: 1, ...(hard && { medium: 1 }) } }),
     },
-    read: {},
+    levels: {
+      'road-to-athens': { easy: 1 },
+      ...(medium && { 'theseus-minotaur': { easy: 3, ...(hard && { medium: 6 }) } }),
+    },
     // The powers are known: a test of their page starts without them
     lessons: ['ability', 'winged-sandals'],
     settings: { calm: false, text: 'normal', sensitive: true },
-    runs: {},
   };
   localStorage.setItem(key, JSON.stringify(save));
 };
@@ -78,7 +84,8 @@ export const test = base.extend<{
   player: ['tests', { option: true }],
   story: [
     async ({ page, pace, player }, use) => {
-      if (player === 'tests') await page.addInitScript(lendPlayer);
+      if (player === 'tests')
+        await page.addInitScript(lendPlayer, [newSave(), newWorld()] as [object, object]);
       if (pace === 'fast') {
         await page.addInitScript(hurryStory);
         // Whatever comes next waits behind the link between two scenes

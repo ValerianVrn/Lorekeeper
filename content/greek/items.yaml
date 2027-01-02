@@ -17,18 +17,16 @@ keraton-horn:
 turtle-shell:
   stat: defense
   rarity: common
-aegeus-sword:
+sciron-basin:
   stat: cunning
   rarity: rare
-  heroes: [theseus]
-  # Drawn at the banquet to be recognised: strength ready before anyone expects it
+  # He had strangers wash his feet, then kicked them into the sea: his own trick comes back to him at once
   effect: ready-ability
-periphetes-club:
+sinis-pine:
   stat: strength
   rarity: unique
-  heroes: [theseus]
   share: 0.1
-  # « In his own hands it was invincible »
+  # Bent to the ground, it throws a man into the air when it is let go
   effect: charge-breaker
 kibisis:
   stat: health
@@ -40,11 +38,12 @@ hades-cap:
   share: 0.1
   # Seen by no one, he can strike twice
   effect: double-trick
-adamant-harpe:
+mirror-shield:
   stat: divine
   rarity: unique
-  # « A single stroke »
-  effect: last-stroke
+  share: 0.1
+  # He watches her in the bronze, and strikes without looking at her
+  effect: mirror-guard
 orpheus-lyre:
   stat: cunning
   rarity: unique

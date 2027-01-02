@@ -2,7 +2,7 @@
 // Everything runs on Web Animations, including the waits: pausing them all stops time.
 import { iconLine } from '../../art/icons.tsx';
 import type { TechniqueId } from '../../rules/constants.ts';
-import type { AidEffect, BlowKind, DuelEvent, Side } from '../../rules/duel.ts';
+import type { AidEffect, BlowKind, DuelEvent, Side, WeaponSign } from '../../rules/duel.ts';
 
 export interface StageElements {
   /** Everything that shakes */
@@ -37,6 +37,8 @@ interface Ways {
   gaze?: boolean | undefined;
   /** The hero walks up to the opponent: what a number of steps reads like */
   steps?: ((steps: number) => string) | undefined;
+  /** The name of what a weapon does in a blow */
+  signs: (sign: WeaponSign) => string;
 }
 
 const SVG = 'http://www.w3.org/2000/svg';
@@ -56,16 +58,18 @@ export class Stage {
   private readonly calm: boolean;
   private readonly gaze: boolean;
   private readonly steps: Ways['steps'];
+  private readonly signs: Ways['signs'];
 
   constructor(
     private readonly on: StageElements,
     /** Follows the shape of the window */
     private readonly place: () => Record<Side, Anchor>,
-    { calm, gaze = false, steps }: Ways,
+    { calm, gaze = false, steps, signs }: Ways,
   ) {
     this.calm = calm;
     this.gaze = gaze;
     this.steps = steps;
+    this.signs = signs;
   }
 
   private get anchors() {
@@ -116,10 +120,12 @@ export class Stage {
       pushed,
       technique,
       failed,
+      signs = [],
     }: Extract<DuelEvent, { type: 'blow' }>,
     steps = 0,
   ): Timing {
     if (technique) return this.technique(technique, damage, failed, this.steps?.(steps));
+    this.tell(signs.map(this.signs));
     if (from === 'hero' && this.steps) return this.walk(kind, this.steps(steps), broke);
     if (pushed && this.steps) this.number('opponent', `+${this.steps(steps)}`, RED, 50, 600);
     if (this.calm) return this.still(from === 'hero' ? 'opponent' : 'hero', damage);
@@ -694,8 +700,16 @@ export class Stage {
     );
   }
 
-  private number(who: Side, text: string, color: string, size: number, at: number) {
-    const { x, top: y } = this.anchors[who];
+  /** Names over the number of a blow, one line each */
+  private tell(names: string[]) {
+    const at = this.calm ? 0 : 455;
+    for (const [index, name] of names.entries())
+      this.number('opponent', name, GOLD, 30, at, 64 + 34 * index);
+  }
+
+  private number(who: Side, text: string, color: string, size: number, at: number, above = 0) {
+    const { x, top } = this.anchors[who];
+    const y = top - above;
     const steps: Keyframe[] = this.calm
       ? [{ opacity: 1 }, { opacity: 1, offset: 0.8 }, { opacity: 0 }]
       : [

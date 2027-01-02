@@ -33,11 +33,13 @@ export function useGame(): Game {
 
 export function GameProvider({ children }: { children: ComponentChildren }) {
   const [trial] = useState(() => trialFrom(location.search));
-  const [loaded] = useState(() =>
-    trial && !localStorage.getItem(trial.key)
-      ? { save: trial.save, unreadable: false }
-      : loadSave(localStorage, trial?.key),
-  );
+  const [loaded] = useState(() => {
+    const lent = trial && { save: trial.save, unreadable: false };
+    if (lent && !localStorage.getItem(trial.key)) return lent;
+    const found = loadSave(localStorage, trial?.key);
+    // A lent player of another version is lent again
+    return lent && found.unreadable ? lent : found;
+  });
   const [save, setSave] = useState(loaded.save);
   /** Told once: a save set aside, or a device that keeps nothing */
   const [notice, notify] = useState<'unreadable' | 'refused' | undefined>(

@@ -1,4 +1,4 @@
-/* The techniques of the next duel, beside the hero in the announcement */
+/* The weapon and the techniques of the next duel, beside the hero in the announcement */
 .kit {
   position: absolute;
   z-index: 2;
@@ -37,11 +37,24 @@
   height: 1.9rem;
   color: #ffc65c;
 }
+.kit-tile .object {
+  width: 2.1rem;
+  height: 2.1rem;
+  color: #ffd2a0;
+}
+.kit-arm {
+  border-color: #f0a35f;
+}
+.kit-tile .new {
+  position: absolute;
+  top: -0.6rem;
+  right: -0.3rem;
+}
 /* The head moves aside. The room under the line stays the same */
 .hero-half:has(.kit) .fighter-side {
   width: calc(100% - min(5.4rem, 26vw));
 }
-/* A third one on a phone: the icon goes beside the name, above the line */
+/* Three tiles or more on a phone: the icon goes beside the name, above the line */
 @media (max-width: 899px) {
   .kit:has(.kit-tile:nth-of-type(3)) {
     width: min(7.4rem, 34vw);
@@ -54,12 +67,33 @@
     padding: 0.2rem 0.35rem;
     font-size: min(0.95rem, 4.4vw);
   }
-  .kit:has(.kit-tile:nth-of-type(3)) .icon {
+  .kit:has(.kit-tile:nth-of-type(3)) :is(.icon, .object) {
     width: 1.5rem;
     height: 1.5rem;
   }
+  .kit-tile .new {
+    inset: -0.75rem auto auto -2.2rem;
+  }
   .hero-half:has(.kit-tile:nth-of-type(3)) .fighter-side {
     width: calc(100% - min(6.4rem, 30vw));
+  }
+}
+
+/* A short phone with the weapon and three techniques: the icons are enough to tell them apart */
+@media (max-width: 899px) and (max-height: 700px) {
+  .kit:has(.kit-tile:nth-of-type(4)) {
+    gap: 0.3rem;
+  }
+  .kit:has(.kit-tile:nth-of-type(4)) > p {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .kit:has(.kit-tile:nth-of-type(4)) > .kit-tile {
+    min-height: 44px;
+    padding-block: 0.1rem;
   }
 }
 

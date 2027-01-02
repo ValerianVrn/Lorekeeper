@@ -158,7 +158,7 @@ test('the hero, the stars and the items add up to the number shown, for every he
 });
 
 test('no gauge of the setup is full before level 29, with the best items and every star in one stat', () => {
-  expect(fullGauge(9)).toBe(566);
+  expect(fullGauge(9)).toBeCloseTo(594.3);
   // Only these can be lit: the others wait for their tales
   const open = greece.constellations.filter(({ ability }) => ability);
   for (const [hero, { profile }] of Object.entries(greece.heroes)) {

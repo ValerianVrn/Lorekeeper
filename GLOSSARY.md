@@ -68,6 +68,14 @@ _Avoid_: Special, skill. The player reads « Pouvoir ». What a whole constellat
 A move learned from a tale, which any protagonist can take into a duel and use once in it.
 _Avoid_: Ability (it belongs to one protagonist), skill
 
+**Weapon**:
+What a hero strikes with. It belongs to the mythology, is won by finishing its tale, and changes « Attaquer » only.
+_Avoid_: Item (it adds to a stat), equipment
+
+**Trait**:
+What a weapon does in every attack, or what it costs, as long as it is carried.
+_Avoid_: Effect (an item has one, used once in a duel), bonus
+
 **Habit**:
 The way of fighting particular to one opponent, which some techniques answer and one cannot.
 _Avoid_: Style (shared by several opponents), pattern

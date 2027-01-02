@@ -7,6 +7,7 @@ import { greece, type LoadedEpisode, ui } from '../../content.ts';
 import { ABILITIES, type TechniqueId } from '../../rules/constants.ts';
 import {
   abilityMoment,
+  attackSigns,
   canAct,
   type DuelSetup,
   type DuelState,
@@ -14,6 +15,7 @@ import {
   type HeroAction,
   isFaster,
   type Side,
+  type WeaponSign,
 } from '../../rules/duel.ts';
 import { PowerPage } from '../power/PowerPage.tsx';
 import { NewTechnique } from '../techniques/NewTechnique.tsx';
@@ -59,6 +61,8 @@ interface Props {
   episode: LoadedEpisode;
   duel: Duel;
   setup: DuelSetup;
+  /** Shown on « Attaquer ». The hero is drawn with the one of their myth */
+  weapon: string;
   labels: Label[];
   /** Stops time, for a sheet over the duel */
   paused?: boolean;
@@ -82,6 +86,7 @@ export function DuelScreen(props: Props) {
     episode,
     duel,
     setup,
+    weapon,
     labels,
     paused = false,
     covered = false,
@@ -122,6 +127,7 @@ export function DuelScreen(props: Props) {
         calm: isCalm(),
         gaze: opponentKind?.gaze,
         steps: reach ? (steps) => ui('duel.steps', { steps }) : undefined,
+        signs: signName,
       }),
       energy: { hero: there(energy.hero.current), opponent: there(energy.opponent.current) },
     };
@@ -154,6 +160,9 @@ export function DuelScreen(props: Props) {
   /** At rest while time runs, it only says whether it is recharged */
   const usable = canAct(state, 'ability') ? 'ready' : 'rest';
   const moment = choosing ? abilityMoment(state) : usable;
+  /** What the weapon will do in the next attack, or what it costs */
+  const sign = attackSigns(state)[0] ?? setup.weapon?.traits[1];
+  const Weapon = OBJECTS[weapon as ObjectId];
   const won = over && state.winner === 'hero';
 
   const end = (winner: Side) =>
@@ -330,7 +339,11 @@ export function DuelScreen(props: Props) {
                   data-off={!canAct(state, action) || undefined}
                   onClick={() => choose(action)}
                 >
-                  <Icon name={isAbility ? ability : advances ? 'steps' : ICONS[action]} />
+                  {action === 'attack' ? (
+                    <Weapon />
+                  ) : (
+                    <Icon name={isAbility ? ability : ICONS[action]} />
+                  )}
                   {isAbility ? (
                     <span>
                       <small>{ui('power.name')}</small>{' '}
@@ -338,7 +351,14 @@ export function DuelScreen(props: Props) {
                       {moment === 'best' && <span class="hidden">, {ui('power.best')}</span>}
                     </span>
                   ) : (
-                    ui(`duel.${advances ? 'advance' : action}.name`)
+                    <span>
+                      {ui(`duel.${advances ? 'advance' : action}.name`)}
+                      {action === 'attack' && sign && (
+                        <small class="sign">
+                          <Icon name={sign} /> {signName(sign)}
+                        </small>
+                      )}
+                    </span>
                   )}
                   {isAbility && state.hero.recharge > 0 && (
                     <span class="recharge">
@@ -420,11 +440,12 @@ function carried({ setup, hero }: DuelState) {
 
 type Action = Exclude<HeroAction, object>;
 const ACTIONS: readonly Action[] = ['attack', 'trick', 'protect', 'ability'];
-const ICONS: Record<Exclude<Action, 'ability'>, IconName> = {
-  attack: 'strength',
+const ICONS: Record<Exclude<Action, 'ability' | 'attack'>, IconName> = {
   trick: 'cunning',
   protect: 'defense',
 };
+
+const signName = (sign: WeaponSign) => greece.text(`traits.${sign}.name`);
 
 /** The same, for a figure that comes closer */
 const placed = ({ x, y, scale }: Stand) => `translate(${x}px, ${y}px) scale(${scale})`;

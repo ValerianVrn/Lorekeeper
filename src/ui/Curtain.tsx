@@ -44,7 +44,7 @@ interface Props {
   /** The screen under it can change */
   onBlack: () => void;
   onDone: () => void;
-  /** Another technique was chosen for the duel it announces */
+  /** Another weapon or technique was chosen for the duel it announces */
   onSwap: () => void;
   /** Stays over it: what the last answer gave */
   children?: ComponentChildren;

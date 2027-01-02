@@ -64,7 +64,7 @@ export type Rarity = (typeof RARITIES)[number];
 /** An item gives a share of start + perLevel × level */
 export const ITEM_BASE = { start: 130, perLevel: 17 };
 /** A full gauge of the hero setup, as a share of the same: no stat fills it before level 29 */
-export const GAUGE_SHARE = 2;
+export const GAUGE_SHARE = 2.1;
 export const ITEM_SHARE: Record<Rarity, number> = { common: 0.1, rare: 0.2, unique: 0.3 };
 /** Small effects of rare and unique items, once in each duel */
 export const ITEM_EFFECTS = [
@@ -73,12 +73,10 @@ export const ITEM_EFFECTS = [
   'ready-ability',
   'charge-breaker',
   'double-trick',
-  'last-stroke',
   'swift-aid',
+  'mirror-guard',
 ] as const;
 export type ItemEffect = (typeof ITEM_EFFECTS)[number];
-/** « last-stroke »: an attack ends the duel when the opponent has no more than this share left */
-export const LAST_STROKE = 0.2;
 export const ITEM_SPEED: Record<Rarity, number> = { common: 10, rare: 15, unique: 20 };
 export const SLOT_LEVELS = [1, 3, 10];
 export const CONSUMABLES_PER_RUN = 2;
@@ -173,6 +171,18 @@ export const TECHNIQUES = {
 export type TechniqueId = keyof typeof TECHNIQUES;
 export const TECHNIQUE_IDS = Object.keys(TECHNIQUES) as TechniqueId[];
 export const TECHNIQUES_PER_DUEL = 2;
+
+/** 3.10: what a weapon changes in « Attaquer », as long as it is carried */
+export const WEAPON_TRAITS = {
+  /** A guard does not soften the attack, and gives nothing back. The bonus of a trick is lost all the same */
+  'through-guard': {},
+  /** Less Vitesse */
+  slow: { speed: 0.97 },
+  /** An attack ends the duel when the opponent has no more than that share of their health */
+  finish: { under: 0.2 },
+  light: { blow: 0.9 },
+} satisfies Record<string, object>;
+export type WeaponTrait = keyof typeof WEAPON_TRAITS;
 
 /** What wins a duel: beating the opponent, or reaching them, step by step. The rules are the same */
 export const GOALS = ['beat', 'reach'] as const;

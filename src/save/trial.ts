@@ -13,6 +13,10 @@ export interface Trial {
   save: Save;
 }
 
+/** From this level on, the lent player has finished every battle tale */
+const EVERYTHING = 12;
+const LAST_TALE = greece.episodes.filter(({ kind }) => kind === 'battle').at(-1)?.id;
+
 /** What each tale gives to win once in Easy, then in Medium, when a player of this level would have */
 function wonAt(level: number) {
   const wins: Record<string, Wins> = {};
@@ -23,6 +27,8 @@ function wonAt(level: number) {
   // A story episode is left to play: it asks for no level
   for (const episode of greece.episodes) {
     if (episode.kind === 'story') continue;
+    // The last tale too, with the weapon it gives, until everything is lent
+    if (level < EVERYTHING && episode.id === LAST_TALE) continue;
     const from = (difficulty: Difficulty) =>
       recommendedLevel(taleLevel(episode.episodesBefore), difficulty);
     if (level < from('medium')) continue;

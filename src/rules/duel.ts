@@ -12,7 +12,6 @@ import {
   HEAL_SHARE,
   HURT_TRICK_SHARE,
   type ItemEffect,
-  LAST_STROKE,
   LESS_DEFENSE,
   LESS_HEALTH,
   LUCK,
@@ -22,6 +21,8 @@ import {
   type Stats,
   TECHNIQUES,
   type TechniqueId,
+  WEAPON_TRAITS,
+  type WeaponTrait,
   WINE,
 } from './constants.ts';
 import { draw } from './random.ts';
@@ -68,6 +69,8 @@ export interface DuelSetup {
   techniques?: readonly TechniqueId[];
   /** What the items worn do, once in the duel each */
   itemEffects?: readonly ItemEffect[];
+  /** What the hero strikes with. Left out, an attack is an ordinary blow */
+  weapon?: { traits: readonly WeaponTrait[] };
   /** Extra health after defeats, in Easy: 0.1 for +10% */
   bonusHealth?: number;
 }
@@ -131,7 +134,7 @@ export type BlowKind = 'attack' | 'tricked' | 'ability' | 'technique' | 'big' | 
 export type DuelEvent =
   /**
    * `broke`: it stopped the big blow being prepared. `pushed`: health it gave back to the opponent.
-   * `failed`: the technique did nothing more than its blow
+   * `failed`: the technique did nothing more than its blow. `signs`: what the weapon did in it
    */
   | {
       type: 'blow';
@@ -143,6 +146,7 @@ export type DuelEvent =
       pushed?: number;
       technique?: TechniqueId;
       failed?: true;
+      signs?: WeaponSign[];
     }
   /** The one technique without a blow, and without using the turn */
   | { type: 'song'; failed?: true }
@@ -155,6 +159,9 @@ export type DuelEvent =
   | { type: 'prepare' }
   | { type: 'aid'; id: string; effect: AidEffect; healed: number; swift?: true }
   | { type: 'end'; winner: Side };
+
+/** What a weapon does in a blow, told by its icon and its name */
+export type WeaponSign = WeaponTrait;
 
 type Step = [state: DuelState, events: DuelEvent[]];
 
@@ -214,6 +221,26 @@ export function createDuel(setup: DuelSetup): DuelState {
   };
 }
 
+const hasTrait = ({ setup }: DuelState, trait: WeaponTrait) =>
+  Boolean(setup.weapon?.traits.includes(trait));
+
+/** The weapon goes through the guard of the opponent, who does not soften the attack */
+export const goesThrough = (state: DuelState) => hasTrait(state, 'through-guard');
+
+const isFinishing = (state: DuelState) =>
+  hasTrait(state, 'finish') &&
+  state.opponent.health <= state.opponent.most * WEAPON_TRAITS.finish.under;
+
+/** What the weapon will do in the hero's next attack, the most useful first */
+export const attackSigns = (state: DuelState): WeaponSign[] => [
+  ...(isFinishing(state) ? (['finish'] as const) : []),
+  ...(state.opponent.protected && goesThrough(state) ? (['through-guard'] as const) : []),
+];
+
+/** What fills the hero's bar: his Vitesse, and the weight of his weapon */
+export const heroSpeed = (state: DuelState) =>
+  state.setup.stats.speed * (hasTrait(state, 'slow') ? WEAPON_TRAITS.slow.speed : 1);
+
 const hasHabit = ({ setup }: DuelState, habit: HabitId) => setup.opponent.habit === habit;
 
 /** Past the middle of the duel, with the right habit */
@@ -234,7 +261,7 @@ export function opponentSpeed(state: DuelState): number {
 export function secondsLeft(state: DuelState): Record<Side, number> {
   const speed = opponentSpeed(state);
   return {
-    hero: (1 - state.hero.energy) * fillSeconds(state.setup.stats.speed),
+    hero: (1 - state.hero.energy) * fillSeconds(heroSpeed(state)),
     opponent:
       speed > 0 ? (1 - state.opponent.energy) * fillSeconds(speed) : Number.POSITIVE_INFINITY,
   };
@@ -253,7 +280,7 @@ export function advance(state: DuelState, seconds: number): DuelState {
     speed > 0 ? Math.min(1, energy + seconds / fillSeconds(speed)) : energy;
   return {
     ...state,
-    hero: { ...state.hero, energy: fill(state.hero.energy, state.setup.stats.speed) },
+    hero: { ...state.hero, energy: fill(state.hero.energy, heroSpeed(state)) },
     opponent: {
       ...state.opponent,
       energy: fill(state.opponent.energy, opponentSpeed(state)),
@@ -280,14 +307,13 @@ export const trickMultiplier = (state: DuelState, share = 1) =>
 export function attackDamage(state: DuelState): number {
   const { hero, opponent, setup } = state;
   // A trick gets through a guard, but its bonus is lost
-  const guarded = hero.trick > 0 ? 1 : GUARDED_DAMAGE;
+  const guarded = hero.trick > 0 || goesThrough(state) ? 1 : GUARDED_DAMAGE;
   const wine = hero.wine ? WINE.attack : 1;
-  const multiplier = (opponent.protected ? guarded : trickMultiplier(state, hero.trick)) * wine;
-  const usual = blow(state, setup.stats.strength, opponent.defense, multiplier);
-  const last =
-    hero.itemEffects.includes('last-stroke') && opponent.health <= opponent.most * LAST_STROKE;
+  const light = hasTrait(state, 'light') ? WEAPON_TRAITS.light.blow : 1;
+  const trick = opponent.protected ? guarded : trickMultiplier(state, hero.trick);
+  const usual = blow(state, setup.stats.strength, opponent.defense, trick * wine * light);
   // Enough whatever the luck
-  return last ? Math.max(usual, (opponent.health + 1) / (1 - LUCK)) : usual;
+  return isFinishing(state) ? Math.max(usual, (opponent.health + 1) / (1 - LUCK)) : usual;
 }
 
 /** What the ability does, by its Divin: the share of the last blow sent back, or of the energy given back by a dodge */
@@ -380,7 +406,7 @@ function hitOpponent(
   kind: BlowKind,
   damage: number,
   { softened = false, broke = false } = {},
-  more: { technique?: TechniqueId; failed?: true } = {},
+  more: { technique?: TechniqueId; failed?: true; signs?: WeaponSign[] } = {},
 ): Step {
   const health = Math.max(0, state.opponent.health - damage);
   const events: DuelEvent[] = [
@@ -403,6 +429,7 @@ function hitHero(before: DuelState, kind: BlowKind, multiplier: number): Step {
   const { hero } = state;
   const health = Math.max(0, hero.health - damage);
   const pushed = pushedBack(state, kind);
+  const answers = kind === 'big' && hero.protected && hero.itemEffects.includes('mirror-guard');
   const events: DuelEvent[] = [
     {
       type: 'blow',
@@ -422,6 +449,11 @@ function hitHero(before: DuelState, kind: BlowKind, multiplier: number): Step {
       trick: hero.trick === 1 && !hero.protected && !hero.steady ? HURT_TRICK_SHARE : hero.trick,
       lastBlow: damage,
       lastLoss: hero.health - health,
+      // The first big blow under a guard, with the right item: the hero answers at once
+      ...(answers && {
+        energy: 1,
+        itemEffects: hero.itemEffects.filter((effect) => effect !== 'mirror-guard'),
+      }),
     },
   };
   if (health > 0) return [next, events];
@@ -483,7 +515,8 @@ export function heroAct(before: DuelState, action: HeroAction): Step {
 
   if (action === 'attack') {
     const { trick } = hero;
-    const guarded = state.opponent.protected && trick === 0;
+    const guarded = state.opponent.protected && trick === 0 && !goesThrough(before);
+    const signs = attackSigns(before);
     const [damage, drawn] = lucky(state, attackDamage(before));
     const breaks = breaksCharge(before);
     const itemEffects = hero.itemEffects.filter((effect) => !breaks || effect !== 'charge-breaker');
@@ -503,7 +536,14 @@ export function heroAct(before: DuelState, action: HeroAction): Step {
         : drawn.opponent,
     };
     const kind = trick > 0 && !state.opponent.protected ? 'tricked' : 'attack';
-    return then(hitOpponent(after, kind, damage, { softened: guarded, broke: breaks }), (next) =>
+    const hit = hitOpponent(
+      after,
+      kind,
+      damage,
+      { softened: guarded, broke: breaks },
+      { ...(signs.length > 0 && { signs }) },
+    );
+    return then(hit, (next) =>
       guarded && hasHabit(state, 'thorny-guard')
         ? hitHero(next, 'answer', HABITS['thorny-guard'].multiplier[state.setup.difficulty])
         : [next, []],

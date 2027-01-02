@@ -309,27 +309,23 @@
   }
 }
 
-/* Three items or four, then two consumables, smaller and a little apart */
+/* The weapon, three items or four, then two consumables. Seven at most, in one row on a phone */
 .slots {
   position: relative;
   z-index: 1;
   display: flex;
   justify-content: space-between;
-  --tile: 3.9rem;
-  gap: 0.5rem;
+  --tile: 3.5rem;
+  gap: 0.35rem;
   margin: 1rem 0 0;
   padding: 0 1.1rem;
   list-style: none;
 }
 .slots > li {
-  flex: 0 1 4.1rem;
+  flex: 1 1 0;
 }
 .slots > .aid-slot {
-  --tile: 3.4rem;
-  flex-basis: 3.9rem;
-}
-.slots > :not(.aid-slot) + .aid-slot {
-  margin-left: auto;
+  --tile: 3.1rem;
 }
 .gear {
   display: grid;
@@ -340,11 +336,12 @@
   padding: 0;
   border: 0;
   background: none;
-  font-size: min(1rem, 3.9vw);
+  font-size: min(0.92rem, 3.55vw);
   line-height: 1.1;
   text-align: center;
 }
 .tile {
+  position: relative;
   display: grid;
   place-items: center;
   width: min(100%, var(--tile));
@@ -361,6 +358,13 @@
   width: 1.45rem;
   height: 1.45rem;
   color: inherit;
+}
+/* Weapons won since the list was last opened */
+.tile .new {
+  position: absolute;
+  bottom: -0.5rem;
+  left: 50%;
+  translate: -50% 0;
 }
 .gear-words {
   display: grid;
@@ -394,6 +398,9 @@
   font-weight: 600;
   color: var(--rarity);
 }
+.gear-words .traits {
+  flex-wrap: nowrap;
+}
 .gear:is(.locked, .none) {
   color: #aaa29b;
 }
@@ -424,6 +431,20 @@
     clip-path: inset(50%);
   }
   .setup .long {
+    display: none;
+  }
+  /* Over the edge of the tile, clear of the one beside it */
+  .tile .new {
+    inset: -0.7rem auto auto -0.5rem;
+    padding: 0 0.4rem;
+    font-size: 0.85rem;
+    translate: none;
+  }
+  /* Under its tile, the icons are enough: the list says their names */
+  .gear .traits {
+    gap: 0.35rem;
+  }
+  .gear .traits span {
     display: none;
   }
   /* Four items and two consumables: the names go, never what they add */
@@ -632,10 +653,10 @@
     margin-top: 0.7rem;
   }
   .slots {
-    --tile: 3.3rem;
+    --tile: 3.1rem;
   }
   .slots > .aid-slot {
-    --tile: 2.9rem;
+    --tile: 2.8rem;
   }
   .setup-mine {
     margin-block: 0.5rem 0.35rem;
@@ -802,26 +823,18 @@
 
   /* One under the other, then the consumables in one row */
   .slots {
-    --tile: calc(10.4 * var(--u));
+    --tile: calc(9.6 * var(--u));
     grid-area: gear;
     align-self: start;
     display: grid;
     grid-template-columns: repeat(2, auto) 1fr;
-    gap: calc(1.8 * var(--u)) calc(1.4 * var(--u));
-    margin-top: calc(7.8 * var(--u));
+    gap: calc(1.3 * var(--u)) calc(1.4 * var(--u));
+    margin-top: calc(2.4 * var(--u));
     padding: 0;
     font-size: calc(2.2 * var(--t));
   }
-  .slots.many {
-    --tile: calc(9.2 * var(--u));
-    row-gap: calc(1.4 * var(--u));
-    margin-top: calc(3.6 * var(--u));
-  }
   .slots > :not(.aid-slot) {
     grid-column: 1 / -1;
-  }
-  .slots > :not(.aid-slot) + .aid-slot {
-    margin-left: 0;
   }
   .gear {
     grid-template-columns: var(--tile) 1fr;
@@ -835,6 +848,18 @@
   .gear-words {
     justify-items: start;
     white-space: normal;
+  }
+  .gear-words .traits {
+    display: grid;
+    gap: 0;
+  }
+  /* Larger words take the room between the tiles */
+  [data-text="large"] .slots {
+    row-gap: calc(0.7 * var(--u));
+    line-height: 1.1;
+  }
+  [data-text="large"] .slots .gear {
+    line-height: 1.1;
   }
   .gear-words .icon {
     width: 0.9em;
@@ -855,7 +880,7 @@
     line-height: 1.1;
   }
   .slots > .aid-slot {
-    --tile: calc(7.6 * var(--u));
+    --tile: calc(7.2 * var(--u));
   }
 
   .setup-low {

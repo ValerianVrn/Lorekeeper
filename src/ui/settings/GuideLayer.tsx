@@ -1,8 +1,8 @@
 import type { ComponentChildren } from 'preact';
 import { useState } from 'preact/hooks';
-import { Icon, OBJECTS, PauseIcon, StarGem } from '../../art/icons.tsx';
+import { Icon, OBJECTS, type ObjectId, PauseIcon, StarGem } from '../../art/icons.tsx';
 import { greece, ui } from '../../content.ts';
-import { openConstellations, worldOf } from '../../game.ts';
+import { openConstellations, ownedWeapons, worldOf } from '../../game.ts';
 import { RARITIES } from '../../rules/constants.ts';
 import { useGame } from '../game.tsx';
 import { Laurels } from '../Laurels.tsx';
@@ -19,6 +19,7 @@ export function GuideLayer({ tab: first, onClose }: { tab: GuideTab; onClose: ()
   const { save } = useGame();
   const { items, techniques } = worldOf(save, greece);
   const open = openConstellations(save, greece);
+  const weapons = ownedWeapons(save, greece);
   return (
     <Layer title={ui('guide.title')} onClose={onClose}>
       <nav class="tabs">
@@ -36,6 +37,11 @@ export function GuideLayer({ tab: first, onClose }: { tab: GuideTab; onClose: ()
       <dl class="talk guide">
         {GUIDE[tab].map((entry) => {
           const item = entry.object && greece.items[entry.object];
+          const { trait } = entry;
+          if (trait && !weapons.some((id) => greece.weapons[id]?.traits.includes(trait)))
+            return null;
+          // Nor a weapon not won yet
+          if (greece.weapons[entry.id] && !weapons.includes(entry.id)) return null;
           // An item not won yet stays a surprise
           if (item && !items.includes(entry.id)) return null;
           if (entry.technique && !techniques.learned.some((id) => id === entry.id)) return null;
@@ -58,12 +64,24 @@ export function GuideLayer({ tab: first, onClose }: { tab: GuideTab; onClose: ()
   );
 }
 
-function words(tab: GuideTab, { id, object, hero, technique, ability }: Entry): [string, string] {
+function words(
+  tab: GuideTab,
+  { id, object, hero, technique, ability, trait }: Entry,
+): [string, string] {
   if (ability) return [abilityText(ability, 'ability'), abilityText(ability, 'effect')];
+  if (trait) return [greece.text(`traits.${id}.name`), greece.text(`traits.${id}.guide`)];
   if (technique)
     return [greece.text(`techniques.${id}.name`), greece.text(`techniques.${id}.effect`)];
   if (hero)
     return [`${greece.text(`heroes.${id}.name`)} : ${greece.text(`heroes.${id}.ability`)}`, ''];
+  const { traits } = greece.weapons[id] ?? {};
+  if (traits)
+    return [
+      greece.text(`weapons.${id}.name`),
+      traits.length > 0
+        ? traits.map((each) => greece.text(`traits.${each}.name`)).join(', ')
+        : ui('weapons.title'),
+    ];
   if (object && greece.items[object]) {
     const { stat = 'health', effect } = greece.items[object] ?? {};
     const does = effect ? ui(`setup.item-effect.${effect}`) : ui(`stats.${stat}`);
@@ -76,6 +94,7 @@ function words(tab: GuideTab, { id, object, hero, technique, ability }: Entry): 
 const SHAPES: Record<NonNullable<Entry['shape']>, () => ComponentChildren> = {
   star: () => <StarGem />,
   constellation: () => <LittleConstellation of={greece.constellations[0]} />,
+  weapon: () => OBJECTS[Object.keys(greece.weapons)[0] as ObjectId](),
   power: () => <i class="sample power-sample" />,
   health: () => (
     <span class="life-sample">

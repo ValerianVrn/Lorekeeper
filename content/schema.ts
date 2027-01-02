@@ -20,6 +20,8 @@ import {
   type Style,
   TECHNIQUES,
   type TechniqueId,
+  WEAPON_TRAITS,
+  type WeaponTrait,
 } from '../src/rules/constants.ts';
 
 const id = z.string().regex(/^[a-z][a-z0-9]*(-[a-z0-9]+)*$/);
@@ -242,6 +244,19 @@ export const itemsSchema = z.record(
       message: 'Rare and unique items have an effect, common ones do not',
     }),
 );
+/** In the order the game shows them: the first one is there from the start */
+export const weaponsSchema = z
+  .record(
+    id,
+    z.strictObject({
+      /** Finishing it for the first time wins the weapon */
+      tale: id.optional(),
+      traits: z.array(keysOf<WeaponTrait>(WEAPON_TRAITS)).max(2),
+    }),
+  )
+  .refine((weapons) => Object.values(weapons).every(({ tale }, index) => !tale === (index === 0)), {
+    message: 'Only the first weapon is there from the start',
+  });
 export const aidsSchema = z.record(
   id,
   z.strictObject({
@@ -320,4 +335,5 @@ export type Cycles = z.infer<typeof cyclesSchema>;
 export type Cycle = Cycles[number];
 export type Constellations = z.infer<typeof constellationsSchema>;
 export type Constellation = Constellations[number];
+export type Weapons = z.infer<typeof weaponsSchema>;
 export type Aids = z.infer<typeof aidsSchema>;

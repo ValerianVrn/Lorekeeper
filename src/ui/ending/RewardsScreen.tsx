@@ -17,6 +17,7 @@ import { LittleConstellation } from '../stars/Little.tsx';
 import '../stars/stars.css';
 import { NewTechnique } from '../techniques/NewTechnique.tsx';
 import { isCalm, useTitleFocus } from '../use.ts';
+import { NewWeapon } from '../weapons/NewWeapon.tsx';
 import { Clues } from './Clues.tsx';
 import { Gifts, mustChoose, roomLeft, SeveralGifts } from './Gifts.tsx';
 import './rewards.css';
@@ -75,6 +76,7 @@ export function RewardsScreen({ episode, rewards, onContinue }: Props) {
     stats,
     stars,
     constellation,
+    weapon,
     item,
     lethe,
     opened,
@@ -195,6 +197,7 @@ export function RewardsScreen({ episode, rewards, onContinue }: Props) {
       <h1 ref={title} tabIndex={-1}>
         {episode.text('title')}
       </h1>
+      {weapon && <NewWeapon id={weapon} />}
 
       <div class="level">
         <span key={level} class={level > before.level ? 'medal rung' : 'medal'}>
