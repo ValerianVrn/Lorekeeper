@@ -1,6 +1,11 @@
 // What « Comment jouer » explains. A test checks that every icon of the game is here.
 import type { IconName, ObjectId } from '../../art/icons.tsx';
-import { type ConstellationAbility, TECHNIQUE_IDS } from '../../rules/constants.ts';
+import {
+  type ConstellationAbility,
+  TECHNIQUE_IDS,
+  WEAPON_TRAITS,
+  type WeaponTrait,
+} from '../../rules/constants.ts';
 
 export const GUIDE_TABS = ['stats', 'duel', 'symbols'] as const;
 export type GuideTab = (typeof GUIDE_TABS)[number];
@@ -17,10 +22,13 @@ export interface Entry {
   ability?: ConstellationAbility;
   /** Hidden until it is learned */
   technique?: true;
+  /** Hidden until a weapon that has it is owned */
+  trait?: WeaponTrait;
   shape?:
     | 'star'
     | 'constellation'
     | 'power'
+    | 'weapon'
     | 'health'
     | 'energy'
     | 'words'
@@ -46,7 +54,8 @@ export const GUIDE: Record<GuideTab, Entry[]> = {
   duel: [
     { id: 'life', shape: 'health' },
     { id: 'energy', shape: 'energy' },
-    { id: 'attack', icon: 'strength' },
+    { id: 'attack', shape: 'weapon' },
+    ...(Object.keys(WEAPON_TRAITS) as WeaponTrait[]).map((id) => ({ id, icon: id, trait: id })),
     { id: 'steps', icon: 'steps' },
     { id: 'trick', icon: 'cunning' },
     { id: 'protect', icon: 'defense' },
@@ -73,6 +82,9 @@ export const GUIDE: Record<GuideTab, Entry[]> = {
     { id: 'flask', icon: 'flask' },
     { id: 'lock', icon: 'lock' },
     { id: 'rarities', shape: 'rarities' },
+    { id: 'aegeus-sword', object: 'aegeus-sword' },
+    { id: 'periphetes-club', object: 'periphetes-club' },
+    { id: 'adamant-harpe', object: 'adamant-harpe' },
     { id: 'ambrosia', object: 'ambrosia' },
     { id: 'maron-wine', object: 'maron-wine' },
     { id: 'moly', object: 'moly' },
@@ -80,11 +92,11 @@ export const GUIDE: Record<GuideTab, Entry[]> = {
     { id: 'ariadne-crown', object: 'ariadne-crown' },
     { id: 'keraton-horn', object: 'keraton-horn' },
     { id: 'turtle-shell', object: 'turtle-shell' },
-    { id: 'aegeus-sword', object: 'aegeus-sword' },
-    { id: 'periphetes-club', object: 'periphetes-club' },
+    { id: 'sciron-basin', object: 'sciron-basin' },
+    { id: 'sinis-pine', object: 'sinis-pine' },
     { id: 'kibisis', object: 'kibisis' },
     { id: 'hades-cap', object: 'hades-cap' },
-    { id: 'adamant-harpe', object: 'adamant-harpe' },
+    { id: 'mirror-shield', object: 'mirror-shield' },
     { id: 'orpheus-lyre', object: 'orpheus-lyre' },
     { id: 'add', icon: 'add' },
     { id: 'pause', shape: 'pause' },

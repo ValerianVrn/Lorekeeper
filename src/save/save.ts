@@ -1,20 +1,13 @@
-// The player's progress: one versioned document. A change of format raises VERSION, adds a step in
-// `migrate` and an example of the old format in tests/save (spec.md, section 5).
+// The player's progress: one versioned document. A change of format raises VERSION. From the first release
+// on, it will also have to read the older ones (spec.md, section 5).
 import type { Preparation } from '../battle.ts';
-import {
-  DIFFICULTIES,
-  type Difficulty,
-  type Stats,
-  TECHNIQUES_PER_DUEL,
-  type TechniqueId,
-} from '../rules/constants.ts';
+import type { Difficulty, TechniqueId } from '../rules/constants.ts';
 import type { Progress, StoryProgress, Wins } from '../rules/progress.ts';
 import type { Lit } from '../rules/stars.ts';
-import { recommendedLevel } from '../rules/stats.ts';
 import type { Run } from '../run.ts';
 import type { Lesson } from '../ui/duel/lessons.ts';
 
-export const VERSION = 7;
+export const VERSION = 8;
 
 export const TEXT_SIZES = ['small', 'normal', 'large'] as const;
 export type TextSize = (typeof TEXT_SIZES)[number];
@@ -64,6 +57,10 @@ export interface World extends Progress {
   /** The map has been opened once */
   mapSeen: boolean;
   techniques: Techniques;
+  /** The weapon carried last, by any of its heroes. Missing before the first choice */
+  weapon?: string;
+  /** Weapons won since the list was last opened */
+  newWeapons: string[];
   items: string[];
   consumables: Record<string, number>;
   /** Consumables won and not chosen yet */
@@ -101,6 +98,7 @@ export const newWorld = (): World => ({
   lethe: 0,
   mapSeen: false,
   techniques: { learned: [], taken: [], tried: {}, met: [] },
+  newWeapons: [],
   items: [],
   consumables: {},
   gifts: 0,
@@ -120,177 +118,16 @@ export const newSave = (): Save => ({
   runs: {},
 });
 
-/** Reads any older format. Throws when the text is not a save this game can read */
+/**
+ * Throws when the text is not a save this game can read. Until the first release, only the author plays:
+ * an older format is set aside like one that is broken, and the game starts again
+ */
 export function parseSave(text: string): Save {
   const found: unknown = JSON.parse(text);
   if (typeof found !== 'object' || found === null) throw new Error('Not a save');
-  return check(migrate(found as { version?: unknown }));
-}
-
-/** Brings an older format up to date, one version at a time */
-function migrate(found: { version?: unknown; settings?: unknown }): Partial<Save> {
-  let save = found;
-  // 2: the game is silent until the audio lot, and no longer has a sound setting
-  if (save.version === 1) {
-    const { sound: _, ...settings } = (save.settings ?? {}) as Record<string, unknown>;
-    save = { ...save, version: 2, ...(save.settings !== undefined && { settings }) };
-  }
-  // 3: story episodes, finished without a difficulty
-  if (save.version === 2) save = { ...save, version: 3, stories: {} } as typeof save;
-  if (save.version === 3) save = withLevels(save as Record<string, unknown>);
-  if (save.version === 4) save = withTechniques(save as Record<string, unknown>);
-  if (save.version === 5) save = withWorlds(save as unknown as Version5);
-  if (save.version === 6) save = withRealFigures(save as Partial<Save> & { version: 6 });
-  if (save.version !== VERSION) throw new Error(`Unknown version: ${String(save.version)}`);
-  return save as Partial<Save>;
-}
-
-/** Tales had a fixed level before version 4 */
-const OLD_LEVELS: Record<string, number> = {
-  'road-to-athens': 1,
-  'theseus-minotaur': 3,
-  medusa: 4,
-};
-
-/** 4: what was won, or left in the middle, keeps the level it had */
-function withLevels(save: Record<string, unknown>) {
-  const { wins = {}, runs = {} } = save as Partial<Pick<Save, 'wins' | 'runs'>>;
-  const levelOf = (episode: string, difficulty: Difficulty) =>
-    recommendedLevel(OLD_LEVELS[episode] ?? 1, difficulty);
-  return {
-    ...save,
-    version: 4,
-    levels: Object.fromEntries(
-      Object.entries(wins).map(([episode, won]) => [
-        episode,
-        Object.fromEntries(
-          DIFFICULTIES.filter((difficulty) => won[difficulty]).map((difficulty) => [
-            difficulty,
-            levelOf(episode, difficulty),
-          ]),
-        ),
-      ]),
-    ),
-    runs: Object.fromEntries(
-      Object.entries(runs).map(([episode, run]) => [
-        episode,
-        run.preparation ? { ...run, level: levelOf(episode, run.preparation.difficulty) } : run,
-      ]),
-    ),
-  };
-}
-
-/** What version 5 gives for each tale, and the steps that come after it was learned, as they were then */
-const TAUGHT: { id: TechniqueId; episode: string; after: string[] }[] = [
-  {
-    id: 'kick',
-    episode: 'road-to-athens',
-    after: [
-      ...['eleusis', 'out-of-breath', 'off-the-ground', 'host', 'unmasked', 'awake'],
-      ...['duel-procrustes', 'river', 'banquet', 'end'],
-    ],
-  },
-  {
-    id: 'hold',
-    episode: 'road-to-athens',
-    after: ['host', 'unmasked', 'awake', 'duel-procrustes', 'river', 'banquet', 'end'],
-  },
-  { id: 'hammer', episode: 'road-to-athens', after: ['river', 'banquet', 'end'] },
-  {
-    id: 'charge',
-    episode: 'theseus-minotaur',
-    after: [
-      ...['way-out', 'flight', 'hulls', 'captives', 'duel-deucalion', 'naxos', 'delos', 'end'],
-    ],
-  },
-  { id: 'gaze', episode: 'medusa', after: ['winged-horse', 'lament', 'end'] },
-  { id: 'song', episode: 'orpheus', after: [] },
-];
-
-/** 5: techniques, from the tales finished and from those left in the middle */
-function withTechniques(save: Record<string, unknown>) {
-  const { wins = {}, stories = {}, runs = {} } = save as Partial<Save>;
-  const learned = TAUGHT.filter(
-    ({ episode, after }) =>
-      Object.values(wins[episode] ?? {}).some((count) => count > 0) ||
-      (stories[episode]?.finished ?? 0) > 0 ||
-      after.includes(runs[episode]?.run.step ?? ''),
-  ).map(({ id }) => id);
-  const taken = learned.slice(0, TECHNIQUES_PER_DUEL);
-  return { ...save, version: 5, techniques: { learned, taken, tried: {}, met: [] } };
-}
-
-/** One level and one set of things for every mythology, and points in place of stars */
-interface Version5 extends Omit<Save, 'version' | 'worlds' | 'outfits' | 'runs'> {
-  version: 5;
-  level: number;
-  xp: number;
-  techniques: Techniques;
-  items: string[];
-  consumables: Record<string, number>;
-  gifts: number;
-  outfits: Record<string, Outfit & { points?: unknown }>;
-  runs: Record<
-    string,
-    Omit<SavedRun, 'preparation'> & {
-      preparation?: Omit<Preparation, 'stats' | 'abilities'> & { points?: Partial<Stats> };
-    }
-  >;
-}
-
-/** What both heroes had before version 6, for a level and the points placed */
-function oldStats(level: number, points: Partial<Stats> = {}): Stats {
-  const base = 135 + 15 * level;
-  const stat = (share: number, placed = 0, worth = 5) =>
-    Math.round((share * base) / 5) * 5 + worth * placed;
-  return {
-    health: stat(1, points.health),
-    strength: stat(1, points.strength),
-    defense: stat(1, points.defense),
-    cunning: stat(1.35, points.cunning, 10),
-    divine: stat(0.65, points.divine, 8),
-    speed: 150 + 2 * (points.speed ?? 0),
-  };
-}
-
-/** 6: what belonged to the player belongs to Greece. Points are forgotten, and stars wait for each level */
-function withWorlds(save: Version5) {
-  const { level, xp, techniques, items, consumables, gifts, ...others } = save;
-  const { outfits = {}, runs = {}, wins = {} } = others;
-  const greek = {
-    ...{ level, xp, stars: {}, mapSeen: false, techniques, items, consumables, gifts },
-    lethe: Object.values(wins).filter(({ hard }) => hard).length,
-  };
-  return {
-    ...others,
-    version: 6,
-    worlds: { greek },
-    outfits: Object.fromEntries(
-      Object.entries(outfits).map(([hero, { points: _, ...outfit }]) => [hero, outfit]),
-    ),
-    // A run that was left keeps the strength it began with
-    runs: Object.fromEntries(
-      Object.entries(runs).map(([episode, { preparation, ...run }]) => {
-        if (!preparation) return [episode, run];
-        const { points, ...kept } = preparation;
-        const stats = oldStats(preparation.level, points);
-        return [episode, { ...run, preparation: { ...kept, stats, abilities: [] } }];
-      }),
-    ),
-  };
-}
-
-/**
- * 7: the constellations of Greece have the stars of the real ones, and a place no longer means the same
- * star. Those that were lit wait to be lit again. An unfinished run keeps the strength it began with
- */
-function withRealFigures(save: Omit<Partial<Save>, 'version'>) {
-  const { greek, ...others } = save.worlds ?? {};
-  return {
-    ...save,
-    version: VERSION,
-    ...(save.worlds && { worlds: { ...others, ...(greek && { greek: { ...greek, stars: {} } }) } }),
-  };
+  const { version } = found as { version?: unknown };
+  if (version !== VERSION) throw new Error(`Another version: ${String(version)}`);
+  return check(found as Partial<Save>);
 }
 
 const kind = (value: unknown) =>

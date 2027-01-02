@@ -70,8 +70,10 @@ The three styles are the ones of *Le Minotaure*, in another order and with other
 | Difficulty | Item | Effect | Works for | Link with the myth |
 |---|---|---|---|---|
 | Easy, common | Carapace de la tortue | Défense | Every Greek episode | The huge turtle under Sciron's rocks (*Epitome* 1.2) |
-| Medium, rare | Épée d'Égée | Ruse; the ability is ready again at once after its first use | Thésée | The token under the rock, drawn at the banquet to be recognised: a ruse (Plutarch 12) |
-| Hard, unique | Massue de Périphétès | Force; the first attack on an opponent who prepares a big blow breaks it | Thésée | "In his own hands it was invincible" (Plutarch 8) |
+| Medium, rare | Bassine de Sciron | Ruse; the ability is ready again at once after its first use | Every Greek episode | He had strangers wash his feet, then kicked them into the sea, and Thésée did the same to him (Plutarch 10) |
+| Hard, unique | Pin de Sinis | Force; the first attack on an opponent who prepares a big blow breaks it | Every Greek episode | The pine bent to the ground, which throws a man when it is let go (Plutarch 8, Pausanias 2.1.4) |
+
+Finishing the tale for the first time gives a weapon, the Massue de Périphétès: "in his own hands it was invincible" (Plutarch 8). The Épée d'Égée, found under the rock, is there from the start.
 
 The other items of Greece give Vitesse, Divin and Force: these three add Défense and Ruse, and none repeats an effect. The two effects are new in the rules. Stat values are set with automated duels. That Thésée carries a shell is a game reward, never told in the story.
 

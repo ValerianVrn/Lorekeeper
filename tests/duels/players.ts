@@ -10,6 +10,7 @@ import {
   type DuelSetup,
   type DuelState,
   fails,
+  goesThrough,
   type HeroAction,
   heroAct,
   nextTurn,
@@ -104,6 +105,11 @@ function withoutTechniques(state: DuelState): HeroAction {
   // A trick pays when no blow is about to spoil it, or when a guard would soften an attack anyway
   const safe =
     !comesFirst || hero.dodging || hero.swiftGuard || hero.itemEffects.includes('steady-trick');
+  // A weapon that goes through guards strikes at once those who take theirs by chance, and would waste a
+  // trick. Who reads tricks takes it instead of a blow: a trick costs nothing there
+  const { attack: strikes, prepare, habit } = state.setup.opponent;
+  if (goesThrough(state) && strikes + prepare < 1 && habit !== 'reads-tricks')
+    return !comesFirst && !opponent.protected ? 'trick' : 'attack';
   const worthIt = safe || opponent.protected || trickMultiplier(state) > 2.3;
   return worthIt ? 'trick' : 'attack';
 }

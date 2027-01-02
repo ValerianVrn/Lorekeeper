@@ -1,4 +1,5 @@
 import type { Page } from '@playwright/test';
+import { newSave, newWorld } from '../../src/save/save.ts';
 import { expect, expectGoodScreen, play, test, toTales } from './helpers.ts';
 
 const TALE = 'Orphée aux Enfers';
@@ -20,27 +21,19 @@ interface Left {
   used?: readonly Clue[];
   /** Parts of the save that differ from a new player's */
   save?: object;
+  /** And of what they have in Greece */
+  greek?: object;
 }
 
 /** Someone who left the tale there */
-async function resume(page: Page, { step, used = [], save = {} }: Left) {
+async function resume(page: Page, { step, used = [], save = {}, greek = {} }: Left) {
   const answers = CLUES.map((scene) => ({
     scene,
     choice: CHOICES[scene][used.includes(scene) ? 0 : 1],
   }));
   const kept = {
-    version: 3,
-    level: 1,
-    xp: 0,
-    outfits: {},
-    items: [],
-    consumables: {},
-    gifts: 0,
-    cards: [],
-    wins: {},
-    stories: {},
-    read: {},
-    lessons: [],
+    ...newSave(),
+    worlds: { greek: { ...newWorld(), ...greek } },
     settings: { calm: false, text: 'normal', sensitive: true },
     runs: { orpheus: { run: { step, answers, settled: 0, defeats: 0 } } },
     ...save,
@@ -258,7 +251,7 @@ test('played again without anything new, nothing is won, and nothing is asked', 
 
 test('with room for a single consumable, the others wait in the collection', async ({ page }) => {
   const consumables = { ambrosia: 5, 'maron-wine': 5, moly: 4 };
-  await finish(page, { used: CLUES, save: { consumables } });
+  await finish(page, { used: CLUES, greek: { consumables } });
   await expect(page.getByRole('heading', { name: 'Un consommable au choix' })).toBeVisible();
   await expect(page.locator('.kept')).toContainText('2 consommables sont gardés');
   await expect(page.locator('.gift').first()).toBeDisabled();
@@ -271,7 +264,7 @@ test('with room for a single consumable, the others wait in the collection', asy
 
 test('with full reserves, everything is kept for later', async ({ page }) => {
   const consumables = { ambrosia: 5, 'maron-wine': 5, moly: 5 };
-  await finish(page, { used: ['torch', 'cape'], save: { consumables } });
+  await finish(page, { used: ['torch', 'cape'], greek: { consumables } });
   await expect(page.getByRole('heading', { name: 'Réserves pleines' })).toBeVisible();
   await expect(page.locator('.kept')).toContainText('2 consommables sont gardés');
   await expectGoodScreen(page);

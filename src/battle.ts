@@ -31,7 +31,7 @@ const pick = <Entry>(table: Record<string, Entry>, id: string): Entry => {
 };
 
 export function duelSetup(
-  mythology: Pick<Mythology, 'heroes' | 'opponents' | 'items' | 'aids'>,
+  mythology: Pick<Mythology, 'heroes' | 'opponents' | 'items' | 'weapons' | 'aids'>,
   episode: Pick<LoadedBattle, 'hero'>,
   duel: Duel,
   preparation: Preparation,
@@ -42,12 +42,16 @@ export function duelSetup(
     effects?: readonly DuelEffect[];
     defeats?: number;
     techniques?: readonly TechniqueId[];
+    /** Id of the one carried. The first of the mythology when left out */
+    weapon?: string;
   },
 ): DuelSetup {
   const { level, difficulty, stats, items, consumables } = preparation;
   const hero = pick(mythology.heroes, episode.hero);
   const opponent = pick(mythology.opponents, duel.opponent);
   const worn = items.map((id) => pick(mythology.items, id));
+  const [first = ''] = Object.keys(mythology.weapons);
+  const { traits } = pick(mythology.weapons, extra.weapon ?? first);
   const retry = Math.min(RETRY_HEALTH.most, RETRY_HEALTH.perDefeat * (extra.defeats ?? 0));
   return {
     stats: wear(stats, level, worn),
@@ -62,6 +66,7 @@ export function duelSetup(
     effects: extra.effects ?? [],
     techniques: extra.techniques ?? [],
     itemEffects: worn.flatMap(({ effect }) => (effect ? [effect] : [])),
+    weapon: { traits },
     aids: [...consumables, ...duel.aids].map((id) => ({
       id,
       effect: pick(mythology.aids, id).effect,

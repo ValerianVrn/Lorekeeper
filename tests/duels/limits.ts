@@ -35,6 +35,8 @@ export const TRIPLES: readonly (readonly TechniqueId[])[] = PAIRS.flatMap((pair)
 );
 /** The most a careful player may win in Hard, with the abilities of his constellations */
 export const MOST_WITH_ABILITIES = 95;
+/** The most between two weapons without improvement, in points, on average over the paths of a duel in Hard */
+export const WEAPON_SPREAD = 10;
 /** The first tale level where a duel is met with an ability: another tale has opened its constellation */
 export const abilityLevel = ({ episodesBefore }: Battle, finished: number) =>
   taleLevel(Math.max(episodesBefore, finished));

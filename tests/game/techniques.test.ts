@@ -79,6 +79,7 @@ test('a lent player knows the techniques of the tales they won', () => {
   const techniques = (level: number) =>
     trialFrom(`?niveau=${level}`)?.save.worlds.greek?.techniques;
   expect(techniques(1)?.learned).toEqual([]);
-  expect(techniques(9)?.learned).toEqual(['kick', 'hold', 'hammer', 'charge', 'gaze']);
+  expect(techniques(9)?.learned).toEqual(['kick', 'hold', 'hammer', 'charge']);
+  expect(techniques(12)?.learned).toEqual(['kick', 'hold', 'hammer', 'charge', 'gaze']);
   expect(techniques(9)?.taken).toEqual(['kick', 'hold']);
 });

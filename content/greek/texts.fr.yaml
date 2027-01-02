@@ -150,12 +150,22 @@ items:
   ariadne-crown: { name: Couronne d’Ariane, short: Couronne }
   keraton-horn: { name: Corne du Kératon, short: Corne }
   turtle-shell: { name: Carapace de la tortue, short: Carapace }
-  aegeus-sword: { name: Épée d’Égée, short: Épée }
+  sciron-basin: { name: Bassine de Sciron, short: Bassine }
+  sinis-pine: { name: Pin de Sinis, short: Pin }
   kibisis: { name: La kibisis, short: Kibisis }
   hades-cap: { name: Casque d’Hadès, short: Casque }
-  adamant-harpe: { name: Harpè d’adamant, short: Harpè }
+  mirror-shield: { name: Bouclier-miroir, short: Bouclier }
   orpheus-lyre: { name: Lyre d’Orphée, short: Lyre }
+weapons:
+  aegeus-sword: { name: Épée d’Égée, short: Épée }
   periphetes-club: { name: Massue de Périphétès, short: Massue }
+  adamant-harpe: { name: Harpè d’adamant, short: Harpè }
+# What a weapon does as long as it is carried. `guide` is for « Comment jouer »
+traits:
+  through-guard: { name: Traverse la garde, guide: Une garde n’arrête pas l’attaque }
+  slow: { name: Lente, guide: Le tour du héros revient un peu moins vite }
+  finish: { name: Achève, guide: Une attaque suffit contre un adversaire presque vaincu }
+  light: { name: Coups légers, guide: Les attaques font un peu moins de dégâts }
 # Moves learned from the tales. `short` is the tile of a duel, `used` is said to the hero
 techniques:
   kick: { name: Ruade, short: Ruade, effect: Vide sa barre, used: Ton pied frappe en plein élan. }
@@ -203,8 +213,8 @@ aids:
     effect: Annule le grand coup préparé
     used: "Le moly brise son élan."
   bronze-mirror:
-    name: Bouclier-miroir
-    short: Miroir
+    name: Reflet de bronze
+    short: Reflet
     effect: Renvoie son regard avant qu’il frappe
     used: "Le bronze renvoie son regard. Ses yeux se referment."
   ariadne-thread:

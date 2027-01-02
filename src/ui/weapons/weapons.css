@@ -1,0 +1,142 @@
+/* A weapon is round and the colour of fire, where items are square and have the colour of their rarity */
+.weapon-round,
+.gear.arm .tile {
+  display: grid;
+  place-items: center;
+  border: 2px solid #f0a35f;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 25%, #5a3218, #160c07);
+  color: #ffd2a0;
+}
+.weapon-round {
+  flex: none;
+  width: 4.2rem;
+  height: 4.2rem;
+}
+.weapon-round .object {
+  width: 58%;
+  height: 58%;
+}
+
+/* What it does: the good first, then what it costs */
+.traits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.1rem 1rem;
+}
+.traits small {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 1rem;
+  line-height: 1.2;
+  color: #ffcf9c;
+}
+.traits small + small {
+  color: #c3a58d;
+}
+.traits .icon {
+  width: 1.15rem;
+  height: 1.15rem;
+  color: inherit;
+}
+
+.weapon-line {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  width: 100%;
+  min-height: 4.4rem;
+  margin: 0.55rem 0 0;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid #8a5a38;
+  border-radius: 12px;
+  background: #1f120a;
+  line-height: 1.2;
+  text-align: left;
+}
+.weapon-line .object {
+  width: 2.7rem;
+  height: 2.7rem;
+  color: #ffd2a0;
+}
+.weapon-line b {
+  display: block;
+  font-size: 1.12rem;
+  font-weight: 600;
+  color: #fff0d6;
+}
+.weapon-line[aria-pressed="true"] {
+  border: 3px solid #f0a35f;
+  padding: calc(0.5rem - 2px) calc(0.9rem - 2px);
+  background: #33190b;
+}
+.weapon-line.locked {
+  border-color: #55504c;
+  background: #140d0a;
+  color: #aaa29b;
+}
+.weapon-line.locked :is(b, .object) {
+  color: #aaa29b;
+}
+.weapon-line.locked .object {
+  opacity: 0.5;
+}
+.weapon-line.locked small {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 1rem;
+}
+.weapon-line.locked .icon {
+  width: 1rem;
+  height: 1rem;
+}
+.new {
+  flex: none;
+  margin-left: auto;
+  padding: 0.05rem 0.55rem;
+  border-radius: 1rem;
+  background: #ffd35c;
+  font-size: 0.95rem;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #2a0f07;
+}
+/* On the edge: the names keep the whole line */
+.weapon-line > .new {
+  position: absolute;
+  top: -0.65rem;
+  right: 0.8rem;
+}
+@media (hover: hover) {
+  button.weapon-line:hover {
+    background: #3a200f;
+  }
+}
+
+/* With the rewards */
+.new-weapon {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  padding: 0.7rem 1rem;
+  border: 2px solid #f0a35f;
+  border-radius: 14px;
+  background: radial-gradient(ellipse at 15% 50%, #5a2a10, #1b0f09 75%);
+  line-height: 1.2;
+  text-align: left;
+}
+.new-weapon small {
+  font-size: 1rem;
+  color: #ffc98a;
+}
+.new-weapon b {
+  display: block;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #fff0d6;
+}

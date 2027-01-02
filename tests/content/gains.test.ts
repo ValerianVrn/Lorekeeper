@@ -22,5 +22,5 @@ test('each item adds to its own stat, and to no other', () => {
   expect(added('ariadne-crown')).toEqual({ divine: 55 });
   expect(added('ariadne-crown', 'aegeus-sandals')).toEqual({ divine: 55, speed: 10 });
   // Two on the same stat: the second one counts half
-  expect(added('ariadne-crown', 'adamant-harpe')).toEqual({ divine: 112.5 });
+  expect(added('ariadne-crown', 'mirror-shield')).toEqual({ divine: 70 });
 });

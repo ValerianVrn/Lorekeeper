@@ -4,6 +4,7 @@ import { duelSetup, type Preparation } from '../battle.ts';
 import { greece, type LoadedBattle, type LoadedEpisode, ui } from '../content.ts';
 import {
   abilitiesNow,
+  carriedWeapon,
   dropRun,
   finishRun,
   finishStory,
@@ -15,6 +16,7 @@ import {
   markRead,
   meet,
   otherTechniques,
+  ownedWeapons,
   preparationFor,
   type Rewards,
   readied,
@@ -171,10 +173,12 @@ export function Play({ episode, cycle, onLeave }: Props) {
     </>
   );
 
-  /** Another try is announced again when there is another technique to choose */
+  /** Another try is announced again when there is another weapon or technique to choose */
   function retry() {
-    if (!saved || !lost || otherTechniques(world, saved.preparation?.abilities).length === 0)
-      return show(undefined);
+    const choice =
+      ownedWeapons(save, greece).length > 1 ||
+      otherTechniques(world, saved?.preparation?.abilities).length > 0;
+    if (!saved || !lost || !choice) return show(undefined);
     draw({ arrival: { duel: lost }, to: saved.run, black: false });
   }
 
@@ -378,6 +382,7 @@ export function Play({ episode, cycle, onLeave }: Props) {
       recommended: ready.level,
       effects: duelEffects(episode, run),
       techniques: takenTechniques(world, ready.preparation.abilities),
+      weapon: carriedWeapon(save, greece),
       defeats: run.defeats,
     };
     const finish = (winner: 'hero' | 'opponent', left: string[]) => {
@@ -412,6 +417,7 @@ export function Play({ episode, cycle, onLeave }: Props) {
           episode={episode}
           duel={duel}
           setup={duelSetup(greece, battle, duel, ready.preparation, extra)}
+          weapon={extra.weapon}
           labels={duelLabels(episode, run, duel.goal)}
           paused={over === 'pause' || covered}
           tools={tools}

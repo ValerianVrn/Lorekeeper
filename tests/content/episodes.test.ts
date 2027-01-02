@@ -11,8 +11,9 @@ import {
   mythologySchema,
   opponentsSchema,
   textsSchema,
+  weaponsSchema,
 } from '../../content/schema.ts';
-import { ICON_NAMES } from '../../src/art/icons.tsx';
+import { ICON_NAMES, OBJECTS } from '../../src/art/icons.tsx';
 import { CARDS, FIGURES, LANDS, MOMENTS, PLACES, POSTERS } from '../../src/art/registry.tsx';
 import { EMBLEMS } from '../../src/art/shared/emblems.tsx';
 import { greece, type Mythology, mythologies } from '../../src/content.ts';
@@ -65,6 +66,23 @@ describe.each(MYTHOLOGIES)('%s', (name, mythology) => {
       for (const key of ['name', 'short', 'effect', 'used']) text(`techniques.${id}.${key}`);
     for (const id in mythology.items)
       for (const key of ['name', 'short']) text(`items.${id}.${key}`);
+    weaponsSchema.parse(file(`${name}/weapons.yaml`));
+    for (const [id, { tale, traits }] of Object.entries(mythology.weapons)) {
+      for (const key of ['name', 'short']) text(`weapons.${id}.${key}`);
+      for (const trait of traits)
+        for (const key of ['name', 'guide']) text(`traits.${trait}.${key}`);
+      if (tale) expect(mythology.episodes.map((episode) => episode.id)).toContain(tale);
+    }
+    // One shape each, and never the same thing under two names
+    const things = [mythology.weapons, mythology.items, mythology.aids].flatMap(Object.keys);
+    for (const id of things) expect(OBJECTS).toHaveProperty(id);
+    expect(new Set(things).size).toBe(things.length);
+    const names = [
+      ...Object.keys(mythology.weapons).map((id) => text(`weapons.${id}.name`)),
+      ...Object.keys(mythology.items).map((id) => text(`items.${id}.name`)),
+      ...Object.keys(mythology.aids).map((id) => text(`aids.${id}.name`)),
+    ];
+    expect(new Set(names).size).toBe(names.length);
     for (const id in mythology.aids)
       for (const key of ['name', 'short', 'effect', 'used']) text(`aids.${id}.${key}`);
   });

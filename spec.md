@@ -110,13 +110,13 @@ An opponent has Défense = Ref × *r*, Vie = Ref × *v* / *r* and Force = Ref ×
 |---|---|---|---|
 | Couronne d'Ariane, rare | The first trick is not weakened by a blow | Divin 20%, unchanged | 69 · 37%, against 69 · 36% with the stat alone |
 | Corne du Kératon, unique | The first guard takes no time, and lasts one action longer | Force 10% instead of 30% | 87 · 64%, against 82 · 40% for a plain 30% |
-| Épée d'Égée, rare | The first use of the ability does not have to recharge | Ruse 20%, unchanged | 58 · 92%, against 51 · 88% with the stat alone |
-| Massue de Périphétès, unique | The first attack on an opponent preparing a big blow stops it | Force 10% instead of 30% | 66 · 91%, against 64 · 95% for a plain 30% |
+| Bassine de Sciron, rare | The first use of the ability does not have to recharge | Ruse 20%, unchanged | 58 · 92%, against 51 · 88% with the stat alone |
+| Pin de Sinis, unique | The first attack on an opponent preparing a big blow stops it | Force 10% instead of 30% | 66 · 91%, against 64 · 95% for a plain 30% |
 | Casque d'Hadès, rare | The first trick serves two attacks | Défense 10% instead of 20% | 48 · 64%, against 45 · 64% for a plain 20% |
-| Harpè d'adamant, unique | An attack ends the duel when the opponent has 20% of their health or less | Divin 30%, unchanged | 43 · 55%, against 35 · 52% with the stat alone |
+| Bouclier-miroir, unique | The first big blow received under a guard fills the energy: the hero answers at once | Divin 10% instead of 30% | 74% on average over the seven duels, against 71% for a plain 30% and 65% without it |
 | Lyre d'Orphée, unique | The first object used takes no time | Ruse 20% instead of 30% | 50 · 74%, against 45 · 78% for a plain 30%. With Ambroisie, 76 · 95% against 58 · 90% |
 
-  Measured before lot 2c, at level 9, wearing that item only: the first two on the Minotaur of lot 1a, after either answer (51 · 25% with nothing), the next two on Périphétès, without an answer that helps, then acting first (42 · 80% with nothing), the last two on Méduse at level 12, in the same way (31 · 48%), and the Lyre on the Minotaur at level 11, on the worst and the best path (35 · 63%; with Ambroisie alone, 48 · 80%). With the full 30%, the horn wins 95 · 77%: too much for one item.
+  The shield was measured in lot 2f, added to the items expected in Hard. It brings the most against Sciron and Périphétès (+ 21 and + 11 points), and nothing to Persée, who dodges the looks of Méduse. The others were measured before lot 2c, at level 9, wearing that item only: the first two on the Minotaur of lot 1a, after either answer (51 · 25% with nothing), the next two on Périphétès, without an answer that helps, then acting first (42 · 80% with nothing), the cap on Méduse at level 12, in the same way (31 · 48%), and the Lyre on the Minotaur at level 11, on the worst and the best path (35 · 63%; with Ambroisie alone, 48 · 80%). With the full 30%, the horn wins 95 · 77%: too much for one item.
 - Item slots: one at level 1, two at level 3, three at level 10, and one more with « Rocher de Trézène » (3.9). Two consumables per run, at most five of each owned.
 - The first win at a difficulty gives its item; later wins give one consumable, chosen among three.
 - In Easy, each retry has +10% health, up to +50%.
@@ -264,6 +264,33 @@ A run keeps the abilities it began with, like its stars.
 
 An automated player counts the tales that are made before the others, since a real one cannot finish a tale that does not exist. A new tale can therefore move the results of the older duels a little: run their tests again with it.
 
+### 3.10 Weapons
+
+**A weapon** changes « Attaquer », and only that: never a technique, the power of the hero or an object. It adds to no stat, so it does not count in the power, as techniques do not. It belongs to the mythology (`weapons.yaml`), and all its heroes can carry it. On the stage and in the scenes, each hero is drawn with the one of their myth; the one carried is the icon of « Attaquer ».
+
+- One is always carried, and the last one is kept for every hero. It changes in the hero setup, and before each duel, after a defeat too, like techniques.
+- The first one is there from the start. Another is won by finishing its tale for the first time, at any difficulty. It is not carried by itself: the next hero setup says « Nouveau » until the list is opened.
+
+| Weapon | id | Won with | Traits |
+|---|---|---|---|
+| Épée d'Égée | `aegeus-sword` | From the start | None |
+| Massue de Périphétès | `periphetes-club` | La route d'Athènes | Traverse la garde, Lente |
+| Harpè d'adamant | `adamant-harpe` | Méduse | Achève, Coups légers |
+
+| Trait | id | Effect |
+|---|---|---|
+| Traverse la garde | `through-guard` | A guard does not soften the attack, and a thorny one gives nothing back. The bonus of a trick is lost all the same |
+| Lente | `slow` | Vitesse − 3% |
+| Achève | `finish` | An attack ends the duel when the opponent has 20% of their health or less |
+| Coups légers | `light` | A blow × 0.9 |
+
+**Limits.** Those of 3.7 to 3.9 hold with the first weapon. Without improvement, for the careful player in Hard, on average over the paths of each duel, where it is met and at tale level 20, two weapons are at most 10 points apart, and each is the best against at least one opponent (`tests/duels/weapons.test.ts`).
+
+**What was found:**
+
+- A careful player already goes round a guard with a trick, so « Traverse la garde » is worth little to them, and a little less Vitesse costs a lot: at − 10%, the club won 21 to 33 points less than the sword against the fastest opponents. At − 3%, 6 at most.
+- With the club, the automated careful player strikes Procuste at once instead of preparing a trick that his guard would waste.
+
 ## 4. Making an episode
 
 The same steps for every episode, done by agents without the author. The list of episodes, heroes and opponents comes from the mythology's list (`docs/greek-cycles.md`), already approved. Each step has a skill in `.claude/skills/`, and leaves a file in the episode's folder.
@@ -351,7 +378,7 @@ item: orpheus-lyre
 
 ### Saves
 
-One versioned document. By mythology: level, XP, lit stars, Eau du Léthé, items, consumables, techniques learned, taken, and tried against each opponent, opponents met. For all of them: cards, finished episodes by difficulty, the level of each difficulty won, story episodes with their clues, scenes read, settings, unfinished runs with their level and the stats the hero began with. A newer game must read every older version; each change of format comes with a test on a saved example. When the stars of a map change, those already lit there wait to be lit again, and nothing else is lost. The game asks the browser to keep the data and suggests installing after the first finished episode. An unreadable save is never erased silently: it is kept aside and the player is told. This holds from the first release on: until then only the author plays, and a new format may start a new save (`CLAUDE.md`, « Rules »).
+One versioned document. By mythology: level, XP, lit stars, Eau du Léthé, the weapon carried and those just won, items, consumables, techniques learned, taken, and tried against each opponent, opponents met. For all of them: cards, finished episodes by difficulty, the level of each difficulty won, story episodes with their clues, scenes read, settings, unfinished runs with their level and the stats the hero began with. A newer game must read every older version; each change of format comes with a test on a saved example. When the stars of a map change, those already lit there wait to be lit again, and nothing else is lost. The game asks the browser to keep the data and suggests installing after the first finished episode. An unreadable save is never erased silently: it is kept aside and the player is told. This holds from the first release on: until then only the author plays, and a new format may start a new save (`CLAUDE.md`, « Rules »).
 
 ### Online part, just before the public release
 
@@ -426,7 +453,7 @@ Playable drawing: `docs/art/mockups/orpheus.html`, approved.
 
 ### Explaining the game
 
-- In the hero setup, each stat shows in blue what the items add. Its gauge has three parts, in this order: orange for the hero at their level, gold for the lit stars, blue for the items. A dark line separates them, a part that adds nothing is not drawn, and the smallest is still wide enough to be seen. The gauge has no number: a full one is worth 2 × (130 + 17 × level), for the six stats and every hero, so that none is full before level 29, with the best items and the stars of one stat lit first (`tests/rules/stats.test.ts`).
+- In the hero setup, each stat shows in blue what the items add. Its gauge has three parts, in this order: orange for the hero at their level, gold for the lit stars, blue for the items. A dark line separates them, a part that adds nothing is not drawn, and the smallest is still wide enough to be seen. The gauge has no number: a full one is worth 2.1 × (130 + 17 × level), for the six stats and every hero, so that none is full before level 29, with the best items and the stars of one stat lit first (`tests/rules/stats.test.ts`).
 - A visible « i » opens one short description per stat, with what makes it: « Thésée 285 », a star « +20 », the items worn « +30 », each in the colour of its part. What adds nothing is left out. The three add up to the number shown, which has no half points.
 - Duel buttons show an icon and a name, without numbers. A technique says what it does before the duel, so a tap uses it at once; for a screen reader, its tile says its name and its effect. A number appears on a fighter when a blow lands.
 - « Comment jouer » opens from the hero setup, a duel and the settings. A test checks that every icon of the interface is in it.

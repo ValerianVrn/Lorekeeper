@@ -1,9 +1,11 @@
 import { expect, test } from 'vitest';
+import type { WeaponTrait } from '../../src/rules/constants.ts';
 import {
   abilityDamage,
   abilityMoment,
   advance,
   attackDamage,
+  attackSigns,
   blowTaken,
   canAct,
   createDuel,
@@ -13,6 +15,7 @@ import {
   heroAct,
   nextTurn,
   opponentAct,
+  techniqueDamage,
 } from '../../src/rules/duel.ts';
 import { type OpponentKind, opponentStats } from '../../src/rules/stats.ts';
 
@@ -353,7 +356,7 @@ test('an answer can lower the defense of the opponent, or make their big blows p
   expect([plain.opponent.plain, duel.opponent.plain]).toEqual([false, true]);
 });
 
-test('with the sword, the ability is ready again after its first use, then recharges', () => {
+test('with the basin, the ability is ready again after its first use, then recharges', () => {
   const [struck] = opponentDoes(createDuel(setup({ itemEffects: ['ready-ability'] })), 'blow');
   const [again] = opponentDoes(act(struck, 'ability'), 'blow');
   expect(canAct(again, 'ability')).toBe(true);
@@ -362,7 +365,7 @@ test('with the sword, the ability is ready again after its first use, then recha
   expect(canAct(last, 'ability')).toBe(false);
 });
 
-test('with the club, the first attack on a big blow being prepared stops it', () => {
+test('with the pine, the first attack on a big blow being prepared stops it', () => {
   const armed = createDuel(setup({ itemEffects: ['charge-breaker'] }));
   // Kept as long as nothing is being prepared
   const [ready] = opponentDoes(act(armed, 'attack'), 'prepare');
@@ -413,15 +416,81 @@ test('with the cap, the first trick serves two attacks, the next ones only one',
   expect(act(twice, 'trick', 'attack').hero.trick).toBe(0);
 });
 
-test('with the harpè, one attack is enough once the opponent is almost beaten', () => {
-  const duel = createDuel(setup({ itemEffects: ['last-stroke'] }));
+const armed = (...traits: WeaponTrait[]) => createDuel(setup({ weapon: { traits } }));
+const guarding = (duel: DuelState) => ({
+  ...duel,
+  opponent: { ...duel.opponent, protected: true },
+});
+
+test('with « Achève », one attack is enough once the opponent is almost beaten', () => {
+  const duel = armed('finish');
   const left = (share: number) => ({
     ...duel,
     opponent: { ...duel.opponent, health: Math.floor(duel.opponent.most * share) },
   });
-  for (let seed = 0; seed < 50; seed++)
-    expect(heroAct({ ...left(0.2), seed }, 'attack')[0].winner).toBe('hero');
+  for (let seed = 0; seed < 50; seed++) {
+    const [after, [blow]] = heroAct({ ...left(0.2), seed }, 'attack');
+    expect(after.winner).toBe('hero');
+    expect(blow).toMatchObject({ signs: ['finish'] });
+  }
   expect(attackDamage(left(0.25))).toBe(attackDamage(duel));
+  expect(attackSigns(left(0.25))).toEqual([]);
+});
+
+test('with « Traverse la garde », a guard softens nothing and gives nothing back, but still wastes a trick', () => {
+  const plain = createDuel(setup());
+  const duel = guarding(armed('through-guard'));
+  expect(attackDamage(duel)).toBe(attackDamage(plain));
+  expect(attackDamage(guarding(plain))).toBe(attackDamage(plain) / 2);
+  const [after, [blow]] = heroAct(duel, 'attack');
+  expect(blow).toMatchObject({ kind: 'attack', softened: false, signs: ['through-guard'] });
+  // The guard stays: it is not the one of the wrestler
+  expect(after.opponent.protected).toBe(true);
+  const tricked = guarding(act(armed('through-guard'), 'trick'));
+  expect(attackDamage(tricked)).toBe(attackDamage(plain));
+  expect(act(tricked, 'attack').hero.trick).toBe(0);
+  // Procuste
+  const thorny = { ...duel.setup.opponent, habit: 'thorny-guard' as const };
+  const facing = (traits: WeaponTrait[]) =>
+    guarding(createDuel(setup({ opponent: thorny, weapon: { traits } })));
+  expect(heroAct(facing([]), 'attack')[1]).toHaveLength(2);
+  expect(heroAct(facing(['through-guard']), 'attack')[1]).toHaveLength(1);
+});
+
+test('« Lente » fills the bar more slowly, « Coups légers » takes a tenth from an attack', () => {
+  expect(nextTurn(armed('slow')).seconds).toBeCloseTo(3 / 0.97);
+  expect(advance(armed('slow'), 3).hero.energy).toBeCloseTo(0.97);
+  expect(attackDamage(armed('light'))).toBeCloseTo(0.9 * attackDamage(createDuel(setup())));
+});
+
+test('a weapon changes « Attaquer » only: neither the power, a technique nor an object', () => {
+  for (const traits of [
+    ['through-guard', 'slow'],
+    ['finish', 'light'],
+  ] as WeaponTrait[][]) {
+    const more = { techniques: ['charge'] as const, aids: [{ id: 'a', effect: 'heal' as const }] };
+    const [plain, duel] = [setup(more), setup({ ...more, weapon: { traits } })].map((each) => {
+      const [hit] = opponentDoes(createDuel(each), 'blow');
+      return guarding({ ...hit, seed: 3 });
+    }) as [DuelState, DuelState];
+    expect(techniqueDamage(duel, 'charge')).toBe(techniqueDamage(plain, 'charge'));
+    expect(abilityDamage(duel)).toBe(abilityDamage(plain));
+    for (const action of ['ability', { technique: 'charge' }, { use: 'a' }] as HeroAction[])
+      expect(heroAct(duel, action)[1]).toEqual(heroAct(plain, action)[1]);
+  }
+});
+
+test('with the shield, the first big blow under a guard fills the energy, once', () => {
+  const duel = act(createDuel(setup({ itemEffects: ['mirror-guard'] })), 'protect');
+  const big = { ...duel, opponent: { ...duel.opponent, preparing: true } };
+  const [after] = opponentAct(big);
+  expect(after.hero.energy).toBe(1);
+  expect(after.hero.itemEffects).toEqual([]);
+  expect(nextTurn(after)).toEqual({ who: 'hero', seconds: 0 });
+  // Not for an ordinary blow, nor without a guard
+  expect(opponentDoes(duel, 'blow')[0].hero.itemEffects).toEqual(['mirror-guard']);
+  const open = { ...big, hero: { ...big.hero, protected: false } };
+  expect(opponentAct(open)[0].hero).toMatchObject({ energy: 0, itemEffects: ['mirror-guard'] });
 });
 
 test('the best moment of Coup pour coup is when it takes more than an attack', () => {

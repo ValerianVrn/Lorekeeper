@@ -73,7 +73,9 @@ The story never hopes to spare Méduse: her cry and Euryale's say what it costs.
 |---|---|---|---|---|
 | Easy, common | La kibisis | Vie | Persée | The nymphs' bag, only in this myth [2, 5] |
 | Medium, rare | Casque d'Hadès | Défense; the first trick serves two attacks | Every Greek episode | Seen by no one, he can strike twice [2, 5] |
-| Hard, unique | Harpè d'adamant | Divin; the first attack on an almost beaten opponent is the last | Every Greek episode | The gods' blade, a single stroke [2] |
+| Hard, unique | Bouclier-miroir | Divin; the first big blow received under a guard fills the energy | Every Greek episode | He watches her in the bronze shield, and strikes without looking at her [2] |
+
+Finishing the tale for the first time gives a weapon, the Harpè d'adamant, the sickle that Hermès gave him [2].
 
 Vie had no item yet. The two effects are new in the rules. Apollodorus says that the sandals, the kibisis and the cap go back to the nymphs later: the items are keepsakes, never told in the story.
 
@@ -99,7 +101,7 @@ Persée himself is kept for the card of the cycle, drawn with *Andromède*.
 - He puts on the cap of Hadès to try it, then to flee. Apollodorus has him wear it since the nymphs.
 - The numbers are in `episode.yaml`, and the results in `docs/roadmap.md`.
 - Asleep, with her snakes awake, rather than awake as on two vases (Munich 2312, Getty 86.AE.146): all the texts agree.
-- The cap of Hadès is an item instead of the shield, which is given in the duel.
+- The shield is an item too. What it does in this duel is called « Reflet de bronze », so that two things never share a name.
 - Dodging also gives energy back, so that Divin has something to strengthen: a dodge cannot be dodged more.
 
 ## Questions

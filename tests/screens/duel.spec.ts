@@ -81,7 +81,7 @@ test('against Medusa, the winged sandals are kept for the blow that comes', asyn
   await heroTurn(page);
   const sandals = button(page, 'Les sandales ailées');
   await expect(sandals).toBeInViewport({ ratio: 1 });
-  await expect(button(page, 'Bouclier-miroir')).toBeVisible();
+  await expect(button(page, 'Reflet de bronze')).toBeVisible();
   await expectGoodScreen(page);
   const over = page.locator('.duel-panel.won').or(page.getByRole('heading', { name: 'Tu tombes' }));
   for (let turn = 0; turn < 60 && (await sandals.getAttribute('data-off')); turn++) {

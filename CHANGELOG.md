@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- Weapons, with their own place in the hero setup and before each duel: the Épée d'Égée, which goes with every hero of Greece from the start, the Massue de Périphétès, won with La route d'Athènes, and the Harpè d'adamant, won with Méduse. Each changes « Attaquer » in its own way, told on its button. A save starts again from nothing
+- Three objects take their place in the rewards: the Bassine de Sciron, the Pin de Sinis and the Bouclier-miroir, for every hero of Greece
 - A storm behind Zeus on the first page: lightning, slow clouds, eyes that brighten with it. « Entrer » brings him closer under much bigger lightning, then the place opens
 - The place of Greece moves: smoke, stars and the ship while it is looked at, then one movement for each choice. The ship leaves, lamps light up in the temple, the other constellations draw themselves. A tap goes straight on, and nothing moves with reduced motion
 - The place of Greece, after « Entrer »: a coast at sunset, where each destination is a part of the picture. The constellations are in the sky, the collection in the temple, the tales at the ship, and « Reprendre » goes straight back to the tale played last. The forge and the market have their signs, closed for now

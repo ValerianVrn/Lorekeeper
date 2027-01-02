@@ -3,11 +3,13 @@ import { useState } from 'preact/hooks';
 import { Icon, type IconName, OBJECTS, type ObjectId } from '../../art/icons.tsx';
 import type { Preparation } from '../../battle.ts';
 import { greece, type LoadedEpisode, ui } from '../../content.ts';
-import { suits, worldOf } from '../../game.ts';
+import { carriedWeapon, suits, worldOf } from '../../game.ts';
 import { CONSUMABLES_PER_RUN, SLOT_LEVELS, type Stat } from '../../rules/constants.ts';
 import { itemBonus, itemSlots, type StatItem, wear } from '../../rules/stats.ts';
 import type { World } from '../../save/save.ts';
 import { useGame } from '../game.tsx';
+import { Traits } from '../weapons/Traits.tsx';
+import { WeaponSheet } from '../weapons/WeaponSheet.tsx';
 import { PickSheet } from './PickSheet.tsx';
 
 interface Props {
@@ -16,11 +18,14 @@ interface Props {
   onChange: (preparation: Preparation) => void;
 }
 
-type Open = { kind: 'item' | 'consumable'; index: number };
+type Open = { kind: 'weapon' } | { kind: 'item' | 'consumable'; index: number };
 
-/** What the hero carries: items first, then the consumables. The sheet of each says what it does */
+/** What the hero carries: the weapon, the items, then the consumables. The sheet of each says what it does */
 export function Slots({ episode, preparation, onChange }: Props) {
-  const world = worldOf(useGame().save, greece);
+  const { save } = useGame();
+  const world = worldOf(save, greece);
+  const weapon = carriedWeapon(save, greece);
+  const Weapon = OBJECTS[weapon as ObjectId];
   const { level, abilities, items, consumables } = preparation;
   const slots = itemSlots(level, abilities);
   const all = SLOT_LEVELS.length + itemSlots(level, abilities) - itemSlots(level);
@@ -31,6 +36,18 @@ export function Slots({ episode, preparation, onChange }: Props) {
   return (
     <>
       <ul class={all + CONSUMABLES_PER_RUN > 5 ? 'slots many' : 'slots'}>
+        <li>
+          <Gear
+            kind="arm"
+            picture={<Weapon />}
+            label={ui('weapons.change', { name: greece.text(`weapons.${weapon}.name`) })}
+            mark={world.newWeapons.length > 0 && <em class="new">{ui('cycles.new')}</em>}
+            onOpen={() => setOpen({ kind: 'weapon' })}
+          >
+            <Name of={`weapons.${weapon}`} />
+            <Traits weapon={weapon} />
+          </Gear>
+        </li>
         {Array.from({ length: all }, (_, index) => {
           const id = items[index];
           const item = id ? greece.items[id] : undefined;
@@ -102,6 +119,7 @@ export function Slots({ episode, preparation, onChange }: Props) {
           );
         })}
       </ul>
+      {open?.kind === 'weapon' && <WeaponSheet onClose={close} />}
       {open?.kind === 'item' && (
         <ItemSheet
           episode={episode}
@@ -136,6 +154,8 @@ interface GearProps {
   /** Its state, or its rarity */
   kind: string;
   picture: ComponentChildren;
+  /** A word over its tile */
+  mark?: ComponentChildren;
   /** What a screen reader says, when it is more than what is shown */
   label?: string;
   /** Opens its sheet. Left out when there is nothing to choose */
@@ -144,11 +164,14 @@ interface GearProps {
 }
 
 /** One thing the hero carries: a tile, and its words beside or under it */
-function Gear({ kind, picture, label, onOpen, children }: GearProps) {
+function Gear({ kind, picture, mark, label, onOpen, children }: GearProps) {
   const inside = (
     <>
       {label && <span class="hidden">{label}</span>}
-      <span class="tile">{picture}</span>
+      <span class="tile">
+        {picture}
+        {mark}
+      </span>
       {children && (
         <span class="gear-words" aria-hidden={label ? true : undefined}>
           {children}

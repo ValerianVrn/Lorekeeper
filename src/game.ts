@@ -185,6 +185,35 @@ export function readied(
   };
 }
 
+type Armed = Pick<Mythology, 'id' | 'weapons'>;
+
+/** Won by finishing their tale, at any difficulty. The first one is there from the start */
+export const ownedWeapons = (
+  save: Pick<Save, 'wins' | 'stories'>,
+  { weapons }: Pick<Mythology, 'weapons'>,
+): string[] =>
+  Object.keys(weapons).filter((id) => {
+    const { tale } = weapons[id] ?? {};
+    return !tale || isFinished(save, tale);
+  });
+
+/** One is always carried: the last one chosen, whoever the hero was */
+export function carriedWeapon(save: Save, mythology: Armed): string {
+  const owned = ownedWeapons(save, mythology);
+  const { weapon = '' } = worldOf(save, mythology);
+  return owned.includes(weapon) ? weapon : (owned[0] ?? '');
+}
+
+/** For this duel, and the next ones */
+export const carry = (save: Save, mythology: Armed, weapon: string): Save =>
+  ownedWeapons(save, mythology).includes(weapon) ? inWorld(save, mythology, { weapon }) : save;
+
+/** The list has been opened: nothing in it is new any more */
+export const seeWeapons = (save: Save, mythology: Pick<Mythology, 'id'>): Save =>
+  worldOf(save, mythology).newWeapons.length > 0
+    ? inWorld(save, mythology, { newWeapons: [] })
+    : save;
+
 /** What this hero wore last, as far as the player still can */
 export function preparationFor(
   save: Save,
@@ -299,6 +328,8 @@ export interface Rewards {
   /** Opened on the map by this tale */
   constellation?: string;
   cards: string[];
+  /** Won by finishing this tale for the first time */
+  weapon?: string;
   item?: string;
   /** One Eau du Léthé: the first victory in Hard of a tale */
   lethe?: true;
@@ -411,6 +442,12 @@ function opens(save: Save, { constellations }: Mythology, { id }: LoadedEpisode)
   return found && !isFinished(save, id) ? { constellation: found.id } : {};
 }
 
+/** The weapon that a tale gives, the first time it is finished */
+const weaponOf = (save: Save, { weapons }: Mythology, { id }: LoadedEpisode) =>
+  isFinished(save, id)
+    ? undefined
+    : Object.keys(weapons).find((each) => weapons[each]?.tale === id);
+
 /** Everything a finished battle episode gives, in one step: closing the game on the next screen loses nothing */
 export function finishRun(
   save: Save,
@@ -448,12 +485,14 @@ export function finishRun(
   const first = earlierWins === 0;
   const item = episode.items[difficulty];
   const isNew = first && !world.items.includes(item);
+  const weapon = weaponOf(save, mythology, episode);
   const lethe = first && difficulty === 'hard';
   const next = nextDifficulty(difficulty);
   const profile = mythology.heroes[episode.hero]?.profile ?? 'balanced';
   return [
     inWorld({ ...played, cards: [...save.cards, ...cards] }, mythology, {
       ...after,
+      newWeapons: [...world.newWeapons, ...(weapon ? [weapon] : [])],
       items: isNew ? [...world.items, item] : world.items,
       gifts: world.gifts + (first ? 0 : 1),
       lethe: world.lethe + (lethe ? 1 : 0),
@@ -472,6 +511,7 @@ export function finishRun(
       stars: STARS_PER_LEVEL * (after.level - before.level),
       ...opens(save, mythology, episode),
       cards,
+      ...(weapon && { weapon }),
       ...(isNew && { item }),
       ...(lethe && { lethe: true as const }),
       ...(first && next && { opened: next }),
@@ -514,6 +554,7 @@ export function finishStory(
   const { item } = episode;
   const { technique } = episode;
   const learns = technique && !world.techniques.learned.includes(technique);
+  const weapon = weaponOf(save, mythology, episode);
   const wins = item && reached.clues.length === CLUES && !world.items.includes(item);
   return [
     inWorld(
@@ -521,6 +562,7 @@ export function finishStory(
       mythology,
       {
         ...after,
+        newWeapons: [...world.newWeapons, ...(weapon ? [weapon] : [])],
         items: wins ? [...world.items, item] : world.items,
         gifts: world.gifts + gains.gifts,
       },
@@ -536,6 +578,7 @@ export function finishStory(
       stars: STARS_PER_LEVEL * (after.level - before.level),
       ...opens(save, mythology, episode),
       cards,
+      ...(weapon && { weapon }),
       ...(wins && { item }),
       ...(learns && { technique }),
       gifts: gains.gifts,

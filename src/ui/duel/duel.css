@@ -477,6 +477,27 @@
   width: 1.5rem;
   height: 1.5rem;
 }
+/* The weapon, and what it will do in the next blow */
+.action .object {
+  flex: none;
+  width: 1.9rem;
+  height: 1.9rem;
+  color: #ffb77b;
+}
+.action .sign {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.82em;
+  font-weight: 400;
+  line-height: 1.05;
+  color: #ffd98a;
+}
+.action .sign .icon {
+  width: 1.05rem;
+  height: 1.05rem;
+  color: inherit;
+}
 /* How much of the recharge is done */
 .recharge {
   position: absolute;

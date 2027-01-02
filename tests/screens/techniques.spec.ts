@@ -37,7 +37,7 @@ test.describe('before a duel', () => {
   test('a tap starts with the last techniques, and one can be replaced', async ({ page }) => {
     await begin(page, 6, 'duel-minotaur');
     const kit = page.locator('.kit');
-    await expect(kit.locator('.kit-tile')).toHaveText([/Ruade/, /Prise du lutteur/]);
+    await expect(kit.locator('.kit-tile:not(.kit-arm)')).toHaveText([/Ruade/, /Prise du lutteur/]);
     await expectGoodScreen(page);
     await button(page, 'Remplacer Ruade').click();
     const list = page.getByRole('dialog', { name: 'Remplacer Ruade' });
@@ -55,7 +55,7 @@ test.describe('before a duel', () => {
     await button(page, 'Remplacer Ruade').click();
     await button(page, /Charge/).click();
     await expect(list).toHaveCount(0);
-    await expect(kit.locator('.kit-tile')).toHaveText([/Charge/, /Prise du lutteur/]);
+    await expect(kit.locator('.kit-tile:not(.kit-arm)')).toHaveText([/Charge/, /Prise du lutteur/]);
     await button(page, 'Combattre').click();
     await heroTurn(page);
     await expect(tiles(page).locator('.technique')).toHaveText(['Charge', 'Prise']);
@@ -87,8 +87,8 @@ test.describe('before a duel', () => {
     await begin(page, 6, 'duel-minotaur');
     await patch(page, 6, { learned: ['kick'], taken: ['kick'] });
     await jump(page, 'duel-minotaur');
-    await expect(page.locator('.kit-tile')).toHaveText(['Ruade']);
-    await page.locator('.kit-tile').click();
+    await expect(page.locator('.kit-tile:not(.kit-arm)')).toHaveText(['Ruade']);
+    await page.locator('.kit-tile:not(.kit-arm)').click();
     const sheet = page.getByRole('dialog', { name: 'Techniques' });
     await expect(sheet.locator('.technique-line')).toHaveText([/Ruade.*Vide sa barre/]);
     await expect(sheet.getByRole('button')).toHaveText(['Fermer']);
@@ -96,7 +96,9 @@ test.describe('before a duel', () => {
     await patch(page, 6, { learned: [], taken: [] });
     await jump(page, 'duel-minotaur');
     await expect(button(page, 'Combattre')).toBeVisible();
-    await expect(page.locator('.kit')).toHaveCount(0);
+    await expect(page.locator('.kit-tile:not(.kit-arm)')).toHaveCount(0);
+    // The weapon is always there
+    await expect(page.locator('.kit')).toHaveText('ArmeÉpée');
   });
 
   const battles = TALES.filter(({ kind }) => kind === 'battle');
@@ -200,7 +202,7 @@ test('five tiles hold in one row, with their whole names', async ({ page }) => {
       'Regard',
       'Ambroisie',
       'Vin',
-      'Miroir',
+      'Reflet',
     ]);
     const row = await tiles(page)
       .getByRole('button')
@@ -209,7 +211,7 @@ test('five tiles hold in one row, with their whole names', async ({ page }) => {
         cut: all.filter((tile) => tile.scrollWidth > tile.clientWidth + 1).length,
       }));
     expect(row).toEqual({ rows: 1, cut: 0 });
-    for (const name of ['Marteau', 'Bouclier-miroir', 'Avancer', 'Les sandales ailées'])
+    for (const name of ['Marteau', 'Reflet', 'Avancer', 'Les sandales ailées'])
       await expect(button(page, name)).toBeInViewport({ ratio: 1 });
     await expectGoodScreen(page);
   }

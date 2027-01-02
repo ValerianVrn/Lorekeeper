@@ -14,7 +14,7 @@ interface Props {
   episode: LoadedEpisode;
   duel: Duel;
   title: Ref<HTMLHeadingElement>;
-  /** Another technique was chosen for this duel */
+  /** Another weapon or technique was chosen for this duel */
   onSwap: () => void;
   /** The button that begins the duel */
   children: ComponentChildren;

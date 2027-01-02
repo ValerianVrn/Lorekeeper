@@ -54,7 +54,7 @@ test('« Rocher de Trézène »: four items and two consumables in one screen', 
   await page.reload();
   await play(page);
   const slots = page.locator('.slots > li');
-  await expect(slots).toHaveCount(6);
+  await expect(slots).toHaveCount(7);
   await expect(page.locator('.slots .rarity')).toHaveCount(4);
   const wide = (page.viewportSize()?.width ?? 0) >= 900;
   for (const text of ['normal', 'large']) {
@@ -97,7 +97,7 @@ test('« Troisième technique »: three tiles beside the hero, and six in the ro
     await jump(page, 'duel-medusa');
     await heroTurn(page);
     const tiles = page.locator('.belt').getByRole('button');
-    await expect(tiles).toHaveText(['Marteau', 'Prise', 'Regard', 'Ambroisie', 'Vin', 'Miroir']);
+    await expect(tiles).toHaveText(['Marteau', 'Prise', 'Regard', 'Ambroisie', 'Vin', 'Reflet']);
     const row = await tiles.evaluateAll((all) => ({
       rows: new Set(all.map((tile) => Math.round(tile.getBoundingClientRect().top))).size,
       cut: all.filter((tile) => tile.scrollWidth > tile.clientWidth + 1).length,
@@ -125,7 +125,7 @@ test.describe('before a duel', () => {
       await page.reload();
       await play(page, 'Reprendre');
       await enlarge(page, text);
-      await expect(page.locator('.kit-tile')).toHaveCount(3);
+      await expect(page.locator('.kit-tile:not(.kit-arm)')).toHaveCount(3);
       // Never met yet, and known all the same
       await expect(page.locator('.revealed')).toContainText('Style révélé : Grand coup double');
       await expectGoodScreen(page);

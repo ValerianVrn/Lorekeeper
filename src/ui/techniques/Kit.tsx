@@ -1,13 +1,14 @@
 import { useState } from 'preact/hooks';
 import { HEAD } from '../../art/figure.ts';
-import { Icon, type IconName } from '../../art/icons.tsx';
+import { Icon, type IconName, OBJECTS, type ObjectId } from '../../art/icons.tsx';
 import { FIGURES } from '../../art/registry.tsx';
 import { greece, ui } from '../../content.ts';
-import { otherTechniques, swap, takenTechniques, worldOf } from '../../game.ts';
+import { carriedWeapon, otherTechniques, swap, takenTechniques, worldOf } from '../../game.ts';
 import type { ConstellationAbility, HabitId, TechniqueId } from '../../rules/constants.ts';
 import type { World } from '../../save/save.ts';
 import { useGame } from '../game.tsx';
 import { Sheet } from '../Sheet.tsx';
+import { WeaponSheet } from '../weapons/WeaponSheet.tsx';
 import './techniques.css';
 
 /** With « Œil des Grées », the way of fighting of everyone is known */
@@ -34,8 +35,8 @@ interface KitProps {
 }
 
 /**
- * The techniques of the next duel, beside the hero. Nothing is asked: a tap is only there to read
- * what one does, or to change it. `onSwap` comes after the change
+ * The weapon and the techniques of the next duel, beside the hero. Nothing is asked: a tap is only
+ * there to read what one does, or to change it. `onSwap` comes after the change
  */
 export function Kit({ opponent, abilities, onSwap }: KitProps) {
   const { save, update } = useGame();
@@ -44,10 +45,24 @@ export function Kit({ opponent, abilities, onSwap }: KitProps) {
   const world = worldOf(save, greece);
   const taken = takenTechniques(world, abilities);
   const others = otherTechniques(world, abilities);
-  if (taken.length === 0) return null;
+  const [arming, arm] = useState(false);
+  const weapon = carriedWeapon(save, greece);
+  const Weapon = OBJECTS[weapon as ObjectId];
   return (
     <div class="kit">
-      <p>{ui('techniques.title')}</p>
+      <p>{ui('weapons.title')}</p>
+      <button
+        type="button"
+        class="kit-tile kit-arm"
+        aria-label={ui('weapons.change', { name: greece.text(`weapons.${weapon}.name`) })}
+        aria-haspopup="dialog"
+        onClick={() => arm(true)}
+      >
+        <Weapon />
+        {greece.text(`weapons.${weapon}.short`)}
+        {world.newWeapons.length > 0 && <em class="new">{ui('cycles.new')}</em>}
+      </button>
+      {taken.length > 0 && <p>{ui('techniques.title')}</p>}
       {taken.map((id, place) => {
         const name = greece.text(`techniques.${id}.name`);
         return (
@@ -64,6 +79,7 @@ export function Kit({ opponent, abilities, onSwap }: KitProps) {
           </button>
         );
       })}
+      {arming && <WeaponSheet onChange={onSwap} onClose={() => arm(false)} />}
       {leaving && (
         <Sheet
           title={

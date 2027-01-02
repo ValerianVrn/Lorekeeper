@@ -31,6 +31,13 @@ const LINES = {
   charge: 'M4 5C4 11 8 12 12 12C16 12 20 11 20 5M8 12C8 18 10 21 12 21C14 21 16 18 16 12',
   gaze: 'M5 12C7.5 7.5 16.5 7.5 19 12C16.5 16.5 7.5 16.5 5 12ZM13.8 12A1.8 1.8 0 1 1 10.2 12A1.8 1.8 0 1 1 13.8 12ZM12 5V2M6 6.5L4 4.5M18 6.5L20 4.5M12 19V22M6 17.5L4 19.5M18 17.5L20 19.5',
   song: 'M6 3C3 9 5 18 12 19C19 18 21 9 18 3M5 7H19M10 7V18M14 7V18M9 22H15',
+  // What the weapons do
+  'through-guard':
+    'M9 4L12 3L19 5.5V9M19 15C17.5 18 15 20 12 21C8 19.5 5 16 5 15M5 9V5.5M1.5 12H21M17.5 8.5L21.5 12L17.5 15.5',
+  slow: 'M7 3H17M7 21H17M8 3C8 9 16 9 16 12C16 15 8 15 8 21M16 3C16 9 8 9 8 12C8 15 16 15 16 21',
+  finish:
+    'M12 20C4 14 3 9 5 6.5C7.5 4 11 5 12 8C13 5 16.5 4 19 6.5C21 9 20 14 12 20ZM12 8L9.5 11.5L14 13.5L12 20',
+  light: 'M5 20L14 10M19 4C12 4 8 8 8 14C14 15 19 11 19 4Z',
   techniques: 'M3 4H11V12H3ZM13 4H21V12H13ZM8 14H16V22H8Z',
   up: 'M12 20V5M5 12L12 5L19 12',
   cross: 'M6 6L18 18M18 6L6 18',
@@ -204,6 +211,58 @@ export const OBJECTS = {
       />
     </>,
   ),
+  // Wide and low, with the water he had his feet washed in
+  'sciron-basin': object(
+    undefined,
+    <>
+      <path
+        fill-rule="evenodd"
+        d="M50 30C78 30 94 37 94 48C94 68 78 80 62 82V90H38V82C22 80 6 68 6 48C6 37 22 30 50 30ZM50 37C28 37 15 42 15 48S28 59 50 59S85 54 85 48S72 37 50 37Z"
+      />
+      <path
+        d="M24 48C29 44 33 44 38 48S47 52 52 48S61 44 66 48S74 51 77 48"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="4"
+        stroke-linecap="round"
+      />
+      <path
+        d="M8 56C-4 56 -2 76 15 73M92 56C104 56 102 76 85 73"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="6"
+      />
+    </>,
+  ),
+  // Bent to the ground by a rope
+  'sinis-pine': object(
+    undefined,
+    <>
+      <path
+        d="M14 94C8 22 52 -10 80 46"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="9"
+        stroke-linecap="round"
+      />
+      <path
+        d="M20 41L34 61M20 41L-3 46M30 25L36 48M30 25L8 22M43 18L36 38M43 18L27 4M56 19L42 30M56 19L52 2M68 29L55 31M68 29L71 15"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="7"
+        stroke-linecap="round"
+      />
+      <path
+        d="M80 52V84"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="5"
+        stroke-dasharray="6 4"
+      />
+      <path d="M64 86H96V94H64Z" />
+    </>,
+  ),
+  // Weapons, in the colour of the screen too
   'aegeus-sword': object(
     undefined,
     <>
@@ -257,6 +316,25 @@ export const OBJECTS = {
         stroke="#170e0a"
         stroke-width="4"
       />
+    </>,
+  ),
+  // Smooth, with its light: neither the plates of the shell nor the eye of the reflection
+  'mirror-shield': object(
+    undefined,
+    <>
+      <path
+        fill-rule="evenodd"
+        d="M46 14A40 40 0 1 0 46 94A40 40 0 1 0 46 14ZM46 22A32 32 0 1 1 46 86A32 32 0 1 1 46 22Z"
+      />
+      <circle cx="46" cy="54" r="27" />
+      <path
+        d="M28 62L54 36M36 70L64 42"
+        fill="none"
+        stroke="#170e0a"
+        stroke-width="6"
+        stroke-linecap="round"
+      />
+      <path d="M82 0C84 14 86 16 100 18C86 20 84 22 82 36C80 22 78 20 64 18C78 16 80 14 82 0Z" />
     </>,
   ),
   'adamant-harpe': object(

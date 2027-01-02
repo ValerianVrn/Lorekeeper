@@ -111,6 +111,7 @@ Names of figures, places and objects. Player texts use the French form, document
 | kibisis | kibisis | kibisis | Object: the bag for the head (feminine: la kibisis) |
 | cap-of-hades | cap of Hades | casque d'Hadès | Object: hides its wearer; « cap » in Frazer's translation |
 | harpe | harpe | harpè | Object: the sickle of adamant (feminine: la harpè) |
+| mirror-shield | the mirror shield | Bouclier-miroir | Object: the bronze shield in which he watches Medusa |
 | gorgoneion | gorgoneion | gorgonéion | The Gorgon's head as an ornament |
 | aegis | aegis | égide | Object of Athena, which bears the head |
 | many-headed-tune | the many-headed tune | l'air aux nombreuses têtes | Flute tune made by Athena (Pindar, *Pythian* 12) |
