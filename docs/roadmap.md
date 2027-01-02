@@ -118,7 +118,7 @@ Defined in `docs/lot-2f.md`, whose rules are now in `spec.md` (section 5, « The
 
 Defined in `docs/lot-2f-weapons.md`, and built once part 1 is on `develop`. Weapons are won by finishing tales and shared by all the heroes of a mythology; bronze improves them at the forge, and buys at the market the items that wins in Medium and Hard put on sale. New tales pay well and replays little: the author wants weapons to be earned.
 
-On `develop` so far: the weapons and the three new items (`spec.md`, 3.10).
+On `develop` so far: the weapons and the three new items (`spec.md`, 3.10), then bronze and the market (3.11).
 
 **Settled alone** (easy to change)
 
@@ -128,6 +128,9 @@ On `develop` so far: the weapons and the three new items (`spec.md`, 3.10).
 - A weapon not won yet is grey in the list, with its tale.
 - « Achève » has a broken heart: the sword of the drawing was the icon of Force.
 - A full gauge is worth 2.1 × (130 + 17 × level) instead of 2: Persée can now wear the Bassine de Sciron.
+- At the market, what is on sale comes first, and effects are shorter than in the hero setup, so that six items hold on a phone.
+- In the collection, an item on sale says « Au marché » instead of its tale.
+- With `?niveau=12`, every difficulty is won and nothing is bought: 2,500 of bronze buy the six items.
 - `?niveau=9` leaves Méduse to play, with the weapon she gives. A lent player has finished her from level 12.
 
 ### Lot 2e: played by the author

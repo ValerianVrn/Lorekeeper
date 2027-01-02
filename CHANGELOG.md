@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- Bronze, won in duels and tales: a new tale pays well, the same one again pays little. It is spent at the market of Hermès, in the harbour, where a win in Medium or Hard now puts its item on sale, beside the three consumables. The market opens with the first tale finished. A save starts again from nothing
+- « Vin de Maron » has its own icon, a drinking cup
 - Weapons, with their own place in the hero setup and before each duel: the Épée d'Égée, which goes with every hero of Greece from the start, the Massue de Périphétès, won with La route d'Athènes, and the Harpè d'adamant, won with Méduse. Each changes « Attaquer » in its own way, told on its button. A save starts again from nothing
 - Three objects take their place in the rewards: the Bassine de Sciron, the Pin de Sinis and the Bouclier-miroir, for every hero of Greece
 - A storm behind Zeus on the first page: lightning, slow clouds, eyes that brighten with it. « Entrer » brings him closer under much bigger lightning, then the place opens

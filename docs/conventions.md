@@ -20,6 +20,7 @@ content/
     constellations.yaml          the map of stars: shapes, stats, and the tale that opens each part
     constellations.factcheck.md  the sources of its names and myths
     weapons.yaml                 weapons, with their traits and the tale that gives each
+    trade.yaml                   what bronze is won for, and the prices of the market
     aids.yaml                    objects used in a duel: consumables, and what a duel gives
     texts.fr.yaml                names and descriptions shared by the episodes
   schema.ts                      the format of these files, checked by the tests
