@@ -40,7 +40,7 @@ test('a new player finds the tales, and what is not open yet is closed', async (
   await expect(page.locator('.land-level')).toHaveText('Niveau 1');
   for (const [name, why] of [
     ['Constellations', 'Après un conte'],
-    ['Forge', 'Bientôt'],
+    ['Forge', 'Après un conte'],
     ['Marché', 'Après un conte'],
   ] as const) {
     const sign = page.locator('.land-sign').filter({ hasText: name });
@@ -161,6 +161,7 @@ test.describe('the movement of a choice', () => {
     for (const [name, title, back] of [
       ['Constellations', 'Constellations', 'Retour'],
       ['Collection', 'Collection', 'Grèce'],
+      ['Forge', 'Épée d’Égée', 'Retour'],
       ['Marché', 'Marché d’Hermès', 'Retour'],
       ['Contes', 'Grèce', 'Grèce'],
     ] as const) {
@@ -197,27 +198,18 @@ test.describe('the movement of a choice', () => {
       await inGreece(page);
     });
 
-  test('the lanterns of the market light up, and the forge has its own behind its closed sign', async ({
-    page,
-  }) => {
+  test('the lava of the forge pours, and the lanterns of the market light up', async ({ page }) => {
     await greece(page);
     const opacity = (light: string) =>
       page
         .locator(light)
         .last()
         .evaluate((one) => Number(getComputedStyle(one).opacity));
-    const before = await opacity('.coast-pours');
-    await expect(sign(page, 'Forge')).toBeDisabled();
-    await sign(page, 'Forge').evaluate((closed: HTMLButtonElement) => {
-      closed.disabled = false;
-      closed.click();
-      closed.disabled = true;
-    });
+    await sign(page, 'Forge').click();
     await expect.poll(() => opacity('.coast-pours')).toBeGreaterThan(0.9);
-    // It leads nowhere yet: everything is as it was
-    await expect(veil(page)).toHaveCount(0);
-    expect(await opacity('.coast-pours')).toBe(before);
-    await expect(sign(page, 'Forge')).toBeVisible();
+    await expect(page.locator('.keeper')).toBeVisible();
+    await button(page, 'Retour').click();
+    await inGreece(page);
 
     await sign(page, 'Marché').click();
     await expect.poll(() => opacity('.coast-wick')).toBeGreaterThan(0.9);

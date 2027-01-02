@@ -675,6 +675,20 @@
     font-size: 1.25rem;
   }
 }
+/* A short phone in large text: the picture and the spaces give their room to the words */
+@media (max-width: 899px) and (max-height: 700px) {
+  [data-text="large"] .keeper:has(.forge-weapon-name) {
+    --art: 9.2rem;
+  }
+  [data-text="large"] .keeper-panel:has(.forge-steps) {
+    gap: 0.35rem;
+    padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+  }
+  [data-text="large"] .forge-pair .effect-round {
+    width: 2.6rem;
+    height: 2.6rem;
+  }
+}
 /* On a large window, the panel grows with the keeper */
 @media (min-width: 1700px) and (min-height: 900px) {
   .keeper {

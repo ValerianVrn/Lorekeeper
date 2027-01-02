@@ -1,5 +1,5 @@
-import { expect, test } from 'vitest';
-import type { WeaponTrait } from '../../src/rules/constants.ts';
+import { describe, expect, test } from 'vitest';
+import { WEAPON_EFFECTS, type WeaponEffect, type WeaponTrait } from '../../src/rules/constants.ts';
 import {
   abilityDamage,
   abilityMoment,
@@ -13,6 +13,7 @@ import {
   type DuelState,
   type HeroAction,
   heroAct,
+  isComposed,
   nextTurn,
   opponentAct,
   techniqueDamage,
@@ -457,10 +458,10 @@ test('with « Traverse la garde », a guard softens nothing and gives nothing ba
   expect(heroAct(facing(['through-guard']), 'attack')[1]).toHaveLength(1);
 });
 
-test('« Lente » fills the bar more slowly, « Coups légers » takes a tenth from an attack', () => {
+test('« Lente » fills the bar more slowly, « Coups légers » takes a little from an attack', () => {
   expect(nextTurn(armed('slow')).seconds).toBeCloseTo(3 / 0.97);
   expect(advance(armed('slow'), 3).hero.energy).toBeCloseTo(0.97);
-  expect(attackDamage(armed('light'))).toBeCloseTo(0.9 * attackDamage(createDuel(setup())));
+  expect(attackDamage(armed('light'))).toBeCloseTo(0.92 * attackDamage(createDuel(setup())));
 });
 
 test('a weapon changes « Attaquer » only: neither the power, a technique nor an object', () => {
@@ -478,6 +479,148 @@ test('a weapon changes « Attaquer » only: neither the power, a technique nor a
     for (const action of ['ability', { technique: 'charge' }, { use: 'a' }] as HeroAction[])
       expect(heroAct(duel, action)[1]).toEqual(heroAct(plain, action)[1]);
   }
+});
+
+const E = WEAPON_EFFECTS;
+const forged = (...effects: WeaponEffect[]) =>
+  createDuel(setup({ weapon: { traits: [], effects } }));
+const usual = attackDamage(createDuel(setup()));
+
+describe('the effects of the forge', () => {
+  test('« Riposte »: the first attack after a guard that took a blow', () => {
+    const ready = act(forged('riposte'), 'protect');
+    expect(attackSigns(ready)).toEqual([]);
+    const [struck] = opponentDoes(ready, 'blow');
+    expect(attackSigns(struck)).toEqual(['riposte']);
+    expect(attackDamage(struck)).toBeCloseTo(usual * E.riposte.blow);
+    expect(attackSigns(act(struck, 'attack'))).toEqual([]);
+    // Not after a blow that no guard took
+    expect(attackSigns(opponentDoes(forged('riposte'), 'blow')[0])).toEqual([]);
+  });
+
+  test('« Ouverture »: the first attack of the duel, never more than ×3 in all', () => {
+    const duel = forged('opening');
+    expect(attackDamage(duel)).toBeCloseTo(usual * E.opening.blow);
+    expect(attackSigns(act(duel, 'attack'))).toEqual([]);
+    const ready = (from: DuelState, wine = false) => ({
+      ...from,
+      hero: { ...from.hero, trick: 1, wine },
+    });
+    const plain = createDuel(setup());
+    const most = Math.max(usual * E.opening.most, attackDamage(ready(plain)));
+    expect(attackDamage(ready(duel))).toBeCloseTo(
+      Math.min(most, attackDamage(ready(plain)) * E.opening.blow),
+    );
+    // Above already: it adds nothing, and takes nothing away
+    expect(attackDamage(ready(plain, true))).toBeGreaterThan(usual * E.opening.most);
+    expect(attackDamage(ready(duel, true))).toBe(attackDamage(ready(plain, true)));
+  });
+
+  test('« Élan »: the next use of the power is stronger for each attack, then usual again', () => {
+    const struck = (duel: DuelState) => ({ ...duel, hero: { ...duel.hero, lastBlow: 60 } });
+    const plain = abilityDamage(struck(createDuel(setup())));
+    let duel = forged('surge');
+    for (let blow = 1; blow <= E.surge.times + 1; blow++) {
+      duel = act(duel, 'attack');
+      const steps = Math.min(blow, E.surge.times);
+      expect(abilityDamage(struck(duel)) / plain).toBeCloseTo(1 + E.surge.power * steps, 1);
+    }
+    expect(attackSigns(duel)).toEqual([]);
+    expect(act(struck(duel), 'ability').hero.surges).toBe(0);
+  });
+
+  test('« Finesse »: a guard stops a trick, which stays ready', () => {
+    const duel = guarding(act(forged('finesse'), 'trick'));
+    expect(attackSigns(duel)).toEqual(['finesse']);
+    const [after, [blow]] = heroAct(duel, 'attack');
+    expect(after.hero.trick).toBe(1);
+    expect(blow).toMatchObject({ kind: 'attack', signs: ['finesse'] });
+    const open = { ...after, opponent: { ...after.opponent, protected: false } };
+    expect(heroAct(open, 'attack')[1][0]).toMatchObject({ kind: 'tricked' });
+  });
+
+  test('« Estocade » and « Sang-froid »: with little health left, theirs or his', () => {
+    const low = (duel: DuelState, side: 'hero' | 'opponent', share: number) => ({
+      ...duel,
+      [side]: { ...duel[side], health: Math.floor(duel[side].most * share) },
+    });
+    const thrust = forged('thrust');
+    expect(attackDamage(low(thrust, 'opponent', E.thrust.under))).toBeCloseTo(
+      usual * E.thrust.blow,
+    );
+    expect(attackSigns(low(thrust, 'opponent', E.thrust.under + 0.05))).toEqual([]);
+    const calm = forged('composure');
+    expect(isComposed(low(calm, 'hero', E.composure.under + 0.05))).toBe(false);
+    const hurt = low(calm, 'hero', E.composure.under);
+    expect(isComposed(hurt)).toBe(true);
+    expect(nextTurn(hurt).seconds).toBeCloseTo(nextTurn(calm).seconds / E.composure.speed);
+  });
+
+  test('« Secousse »: each attack takes a little of their bar, which never goes below nothing', () => {
+    const duel = forged('jolt');
+    const at = (energy: number) =>
+      act({ ...duel, opponent: { ...duel.opponent, energy } }, 'attack').opponent.energy;
+    expect(at(0.5)).toBeCloseTo(0.5 - E.jolt.energy);
+    expect(at(E.jolt.energy / 2)).toBe(0);
+  });
+
+  test('« Équilibre »: half of « Lente » is left', () => {
+    const slow = (...effects: WeaponEffect[]) =>
+      createDuel(setup({ weapon: { traits: ['slow'], effects } }));
+    expect(advance(slow('balance'), 3).hero.energy).toBeCloseTo(1 - 0.03 * E.balance.slow);
+    expect(advance(slow(), 3).hero.energy).toBeCloseTo(0.97);
+  });
+
+  test('« Martèlement »: one attack out of three', () => {
+    const whole = (state: DuelState) => ({
+      ...state,
+      opponent: { ...state.opponent, health: state.opponent.most },
+    });
+    let duel = forged('pounding');
+    for (let blow = 1; blow <= 6; blow++) {
+      expect(attackSigns(duel)).toEqual(blow % E.pounding.every === 0 ? ['pounding'] : []);
+      // Someone who never falls
+      duel = act(whole(duel), 'attack');
+    }
+    expect(attackDamage(act(forged('pounding'), 'attack', 'attack'))).toBeCloseTo(
+      usual * E.pounding.blow,
+    );
+  });
+
+  test('« Ébranlement »: their defense goes down with the first attacks, until the end', () => {
+    const states = [forged('breach')];
+    for (let blow = 0; blow < E.breach.times + 2; blow++)
+      states.push(act(states.at(-1) as DuelState, 'attack'));
+    const first = states[0] as DuelState;
+    const left = states.map(({ opponent }) => opponent.defense / first.opponent.defense);
+    for (const [blows, share] of left.entries())
+      expect(share).toBeCloseTo(1 - E.breach.defense * Math.min(blows, E.breach.times));
+  });
+
+  test('« Crochet »: the first guard is gone through and removed, with the trick, once', () => {
+    const duel = act(forged('hook'), 'trick');
+    const facing = guarding({ ...duel, opponent: { ...duel.opponent, energy: 0.8 } });
+    expect(attackSigns(facing)).toEqual(['hook']);
+    const [after, [blow]] = heroAct(facing, 'attack');
+    expect(blow).toMatchObject({ kind: 'tricked', softened: false, signs: ['hook'] });
+    expect(after.opponent.protected).toBe(false);
+    expect(after.opponent.energy).toBeCloseTo(0.8 * E.hook.left);
+    expect(attackSigns(guarding(after))).toEqual([]);
+    expect(attackDamage(guarding(after))).toBeCloseTo(usual / 2);
+  });
+
+  test('an effect changes « Attaquer » only, except « Élan » and « Sang-froid », which say so', () => {
+    const more = { techniques: ['charge'] as const };
+    const effects = Object.keys(E).filter((id) => id !== 'surge') as WeaponEffect[];
+    for (const effect of effects) {
+      const plain = createDuel(setup(more));
+      const duel = createDuel(setup({ ...more, weapon: { traits: [], effects: [effect] } }));
+      expect(techniqueDamage(duel, 'charge'), effect).toBe(techniqueDamage(plain, 'charge'));
+      expect(abilityDamage(duel), effect).toBe(abilityDamage(plain));
+      for (const action of ['protect', 'trick', { technique: 'charge' }] as HeroAction[])
+        expect(heroAct(duel, action)[1], effect).toEqual(heroAct(plain, action)[1]);
+    }
+  });
 });
 
 test('with the shield, the first big blow under a guard fills the energy, once', () => {

@@ -1,0 +1,102 @@
+{
+  "version": 9,
+  "outfits": {
+    "theseus": {
+      "items": ["aegeus-sandals", "ariadne-crown"],
+      "consumables": ["ambrosia"]
+    }
+  },
+  "cards": ["minotaur", "taurus"],
+  "wins": {
+    "theseus-minotaur": {
+      "easy": 2,
+      "medium": 1
+    }
+  },
+  "levels": {
+    "theseus-minotaur": {
+      "easy": 3,
+      "medium": 5
+    }
+  },
+  "stories": {
+    "orpheus": {
+      "finished": 1,
+      "clues": ["wedding"]
+    }
+  },
+  "read": {
+    "theseus-minotaur": ["gate", "labyrinth"]
+  },
+  "lessons": [
+    "attack",
+    {
+      "use": "ariadne-thread"
+    }
+  ],
+  "settings": {
+    "sensitive": true,
+    "calm": false,
+    "text": "large"
+  },
+  "runs": {
+    "theseus-minotaur": {
+      "run": {
+        "step": "labyrinth",
+        "answers": [
+          {
+            "scene": "gate",
+            "choice": "tie-thread"
+          }
+        ],
+        "settled": 0,
+        "defeats": 0
+      },
+      "preparation": {
+        "level": 6,
+        "difficulty": "hard",
+        "items": ["aegeus-sandals", "ariadne-crown"],
+        "consumables": ["ambrosia"],
+        "stats": {
+          "health": 255,
+          "strength": 250,
+          "defense": 240,
+          "cunning": 315,
+          "divine": 155,
+          "speed": 154
+        },
+        "abilities": []
+      },
+      "level": 13
+    }
+  },
+  "worlds": {
+    "greek": {
+      "level": 6,
+      "xp": 120,
+      "items": ["aegeus-sandals", "ariadne-crown"],
+      "consumables": {
+        "ambrosia": 2,
+        "moly": 1
+      },
+      "gifts": 0,
+      "techniques": {
+        "learned": ["kick", "hold", "hammer"],
+        "taken": ["kick", "hammer"],
+        "tried": {
+          "taurus": ["kick"]
+        },
+        "met": ["taurus"]
+      },
+      "stars": {
+        "crown": [0, 1, 2, 3, 4]
+      },
+      "lethe": 1,
+      "mapSeen": true,
+      "newWeapons": ["periphetes-club"],
+      "weapon": "aegeus-sword",
+      "bronze": 185,
+      "newGoods": ["sciron-basin"]
+    }
+  }
+}

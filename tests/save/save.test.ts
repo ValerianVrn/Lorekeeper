@@ -66,6 +66,7 @@ test.each([
   '{"version":7,"level":2}',
   '{"version":8,"level":2}',
   '{"version":9,"level":2}',
+  '{"version":10,"level":2}',
   JSON.stringify(player({ level: 'x' as never })),
   JSON.stringify(player({ stars: undefined as never })),
   JSON.stringify({ ...newSave(), worlds: { greek: null } }),
