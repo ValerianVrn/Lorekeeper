@@ -493,6 +493,15 @@
   line-height: 1.05;
   color: #ffd98a;
 }
+/* A long name in large text: the icon of the weapon keeps its distance */
+[data-text="large"] .action:has(.sign) {
+  gap: 0.5rem;
+  padding-inline: 0.55rem;
+}
+[data-text="large"] .action .sign {
+  gap: 0.2rem;
+  font-size: 0.76em;
+}
 .action .sign .icon {
   width: 1.05rem;
   height: 1.05rem;
